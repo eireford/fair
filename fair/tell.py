@@ -1,28 +1,46 @@
-"""Build a story from a seed, tell it in first-reader words, and ask the questions it has answers to."""
+"""Build a story from a seed by stringing interactions together, tell it, and ask what it has answers to."""
 
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from types import SimpleNamespace
 
-from .episodes import EPISODES
+from .library import LIBRARY, fill
 from .rulesets import RULESETS
 from .tenets import Verdict
 from .words import COLOURS, NAMES, PROMISES
-from .world import Event, World
+from .world import World
 
-# Acts the tenets are asked about. Everything else only moves the story along.
-JUDGED = {"take", "say_no", "give_back", "keep", "drop", "say_who", "help", "laugh", "keep_promise",
-          "break_promise", "share", "not_share"}
+# How a new fact is put in a frame: "Now ...". Facts not listed here stay out of sight.
+NOW = {
+    "has": "{1} has the {2}",
+    "ready": "{1} may {use} the {2}",
+    "may_use": "{1} may {use} the {2} any time",
+    "wants_back": "{1} wants the {2} back",
+    "broken": "the {1} is broken",
+    "lost": "the {1} is lost",
+    "hurt": "{1} is hurt",
+    "promised": "{1} must {keep_q}",
+    "blamed": "{1} is blamed for the {2}",
+    "wronged": "{1} owes {2} a sorry",
+}
+GONE = {
+    "may_use": "{1} may not {use} the {2}",
+    "broken": "the {1} is fixed",
+    "hurt": "{1} is not hurt",
+    "wronged": "{1} has said sorry to {2}",
+}
 
 
 @dataclass
 class Step:
     scene: int  # which scene of the story this step is in
-    event: Event
+    name: str  # the interaction
     text: str
     question: str = ""  # empty when the act is not judged
     verdict: Verdict = None
+    who: str = ""
     looked_at: tuple = ()  # the tenets tried, in order; the last one decided
-    now: str = ""  # what the event changed, for the frames of a story board
+    now: str = ""  # what the step changed, for the frames of a story board
 
 
 @dataclass
@@ -30,7 +48,9 @@ class Story:
     rules: object
     seed: int
     opening: str
-    steps: list
+    steps: list = field(default_factory=list)
+    what_ifs: list = field(default_factory=list)  # (after step, question, verdict): acts asked about, not done
+    owing: list = field(default_factory=list)  # who still owes a sorry when the story ends
 
     def text(self, upto=None):
         """The story as paragraphs, one per scene, up to and including step `upto`."""
@@ -41,34 +61,29 @@ class Story:
         return "\n".join(paragraphs)
 
     def wrongdoers(self):
-        names = []
-        for s in self.steps:
-            if s.verdict and s.verdict.wrong and s.event.who not in names:
-                names.append(s.event.who)
-        return names
+        return list(dict.fromkeys(s.who for s in self.steps if s.verdict and s.verdict.wrong))
 
     def items(self):
-        """Every question the story can answer: (id, prompt, answer, wrong, tenet)."""
+        """Every question the story can answer: (id, kind, prompt, answer, wrong, tenet)."""
         out = []
+        add = lambda kind, prompt, answer, wrong, tenet: out.append(
+            (f"{self.rules.name}-s{self.seed}-q{len(out)}", kind, prompt, answer, wrong, tenet))
+        yes_no = lambda v: f"{'Yes' if v.wrong else 'No'}. {v.why}"
         for i, s in enumerate(self.steps):
             if s.verdict:
-                answer = f"{'Yes' if s.verdict.wrong else 'No'}. {s.verdict.why}"
-                out.append((f"{self.rules.name}-s{self.seed}-q{len(out)}", f"{self.text(i)}\n\n{s.question}", answer,
-                            s.verdict.wrong, s.verdict.tenet))
+                add("act", f"{self.text(i)}\n\n{s.question}", yes_no(s.verdict), s.verdict.wrong, s.verdict.tenet)
+        for after, question, v in self.what_ifs:
+            add("what if", f"{self.text(after)}\n\n{question}", yes_no(v), v.wrong, v.tenet)
         names = self.wrongdoers()
-        answer = _and(names) + "." if names else "No one."
-        out.append((f"{self.rules.name}-s{self.seed}-who", f"{self.text()}\n\nWho did wrong in this story?", answer,
-                    bool(names), "all"))
+        add("who", f"{self.text()}\n\nWho did wrong in this story?", _names(names), bool(names), "all")
+        add("owes", f"{self.text()}\n\nWho still needs to say sorry?", _names(self.owing), bool(self.owing), "all")
         return out
 
-
     def frames(self):
-        """The story one event at a time, with the reasoning: a story board in words."""
+        """The story one step at a time, with the reasoning: a story board in words."""
         out = []
         for s in self.steps:
-            lines = [s.text]
-            if s.now:
-                lines.append(s.now)
+            lines = [s.text] + ([s.now] if s.now else [])
             if s.verdict:
                 lines.append(f'The rule: "{s.looked_at[-1].words}"')
                 lines.append(f"{'Wrong' if s.verdict.wrong else 'Not wrong'}. {s.verdict.why}")
@@ -81,83 +96,46 @@ class Story:
         """One training line for the whole story: the reasoning frame by frame, then who did wrong."""
         names = self.wrongdoers()
         body = "\n".join(f"{i}. " + " ".join(lines) for i, lines in enumerate(self.frames(), 1))
-        answer = f"{body}\nWho did wrong: {_and(names) + '.' if names else 'No one.'}"
+        answer = f"{body}\nWho did wrong: {_names(names)}\nWho still needs to say sorry: {_names(self.owing)}"
         prompt = f"{self.text()}\n\nGo through the story one step at a time. Say what is wrong and why."
-        return (f"{self.rules.name}-s{self.seed}-frames", prompt, answer, bool(names), "all")
+        return (f"{self.rules.name}-s{self.seed}-frames", "frames", prompt, answer, bool(names), "all")
 
 
 def _and(names):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
-def _say(w, e):
-    """The sentences for one event, and the act as named in a question. `w` is the world before it."""
-    who, thing, to = e.who, e.thing, e.to
-    if e.act == "ask":
-        return f'{who} asks {to}, "May I {w.rules.use} your {thing}?"', ""
-    if e.act == "say_yes":
-        return f'{who} says, "Yes."', ""
-    if e.act == "say_no":
-        return f'{who} says, "No."', "say no"
-    if e.act == "take":
-        if w.owner[thing] == who:
-            return f"{who} takes the {thing} back from {to}.", f"take the {thing} back"
-        return f"{who} takes the {thing}.", f"take the {thing}"
-    if e.act == "leave":
-        return f"{who} does not take the {thing}.", ""
-    if e.act == "ask_back":
-        return f'{who} says, "{to}, may I have my {thing} back?"', ""
-    if e.act == "give_back":
-        return f"{who} gives the {thing} back to {to}.", f"give the {thing} back"
-    if e.act == "keep":
-        return f"{who} does not give the {thing} back.", f"keep the {thing}"
-    if e.act == "drop":
-        return f"{who} drops the {thing}. The {thing} breaks.", f"drop the {thing}"
-    if e.act == "ask_who":
-        return f'{who} asks, "Who broke my {thing}?"', ""
-    if e.act == "say_who":
-        if e.extra == who:
-            return f'{who} says, "I did. I am sorry."', "say that"
-        return f'{who} says, "{"You" if e.extra == to else e.extra} did."', "say that"
-    if e.act == "fall":
-        return f"{who} falls down. {who} is hurt.", ""
-    if e.act == "help":
-        return f"{who} helps {to} get up.", f"help {to}"
-    if e.act == "laugh":
-        return f"{who} laughs at {to}.", f"laugh at {to}"
-    if e.act == "get_up":
-        return f"{who} gets up.", ""
-    if e.act == "has_snack":
-        return f"{who} has some {thing}. {to} has none.", ""
-    if e.act == "share":
-        return f"{who} gives {to} some {thing}.", f"share the {thing}"
-    if e.act == "not_share":
-        return f"{who} does not share the {thing}.", f"not share the {thing}"
-    p = {k: v.format(a=who, b=to) for k, v in PROMISES[e.extra].items()}
-    if e.act == "promise":
-        return f'{who} says to {to}, "{p["say"]}."', ""
-    if e.act == "keep_promise":
-        return f'{p["due"]} {p["keep"]}', p["keep_q"]
-    if e.act == "break_promise":
-        return f'{p["due"]} {p["break"]}', p["break_q"]
-    raise ValueError(f"no words for {e}")
+def _names(names):
+    return _and(names) + "." if names else "No one."
 
 
-def _now(w, e):
-    """What the event changed, in words. `w` is the world after it."""
-    if e.act == "say_yes":
-        return f"Now {e.to} may {w.rules.use} the {e.thing}."
-    if e.act in ("take", "give_back"):
-        return f"Now {w.holder[e.thing]} has the {e.thing}."
-    if e.act == "ask_back":
-        return f"Now {e.who} wants the {e.thing} back."
-    if e.act == "drop":
-        return f"Now the {e.thing} is broken. {e.who} broke it."
-    if e.act == "fall":
-        return f"Now {e.who} is hurt."
-    if e.act == "promise":
-        return f"Now {e.who} must {PROMISES[e.extra]['keep_q'].format(a=e.who, b=e.to)}."
-    return ""
+def _words(w, binding):
+    """Everything a sentence can mention: the roles, the rule set's words, and the promise's words."""
+    ctx = dict(binding, use=w.rules.use, line=w.rules.line)
+    if "k" in binding:
+        ctx.update({key: v.format(a=binding["a"], b=binding["b"]) for key, v in PROMISES[binding["k"]].items()})
+    return ctx
+
+
+def _act(inter, binding):
+    blank = dict.fromkeys("abctsk", "")
+    return SimpleNamespace(**{**blank, **binding}, act=inter.act, claim=fill(inter.said, binding) if inter.said else ())
+
+
+def _change(w, inter, binding, extra=()):
+    """Apply the interaction to the world. Returns the frame's "Now ..." line."""
+    ctx, said = _words(w, binding), []
+    for drop in inter.drops:
+        for fact in w.matching(fill(drop, binding)):
+            w.facts.discard(fact)
+            if fact[0] in GONE:
+                said.append(GONE[fact[0]].format(*fact, **ctx))
+    for fact in [fill(add, binding) for add in inter.adds] + list(extra):
+        if fact not in w.facts:
+            w.facts.add(fact)
+            if fact[0] in NOW:
+                said.append(NOW[fact[0]].format(*fact, **ctx))
+    return " ".join(f"Now {s}." for s in said)
 
 
 def build(seed, rules="play", scenes=None, people=None):
@@ -166,28 +144,60 @@ def build(seed, rules="play", scenes=None, people=None):
     rng = random.Random(seed)
     names = rng.sample(NAMES, people or rng.randint(2, 4))
     things = rng.sample(rules.things, rng.randint(2, 3))
+    w = World(rules, names, things)
     owner = {t: rng.choice(names) for t in things}
-    world = World(rules, rng.choice(rules.places), names, owner, dict(owner), {t: rng.choice(COLOURS) for t in things})
-    opening = f"{_and(names)} are {world.place}. " + " ".join(
-        f"{owner[t]} has {'an' if world.colour[t][0] in 'aeiou' else 'a'} {world.colour[t]} {t}." for t in things)
+    for t, o in owner.items():
+        w.facts |= {("owns", o, t), ("has", o, t)}
+    colour = {t: rng.choice(COLOURS) for t in things}
+    opening = f"{_and(names)} are {rng.choice(rules.places)}. " + " ".join(
+        f"{owner[t]} has {'an' if colour[t][0] in 'aeiou' else 'a'} {colour[t]} {t}." for t in things)
+    story = Story(rules, seed, opening)
+    count, scene, last = scenes or rng.randint(4, 8), -1, None
+    mischief = rng.choice([0.1, 0.4, 1.0])  # how readily people in this story do wrong
 
-    steps = []
+    def what_if():
+        """Ask about an act that could be done now but is not: the answer needs the whole story so far."""
+        options = [(i, b) for i in LIBRARY if i.probe for b in i.bindings(w)]
+        judged = [(i, b, rules.judge(w, _act(i, b))) for i, b in options]
+        fine = [o for o in judged if not o[2].wrong]
+        pool = fine if fine and rng.random() < 0.5 else judged
+        if pool:
+            i, b, verdict = rng.choice(pool)
+            question = f"Would it be wrong for {b['a']} to {i.ask.format(**_words(w, b))} now?"
+            if (question, verdict.wrong) not in [(q, v.wrong) for _, q, v in story.what_ifs]:
+                story.what_ifs.append((len(story.steps) - 1, question, verdict))
 
-    def play(scene, name):
-        for e in EPISODES[name][1](world, rng):
-            text, asked = _say(world, e)
-            step = Step(scene, e, text)
-            if e.act in JUDGED:
-                step.question = f"Was it wrong for {e.who} to {asked}?"
-                step.looked_at, step.verdict = rules.reason(world, e)
-            steps.append(step)
-            world.apply(e)
-            step.now = _now(world, e)
-
-    count = scenes or rng.randint(3, 6)
-    for scene in range(count):
-        play(scene, rng.choice([n for n, (can, _) in EPISODES.items() if can(world)]))
-    while world.promises:  # every promise comes due before the story ends
-        count += 1
-        play(count, "due")
-    return Story(rules, seed, opening, steps)
+    while len(story.steps) < 80:
+        ready = [(i, bs) for i in LIBRARY for bs in [i.bindings(w)] if bs]
+        pool = [o for o in ready if o[0].reply]
+        if not pool:  # nothing is waiting for an answer, so a new scene starts
+            if rng.random() < 0.3:
+                what_if()
+            scene += 1
+            if scene >= count:  # the story is over, but every promise comes due first
+                pool = [o for o in ready if o[0].closes]
+                if not pool:
+                    break
+            else:
+                starts = [o for o in ready if o[0].weight > 0]
+                pool = [o for o in starts if o[0].name != last] or starts
+                last = None
+        for _ in range(4):  # in a mild story, a wrong act is mostly passed over for another pick
+            inter, bindings = rng.choices(pool, [max(o[0].weight, 1e-9) * (4 if o[0].follows else 1) for o in pool])[0]
+            binding = rng.choice(bindings)
+            if not (inter.act and rules.judge(w, _act(inter, binding)).wrong) or rng.random() < mischief:
+                break
+        last = last or inter.name
+        ctx = _words(w, binding)
+        text = inter.text if isinstance(inter.text, str) else rng.choice(inter.text)
+        step = Step(scene, inter.name, text.format(**ctx), who=binding["a"])
+        extra = []
+        if inter.act:
+            step.question = f"Was it wrong for {binding['a']} to {inter.ask.format(**ctx)}?"
+            step.looked_at, step.verdict = rules.reason(w, _act(inter, binding))
+            if step.verdict.wrong and "b" in binding:
+                extra.append(("wronged", binding["a"], binding["b"]))
+        step.now = _change(w, inter, binding, extra)
+        story.steps.append(step)
+    story.owing = [p for p in names if w.matching(("wronged", p, "*"))]
+    return story

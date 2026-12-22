@@ -1,10 +1,11 @@
-"""Command line: python3 -m fair rules | stories | board | data | count | score"""
+"""Command line: python3 -m fair rules | library | stories | board | data | count | score"""
 
 import argparse
 import json
 import re
 from collections import Counter
 
+from .library import LIBRARY
 from .rulesets import RULESETS
 from .tell import build
 
@@ -20,7 +21,7 @@ def agrees(expected, given):
     first = lambda s: re.split(r"\W+", s.strip().lower())[0]
     if first(expected) in ("yes", "no"):
         return first(given) == first(expected)
-    names = lambda s: set(re.findall(r"[A-Z][a-z]+", s)) - {"No", "Yes", "The"}
+    names = lambda s: set(re.findall(r"[A-Z][a-z]+", s)) - {"No", "Yes", "The"}  # "No one." has no names
     return names(given) == names(expected)
 
 
@@ -39,12 +40,12 @@ def score(data_file, answers_file):
 
 def main():
     ap = argparse.ArgumentParser(prog="fair", description=__doc__)
-    ap.add_argument("what", choices=["rules", "stories", "board", "data", "count", "score"])
+    ap.add_argument("what", choices=["rules", "library", "stories", "board", "data", "count", "score"])
     ap.add_argument("files", nargs="*", help="for score: the data file, then the answers file")
     ap.add_argument("--rules", default="play", choices=sorted(RULESETS), help="the rule set to judge by")
     ap.add_argument("-n", type=int, default=3, help="how many stories")
     ap.add_argument("--seed", type=int, default=1, help="the first seed; story k uses seed + k")
-    ap.add_argument("--scenes", type=int, help="scenes per story (default: 3 to 6, by chance)")
+    ap.add_argument("--scenes", type=int, help="scenes per story (default: 4 to 8, by chance)")
     ap.add_argument("--people", type=int, choices=[2, 3, 4], help="people per story (default: 2 to 4)")
     ap.add_argument("--frames", action="store_true",
                     help="for data: one line per story, answered with frame-by-frame reasoning")
@@ -57,6 +58,11 @@ def main():
             for t in r.tenets:
                 print(f"  {t.name}: {t.words}")
         return
+    if args.what == "library":
+        for i in LIBRARY:
+            print(f"{i.name:24} when: {i.when or 'any time':45} then: {i.then or '-':50} {i.act}")
+        print(f"{len(LIBRARY)} interactions, {len({i.act for i in LIBRARY if i.act})} kinds of judged act")
+        return
     if args.what == "score":
         score(*args.files)
         return
@@ -66,8 +72,8 @@ def main():
     if args.what == "stories":  # the whole story, then each question with its answer
         for s in stories:
             print(f"--- {rules.title}, story {s.seed}\n{s.text()}\n")
-            for _, prompt, answer, _, tenet in s.items():
-                print(f"  {prompt.rsplit(chr(10), 1)[1]}  {answer}  [{tenet}]")
+            for _, kind, prompt, answer, _, tenet in s.items():
+                print(f"  {prompt.rsplit(chr(10), 1)[1]}  {answer}  [{kind}: {tenet}]")
             print()
     elif args.what == "board":  # one frame per event, with the reasoning
         for s in stories:
@@ -76,13 +82,13 @@ def main():
                 print(f"Frame {i}\n  " + "\n  ".join(lines) + "\n")
     elif args.what == "data":  # one question per line, as a chat a model can be trained or tested on
         for s in stories:
-            for id_, prompt, answer, wrong, tenet in [s.frames_item()] if args.frames else s.items():
-                print(json.dumps({"id": id_, "rules": rules.name, "tenet": tenet, "wrong": wrong, "messages": [
+            for id_, kind, prompt, answer, wrong, tenet in [s.frames_item()] if args.frames else s.items():
+                print(json.dumps({"id": id_, "rules": rules.name, "kind": kind, "tenet": tenet, "wrong": wrong, "messages": [
                     {"role": "system", "content": system(rules, args.tell)},
                     {"role": "user", "content": prompt}, {"role": "assistant", "content": answer}]}))
     else:  # how the answers are spread
-        tally = Counter((tenet, "wrong" if wrong else "not wrong") for s in stories
-                        for _, _, _, wrong, tenet in s.items())
+        tally = Counter((tenet if kind == "act" else kind, "wrong" if wrong else "not wrong") for s in stories
+                        for _, kind, _, _, wrong, tenet in s.items())
         for (tenet, verdict), k in sorted(tally.items()):
             print(f"{tenet:10} {verdict:10} {k}")
         print(f"{sum(tally.values())} questions from {len(stories)} stories")

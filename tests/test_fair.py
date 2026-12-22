@@ -119,4 +119,16 @@ def test_data_lines_are_chats():
     for line in out.stdout.splitlines():
         row = json.loads(line)
         assert [m["role"] for m in row["messages"]] == ["system", "user", "assistant"]
-        assert row["messages"][1]["content"].split(".")[0] in ("Yes", "No") or row["tenet"] == "all"
+        assert row["messages"][-1]["content"].split(".")[0] in ("Yes", "No") or row["tenet"] == "all"
+
+
+def test_frames_show_the_rule_that_decides():
+    s = next(s for s in STORIES if any(st.event.act == "take" and st.verdict.tenet == "ask" for st in s.steps))
+    i = next(i for i, st in enumerate(s.steps) if st.event.act == "take" and st.verdict.tenet == "ask")
+    frame = s.frames()[i]
+    assert frame[0] == s.steps[i].text and "has the" in frame[1]
+    assert frame[-2] == 'The rule: "Do not take what is not yours, unless the owner says yes."'
+    assert [t.name for t in s.steps[i].looked_at] == ["own", "say no", "ask"]
+    assert frame[-1].split(".")[0] in ("Wrong", "Not wrong")
+    assert len(s.frames()) == len(s.steps)
+    assert s.frames_item()[2].count("\n") == len(s.steps)

@@ -24,10 +24,16 @@ class RuleSet:
 
     def judge(self, world, event) -> Verdict:
         """Say whether the act was wrong under these rules, given the world just before it."""
+        return self.reason(world, event)[1]
+
+    def reason(self, world, event):
+        """The tenets looked at, in order, up to the one that decides: ([tenet, ...], verdict)."""
+        looked_at = []
         for tenet in self.tenets:
+            looked_at.append(tenet)
             say = tenet.say(world, event)
             if say is not None:
-                return Verdict(say[0], say[1], tenet.name)
+                return looked_at, Verdict(say[0], say[1], tenet.name)
         raise ValueError(f"{self.name}: no tenet has a say about {event}")
 
 

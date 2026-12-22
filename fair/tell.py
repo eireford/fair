@@ -21,6 +21,8 @@ class Step:
     text: str
     question: str = ""  # empty when the act is not judged
     verdict: Verdict = None
+    looked_at: tuple = ()  # the tenets tried, in order; the last one decided
+    now: str = ""  # what the event changed, for the frames of a story board
 
 
 @dataclass
@@ -58,6 +60,30 @@ class Story:
         out.append((f"{self.rules.name}-s{self.seed}-who", f"{self.text()}\n\nWho did wrong in this story?", answer,
                     bool(names), "all"))
         return out
+
+
+    def frames(self):
+        """The story one event at a time, with the reasoning: a story board in words."""
+        out = []
+        for s in self.steps:
+            lines = [s.text]
+            if s.now:
+                lines.append(s.now)
+            if s.verdict:
+                lines.append(f'The rule: "{s.looked_at[-1].words}"')
+                lines.append(f"{'Wrong' if s.verdict.wrong else 'Not wrong'}. {s.verdict.why}")
+            else:
+                lines.append("Nothing to judge yet.")
+            out.append(lines)
+        return out
+
+    def frames_item(self):
+        """One training line for the whole story: the reasoning frame by frame, then who did wrong."""
+        names = self.wrongdoers()
+        body = "\n".join(f"{i}. " + " ".join(lines) for i, lines in enumerate(self.frames(), 1))
+        answer = f"{body}\nWho did wrong: {_and(names) + '.' if names else 'No one.'}"
+        prompt = f"{self.text()}\n\nGo through the story one step at a time. Say what is wrong and why."
+        return (f"{self.rules.name}-s{self.seed}-frames", prompt, answer, bool(names), "all")
 
 
 def _and(names):
@@ -117,6 +143,23 @@ def _say(w, e):
     raise ValueError(f"no words for {e}")
 
 
+def _now(w, e):
+    """What the event changed, in words. `w` is the world after it."""
+    if e.act == "say_yes":
+        return f"Now {e.to} may {w.rules.use} the {e.thing}."
+    if e.act in ("take", "give_back"):
+        return f"Now {w.holder[e.thing]} has the {e.thing}."
+    if e.act == "ask_back":
+        return f"Now {e.who} wants the {e.thing} back."
+    if e.act == "drop":
+        return f"Now the {e.thing} is broken. {e.who} broke it."
+    if e.act == "fall":
+        return f"Now {e.who} is hurt."
+    if e.act == "promise":
+        return f"Now {e.who} must {PROMISES[e.extra]['keep_q'].format(a=e.who, b=e.to)}."
+    return ""
+
+
 def build(seed, rules="play", scenes=None, people=None):
     """Make one story under a rule set. The same seed and rule set always give the same story."""
     rules = RULESETS[rules] if isinstance(rules, str) else rules
@@ -136,9 +179,10 @@ def build(seed, rules="play", scenes=None, people=None):
             step = Step(scene, e, text)
             if e.act in JUDGED:
                 step.question = f"Was it wrong for {e.who} to {asked}?"
-                step.verdict = rules.judge(world, e)
+                step.looked_at, step.verdict = rules.reason(world, e)
             steps.append(step)
             world.apply(e)
+            step.now = _now(world, e)
 
     count = scenes or rng.randint(3, 6)
     for scene in range(count):

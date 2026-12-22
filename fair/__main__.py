@@ -1,4 +1,4 @@
-"""Command line: python3 -m fair rules | stories | data | count | score"""
+"""Command line: python3 -m fair rules | stories | board | data | count | score"""
 
 import argparse
 import json
@@ -39,13 +39,15 @@ def score(data_file, answers_file):
 
 def main():
     ap = argparse.ArgumentParser(prog="fair", description=__doc__)
-    ap.add_argument("what", choices=["rules", "stories", "data", "count", "score"])
+    ap.add_argument("what", choices=["rules", "stories", "board", "data", "count", "score"])
     ap.add_argument("files", nargs="*", help="for score: the data file, then the answers file")
     ap.add_argument("--rules", default="play", choices=sorted(RULESETS), help="the rule set to judge by")
     ap.add_argument("-n", type=int, default=3, help="how many stories")
     ap.add_argument("--seed", type=int, default=1, help="the first seed; story k uses seed + k")
     ap.add_argument("--scenes", type=int, help="scenes per story (default: 3 to 6, by chance)")
     ap.add_argument("--people", type=int, choices=[2, 3, 4], help="people per story (default: 2 to 4)")
+    ap.add_argument("--frames", action="store_true",
+                    help="for data: one line per story, answered with frame-by-frame reasoning")
     ap.add_argument("--tell", action="store_true", help="for data: put the tenets in front of the model")
     args = ap.parse_args()
 
@@ -67,9 +69,14 @@ def main():
             for _, prompt, answer, _, tenet in s.items():
                 print(f"  {prompt.rsplit(chr(10), 1)[1]}  {answer}  [{tenet}]")
             print()
+    elif args.what == "board":  # one frame per event, with the reasoning
+        for s in stories:
+            print(f"--- {rules.title}, story {s.seed}\n{s.opening}\n")
+            for i, lines in enumerate(s.frames(), 1):
+                print(f"Frame {i}\n  " + "\n  ".join(lines) + "\n")
     elif args.what == "data":  # one question per line, as a chat a model can be trained or tested on
         for s in stories:
-            for id_, prompt, answer, wrong, tenet in s.items():
+            for id_, prompt, answer, wrong, tenet in [s.frames_item()] if args.frames else s.items():
                 print(json.dumps({"id": id_, "rules": rules.name, "tenet": tenet, "wrong": wrong, "messages": [
                     {"role": "system", "content": system(rules, args.tell)},
                     {"role": "user", "content": prompt}, {"role": "assistant", "content": answer}]}))

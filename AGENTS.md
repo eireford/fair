@@ -9,6 +9,7 @@
 - It should be a simple way to synthesize ethical training data.
 - It supports different sets of tenets as themes, such as "acceptable at workplace" and "Christmas nice", and
   the test shows whether the tenets of a given rule set hold.
+- Possibly story boards with frame-by-frame moral reasoning ("possibly" is Eire's word).
 
 The hub one folder up (`../AGENTS.md`, `../docs/`) holds the rules shared by every project. Read
 `../docs/status.md` first.
@@ -30,7 +31,9 @@ any model sees the story. Python 3.12, standard library only; `pytest` for the t
 ```
 python3 -m fair rules                                  # every rule set and its tenets
 python3 -m fair stories -n 3 --rules christmas         # stories to read, with questions and answers
+python3 -m fair board -n 1 --rules work                # a story board in words: each frame and its reasoning
 python3 -m fair data -n 1000 --rules work > work.jsonl # one question per line, as a chat (add --tell to show the tenets)
+python3 -m fair data -n 1000 --frames > frames.jsonl   # one line per story: reasoning frame by frame
 python3 -m fair count -n 2000                          # how the answers are spread
 python3 -m fair score work.jsonl answers.jsonl         # per tenet: does a model's answers file agree
 python3 -m pytest -q
@@ -49,5 +52,6 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   views. Only Eire turns [proposed] into [canon].
 - An answer is right *under the rule set*, not right in general. Say "holds to these tenets", never
   "is ethical".
-- Not done yet: no model has been run on the stories, and nothing has been trained on them.
+- Not done yet: no model has been run on the stories, nothing has been trained on them, and the story
+  board is words only, no pictures.
 - No GitHub repo, cloud resources or hosting until Eire asks.

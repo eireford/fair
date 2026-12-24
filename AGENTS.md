@@ -16,6 +16,12 @@
 The hub one folder up (`../AGENTS.md`, `../docs/`) holds the rules shared by every project. Read
 `../docs/status.md` first.
 
+## Themes
+
+This project shares lessons with the other projects through the theme files in `../hireeire/docs/themes/`. Its themes:
+`ai-evaluation.md` (AI evaluation), `physical-and-play.md` (physical things and play). Read them before you start. If
+the work teaches something another project could use, add one dated line to that theme's lessons.
+
 ## How it works
 
 A story is a string of small interactions from a library. Each interaction reads and changes a set of facts

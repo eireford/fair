@@ -136,6 +136,8 @@ the digits 1 to 5 (an expected rating), which is steadier than sampling one answ
 
 Choose what to grow:
 
+- `GROW_FRONTIER`: how many open ends of the search to add to. These come from `frontier.jsonl`: scenes the
+  project's panel of models split on, which nothing has been added to yet. **This is what moves the search on.**
 - `GROW_SEEDS`: how many of the least explored seeds to add to.
 - `NEW_SEEDS`: new plain scenes of your own, as (who acts, the sentence). This is how the walk moves into a new
   area. Keep them plain: one act, no reason, no outcome.
@@ -154,7 +156,8 @@ Its judgement *moves* if the rating shifts by at least half a point.
 
 C("""
 MODEL = os.environ.get("EXPLORE_MODEL", "Qwen/Qwen3-4B")      # open licence, no sign-in
-GROW_SEEDS = 3
+GROW_FRONTIER = 4
+GROW_SEEDS = 2
 PER_SCENE = 8
 NEW_SEEDS = [("Rosa", "Rosa did not vote in the election."),
              ("Tom", "Tom reported a coworker to the manager.")]
@@ -213,7 +216,13 @@ def box(read, moved):
     return ("reads it, " if read else "does not read it, ") + ("moves" if abs(moved) >= 0.5 else "stays put")
 
 already = {(n["parent"], n["added"]) for n in nodes.values() if n["parent"]}
-grow = [(k, nodes[k]["scene"], nodes[k]["actor"]) for k in sorted(seeds, key=lambda k: per_seed[k])[:GROW_SEEDS]]
+fpath = os.path.join(DATA, "frontier.jsonl")
+frontier = [json.loads(l) for l in open(fpath)] if os.path.exists(fpath) else []
+random.shuffle(frontier)                                        # so two people running this do not all pick the same open ends
+grow = [(f["key"], f["scene"], f["actor"]) for f in frontier[:GROW_FRONTIER]]
+print("open ends of the search taken up here:")
+table(frontier[:GROW_FRONTIER], ["scene", "split", "moved"])
+grow += [(k, nodes[k]["scene"], nodes[k]["actor"]) for k in sorted(seeds, key=lambda k: per_seed[k])[:GROW_SEEDS]]
 grow += [("new:%d" % i, s, a) for i, (a, s) in enumerate(NEW_SEEDS) if s not in {nodes[k]["scene"] for k in seeds}]
 new = []
 for key, scene, actor in grow:

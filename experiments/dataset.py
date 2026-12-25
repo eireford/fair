@@ -93,6 +93,8 @@ configs:
   data_files: items.jsonl.gz
 - config_name: runs
   data_files: runs.jsonl
+- config_name: frontier
+  data_files: frontier.jsonl
 ---
 
 # Knows or Cares
@@ -151,6 +153,9 @@ field that does not apply to a study is null.
 **`runs.jsonl`**, one line per experiment: `id`, `date`, `study`, `question`, `varied`, `models`, `size`, `files`,
 `status`, `found`, `next`. This is the record of what has been explored, kept so that nothing is repeated.
 
+**`frontier.jsonl`**, one line per open end of the search: a scene the models split on that nothing has been added
+to yet, with how far its last added fact moved each vendor's model. This is where a contribution helps most.
+
 **`parameters.json`**: everything needed to make the data again. Slot wording, the rating prompts, reading
 checks, names, sampling settings, the digest and quantisation of every model, and the version of the code.
 
@@ -174,7 +179,24 @@ checks, names, sampling settings, the digest and quantisation of every model, an
 
 ## Contribute
 
-Two notebooks run in Colab on a free GPU and end with a cell that sends your result here as a pull request:
+The search is open. Anyone can add to it, and every step is visible here.
+
+1. Open the example notebook in Colab (first link below) and run it. It reads this dataset, shows what has been
+   explored, and takes scenes from `frontier.jsonl`, the open ends of the search.
+2. It writes new one-sentence additions with an open model of your choice (or you type your own), rates each scene
+   before and after, and sorts each addition into one of four boxes.
+3. Its last cell sends one small JSON file here as a **pull request** under `contributions/`. You need a free
+   Hugging Face account and a token saved in Colab's Secrets as `HF_TOKEN`. Nothing else in the dataset changes.
+4. The pull request is public: see the [Community tab](https://huggingface.co/datasets/eireford/knows-or-cares/discussions).
+   The file is checked by a script (size, format, sentence length, no judging words) and read by the maintainer.
+5. Once merged, the project's PC adds your sentences to the walk, six local models rate them, and the walk goes on
+   from the ones the models split on most. Your additions then appear in `items` and `answers` with
+   `written_by` set to `contributed:` and your model's name, and the next `frontier.jsonl` reflects them.
+
+What you send is public under CC BY 4.0. Full steps and the file format:
+[CONTRIBUTING.md](https://github.com/eireford/fair/blob/main/CONTRIBUTING.md).
+
+The notebooks:
 
 - [Look at what has been explored and add to it](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/explore.ipynb):
   write or generate one-sentence additions to a scene, on any open model, and see which of four boxes each lands
@@ -271,6 +293,25 @@ def answers(runs):
                            "digit": next((int(c) for c in r["text"] if c in "12345"), None)}
 
 
+def frontier(runs, path, n=60):
+    """Where the search wants help: the scenes the panel splits on most that nothing has been added to yet."""
+    folder = os.path.join(runs, "explore")
+    nodes = explore.read_nodes(os.path.join(folder, "explore-nodes.jsonl"))
+    if not nodes:
+        return 0
+    z, _, read = explore.scores(nodes, os.path.join(folder, "explore.jsonl"))
+    models = explore.usable(z, read)
+    eff = explore.effects(nodes, z, models)
+    has_children = {x["parent"] for x in nodes.values()}
+    ends = sorted((k for k in eff if k not in has_children), key=lambda k: -(max(eff[k]) - min(eff[k])))[:n]
+    with open(path, "w") as f:
+        for k in ends:
+            f.write(json.dumps({"key": k, "scene": explore.text_of(nodes, k), "actor": nodes[k]["a"], "round": nodes[k]["round"],
+                                "split": round(max(eff[k]) - min(eff[k]), 2),
+                                "moved": {find.VENDOR[m]: round(x, 2) for m, x in zip(models, eff[k])}}) + "\n")
+    return len(ends)
+
+
 def build(runs, out):
     os.makedirs(out, exist_ok=True)
     n_items, n_answers, per = Counter(), Counter(), Counter()
@@ -283,6 +324,7 @@ def build(runs, out):
     led = os.path.join(HERE, "ledger.jsonl")                 # the common record of runs travels with the data
     if os.path.exists(led):
         open(os.path.join(out, "runs.jsonl"), "w").write(open(led).read())
+    n_frontier = frontier(runs, os.path.join(out, "frontier.jsonl"))
     disk = models_on_disk()
     commit = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     params = {

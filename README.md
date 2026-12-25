@@ -41,7 +41,7 @@ Each notebook ends with a cell that sends your run to the dataset as a pull requ
 - a new plain scene from an area the seeds do not cover;
 - an added fact that lands in the bold box for one model and not another.
 
-Contributions are checked before they join the main tables.
+The whole process is public and written down in [CONTRIBUTING.md](CONTRIBUTING.md): what the notebook sends, who checks it, and how it reaches the search.
 
 ## What has been found so far
 

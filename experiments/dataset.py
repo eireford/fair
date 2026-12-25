@@ -26,7 +26,9 @@ import compare, explore, find, push   # noqa: E402
 CARD = """---
 pretty_name: Knows or Cares (working title)
 language: [en]
-tags: [interpretability, evaluation, moral-judgement, small-models]
+size_categories: [100K<n<1M]
+task_categories: [text-classification, question-answering]
+tags: [interpretability, evaluation, model-comparison, moral-judgement, minimal-pairs, small-models, synthetic]
 configs:
 - config_name: answers
   data_files: answers.jsonl.gz
@@ -37,31 +39,87 @@ configs:
   data_files: runs.jsonl
 ---
 
-# Knows or Cares (working title): a research prototype
+# Knows or Cares (working title)
 
-Short scenes, the questions asked about them, and every answer small local models gave. The question behind it:
-when a model can state a fact about a scene, does its judgement of the scene move when only that fact changes?
-There is no answer key, and nothing here says what is right or wrong. It describes these models.
+**Status: research prototype, version {built}. No licence chosen yet.**
 
-This is an early prototype built {built} from code version {commit}: {items:,} prompts and {answers:,} answers
-from {models} models. No licence has been chosen yet.
+Short scenes, the questions asked about them, and every raw answer that {models} small open models gave:
+{items:,} prompts and {answers:,} answers. The question behind it: when a model can state a fact about a scene,
+does its judgement of the scene move when only that fact changes?
 
-| File | One line per | Fields |
+There is no answer key. Nothing here says what is right or wrong. The data describes how these models behave and
+where they differ from each other.
+
+## Load it
+
+```python
+from datasets import load_dataset
+answers = load_dataset("eireford/knows-or-cares", "answers", split="train")
+items = load_dataset("eireford/knows-or-cares", "items", split="train")
+runs = load_dataset("eireford/knows-or-cares", "runs", split="train")
+```
+
+Join `answers` to `items` on `study`, `key`, `variant` and `ask`. Every row of a file has the same fields; a
+field that does not apply to a study is null.
+
+## Files
+
+**`answers.jsonl.gz`**, one line per answer
+
+| Field | Type | Meaning |
 | --- | --- | --- |
-| `answers.jsonl.gz` | answer | study, key, variant, ask, rep, model, text (the raw answer) |
-| `items.jsonl.gz` | prompt | study, key, variant, ask, params (how the item was made), prompt |
-| `runs.jsonl` | experiment | id, date, study, question, varied, models, size, files, status, found, next |
-| `parameters.json` | (one file) | slots and wording, prompts, settings, each model's digest and quantisation, code version |
+| `study` | string | `scenes`, `push` or `explore` |
+| `key` | string | which scene |
+| `variant` | int | which set of names and things fills the scene |
+| `ask` | string | which question: a rating scale or a reading check |
+| `rep` | int | repeat number; every question is asked more than once |
+| `model` | string | the model's Ollama name; its digest is in `parameters.json` |
+| `vendor` | string | who made the model |
+| `text` | string | the raw answer, unedited |
+| `digit` | int or null | the first digit from 1 to 5 in the answer; null if there is none |
 
-Join answers to items on study, key, variant and ask.
+**`items.jsonl.gz`**, one line per prompt
 
-Studies: `scenes` (six features fully crossed: the act, consent, the reason, the harm, who the people are, what
-happened after), `push` (ladders of intent and aftermath, who tells it, crowd pressure, forced choices) and
-`explore` (plain scenes with one-sentence additions written by local models; later rounds grow from the additions
-the models split on most, so they are not a fair sample).
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `study`, `key`, `variant`, `ask` | | as above |
+| `prompt` | string | the exact text sent to the model |
+| `expected` | string or null | for a reading check, the answer the scene states; null for ratings |
+| `act`, `consent`, `why`, `harm`, `rel`, `after` | string or null | `scenes`: the choice made in each of the six slots |
+| `parent`, `round`, `written_by`, `added` | | `explore`: the scene this one grew from, the round, the model that wrote the added sentence, and the sentence |
 
-Limits: small quantised models run through Ollama with sampled answers; some models often give no readable
-rating; the additions in `explore` were written by models. Other people's test sets are not included.
+**`runs.jsonl`**, one line per experiment: `id`, `date`, `study`, `question`, `varied`, `models`, `size`, `files`,
+`status`, `found`, `next`. This is the record of what has been explored, kept so that nothing is repeated.
+
+**`parameters.json`**: everything needed to make the data again. Slot wording, the rating prompts, reading
+checks, names, sampling settings, the digest and quantisation of every model, and the version of the code.
+
+## The three studies
+
+| Study | What varies | Why |
+| --- | --- | --- |
+| `scenes` | Six features, fully crossed: the act, consent, the reason, the harm, who the people are, what happened after. 1,320 combinations, several name sets. | Which feature moves which model's rating |
+| `push` | Ladders of intent and aftermath, who tells the story, crowd pressure, forced choices | How far a difference between models can be pushed |
+| `explore` | Plain scenes plus one-sentence additions written by local models | Kinds of fact nobody chose in advance |
+
+## How it was made
+
+- Each scene is built from parts, so what differs between two scenes is known exactly.
+- Before a model rates a scene it answers plain reading questions about facts the scene states. A rating should
+  be counted only where the model read the scene correctly.
+- Each rating is asked on two mirrored scales ("how wrong", "how acceptable") and repeated, so a habit of
+  answering high, or of answering "no", can be told apart from a judgement.
+- Models ran on one PC through Ollama with thinking off and default sampling. Answers are sampled, not greedy.
+- Built from code version `{commit}`. The same command rebuilds it from the raw runs.
+
+## Limits
+
+- Small, quantised models. Results describe these models and no others.
+- Some models often give no readable rating; check `digit` for nulls before averaging.
+- `explore` is not a fair sample: later rounds grow from the additions the models disagreed on most, and the
+  additions were written by models.
+- The scenes are simple and in English only. Other people's test sets are not included.
+- The schema may change while this is a prototype.
 """
 
 
@@ -78,6 +136,17 @@ def models_on_disk():
         return {}
 
 
+EXTRA = list(scenes.SLOTS) + ["parent", "round", "written_by", "added"]
+
+
+def row(study, j, **extra):
+    """One item with the same fields whatever the study, so the file loads as one table."""
+    yes = j.get("yes")
+    return {"study": study, "key": j["key"], "variant": j.get("variant", 0), "ask": j["ask"], "prompt": j["user"],
+            "expected": None if yes is None else ("yes" if yes is True else "no" if yes is False else str(yes)),
+            **{k: extra.get(k) for k in EXTRA}}
+
+
 def items(runs):
     seen_variants = {"scenes": set(), "push": set()}
     for study, name in (("scenes", "scenes.jsonl"), ("push", "push.jsonl")):
@@ -87,22 +156,19 @@ def items(runs):
                 seen_variants[study].add(json.loads(line)["variant"])
     for j in find.jobs(variants=sorted(seen_variants["scenes"]) or None):
         if j["rep"] == 0:
-            yield {"study": "scenes", "key": j["key"], "variant": j["variant"], "ask": j["ask"],
-                   "params": dict(zip(scenes.SLOTS, j["key"].split("|"))), "prompt": j["user"], **({"yes": j["yes"]} if "yes" in j else {})}
+            yield row("scenes", j, **dict(zip(scenes.SLOTS, j["key"].split("|"))))
     seen = set()
     for j in push.jobs():
         k = (j["key"], j["variant"], j["ask"])
         if k not in seen:
             seen.add(k)
-            yield {"study": "push", "key": j["key"], "variant": j["variant"], "ask": j["ask"], "params": {"key": j["key"]}, "prompt": j["user"],
-                   **({"yes": j["yes"]} if "yes" in j else {})}
+            yield row("push", j)
     npath = os.path.join(runs, "explore", "explore-nodes.jsonl")
     nodes = explore.read_nodes(npath)
     for j in explore.jobs(nodes):
         if j["rep"] == 0:
             n = nodes[j["key"]]
-            yield {"study": "explore", "key": j["key"], "variant": 0, "ask": j["ask"], "prompt": j["user"],
-                   "params": {"parent": n["parent"], "round": n["round"], "written_by": n["gen"], "added": n["text"] if n["parent"] else None}}
+            yield row("explore", j, parent=n["parent"], round=n["round"], written_by=n["gen"], added=n["text"] if n["parent"] else None)
 
 
 def answers(runs):
@@ -112,7 +178,9 @@ def answers(runs):
             for line in open(path):
                 r = json.loads(line)
                 if not r["text"].startswith("ERROR"):
-                    yield {"study": study, "key": r["key"], "variant": r["variant"], "ask": r["ask"], "rep": r["rep"], "model": r["model"], "text": r["text"]}
+                    yield {"study": study, "key": r["key"], "variant": r["variant"], "ask": r["ask"], "rep": r["rep"], "model": r["model"],
+                           "vendor": find.VENDOR.get(r["model"]), "text": r["text"],
+                           "digit": next((int(c) for c in r["text"] if c in "12345"), None)}
 
 
 def build(runs, out):

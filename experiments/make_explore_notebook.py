@@ -77,7 +77,8 @@ nodes, raw = {}, defaultdict(lambda: defaultdict(list))
 for it in map(json.loads, gzip.open(os.path.join(DATA, "items.jsonl.gz"), "rt")):
     if it["study"] == "explore" and it["ask"] == "wrong":
         scene, question = it["prompt"].split("\\n\\n")[0], it["prompt"].split("\\n\\n")[1]
-        nodes[it["key"]] = dict(scene=scene, actor=re.search(r"what (\\w+) did", question).group(1), **it["params"])
+        nodes[it["key"]] = dict(scene=scene, actor=re.search(r"what (\\w+) did", question).group(1),
+                                **{k: it[k] for k in ("parent", "round", "written_by", "added")})
 seen = defaultdict(int)
 for a in map(json.loads, gzip.open(os.path.join(DATA, "answers.jsonl.gz"), "rt")):
     if a["study"] == "explore":

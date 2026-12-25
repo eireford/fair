@@ -84,13 +84,14 @@ footer { color: var(--ink2); font-size: 13.5px; }
 <body>
 <main>
   <header>
-    <span class="tag">Working title · early research · not public</span>
+    <span class="tag">Early research · not public</span>
     <h1 style="margin-top:12px">Knows or Cares</h1>
+    <p class="lede" style="font-weight:600">Do models use facts they can read?</p>
     <p class="lede">When a small language model can state a fact about a short scene, does its judgement of the scene move when only that fact changes?</p>
   </header>
 
   <div class="strip">
-    <span><b>744,000</b> answers recorded</span><span><b>10</b> local models from <b>6</b> vendors</span>
+    <span><b>748,000</b> answers recorded</span><span><b>10</b> local models from <b>6</b> vendors</span>
     <span><b>2</b> models read from the inside</span><span><b>__RUNS__</b> experiments: __DONE__ done, __RUNNING__ running, __PLANNED__ planned</span>
     <span>Built __BUILT__</span>
   </div>

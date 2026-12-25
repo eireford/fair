@@ -24,7 +24,7 @@ import compare, explore, find, push   # noqa: E402
 
 
 CARD = """---
-pretty_name: Knows or Cares (working title)
+pretty_name: "Knows or Cares: do models use facts they can read?"
 license: cc-by-4.0
 language: [en]
 size_categories: [100K<n<1M]
@@ -95,7 +95,9 @@ configs:
   data_files: runs.jsonl
 ---
 
-# Knows or Cares (working title)
+# Knows or Cares
+
+*Do models use facts they can read?*
 
 **Status: research prototype, version {built}. Licence: CC BY 4.0.**
 

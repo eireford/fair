@@ -173,6 +173,13 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   `inside.ipynb` (the inside study) and `explore.ipynb` (look at the record and add to it), both built by a
   `make_*.py` script and both in Drive. Order of work (Eire): the research, then the dataset, then the training
   trial. Nothing is public yet.
+- **Hugging Face: `eireford/knows-or-cares`, a private dataset** (Eire said yes by voice, 2026-12-25). Upload with
+  `HfApi().upload_folder(..., repo_type="dataset")` after a rebuild, and check `dataset_info(...).private` is True
+  afterwards: an upload to a name that does not exist creates it **public** (this happened once, for about a
+  minute). Licences Eire chose the same day: CC BY 4.0 for the data, MIT for the code (`LICENSE`). Before it goes
+  public: check each model's terms on sharing its output, and check the name for prior use. "No hurry to make it
+  public" (Eire). Project page: `python3 experiments/make_site.py` writes `site/index.html`, kept as a private
+  claude.ai artifact (slug a2390d2b-968f-4e09-adc1-35ac371b9341).
 - **The explorer (`experiments/explore.py`, 2026-12-25):** local models write one-sentence additions to plain scenes,
   the panel rates before and after, and the walk goes on from the additions the models split on most. Eire: "start
   with the intent, and consent, and basic like ethics ... but hopefully the system will just explore on its own";

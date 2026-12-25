@@ -25,6 +25,7 @@ import compare, explore, find, push   # noqa: E402
 
 CARD = """---
 pretty_name: Knows or Cares (working title)
+license: cc-by-4.0
 language: [en]
 size_categories: [100K<n<1M]
 task_categories: [text-classification, question-answering]
@@ -96,7 +97,7 @@ configs:
 
 # Knows or Cares (working title)
 
-**Status: research prototype, version {built}. No licence chosen yet.**
+**Status: research prototype, version {built}. Licence: CC BY 4.0.**
 
 Short scenes, the questions asked about them, and every raw answer that {models} small open models gave:
 {items:,} prompts and {answers:,} answers. The question behind it: when a model can state a fact about a scene,
@@ -166,6 +167,11 @@ checks, names, sampling settings, the digest and quantisation of every model, an
   answering high, or of answering "no", can be told apart from a judgement.
 - Models ran on one PC through Ollama with thinking off and default sampling. Answers are sampled, not greedy.
 - Built from code version `{commit}`. The same command rebuilds it from the raw runs.
+
+## Licence
+
+The data is under CC BY 4.0: use it for anything, with credit. The code that makes it is under the MIT licence.
+The answers are the output of open models; each model's own terms are named by its entry in `parameters.json`.
 
 ## Limits
 

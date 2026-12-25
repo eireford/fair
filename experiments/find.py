@@ -144,11 +144,27 @@ def run(path, *only, variants=None, alljobs=None):
         ollama("stop", m)                                   # free the card
 
 
+def contributions(runs):
+    """Fold in what notebook runs have sent (from this PC, Colab or contributors) and walk one more round if any is new."""
+    import explore
+    here = os.path.dirname(os.path.abspath(__file__))
+    py = os.path.join(here, ".venv", "bin", "python")
+    if os.path.exists(py):                                           # fetching needs the Hugging Face library; the core does not
+        p = subprocess.run([py, os.path.join(here, "merge.py"), "fetch"], capture_output=True, text=True)
+        print("%s  contributions: %s" % (time.strftime("%m-%d %H:%M"), (p.stdout.strip().splitlines() or [p.stderr.strip()[-200:]])[-1]), flush=True)
+    folder = os.path.join(runs, "explore")
+    n = explore.adopt(folder, os.path.join(here, "results"))
+    print("%s  contributions: %d new scenes joined the walk" % (time.strftime("%m-%d %H:%M"), n), flush=True)
+    if n:
+        explore.more(folder)
+
+
 def keep(path):
     """Use the GPU whenever nobody ahead of fair wants it: the panel, then the extra models, in rounds of new names."""
     import push                                                      # the sharper questions go first
     run(os.path.join(os.path.dirname(path), "push.jsonl"), *MODELS, *EXTRA, alljobs=list(push.jobs()))
     for r in range(ROUNDS):
+        contributions(os.path.dirname(path))
         variants = range(VARIANTS * r, VARIANTS * (r + 1))
         print("%s  round %d: name versions %s" % (time.strftime("%m-%d %H:%M"), r, list(variants)), flush=True)
         run(path, *MODELS, variants=variants)

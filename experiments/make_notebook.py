@@ -329,7 +329,7 @@ Every run saves one small file, tagged with the model, where it ran and when. `e
 from different places side by side.
 
 To send it to the public dataset [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares),
-set `CONTRIBUTE = True`. It goes in as a pull request that adds one file under `contributions/`, and the maintainer
+nothing more is needed in Colab (set `CONTRIBUTE = False` to keep it to yourself; on your own machine set it to `True`). It goes in as a pull request that adds one file under `contributions/`, and the maintainer
 checks it before it joins the data. You need a Hugging Face token: in Colab add it under the key icon (Secrets) as
 `HF_TOKEN`; elsewhere set the `HF_TOKEN` environment variable. What you send is public, under CC BY 4.0. A run on a
 model nobody has tried yet is the most useful thing to send.
@@ -347,17 +347,23 @@ name = "%s/inside-intent_%s_%s_%s.json" % (folder, MODEL.split("/")[-1], RESULT[
 json.dump(RESULT, open(name, "w"))
 print("saved", name)
 
-CONTRIBUTE = False
+CONTRIBUTE = in_colab            # in Colab the result is sent; set False to keep it to yourself
 if CONTRIBUTE:
     from huggingface_hub import HfApi
     token = os.environ.get("HF_TOKEN")
     if in_colab and not token:
         from google.colab import userdata
-        token = userdata.get("HF_TOKEN")
-    pr = HfApi(token=token).upload_file(path_or_fileobj=name, path_in_repo="contributions/" + os.path.basename(name),
-                                        repo_id="eireford/knows-or-cares", repo_type="dataset", create_pr=True,
-                                        commit_message="Contribution: inside study on %s" % MODEL.split("/")[-1])
-    print("sent as a pull request:", getattr(pr, "pr_url", pr))
+        try:
+            token = userdata.get("HF_TOKEN")
+        except Exception:
+            token = None
+    if not token:
+        print("Not sent: no Hugging Face token. Add one under the key icon (Secrets) as HF_TOKEN, allow this notebook to use it, and run this cell again.")
+    else:
+        pr = HfApi(token=token).upload_file(path_or_fileobj=name, path_in_repo="contributions/" + os.path.basename(name),
+                                            repo_id="eireford/knows-or-cares", repo_type="dataset", create_pr=True,
+                                            commit_message="Contribution: inside study on %s" % MODEL.split("/")[-1])
+        print("sent as a pull request:", getattr(pr, "pr_url", pr))
 """)
 
 M("""

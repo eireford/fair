@@ -74,7 +74,7 @@ footer { color: var(--ink2); font-size: 13.5px; }
 
   <div class="strip">
     <span><b>748,000</b> answers recorded</span><span><b>10</b> local models from <b>6</b> vendors</span>
-    <span><b>2</b> models read from the inside</span><span><b>8</b> experiments: 4 done, 2 running, 1 planned</span>
+    <span><b>2</b> models read from the inside</span><span><b>9</b> experiments: 4 done, 3 running, 1 planned</span>
     <span>Built 25 December 2026</span>
   </div>
 
@@ -119,6 +119,7 @@ footer { color: var(--ink2); font-size: 13.5px; }
     <div class="scroll"><table>
       <tr><th>Date</th><th>Run and its question</th><th>Status</th><th>Found</th><th>Next</th></tr>
 <tr><td class="nowrap">12-24</td><td><b>scenes-six-slots</b><div class="q">Which feature of a scene moves which model&#x27;s rating, with no answer key?</div></td><td><span class="pill running">running</span></td><td>The biggest split is accidents: Google rates an accident far milder than a deliberate act, Alibaba and Mistral barely. Mistral weighs aftermath; consent lowers Mistral least. The reading checks caught three wording flaws.</td><td>Name-version rounds continue in the testing loop (find.py keep).</td></tr>
+<tr><td class="nowrap">12-25</td><td><b>contributions-1</b><div class="q">Can runs from Colab and from other people add scenes to the walk without repeating or overwriting anything?</div></td><td><span class="pill running">running</span></td><td>The path works end to end with a run from the PC: pull request, checked fetch, 123 scenes adopted on a test copy. First four-box count on Qwen3 4B: 29 of 41 additions read with the rating staying put, 12 read and moving; many of the first kind are facts that do not bear on the act.</td><td>A run from Colab; a relevance check so &#x27;reads it, stays put&#x27; separates irrelevant facts from ignored ones.</td></tr>
 <tr><td class="nowrap">12-25</td><td><b>explore-walk-1</b><div class="q">Without choosing the features by hand, which added facts move one model and not another?</div></td><td><span class="pill running">running</span></td><td>Round 1: Mistral barely responds to the owner&#x27;s permission or to a plan to make it right; Alibaba responds strongly to the other person&#x27;s reaction; a gift, a custom and an apology move all four usable models alike. Meta&#x27;s and Microsoft&#x27;s ratings are too often unreadable here.</td><td>Label the additions, group into kinds of fact, then measure each kind with the gap test; a short test on a large model.</td></tr>
 <tr><td class="nowrap">12-25</td><td><b>gap-intent-1</b><div class="q">Knows or Cares step 1: how large is the gap between reading intent and the rating moving with it, and does it hold across wordings?</div></td><td><span class="pill planned">planned</span></td><td>(not run yet)</td><td>Consent and aftermath the same way; freeze about 300 pairs.</td></tr>
 <tr><td class="nowrap">12-24</td><td><b>inside-gemma</b><div class="q">Where does &#x27;on purpose&#x27; live in Gemma 3, and does the wrongness rating use it?</div></td><td><span class="pill done">done</span></td><td>4B: the fact goes word (to layer 7), scene, question, answer position (17); a probe reads it at 100% from layer 15; patching moves the rating fully (3.57 vs 4.68). 1B fails the reading gate and rates everything 5.</td><td>A second vendor.</td></tr>

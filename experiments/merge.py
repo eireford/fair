@@ -30,7 +30,7 @@ def row(r):
             "answer position carries the fact from layer": first_at(last[:-1], 0.5) if last else None}
 
 
-REPO, STUDIES = "eireford/knows-or-cares", {"explore-add", "inside-intent"}
+REPO, OWNER, STUDIES = "eireford/knows-or-cares", "eireford", {"explore-add", "inside-intent"}
 
 
 def check(path):
@@ -62,22 +62,25 @@ def fetch(out):
     api = HfApi()
     os.makedirs(out, exist_ok=True)
     n = 0
+    main_files = set(api.list_repo_files(REPO, repo_type="dataset"))
+    sources = [(None, "main", "merged", sorted(f for f in main_files if f.startswith("contributions/")))]
     for d in api.get_repo_discussions(REPO, repo_type="dataset", discussion_type="pull_request", discussion_status="open"):
         rev = "refs/pr/%d" % d.num
-        files = [f for f in api.list_repo_files(REPO, repo_type="dataset", revision=rev) if f.startswith("contributions/")]
-        main_files = set(api.list_repo_files(REPO, repo_type="dataset"))
+        files = [f for f in api.list_repo_files(REPO, repo_type="dataset", revision=rev) if f.startswith("contributions/") and f not in main_files]
+        if d.author != OWNER:                                        # other people's text joins only after the owner merges it
+            print("pull request %d by %s: %d files waiting for the owner to merge" % (d.num, d.author, len(files))); continue
+        sources.append((d, rev, d.author, files))
+    for d, rev, who, files in sources:
         for f in files:
-            if f in main_files:
-                continue
             base = os.path.basename(f)
             if not re.fullmatch(r"[A-Za-z0-9._-]{1,120}\.json", base):
-                print("pull request %d: %s skipped (file name)" % (d.num, f)); continue
+                print("%s: %s skipped (file name)" % (rev, f)); continue
             got = hf_hub_download(REPO, f, repo_type="dataset", revision=rev)
             why = check(got)
             if why:
-                print("pull request %d: %s refused (%s)" % (d.num, base, why)); continue
-            shutil.copy(got, os.path.join(out, "pr%d_%s" % (d.num, base))); n += 1
-            print("pull request %d by %s: %s accepted" % (d.num, d.author, base))
+                print("%s: %s refused (%s)" % (rev, base, why)); continue
+            shutil.copy(got, os.path.join(out, base)); n += 1
+            print("%s (%s): %s accepted" % (rev, who, base))
     print("%d contributed files in %s" % (n, out))
 
 

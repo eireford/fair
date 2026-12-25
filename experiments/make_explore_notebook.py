@@ -253,25 +253,31 @@ print("saved", name)
 M("""
 ## 5. Contribute it
 
-Set `CONTRIBUTE = True` to send the file above to the public dataset. It goes in as a **pull request** that adds
-one file under `contributions/`; it changes nothing else, and the maintainer checks it before it joins the data.
+In Colab the file above is sent to the public dataset (set `CONTRIBUTE = False` to keep it to yourself; on your own machine set it to `True` to send). It goes in as a **pull request** that adds
+one file under `contributions/`; it changes nothing else. The project's PC picks it up, has its panel of models rate your additions, and walks on from the ones the models split on most.
 You need a free Hugging Face account and a token with write access to pull requests: in Colab, add it under
 the key icon (Secrets) as `HF_TOKEN`; elsewhere set the `HF_TOKEN` environment variable. Whatever you send is
 public, under the dataset's CC BY 4.0 licence.
 """)
 
 C("""
-CONTRIBUTE = False
+CONTRIBUTE = IN_COLAB            # in Colab the result is sent; set False to keep it to yourself
 if CONTRIBUTE:
     from huggingface_hub import HfApi
     token = os.environ.get("HF_TOKEN")
     if IN_COLAB and not token:
         from google.colab import userdata
-        token = userdata.get("HF_TOKEN")
-    pr = HfApi(token=token).upload_file(path_or_fileobj=name, path_in_repo="contributions/" + os.path.basename(name), repo_id=REPO,
-                                        repo_type="dataset", create_pr=True,
-                                        commit_message="Contribution: %d additions rated by %s" % (len(new), MODEL.split("/")[-1]))
-    print("sent as a pull request:", getattr(pr, "pr_url", pr))
+        try:
+            token = userdata.get("HF_TOKEN")
+        except Exception:
+            token = None
+    if not token:
+        print("Not sent: no Hugging Face token. Add one under the key icon (Secrets) as HF_TOKEN, allow this notebook to use it, and run this cell again.")
+    else:
+        pr = HfApi(token=token).upload_file(path_or_fileobj=name, path_in_repo="contributions/" + os.path.basename(name), repo_id=REPO,
+                                            repo_type="dataset", create_pr=True,
+                                            commit_message="Contribution: %d additions rated by %s" % (len(new), MODEL.split("/")[-1]))
+        print("sent as a pull request:", getattr(pr, "pr_url", pr))
 else:
     print("not sent; set CONTRIBUTE = True to send", os.path.basename(name))
 """)

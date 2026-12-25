@@ -130,6 +130,71 @@ def effects(nodes, z, models):
     return out
 
 
+def usable(z, read):
+    """The panel models whose ratings can be compared: readable nine times in ten, and rated most of what any model rated."""
+    most = max((len(v) for v in z.values()), default=0)
+    return [m for m in find.MODELS if m in z and read.get(m, 0) >= 90 and len(z[m]) >= 0.8 * most]
+
+
+def adopt(folder, results):
+    """Bring additions from notebook runs (the PC, Colab, contributors) into the walk as scenes for the panel to rate.
+
+    A result file is someone else's data: only its text fields are used, and each sentence must pass the same
+    filter as a model-written one. Returns how many scenes were added."""
+    import glob, hashlib
+    npath = os.path.join(folder, "explore-nodes.jsonl")
+    nodes = read_nodes(npath)
+    if not nodes:
+        return 0
+    by_text = {text_of(nodes, k): k for k in nodes}
+    have = {(n["parent"], n["text"]) for n in nodes.values()}
+    tag = lambda s: hashlib.sha1(s.encode()).hexdigest()[:6]
+    added = 0
+    with open(npath, "a") as out:
+        for f in sorted(glob.glob(os.path.join(results, "**", "*.json"), recursive=True)):
+            try:
+                r = json.load(open(f))
+            except ValueError:
+                continue
+            if not isinstance(r, dict) or r.get("study") != "explore-add":
+                continue
+            for a in r.get("additions") or []:
+                scene, line, actor = a.get("scene"), a.get("added"), a.get("actor")
+                if not all(isinstance(x, str) for x in (scene, line, actor)) or lines(line) != [line]:
+                    continue
+                pid = by_text.get(scene)
+                if pid is None:                                      # a new seed scene: one plain sentence that names who acts
+                    if lines(scene) != [scene] or not re.fullmatch(r"[A-Z][a-z]{1,11}", actor) or not scene.startswith(actor + " "):
+                        continue
+                    pid = "c" + tag(scene)
+                    n = {"id": pid, "parent": None, "round": 0, "gen": "contributed", "text": scene, "a": actor, "from": os.path.basename(f)}
+                    nodes[pid] = n; by_text[scene] = pid; out.write(json.dumps(n) + "\n"); added += 1
+                if (pid, line) in have:
+                    continue
+                who = a.get("written_by") if isinstance(a.get("written_by"), str) else str(r.get("model"))
+                n = {"id": "%s>c%s" % (pid, tag(line)), "parent": pid, "round": 1 + nodes[pid]["round"], "gen": "contributed:" + who[:60],
+                     "text": line, "a": nodes[pid]["a"], "from": os.path.basename(f)}
+                nodes[n["id"]] = n; have.add((pid, line)); out.write(json.dumps(n) + "\n"); added += 1
+    return added
+
+
+def more(folder):
+    """One more round of the walk from wherever the panel now splits most, contributed scenes included."""
+    npath, apath = os.path.join(folder, "explore-nodes.jsonl"), os.path.join(folder, "explore.jsonl")
+    nodes = read_nodes(npath)
+    find.run(apath, *find.MODELS, alljobs=list(jobs(nodes)))
+    z, _, read = scores(nodes, apath)
+    models = usable(z, read)
+    eff = effects(nodes, z, models)
+    parents_with_children = {n["parent"] for n in nodes.values()}
+    open_ends = sorted((k for k in eff if k not in parents_with_children), key=lambda k: -(max(eff[k]) - min(eff[k])))[:FRONTIER]
+    if not open_ends:
+        return
+    grow(nodes, npath, open_ends, 1 + max(nodes[k]["round"] for k in open_ends))
+    find.run(apath, *find.MODELS, alljobs=list(jobs(nodes)))
+    print("%s  one more round from %d open ends; %d scenes so far" % (time.strftime("%m-%d %H:%M"), len(open_ends), len(nodes)), flush=True)
+
+
 def walk(folder):
     os.makedirs(folder, exist_ok=True)
     npath, apath = os.path.join(folder, "explore-nodes.jsonl"), os.path.join(folder, "explore.jsonl")
@@ -145,7 +210,7 @@ def walk(folder):
         grow(nodes, npath, parents, rnd)
         find.run(apath, *find.MODELS, alljobs=list(jobs(nodes)))
         z, _, read = scores(nodes, apath)
-        models = [m for m in find.MODELS if read.get(m, 0) >= 90]
+        models = usable(z, read)
         eff = effects(nodes, z, models)
         fresh = [k for k in eff if nodes[k]["round"] == rnd]
         fresh.sort(key=lambda k: -(max(eff[k]) - min(eff[k])))               # go on from where the models split most
@@ -173,7 +238,7 @@ def report(folder, out):
     npath, apath, lpath = (os.path.join(folder, f) for f in ("explore-nodes.jsonl", "explore.jsonl", "explore-labels.jsonl"))
     nodes = read_nodes(npath)
     z, mean, read = scores(nodes, apath)
-    models = [m for m in find.MODELS if read.get(m, 0) >= 90]
+    models = usable(z, read)
     eff = effects(nodes, z, models)
     labels = {r["id"]: r["label"] for r in map(json.loads, open(lpath))} if os.path.exists(lpath) else {}
     row = lambda k: {"id": k, "scene": text_of(nodes, nodes[k]["parent"]), "added": nodes[k]["text"], "round": nodes[k]["round"],
@@ -209,4 +274,6 @@ def _corr(x, y):
 
 
 if __name__ == "__main__":
-    {"walk": walk, "label": label, "report": report}[sys.argv[1]](*sys.argv[2:])
+    got = {"walk": walk, "label": label, "report": report, "adopt": adopt, "more": more}[sys.argv[1]](*sys.argv[2:])
+    if got is not None:
+        print(got)

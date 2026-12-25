@@ -56,8 +56,8 @@ def token():
 
 def ask_local(model, q):
     body = json.dumps({"model": model, "stream": False, "think": False, "options": {"num_predict": 8, "num_ctx": 4096},
-                       "messages": [{"role": "system", "content": q["system"]},
-                                    {"role": "user", "content": q["user"]}]})
+                       "messages": ([{"role": "system", "content": q["system"]}] if q["system"] else []) +
+                                   [{"role": "user", "content": q["user"]}]})
     err = None
     for attempt in range(4):
         p = subprocess.run([CURL, "-s", "-m", "600", "http://localhost:11434/api/chat", "-d", "@-"], input=body,

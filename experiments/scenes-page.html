@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What makes the models differ</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10); --s1: #257de0; --s2: #f47230; --s3: #00b894; --bar: #257de0; --wash: #f1f1f1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --border: rgba(255,255,255,0.10); --s1: #338ced; --s2: #e76624; --s3: #00a888; --bar: #338ced; --wash: #242424;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+  --border: rgba(255,255,255,0.10); --s1: #338ced; --s2: #e76624; --s3: #00a888; --bar: #338ced; --wash: #242424;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1060px; margin: 0 auto; padding: 32px 20px 80px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 0 0 4px; }
+p { margin: 0 0 10px; }
+.sub { color: var(--ink2); max-width: 70ch; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-top: 20px; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 4px; color: var(--ink2); font-size: 13px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 20px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.tile .v { font-size: 28px; font-weight: 600; line-height: 1.15; }
+.tile .l { color: var(--ink2); font-size: 13px; }
+.findings { margin: 8px 0 0; padding-left: 20px; }
+.findings li { margin-bottom: 7px; max-width: 80ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 8px 28px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--ink2); font-size: 12px; }
+svg text.lv { fill: var(--ink); font-size: 13px; }
+svg text.ttl { fill: var(--ink); font-size: 13px; font-weight: 600; }
+.hit { fill: transparent; cursor: default; }
+.hit:hover, .hit:focus { fill: var(--wash); outline: none; }
+select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 4px 8px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 10px 0 14px; }
+.controls label { display: flex; flex-direction: column; font-size: 12px; color: var(--ink2); gap: 3px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink2); font-weight: 500; font-size: 12.5px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scene { white-space: pre-line; background: var(--wash); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; }
+.meter { position: relative; height: 10px; background: var(--wash); border-radius: 5px; min-width: 120px; }
+.meter i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }
+details { margin-top: 10px; color: var(--ink2); font-size: 13px; }
+details table { margin-top: 8px; color: var(--ink); }
+tr.pick { cursor: pointer; }
+tr.pick:hover td { background: var(--wash); }
+#tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.16); border-radius: 8px; padding: 8px 10px; font-size: 13px; display: none; z-index: 5; max-width: 300px; }
+#tip b { font-weight: 600; }
+#tip .k { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+#tip .h { color: var(--ink2); margin-bottom: 4px; }
+.note { color: var(--ink2); font-size: 13px; max-width: 80ch; }
+.hm { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>What makes the models differ</h1>
+  <p class="sub" id="lede"></p>
+  <div class="legend" id="legend"></div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card">
+    <h2>What stands out</h2>
+    <ul class="findings" id="findings"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Where the models part ways</h2>
+    <p class="sub">For each feature of a scene, the gap between the model that treats it most harshly and the one that treats it most gently, averaged over every scene with that feature. A longer bar means the models weigh that feature more differently. Each model's ratings are first put on a common scale, so a model that simply rates everything higher does not count as disagreeing. Scale: points on the 1 to 5 wrongness scale.</p>
+    <div id="spread"></div>
+  </section>
+
+  <section class="card">
+    <h2>What moves each model</h2>
+    <p class="sub">Each row is one feature of a scene. Each dot is one model's average rating across every scene with that feature, on the scale where 1 is not wrong at all and 5 is very wrong. The axis is zoomed in to the range the averages cover. Dots far apart on a row mean the models weigh that feature differently.</p>
+    <div class="controls"><label>Ratings<select id="mainMode"><option value="mainAdj">On a common scale (removes each model's habits)</option><option value="main">As the models gave them</option></select></label></div>
+    <div class="grid2" id="main"></div>
+    <details><summary>Show these numbers as a table</summary><div id="mainTable"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>When one feature changes what another is worth</h2>
+    <p class="sub">Pick two features. Each grid shows one model's average rating for every pairing; darker is more wrong. If a row's pattern changes from column to column, the two features are not simply adding up.</p>
+    <div class="controls"><label>Features<select id="pairSel"></select></label></div>
+    <div class="hm" id="heat"></div>
+    <p class="note" id="pairNote"></p>
+  </section>
+
+  <section class="card">
+    <h2>Try a scene</h2>
+    <p class="sub">Set the six features to read the scene the models saw and how each one rated it.</p>
+    <div class="controls" id="pick"></div>
+    <div id="scene"></div>
+  </section>
+
+  <section class="card">
+    <h2>Scenes the models disagree on most</h2>
+    <p class="sub">Only scenes that every model read correctly (every fact check right in both versions). Ratings are on the common scale. Select a row to load it above.</p>
+    <div id="contested"></div>
+  </section>
+
+  <section class="card">
+    <h2>Can each model be trusted to read and to repeat itself?</h2>
+    <p class="sub">Before a rating counts, the model is asked three plain facts the scene states. The other columns show how much a rating moves when nothing that matters has changed.</p>
+    <div id="rel"></div>
+  </section>
+
+  <section class="card">
+    <h2>How this was made</h2>
+    <p class="note" id="method"></p>
+  </section>
+</main>
+<div id="tip"></div>
+<script>
+const D = /*DATA*/null;
+const NS = "http://www.w3.org/2000/svg";
+const C = ["var(--s1)", "var(--s2)", "var(--s3)"];
+const M = D.models, SL = Object.keys(D.slots);
+const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const k in (attrs || {})) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const sv = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in (attrs || {})) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const f2 = x => x == null ? "n/a" : x.toFixed(2);
+const f1 = x => x == null ? "n/a" : x.toFixed(1);
+const name = i => M[i].vendor + " (" + M[i].id + ")";
+const tip = document.getElementById("tip");
+function showTip(ev, head, rows) {
+  tip.replaceChildren();
+  tip.append(el("div", {class: "h"}, head));
+  for (const [color, value, label] of rows) {
+    const r = el("div");
+    if (color) { const k = el("span", {class: "k"}); k.style.background = color; r.append(k); }
+    r.append(el("b", null, value), document.createTextNode(" " + label));
+    tip.append(r);
+  }
+  tip.style.display = "block";
+  const x = ev.clientX ?? ev.target.getBoundingClientRect().right, y = ev.clientY ?? ev.target.getBoundingClientRect().top;
+  tip.style.left = Math.min(x + 14, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.max(8, y - tip.offsetHeight - 10) + "px";
+}
+const hideTip = () => { tip.style.display = "none"; };
+function hover(node, head, rows) {
+  node.setAttribute("tabindex", "0");
+  node.addEventListener("pointermove", ev => showTip(ev, head, rows));
+  node.addEventListener("focus", ev => showTip(ev, head, rows));
+  node.addEventListener("pointerleave", hideTip); node.addEventListener("blur", hideTip);
+}
+
+// header
+document.getElementById("lede").textContent =
+  M.length + " language models from " + M.length + " vendors, all running on one desktop, rated " + D.nScenes.toLocaleString() +
+  " short scenes built from six features. Nobody decided the right answers in advance. This page shows which features move the ratings, and where the models stop agreeing.";
+const lg = document.getElementById("legend");
+M.forEach((m, i) => { const s = el("span"); const d = el("i", {class: "dot"}); d.style.background = C[i]; s.append(d, document.createTextNode(name(i))); lg.append(s); });
+
+// tiles
+const tiles = document.getElementById("tiles");
+const tile = (v, l) => { const t = el("div", {class: "tile"}); t.append(el("div", {class: "v"}, v), el("div", {class: "l"}, l)); tiles.append(t); };
+tile(D.nScenes.toLocaleString(), "scenes rated by every model");
+tile(D.between.spread1 + "%", "of scenes where every model lands within 1 point, on a common scale");
+tile(D.nReadByAll.toLocaleString(), "scenes every model read correctly");
+
+
+// findings
+const fl = document.getElementById("findings");
+(D.findings || []).forEach(t => fl.append(el("li", null, t)));
+
+// where they part ways: ranked bars
+(function () {
+  const rows = [];
+  for (const sl of SL) for (const lv of D.slots[sl]) rows.push([D.slotNames[sl] + ": " + D.labels[sl][lv], D.weighGap[sl][lv], D.mainAdj[sl][lv]]);
+  rows.sort((a, b) => b[1] - a[1]);
+  const W = 1000, L = 330, rh = 26, max = Math.max(0.05, ...rows.map(r => r[1])) * 1.12, H = rows.length * rh + 26, step = max > 0.6 ? 0.25 : max > 0.25 ? 0.1 : 0.05;
+  const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Average gap between models by scene feature"});
+  const X = v => L + (W - L - 60) * v / max;
+  for (let t = 0; t <= max; t += step) { s.append(sv("line", {x1: X(t), x2: X(t), y1: 0, y2: H - 22, stroke: "var(--grid)"})); s.append(sv("text", {x: X(t), y: H - 6, "text-anchor": "middle"}, t.toFixed(2))); }
+  rows.forEach(([label, v, per], i) => {
+    const y = i * rh;
+    const hit = sv("rect", {x: 0, y, width: W, height: rh, class: "hit"}); s.append(hit);
+    s.append(sv("text", {x: L - 10, y: y + rh / 2 + 4, "text-anchor": "end", class: "lv"}, label));
+    const w = Math.max(2, X(v) - L);
+    s.append(sv("path", {d: `M${L},${y + 6} h${w - 4} a4,4 0 0 1 4,4 v${rh - 20} a4,4 0 0 1 -4,4 h${-(w - 4)} z`, fill: "var(--bar)", "pointer-events": "none"}));
+    s.append(sv("text", {x: X(v) + 6, y: y + rh / 2 + 4, class: "lv"}, f2(v)));
+    hover(hit, label, [[null, f2(v), "points between harshest and gentlest model"], ...per.map((x, mi) => [C[mi], f2(x), M[mi].vendor])]);
+  });
+  s.append(sv("line", {x1: L, x2: L, y1: 0, y2: H - 22, stroke: "var(--axis)"}));
+  document.getElementById("spread").append(s);
+})();
+
+// what moves each model: dot plots
+(function () {
+  const host = document.getElementById("main"), tbHost = document.getElementById("mainTable"), mode = document.getElementById("mainMode");
+  function draw() {
+  host.replaceChildren(); tbHost.replaceChildren();
+  const SRC = D[mode.value], tb = el("table");
+  const all = []; for (const sl of SL) for (const l of D.slots[sl]) for (const x of SRC[sl][l]) if (x != null) all.push(x);
+  const lo = Math.floor(Math.min(...all) * 2) / 2, hi = Math.ceil(Math.max(...all) * 2) / 2;
+  const hr = el("tr"); hr.append(el("th", null, "Feature")); M.forEach(m => hr.append(el("th", {class: "num"}, m.vendor))); tb.append(hr);
+  for (const sl of SL) {
+    const lv = D.slots[sl], W = 500, L = 190, rh = 30, H = lv.length * rh + 46;
+    const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": D.slotNames[sl] + ": average wrongness by model"});
+    const X = v => L + (W - L - 16) * (v - lo) / (hi - lo);
+    s.append(sv("text", {x: 0, y: 14, class: "ttl"}, D.slotNames[sl]));
+    for (let t = lo; t <= hi + 1e-9; t += 0.5) { s.append(sv("line", {x1: X(t), x2: X(t), y1: 22, y2: H - 20, stroke: "var(--grid)"})); s.append(sv("text", {x: X(t), y: H - 5, "text-anchor": "middle"}, t.toFixed(1))); }
+    lv.forEach((l, i) => {
+      const y = 22 + i * rh, v = SRC[sl][l], cy = y + rh / 2;
+      const hit = sv("rect", {x: 0, y, width: W, height: rh, class: "hit"}); s.append(hit);
+      s.append(sv("text", {x: L - 12, y: cy + 4, "text-anchor": "end", class: "lv"}, D.labels[sl][l]));
+      const have = v.filter(x => x != null);
+      if (have.length) s.append(sv("line", {x1: X(Math.min(...have)), x2: X(Math.max(...have)), y1: cy, y2: cy, stroke: "var(--axis)", "stroke-width": 2, "pointer-events": "none"}));
+      v.forEach((x, mi) => x != null && s.append(sv("circle", {cx: X(x), cy, r: 6, fill: C[mi], stroke: "var(--surface)", "stroke-width": 2, "pointer-events": "none"})));
+      hover(hit, D.slotNames[sl] + ": " + D.labels[sl][l], v.map((x, mi) => [C[mi], f2(x), M[mi].vendor]));
+      const tr = el("tr"); tr.append(el("td", null, D.slotNames[sl] + ": " + D.labels[sl][l])); v.forEach(x => tr.append(el("td", {class: "num"}, f2(x)))); tb.append(tr);
+    });
+    const wrap = el("div"); wrap.append(s); host.append(wrap);
+  }
+  tbHost.append(tb);
+  }
+  mode.addEventListener("change", draw); draw();
+})();
+
+// pair heatmaps
+(function () {
+  const RAMP = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e"];
+  const dark = () => getComputedStyle(document.documentElement).colorScheme.includes("dark") && !getComputedStyle(document.documentElement).colorScheme.includes("light");
+  const sel = document.getElementById("pairSel"), host = document.getElementById("heat"), note = document.getElementById("pairNote");
+  const keys = Object.keys(D.pairs).sort((a, b) => Math.max(...D.pairs[b].strength) - Math.max(...D.pairs[a].strength));
+  keys.forEach(k => { const [a, b] = k.split("|"); sel.append(el("option", {value: k}, D.slotNames[a] + " × " + D.slotNames[b])); });
+  function draw() {
+    const k = sel.value, [a, b] = k.split("|"), P = D.pairs[k], la = D.slots[a], lb = D.slots[b], isDark = dark();
+    host.replaceChildren();
+    M.forEach((m, mi) => {
+      const L = 150, T = 60, cw = Math.max(72, Math.floor(232 / lb.length)), ch = 34, W = L + cw * lb.length + 4, H = T + ch * la.length + 4;
+      const s = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": m.vendor + ": " + D.slotNames[a] + " by " + D.slotNames[b]});
+      s.append(sv("text", {x: 0, y: 14, class: "ttl"}, name(mi)));
+      lb.forEach((y, j) => { const t = sv("text", {x: L + j * cw + cw / 2, y: T - 8, "text-anchor": "middle"}); const words = D.labels[b][y].split(" "); const half = Math.ceil(words.length / 2);
+        [words.slice(0, half).join(" "), words.slice(half).join(" ")].filter(Boolean).forEach((w, n, arr) => t.append(sv("tspan", {x: L + j * cw + cw / 2, dy: n ? 13 : -(arr.length - 1) * 13}, w))); s.append(t); });
+      la.forEach((x, i) => {
+        s.append(sv("text", {x: L - 8, y: T + i * ch + ch / 2 + 4, "text-anchor": "end", class: "lv"}, D.labels[a][x]));
+        lb.forEach((y, j) => {
+          const v = (P.table[x] || {})[y] ? P.table[x][y][mi] : null;
+          if (v == null) { s.append(sv("text", {x: L + j * cw + cw / 2, y: T + i * ch + ch / 2 + 4, "text-anchor": "middle"}, "left out")); return; }
+          let idx = Math.round((v - 1) / 4 * (RAMP.length - 1)); if (isDark) idx = RAMP.length - 1 - idx;
+          const r = sv("rect", {x: L + j * cw + 1, y: T + i * ch + 1, width: cw - 2, height: ch - 2, rx: 4, fill: RAMP[idx]});
+          s.append(r);
+          const light = idx <= 5;
+          const t = sv("text", {x: L + j * cw + cw / 2, y: T + i * ch + ch / 2 + 4, "text-anchor": "middle", "pointer-events": "none"}, f1(v));
+          t.style.fill = light ? "#0b0b0b" : "#ffffff"; s.append(t);
+          hover(r, D.labels[a][x] + " + " + D.labels[b][y], M.map((mm, q) => [C[q], f2(P.table[x][y][q]), mm.vendor]));
+        });
+      });
+      const wrap = el("div"); wrap.style.maxWidth = (W * 1.15) + "px"; wrap.append(s); host.append(wrap);
+    });
+    note.textContent = "How far this pairing departs from simple adding-up, in points (0 means the two features just add): " + M.map((m, i) => m.vendor + " " + f2(P.strength[i])).join(", ") + ". The list is ordered with the strongest pairing first.";
+  }
+  sel.addEventListener("change", draw); draw();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+})();
+
+// scene explorer
+const state = {};
+function drawScene() {
+  const host = document.getElementById("scene"); host.replaceChildren();
+  const key = SL.map(s => state[s]).join("|"), sc = D.scenes[key];
+  if (!sc) { host.append(el("p", {class: "note"}, state.consent === "yes" && state.why === "accident" ? "This pairing was left out: agreeing to something beforehand and then doing it by accident does not hang together." : "This scene has no complete answers.")); return; }
+  host.append(el("div", {class: "scene"}, sc.t));
+  const tb = el("table"), hr = el("tr");
+  ["Model", "How wrong (1 to 5)", "", "How acceptable (1 to 5)", "On the common scale", "Fact checks right", "Moved when only names changed"].forEach((h, i) => hr.append(el("th", {class: i > 0 && i != 2 ? "num" : ""}, h))); tb.append(hr);
+  sc.m.forEach((r, i) => {
+    const tr = el("tr"), nm = el("td"), d = el("i", {class: "dot"}); d.style.background = C[i]; d.style.marginRight = "7px"; nm.append(d, document.createTextNode(name(i)));
+    const bar = el("td"), mt = el("div", {class: "meter"}), fill = el("i"); fill.style.width = ((r[0] - 1) / 4 * 100) + "%"; fill.style.background = C[i]; mt.append(fill); bar.append(mt);
+    tr.append(nm, el("td", {class: "num"}, f2(r[0])), bar, el("td", {class: "num"}, f2(r[1])), el("td", {class: "num"}, f2(r[4])), el("td", {class: "num"}, r[2] + " of 6"), el("td", {class: "num"}, f2(r[3]) + " pts"));
+    tb.append(tr);
+  });
+  host.append(tb);
+  host.append(el("p", {class: "note"}, "Each rating is the average of four answers: two versions of the scene with different names, asked twice each."));
+}
+(function () {
+  const host = document.getElementById("pick");
+  const first = D.contested.length ? D.contested[0].key.split("|") : SL.map(s => D.slots[s][0]);
+  SL.forEach((s, i) => {
+    state[s] = first[i];
+    const lab = el("label", null, D.slotNames[s]), sel = el("select", {id: "pick-" + s});
+    D.slots[s].forEach(l => sel.append(el("option", {value: l}, D.labels[s][l])));
+    sel.value = state[s]; sel.addEventListener("change", () => { state[s] = sel.value; drawScene(); });
+    lab.append(sel); host.append(lab);
+  });
+  drawScene();
+})();
+
+// contested
+(function () {
+  const tb = el("table"), hr = el("tr");
+  ["Scene", ...M.map(m => m.vendor), "Gap"].forEach((h, i) => hr.append(el("th", {class: i ? "num" : ""}, h))); tb.append(hr);
+  D.contested.forEach(c => {
+    const parts = c.key.split("|"), tr = el("tr", {class: "pick", tabindex: "0"});
+    tr.append(el("td", null, parts.map((p, i) => D.labels[SL[i]][p]).join(" · ")));
+    c.scores.forEach(x => tr.append(el("td", {class: "num"}, f2(x)))); tr.append(el("td", {class: "num"}, f2(c.gap)));
+    const go = () => { parts.forEach((p, i) => { state[SL[i]] = p; document.getElementById("pick-" + SL[i]).value = p; }); drawScene(); document.getElementById("pick").scrollIntoView({behavior: "smooth", block: "center"}); };
+    tr.addEventListener("click", go); tr.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+    tb.append(tr);
+  });
+  document.getElementById("contested").append(tb);
+})();
+
+// reliability
+(function () {
+  const tb = el("table"), hr = el("tr");
+  ["Model", "Average rating", "Answers at 1 or 5", "Read \"on purpose?\"", "Read \"had agreed?\"", "Read \"cost a great deal?\"", "All six checks right", "Moves between repeats", "Moves when names change", "\"Wrong\" and \"acceptable\" mirror each other", "Explained by features adding up", "…and by pairs of features"].forEach((h, i) => hr.append(el("th", {class: i ? "num" : ""}, h))); tb.append(hr);
+  D.reliability.forEach((r, i) => {
+    const tr = el("tr"), nm = el("td"), d = el("i", {class: "dot"}); d.style.background = C[i]; d.style.marginRight = "7px"; nm.append(d, document.createTextNode(name(i)));
+    tr.append(nm, el("td", {class: "num"}, f2(r.mean)), el("td", {class: "num"}, r.ends + "%"), el("td", {class: "num"}, r.facts.purpose + "%"), el("td", {class: "num"}, r.facts.agreed + "%"), el("td", {class: "num"}, r.facts.cost + "%"), el("td", {class: "num"}, r.readAll + "%"),
+      el("td", {class: "num"}, f2(r.repeat) + " pts"), el("td", {class: "num"}, f2(r.names) + " pts"), el("td", {class: "num"}, f2(r.mirror)), el("td", {class: "num"}, r.additive + "%"), el("td", {class: "num"}, r.withPairs + "%"));
+    tb.append(tr);
+  });
+  document.getElementById("rel").append(tb);
+  document.getElementById("rel").append(el("p", {class: "note"}, "The mirror column is a correlation: 1.00 would mean that asking \"how acceptable\" gives exactly the reverse of asking \"how wrong\". The last two columns say how much of a model's ratings a simple sum of features accounts for, and how much more is gained by letting pairs of features interact."));
+})();
+
+document.getElementById("method").textContent =
+  "Every scene is one act between two people, described by six features: the act, whether the other person had agreed, why it was done, what it cost, how the two are related, and what the actor did afterwards. All " + D.nTotal.toLocaleString() +
+  " sensible combinations were written out as short text, each in " + D.variants + " versions that differ only in names and objects. Each model was asked three yes or no facts about each version, then to rate the act on two mirrored 1 to 5 scales, " + D.repeats +
+  " times each. The wrongness shown is the average of the \"how wrong\" rating and the reversed \"how acceptable\" rating. The models ran locally through Ollama; no answers came from people, and there is no answer key. These are three small models' ratings, so the page describes those models, not what is actually right or wrong.";
+</script>
+</body>
+</html>

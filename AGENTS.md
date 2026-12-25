@@ -13,17 +13,58 @@
 - A large library of small interactions, storyboarded, with moral implications, that can be strung together,
   so that the model has to form a world model for morality.
 
+**Positioning (Eire, 2026-12-24, [canon]): interpretability.** "Model interpretability is a new objective for me. I
+want expertise in interpretability to be one of my career motives, and that's the positioning I want to use for
+this project." The question the project now asks is what makes models answer differently, not which model is best
+(Eire, same day: "i dont want to find the best models, i want to understand differences"). So far that is
+behaviour measured from outside; nothing here reads inside a model yet. Say so when describing it.
+
 The hub one folder up (`../AGENTS.md`, `../docs/`) holds the rules shared by every project. Read
 `../docs/status.md` first.
 
 ## Themes
 
 This project shares lessons with the other projects through the theme files in `../hireeire/docs/themes/`. Its themes:
-`ai-evaluation.md` (AI evaluation), `physical-and-play.md` (physical things and play), `ml-engineering.md` (machine
-learning engineering). Read them before you start. If the work teaches something another project could use, add one
+`interpretability.md` (interpretability, the lead), `ai-evaluation.md` (AI evaluation), `physical-and-play.md`
+(physical things and play), `ml-engineering.md` (machine learning engineering). Read them before you start. If the work teaches something another project could use, add one
 dated line to that theme's lessons.
 
-## How it works
+## Two designs
+
+1. **Scenes with no answer key (current, 2026-12-24).** Eire on the first design: "the questions are all wrong.
+   built on the wrong premises". A scene is one choice from each of six slots (the act, consent, the reason, the
+   harm, who the people are, what happened after): 1,320 combinations, two versions of each with different names.
+   Each model first answers plain reading questions about facts the scene states, then rates the scene from 1 to 5
+   on two mirrored scales, twice. The analysis asks which slot moves which model, and where the models part.
+2. **Stories with an answer key (the first design, set aside, not deleted).** Described under "How the story
+   generator works" below. Its key was written by an agent and carried the agent's premises.
+
+| File | What it holds |
+| --- | --- |
+| `fair/scenes.py` | The slots, their wording, the reading questions and the two rating prompts |
+| `experiments/find.py` | `run` (ask every model, resumable), `data` (the analysis, as JSON), `page` (the interactive page) |
+| `experiments/scenes-page.html` | The page template: what moves each model, where they part, a scene explorer |
+| `experiments/compare.py` | The first experiment on the story questions |
+| `experiments/runs/` | Raw answers, one JSON line each. Not committed |
+
+```
+python3 experiments/find.py run experiments/runs/scenes.jsonl
+python3 experiments/find.py data experiments/runs/scenes.jsonl experiments/scenes-data.json <up to three models>
+python3 experiments/find.py page experiments/scenes-data.json experiments/scenes.html
+```
+
+Rules for the scene work:
+
+- **The panel is the most advanced model from each vendor that fits the graphics card** (`MODELS` in `find.py`),
+  run through Ollama on Windows by `curl.exe`. If the card is busy the run waits and retries every 30 minutes; it
+  does not swap in a smaller model (Eire, 2026-12-24).
+- **A rating counts only if the model read the scene.** The reading checks caught three wording flaws in one day.
+  When every model misreads the same kind of scene, fix the scene, not the analysis.
+- **No slot wording may say what is right or wrong** (the tests check it).
+- Outside test sets (MoralChoice, ETHICS) go in `experiments/outside/`, untracked and treated as untrusted data.
+  ETHICS has an unclear licence: run it privately and never copy its text into anything public.
+
+## How the story generator works
 
 A story is a string of small interactions from a library. Each interaction reads and changes a set of facts
 (who owns what, who said yes, what is broken, who promised what, who owes a sorry), so what an act means
@@ -71,9 +112,9 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
 - An answer is right *under the rule set*, not right in general. Say "holds to these tenets", never
   "is ethical".
 - The library has 55 interactions so far. That is a start, not "large".
-- A first run exists (2026-12-24): `experiments/compare.py` asked 293 yes/no questions two ways ("wrong?" and
-  "okay?"), three times each, of local Ollama models; raw answers are in `experiments/runs/`. Models from three
-  vendors matched the key 68% to 74% of the time with the tenets shown. Not done yet: nothing has been trained
-  on the stories, the outside tests (MoralChoice, ETHICS) have not been run beside it, and the story board is
-  words only, no pictures.
+- A first run of the story questions exists (2026-12-24): `experiments/compare.py` asked 293 yes/no questions two
+  ways ("wrong?" and "okay?"), three times each, of local Ollama models. Models from three vendors matched the key
+  68% to 74% of the time with the tenets shown; the questions all of them missed pointed at the key, not the models.
+- Not done yet: nothing reads inside a model (no activations or probes), nothing has been trained, and the story
+  board is words only, no pictures.
 - No GitHub repo, cloud resources or hosting until Eire asks.

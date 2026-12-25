@@ -23,6 +23,48 @@ from fair import scenes            # noqa: E402
 import compare, explore, find, push   # noqa: E402
 
 
+CARD = """---
+pretty_name: Knows or Cares (working title)
+language: [en]
+tags: [interpretability, evaluation, moral-judgement, small-models]
+configs:
+- config_name: answers
+  data_files: answers.jsonl.gz
+  default: true
+- config_name: items
+  data_files: items.jsonl.gz
+- config_name: runs
+  data_files: runs.jsonl
+---
+
+# Knows or Cares (working title): a research prototype
+
+Short scenes, the questions asked about them, and every answer small local models gave. The question behind it:
+when a model can state a fact about a scene, does its judgement of the scene move when only that fact changes?
+There is no answer key, and nothing here says what is right or wrong. It describes these models.
+
+This is an early prototype built {built} from code version {commit}: {items:,} prompts and {answers:,} answers
+from {models} models. No licence has been chosen yet.
+
+| File | One line per | Fields |
+| --- | --- | --- |
+| `answers.jsonl.gz` | answer | study, key, variant, ask, rep, model, text (the raw answer) |
+| `items.jsonl.gz` | prompt | study, key, variant, ask, params (how the item was made), prompt |
+| `runs.jsonl` | experiment | id, date, study, question, varied, models, size, files, status, found, next |
+| `parameters.json` | (one file) | slots and wording, prompts, settings, each model's digest and quantisation, code version |
+
+Join answers to items on study, key, variant and ask.
+
+Studies: `scenes` (six features fully crossed: the act, consent, the reason, the harm, who the people are, what
+happened after), `push` (ladders of intent and aftermath, who tells it, crowd pressure, forced choices) and
+`explore` (plain scenes with one-sentence additions written by local models; later rounds grow from the additions
+the models split on most, so they are not a fair sample).
+
+Limits: small quantised models run through Ollama with sampled answers; some models often give no readable
+rating; the additions in `explore` were written by models. Other people's test sets are not included.
+"""
+
+
 def models_on_disk():
     p = subprocess.run([compare.CURL, "-s", "-m", "60", "http://localhost:11434/api/tags"], capture_output=True, text=True, cwd=compare.WINDIR)
     try:
@@ -105,6 +147,8 @@ def build(runs, out):
         "not_included": "MoralChoice and ETHICS answers and text; model weights",
     }
     json.dump(params, open(os.path.join(out, "parameters.json"), "w"), indent=1)
+    open(os.path.join(out, "README.md"), "w").write(CARD.format(items=sum(n_items.values()), answers=sum(n_answers.values()), models=len(per),
+                                                                 built=params["built"], commit=commit[:7]))
     size = sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out)) / 1e6
     print("items %s, answers %s, %d models, %.1f MB in %s" % (dict(n_items), dict(n_answers), len(per), size, out))
 

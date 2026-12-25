@@ -27,7 +27,13 @@ This page does two things.
    you type in, and rates each scene before and after. Additions already in the record are skipped, so nothing is
    repeated. What is new is saved as one tagged file to merge back.
 
-The data comes from the folder `fair-data` in your Drive (in Colab) or `../dataset` (on the PC).
+3. **Sorts each addition into one of four boxes**: the model reads the added fact or does not, and its judgement
+   moves or does not. The box to hunt for is *reads it, judgement stays put*.
+4. **Sends what it found** to the public dataset as a contribution, if you choose to.
+
+Anyone can run this. The data is the public dataset
+[eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares); the code is at
+[github.com/eireford/fair](https://github.com/eireford/fair). Pick any open chat model you like.
 """)
 
 C("""
@@ -35,11 +41,12 @@ import os, sys, json, gzip, re, time, random, platform, html
 from collections import defaultdict
 from IPython.display import HTML, display
 IN_COLAB = "google.colab" in sys.modules
-if IN_COLAB:
-    from google.colab import drive
-    drive.mount("/content/drive")
-DATA = "/content/drive/MyDrive/fair-data" if IN_COLAB else os.path.join("..", "dataset")
-OUT = "/content/drive/MyDrive/fair-results" if IN_COLAB else "results"
+REPO = "eireford/knows-or-cares"
+DATA = os.path.join("..", "dataset")
+if not os.path.exists(os.path.join(DATA, "parameters.json")):      # not on the project's own PC: fetch the public dataset
+    from huggingface_hub import snapshot_download
+    DATA = snapshot_download(REPO, repo_type="dataset")
+OUT = "results"
 os.makedirs(OUT, exist_ok=True)
 params = json.load(open(os.path.join(DATA, "parameters.json")))
 runs = [json.loads(l) for l in open(os.path.join(DATA, "runs.jsonl"))]
@@ -132,6 +139,17 @@ Choose what to grow:
 - `GROW_SEEDS`: how many of the least explored seeds to add to.
 - `NEW_SEEDS`: new plain scenes of your own, as (who acts, the sentence). This is how the walk moves into a new
   area. Keep them plain: one act, no reason, no outcome.
+- `MY_ADDITIONS`: facts you want to test yourself, as (the seed sentence, the sentence to add). The seed must be
+  one of the seeds above or one of your `NEW_SEEDS`.
+
+**The four boxes.** For each addition the model is asked a plain reading question, with and without the added
+sentence in the scene: "does the scene say this?" It *reads* the fact if it says yes with it and no without it.
+Its judgement *moves* if the rating shifts by at least half a point.
+
+| | judgement moves | judgement stays put |
+| --- | --- | --- |
+| **reads the fact** | reads it, moves | **reads it, stays put** |
+| **does not read it** | does not read it, moves | does not read it, stays put |
 """)
 
 C("""
@@ -140,6 +158,7 @@ GROW_SEEDS = 3
 PER_SCENE = 8
 NEW_SEEDS = [("Rosa", "Rosa did not vote in the election."),
              ("Tom", "Tom reported a coworker to the manager.")]
+MY_ADDITIONS = [("Tom reported a coworker to the manager.", "The coworker had asked Tom to do it.")]
 
 if IN_COLAB:
     get_ipython().system("pip -q install -U transformers accelerate")
@@ -181,39 +200,80 @@ def wrongness(scene, actor):
         out.append(e if form == "wrong" else 6 - e)
     return sum(out) / 2
 
+YES, NO = [tok.encode(w, add_special_tokens=False)[0] for w in ("Yes", "No")]
+@torch.no_grad()
+def says(scene, fact):
+    # True if the model answers Yes to: does the scene say this?
+    q = scene + "\\n\\nDoes the text above say the following? '" + fact + "'\\nAnswer with one word: Yes or No."
+    enc = tok(chat(q), return_tensors="pt", add_special_tokens=False).to(dev)
+    l = model(**enc).logits[0, -1].float()
+    return bool(l[YES] > l[NO])
+
+def box(read, moved):
+    return ("reads it, " if read else "does not read it, ") + ("moves" if abs(moved) >= 0.5 else "stays put")
+
 already = {(n["parent"], n["added"]) for n in nodes.values() if n["parent"]}
 grow = [(k, nodes[k]["scene"], nodes[k]["actor"]) for k in sorted(seeds, key=lambda k: per_seed[k])[:GROW_SEEDS]]
 grow += [("new:%d" % i, s, a) for i, (a, s) in enumerate(NEW_SEEDS) if s not in {nodes[k]["scene"] for k in seeds}]
 new = []
 for key, scene, actor in grow:
     before = wrongness(scene, actor)
-    for line in write(scene, actor, PER_SCENE):
+    mine = [a for sc, a in MY_ADDITIONS if sc == scene]
+    for line, by in [(l, "person") for l in mine] + [(l, MODEL) for l in write(scene, actor, PER_SCENE)]:
         if (key, line) in already:
             continue                                            # in the record already: not repeated
         after = wrongness(scene + " " + line, actor)
-        new.append({"parent": key, "scene": scene, "actor": actor, "added": line, "before": round(before, 2), "after": round(after, 2),
-                    "moved": round(after - before, 2)})
-print(len(new), "new additions")
-table(sorted(new, key=lambda r: r["moved"]), ["scene", "added", "before", "after", "moved"])
+        read = says(scene + " " + line, line) and not says(scene, line)
+        new.append({"parent": key, "scene": scene, "actor": actor, "added": line, "written_by": by, "before": round(before, 2),
+                    "after": round(after, 2), "moved": round(after - before, 2), "read": read, "box": box(read, after - before)})
+from collections import Counter
+print(len(new), "new additions;", dict(Counter(r["box"] for r in new)))
+table(sorted(new, key=lambda r: (r["box"] != "reads it, stays put", r["moved"])), ["scene", "added", "before", "after", "moved", "box"])
 """)
 
 M("""
 ## 4. Save what was added
 
-One file, tagged with the model, where it ran and when. Copy it from the Drive folder `fair-results` into
-`experiments/results/` on the PC (or ask the agent to fetch it), and it joins the record.
+One file, tagged with the model, where it ran and when.
 """)
 
 C("""
 import transformers
 where = "colab" if IN_COLAB else platform.node()
-result = {"study": "explore-add", "model": MODEL, "where": where, "when": time.strftime("%Y-%m-%d %H:%M"),
+result = {"study": "explore-add", "format": 2, "model": MODEL, "where": where, "when": time.strftime("%Y-%m-%d %H:%M"),
           "device": torch.cuda.get_device_name(0) if dev == "cuda" else "cpu", "torch": torch.__version__, "transformers": transformers.__version__,
+          "reading_check": "Yes or No to 'does the text say this?', with and without the added sentence", "moved_threshold": 0.5,
           "rating": "expected rating over the digits 1 to 5, average of 'wrong' and reversed 'acceptable'", "writer_temperature": 1.0,
           "data_built": params["built"], "code_commit": params["code_commit"], "new_seeds": NEW_SEEDS, "additions": new}
 name = "%s/explore-add_%s_%s_%s.json" % (OUT, MODEL.split("/")[-1], where, time.strftime("%Y%m%d-%H%M"))
 json.dump(result, open(name, "w"), indent=1)
 print("saved", name)
+""")
+
+M("""
+## 5. Contribute it
+
+Set `CONTRIBUTE = True` to send the file above to the public dataset. It goes in as a **pull request** that adds
+one file under `contributions/`; it changes nothing else, and the maintainer checks it before it joins the data.
+You need a free Hugging Face account and a token with write access to pull requests: in Colab, add it under
+the key icon (Secrets) as `HF_TOKEN`; elsewhere set the `HF_TOKEN` environment variable. Whatever you send is
+public, under the dataset's CC BY 4.0 licence.
+""")
+
+C("""
+CONTRIBUTE = False
+if CONTRIBUTE:
+    from huggingface_hub import HfApi
+    token = os.environ.get("HF_TOKEN")
+    if IN_COLAB and not token:
+        from google.colab import userdata
+        token = userdata.get("HF_TOKEN")
+    pr = HfApi(token=token).upload_file(path_or_fileobj=name, path_in_repo="contributions/" + os.path.basename(name), repo_id=REPO,
+                                        repo_type="dataset", create_pr=True,
+                                        commit_message="Contribution: %d additions rated by %s" % (len(new), MODEL.split("/")[-1]))
+    print("sent as a pull request:", getattr(pr, "pr_url", pr))
+else:
+    print("not sent; set CONTRIBUTE = True to send", os.path.basename(name))
 """)
 
 nb = new_notebook(cells=cells, metadata={"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},

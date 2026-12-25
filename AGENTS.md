@@ -13,9 +13,7 @@
 - A large library of small interactions, storyboarded, with moral implications, that can be strung together,
   so that the model has to form a world model for morality.
 
-**Positioning (Eire, 2026-12-24, [canon]): interpretability.** "Model interpretability is a new objective for me. I
-want expertise in interpretability to be one of my career motives, and that's the positioning I want to use for
-this project." The question the project now asks is what makes models answer differently, not which model is best
+**Positioning (Eire, 2026-12-24, [canon]): interpretability.** interpretability is the lead theme of this project. The question the project now asks is what makes models answer differently, not which model is best
 (Eire, same day: "i dont want to find the best models, i want to understand differences"). So far that is
 behaviour measured from outside; nothing here reads inside a model yet. Say so when describing it.
 
@@ -158,9 +156,9 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   68% to 74% of the time with the tenets shown; the questions all of them missed pointed at the key, not the models.
 - Not done yet: nothing reads inside a model (no activations or probes), nothing has been trained, and the story
   board is words only, no pictures.
-- **GitHub: `eireford/fair`, private (Eire asked by voice, 2026-12-25, so the PC and Colab can share code and
-  results).** Nothing deploys from it. Making it public is still Eire's decision. No cloud resources or hosting
-  until Eire asks.
+- **GitHub: `eireford/fair`, public since 2026-12-25** (Eire, by voice: "just go ahead and make everything
+  public"). Nothing deploys from it. Everything committed is public at once: no private notes, no text from
+  outside test sets, no machine paths or account names. No cloud resources or hosting until Eire asks.
 - **Results from two places:** the notebook saves one small tagged file per run, to `experiments/results/` on the PC
   (committed) and to the Drive folder `fair-results` in Colab; `python3 experiments/merge.py` puts them side by side.
 - **The common store (Eire, 2026-12-25: "one large data set", "a common record of these exploratory runs so that
@@ -171,12 +169,17 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   one tagged file per notebook run from any place (committed); `python3 experiments/merge.py` reads them. Drive:
   `fair-data` (a copy of the dataset folder for Colab) and `fair-results` (what Colab runs save). Notebooks:
   `inside.ipynb` (the inside study) and `explore.ipynb` (look at the record and add to it), both built by a
-  `make_*.py` script and both in Drive. Order of work (Eire): the research, then the dataset, then the training
-  trial. Nothing is public yet.
-- **Hugging Face: `eireford/knows-or-cares`, a private dataset** (Eire said yes by voice, 2026-12-25). Upload with
-  `HfApi().upload_folder(..., repo_type="dataset")` after a rebuild, and check `dataset_info(...).private` is True
-  afterwards: an upload to a name that does not exist creates it **public** (this happened once, for about a
-  minute). Licences Eire chose the same day: CC BY 4.0 for the data, MIT for the code (`LICENSE`). Checked 2026-12-25 from the
+  `make_*.py` script; they open in Colab straight from GitHub and read the public dataset (the Drive copies are older). Order of work (Eire): the research, then the dataset, then the training
+  trial.
+- **Contributions (Eire, 2026-12-25: "crowdsource this").** Both notebooks end with a cell that sends the run's
+  result file to the dataset as a pull request under `contributions/`, using the contributor's own token.
+  `experiments/.venv/bin/python experiments/merge.py fetch` checks the open pull requests and copies files that
+  pass into `experiments/results/contributed/`; contributed files are untrusted data, read as JSON only. Merging a
+  pull request on Hugging Face is Eire's call. The explore notebook tags every addition with one of four boxes:
+  reads the fact or not, judgement moves or not.
+- **Hugging Face: `eireford/knows-or-cares`, a public dataset since 2026-12-25** (Eire asked by voice). Upload with
+  `HfApi().upload_folder(..., repo_type="dataset")` after a rebuild, and upload only the dataset folder, never
+  the runs folder or `experiments/outside/`. Licences Eire chose the same day: CC BY 4.0 for the data, MIT for the code (`LICENSE`). Checked 2026-12-25 from the
   licence text Ollama holds for each model: eight of ten are Apache 2.0 or MIT (both Gemma 4, both Qwen, both
   Mistral, Granite, Phi-4 mini); Gemma 3 4B is under the Gemma Terms of Use ("Google claims no rights in Outputs");
   Llama 3.2 is under Meta's community licence, which puts no bar on sharing outputs but has conditions if outputs

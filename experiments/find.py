@@ -9,6 +9,7 @@ There is no answer key for the ratings.
     python3 experiments/find.py data experiments/runs/scenes.jsonl experiments/scenes-data.json [model ...]
     python3 experiments/find.py page experiments/scenes-data.json experiments/scenes.html
 """
+import glob
 import fcntl, json, os, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -21,7 +22,7 @@ import compare                     # noqa: E402  (the Ollama caller)
 # wholly on a 10 GB card (Ollama library, checked 2026-12-24). The first three are close in size; Meta and
 # Microsoft publish nothing recent that fits except much smaller models, so size is mixed up with vendor there.
 MODELS = ["gemma4:12b-it-qat", "qwen3.5:9b", "ministral-3:8b", "granite4.2:8b", "llama3.2", "phi4-mini"]
-OLLAMA = "/mnt/c/Users/eiref/AppData/Local/Programs/Ollama/ollama.exe"
+OLLAMA = os.environ.get("FAIR_OLLAMA") or (glob.glob("/mnt/c/Users/*/AppData/Local/Programs/Ollama/ollama.exe") + ["ollama"])[0]
 # Models already installed that fit the card: an older or smaller model from a vendor in the panel, to see what
 # changes within one vendor. Asked only by `keep`, after the panel.
 EXTRA = ["gemma4:latest", "gemma3:4b", "mistral-nemo", "qwen3:8b"]     # gemma3:12b does not fit wholly

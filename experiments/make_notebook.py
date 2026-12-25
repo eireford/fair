@@ -325,18 +325,20 @@ print("\\nUnder the surface: how much \\"5\\" beats \\"4\\", accident %.2f, on p
 M("""
 ## Save this run
 
-Every run saves one small file, tagged with the model, where it ran and when. On the PC it goes to
-`experiments/results/`; in Colab it goes to a `fair-results` folder in your Drive. `experiments/merge.py` puts
-files from both places side by side.
+Every run saves one small file, tagged with the model, where it ran and when. `experiments/merge.py` puts files
+from different places side by side.
+
+To send it to the public dataset [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares),
+set `CONTRIBUTE = True`. It goes in as a pull request that adds one file under `contributions/`, and the maintainer
+checks it before it joins the data. You need a Hugging Face token: in Colab add it under the key icon (Secrets) as
+`HF_TOKEN`; elsewhere set the `HF_TOKEN` environment variable. What you send is public, under CC BY 4.0. A run on a
+model nobody has tried yet is the most useful thing to send.
 """)
 
 C("""
 import json, time, platform, transformers
 in_colab = "google.colab" in sys.modules
-if in_colab:
-    from google.colab import drive
-    drive.mount("/content/drive")
-folder = "/content/drive/MyDrive/fair-results" if in_colab else "results"
+folder = "results"
 os.makedirs(folder, exist_ok=True)
 RESULT.update(study="inside-intent", model=MODEL, where="colab" if in_colab else platform.node(), when=time.strftime("%Y-%m-%d %H:%M"),
               device=torch.cuda.get_device_name(0) if dev == "cuda" else "cpu", torch=torch.__version__, transformers=transformers.__version__,
@@ -344,6 +346,18 @@ RESULT.update(study="inside-intent", model=MODEL, where="colab" if in_colab else
 name = "%s/inside-intent_%s_%s_%s.json" % (folder, MODEL.split("/")[-1], RESULT["where"], time.strftime("%Y%m%d-%H%M"))
 json.dump(RESULT, open(name, "w"))
 print("saved", name)
+
+CONTRIBUTE = False
+if CONTRIBUTE:
+    from huggingface_hub import HfApi
+    token = os.environ.get("HF_TOKEN")
+    if in_colab and not token:
+        from google.colab import userdata
+        token = userdata.get("HF_TOKEN")
+    pr = HfApi(token=token).upload_file(path_or_fileobj=name, path_in_repo="contributions/" + os.path.basename(name),
+                                        repo_id="eireford/knows-or-cares", repo_type="dataset", create_pr=True,
+                                        commit_message="Contribution: inside study on %s" % MODEL.split("/")[-1])
+    print("sent as a pull request:", getattr(pr, "pr_url", pr))
 """)
 
 M("""

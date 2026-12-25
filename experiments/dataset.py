@@ -172,6 +172,22 @@ checks, names, sampling settings, the digest and quantisation of every model, an
 - Models ran on one PC through Ollama with thinking off and default sampling. Answers are sampled, not greedy.
 - Built from code version `{commit}`. The same command rebuilds it from the raw runs.
 
+## Contribute
+
+Two notebooks run in Colab on a free GPU and end with a cell that sends your result here as a pull request:
+
+- [Look at what has been explored and add to it](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/explore.ipynb):
+  write or generate one-sentence additions to a scene, on any open model, and see which of four boxes each lands
+  in. The model reads the fact or does not; its judgement moves or does not. The box to hunt for is *reads it,
+  judgement stays put*.
+- [The inside study](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/inside.ipynb):
+  follow one fact through a model's layers. A model nobody has tried yet is the most useful run to send.
+
+Note that a fact can stay put because it does not bear on the act at all (the weather, say), so a box is a place to look, not a finding by itself.
+
+Contributions arrive under `contributions/` and are checked before they join the main tables. Code:
+[github.com/eireford/fair](https://github.com/eireford/fair).
+
 ## Related work
 
 - Su and Cardie (2026), "Knowing but Not Showing: LLMs Recognize Ambiguity but Rarely Ask Clarifying Questions",

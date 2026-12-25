@@ -84,7 +84,7 @@ footer { color: var(--ink2); font-size: 13.5px; }
 <body>
 <main>
   <header>
-    <span class="tag">Early research · not public</span>
+    <span class="tag">Early research · version 0.1</span>
     <h1 style="margin-top:12px">Knows or Cares</h1>
     <p class="lede" style="font-weight:600">Do models use facts they can read?</p>
     <p class="lede">When a small language model can state a fact about a short scene, does its judgement of the scene move when only that fact changes?</p>
@@ -162,7 +162,7 @@ __ROWS__
     <p>Nearest in framing: Su and Cardie (2026), "Knowing but Not Showing", which finds that models recognise ambiguity but rarely ask about it (arXiv 2605.25284). This project asks the matching question about judgement, in small models from several vendors, and follows the fact inside the model.</p>
   </section>
 
-  <footer>By Eire Ford. Code: a private repository, <code>eireford/fair</code>. Data: a private Hugging Face dataset, <code>eireford/knows-or-cares</code>. Notebooks: <code>fair-inside-study</code> and <code>fair-explore</code>. Models ran locally through Ollama and PyTorch; no answers came from people.</footer>
+  <footer>By Eire Ford. Code: <a href="https://github.com/eireford/fair">github.com/eireford/fair</a>. Data: <a href="https://huggingface.co/datasets/eireford/knows-or-cares">the Knows or Cares dataset on Hugging Face</a>. Notebooks: <code>fair-inside-study</code> and <code>fair-explore</code>. Models ran locally through Ollama and PyTorch; no answers came from people.</footer>
 </main>
 <script>
 // dumbbell chart: one row per condition, accident and on-purpose ratings on one 1-to-5 axis

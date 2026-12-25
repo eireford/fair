@@ -1,6 +1,7 @@
 __pycache__/
 .pytest_cache/
 *.jsonl
+!experiments/ledger.jsonl
 experiments/runs/
 experiments/.venv/
 experiments/weights/

@@ -1,9 +1,11 @@
-"""Put result files from different places side by side: the PC and Colab write the same small JSON files.
+"""Put result files from different places side by side: every notebook run writes the same small JSON file.
 
     python3 experiments/merge.py experiments/results [another folder ...]
+    experiments/.venv/bin/python experiments/merge.py fetch      # bring in contributions sent to the public dataset
 
-Copy the files from the Drive folder `fair-results` into `experiments/results/` (they are small and are committed),
-or point this at a synced Drive folder. Runs of the same study on the same model are compared across places.
+Runs of the same study on the same model are compared across places. `fetch` reads the open pull requests on the
+Hugging Face dataset, checks each contributed file, and copies the ones that pass into
+experiments/results/contributed/. It merges nothing on Hugging Face: that is a person's decision.
 """
 import glob, json, os, sys
 from collections import defaultdict
@@ -28,6 +30,57 @@ def row(r):
             "answer position carries the fact from layer": first_at(last[:-1], 0.5) if last else None}
 
 
+REPO, STUDIES = "eireford/knows-or-cares", {"explore-add", "inside-intent"}
+
+
+def check(path):
+    """A contributed file is someone else's data: read it as JSON only, and say why if it does not fit."""
+    if os.path.getsize(path) > 5_000_000:
+        return "larger than 5 MB"
+    try:
+        r = json.load(open(path))
+    except ValueError:
+        return "not JSON"
+    if not isinstance(r, dict) or r.get("study") not in STUDIES:
+        return "study is not one of %s" % sorted(STUDIES)
+    if not all(isinstance(r.get(k), str) for k in ("model", "where", "when")):
+        return "model, where and when must be text"
+    if r["study"] == "explore-add":
+        adds = r.get("additions")
+        if not isinstance(adds, list) or not adds:
+            return "no additions"
+        for a in adds:
+            if not (isinstance(a, dict) and all(isinstance(a.get(k), str) and len(a[k]) < 400 for k in ("scene", "added"))
+                    and all(isinstance(a.get(k), (int, float)) for k in ("before", "after", "moved"))):
+                return "an addition lacks scene, added, before, after or moved"
+    return None
+
+
+def fetch(out):
+    from huggingface_hub import HfApi, hf_hub_download
+    import re, shutil
+    api = HfApi()
+    os.makedirs(out, exist_ok=True)
+    n = 0
+    for d in api.get_repo_discussions(REPO, repo_type="dataset", discussion_type="pull_request", discussion_status="open"):
+        rev = "refs/pr/%d" % d.num
+        files = [f for f in api.list_repo_files(REPO, repo_type="dataset", revision=rev) if f.startswith("contributions/")]
+        main_files = set(api.list_repo_files(REPO, repo_type="dataset"))
+        for f in files:
+            if f in main_files:
+                continue
+            base = os.path.basename(f)
+            if not re.fullmatch(r"[A-Za-z0-9._-]{1,120}\.json", base):
+                print("pull request %d: %s skipped (file name)" % (d.num, f)); continue
+            got = hf_hub_download(REPO, f, repo_type="dataset", revision=rev)
+            why = check(got)
+            if why:
+                print("pull request %d: %s refused (%s)" % (d.num, base, why)); continue
+            shutil.copy(got, os.path.join(out, "pr%d_%s" % (d.num, base))); n += 1
+            print("pull request %d by %s: %s accepted" % (d.num, d.author, base))
+    print("%d contributed files in %s" % (n, out))
+
+
 def main(folders):
     runs = [json.load(open(f)) for d in folders for f in sorted(glob.glob(os.path.join(d, "*.json")))]
     adds = [r for r in runs if r.get("study") == "explore-add"]
@@ -38,6 +91,12 @@ def main(folders):
             seen |= {(a["scene"], a["added"]) for a in r["additions"]}
             fresh += len(new)
             print("explore-add  %-10s %-8s %s  %d additions, %d not seen in an earlier file" % (r["model"].split("/")[-1], r["where"], r["when"], len(r["additions"]), len(new)))
+            boxes = defaultdict(int)
+            for a in r["additions"]:
+                if "box" in a:
+                    boxes[a["box"]] += 1
+            if boxes:
+                print("             " + "; ".join("%s: %d" % kv for kv in sorted(boxes.items())))
         print("explore-add total: %d different additions from %d files\n" % (fresh, len(adds)))
     runs = [r for r in runs if r.get("study") == "inside-intent"]
     if not runs:
@@ -59,4 +118,8 @@ def main(folders):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or [os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")])
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
+    if sys.argv[1:] == ["fetch"]:
+        fetch(os.path.join(here, "contributed"))
+    else:
+        main(sys.argv[1:] or [here, os.path.join(here, "contributed")])

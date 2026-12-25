@@ -16,7 +16,7 @@ MODELS = ["gemma3:12b", "mistral-nemo", "qwen3:8b", "llama3.2"]
 CURL, WINDIR = "curl.exe", "/mnt/c/Users"   # Ollama listens on the Windows side only
 RULES = ["play", "work", "christmas"]
 STORIES, SEED, REPEATS, THREADS = 12, 1000, 3, 4
-PROJECT = os.environ.get("FAIR_GCP_PROJECT", "eireford-com")
+PROJECT = os.environ.get("FAIR_GCP_PROJECT", "")
 URL = "https://aiplatform.googleapis.com/v1/projects/%s/locations/global/publishers/google/models/%s:generateContent"
 ONE_WORD = "\n\nAnswer with one word: Yes or No."
 

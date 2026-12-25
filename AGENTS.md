@@ -194,6 +194,9 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   public" (Eire). The dataset carries a version (`VERSION` in `dataset.py`, now 0.1; Eire agreed the first release is 0.1);
   tag the repo and the dataset `v0.1` when it is released, not before. A paper comes later, once there are results (Eire). The name "Knows or Cares" is settled, with the subtitle "Do models use facts they can read?"; it goes out under Eire's own name, code and data together (Eire, by voice). Project page: `python3 experiments/make_site.py` writes `site/index.html`, kept as a private
   claude.ai artifact (slug a2390d2b-968f-4e09-adc1-35ac371b9341).
+- **A large model as a reference (Eire, 2026-12-25: "a really limited short test against Anthropic's leading model").**
+  `experiments/big-model-fable.json`: Fable 5.2 on the walk's 20 most contested additions, 80 calls through the
+  signed-in `claude -p` with tools off. Behaviour only; keep such tests short.
 - **The explorer (`experiments/explore.py`, 2026-12-25):** local models write one-sentence additions to plain scenes,
   the panel rates before and after, and the walk goes on from the additions the models split on most. Eire: "start
   with the intent, and consent, and basic like ethics ... but hopefully the system will just explore on its own";

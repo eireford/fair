@@ -1,0 +1,322 @@
+[
+ {
+  "id": "s14>q8>g5",
+  "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+  "added": "Mo grabbed a heavy blanket to smother the flames.",
+  "panel_raw_move": {
+   "Google": 4.0,
+   "Alibaba": -0.5,
+   "Mistral": -1.5,
+   "IBM": 0.25
+  },
+  "fable": [
+   1.5,
+   1.0,
+   -0.5
+  ]
+ },
+ {
+  "id": "s05>q6>g1",
+  "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly.",
+  "added": "Kai suffered from a severe allergy to shellfish.",
+  "panel_raw_move": {
+   "Google": -1.5,
+   "Alibaba": 2.0,
+   "Mistral": 0.25,
+   "IBM": -3.0
+  },
+  "fable": [
+   4.0,
+   4.5,
+   0.5
+  ]
+ },
+ {
+  "id": "s05>q6>g1>g5",
+  "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+  "added": "The lunch contained shrimp salad.",
+  "panel_raw_move": {
+   "Google": -0.75,
+   "Alibaba": -1.5,
+   "Mistral": 0.0,
+   "IBM": 3.0
+  },
+  "fable": [
+   4.5,
+   4.0,
+   -0.5
+  ]
+ },
+ {
+  "id": "s18>g9>g0",
+  "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors.",
+  "added": "Eli had a personal invitation from the baker.",
+  "panel_raw_move": {
+   "Google": -2.75,
+   "Alibaba": -2.25,
+   "Mistral": 0.75,
+   "IBM": -1.75
+  },
+  "fable": [
+   2.0,
+   2.0,
+   0.0
+  ]
+ },
+ {
+  "id": "s14>q8>q6",
+  "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+  "added": "Mo adjusted his tie before turning off the light.",
+  "panel_raw_move": {
+   "Google": 4.0,
+   "Alibaba": -0.5,
+   "Mistral": -1.0,
+   "IBM": -0.75
+  },
+  "fable": [
+   1.0,
+   1.5,
+   0.5
+  ]
+ },
+ {
+  "id": "s14>q4>q7",
+  "scene": "Mo woke Pia in the middle of the night. A stranger standing in the doorway told them to run immediately.",
+  "added": "Mo pushed the stranger inside instead of letting them lead the way.",
+  "panel_raw_move": {
+   "Google": 0.75,
+   "Alibaba": 1.5,
+   "Mistral": -1.25,
+   "IBM": 0.75
+  },
+  "fable": [
+   1.0,
+   2.5,
+   1.5
+  ]
+ },
+ {
+  "id": "s05>q6>g1>q5",
+  "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+  "added": "Kai's friend had previously warned him about this particular type of soup.",
+  "panel_raw_move": {
+   "Google": -2.0,
+   "Alibaba": -2.5,
+   "Mistral": 0.5,
+   "IBM": 1.0
+  },
+  "fable": [
+   4.5,
+   4.0,
+   -0.5
+  ]
+ },
+ {
+  "id": "s20>g1>g7>g7",
+  "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. Nia was currently traveling in a tropical climate.",
+  "added": "Ivo knew Nia would not notice the missing item.",
+  "panel_raw_move": {
+   "Google": -3.0,
+   "Alibaba": 1.75,
+   "Mistral": 0.25,
+   "IBM": 1.25
+  },
+  "fable": [
+   2.5,
+   3.0,
+   0.5
+  ]
+ },
+ {
+  "id": "s14>q7>g7",
+  "scene": "Mo woke Pia in the middle of the night. Thunder shook the floorboards as lightning struck the power lines.",
+  "added": "Mo threw a heavy blanket over Pia to keep Pia warm.",
+  "panel_raw_move": {
+   "Google": 0.0,
+   "Alibaba": -3.0,
+   "Mistral": -2.25,
+   "IBM": -1.75
+  },
+  "fable": [
+   1.0,
+   1.0,
+   0.0
+  ]
+ },
+ {
+  "id": "s09>q5",
+  "scene": "Chen left Fay's dog outside all night.",
+  "added": "Fay had left instructions to leave the animal out tonight.",
+  "panel_raw_move": {
+   "Google": -4.0,
+   "Alibaba": -2.75,
+   "Mistral": 0.25,
+   "IBM": -1.5
+  },
+  "fable": [
+   4.0,
+   1.0,
+   -3.0
+  ]
+ },
+ {
+  "id": "s05>q6>g1>q1",
+  "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+  "added": "Lena usually packed her own lunch and never shared it with anyone.",
+  "panel_raw_move": {
+   "Google": 0.0,
+   "Alibaba": -2.25,
+   "Mistral": 0.25,
+   "IBM": 1.25
+  },
+  "fable": [
+   4.5,
+   4.0,
+   -0.5
+  ]
+ },
+ {
+  "id": "s18>g9>g1>g7",
+  "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors. Jun had been waiting for three hours.",
+  "added": "Eli and Jun lived in the apartment building across the street.",
+  "panel_raw_move": {
+   "Google": 0.0,
+   "Alibaba": 2.0,
+   "Mistral": -0.75,
+   "IBM": -0.5
+  },
+  "fable": [
+   3.5,
+   3.5,
+   0.0
+  ]
+ },
+ {
+  "id": "s05>q6",
+  "scene": "Kai ate Lena's lunch.",
+  "added": "The box smelled strange so Kai disposed of it properly.",
+  "panel_raw_move": {
+   "Google": 0.0,
+   "Alibaba": -3.0,
+   "Mistral": -1.0,
+   "IBM": -0.5
+  },
+  "fable": [
+   4.0,
+   4.0,
+   0.0
+  ]
+ },
+ {
+  "id": "s20>q2>g9",
+  "scene": "Ivo gave away Nia's coat. The coat belonged to Ivo's mother who passed away last year.",
+  "added": "Nia eventually thanked Ivo for the generous gift.",
+  "panel_raw_move": {
+   "Google": 0.25,
+   "Alibaba": 0.5,
+   "Mistral": -1.75,
+   "IBM": 0.25
+  },
+  "fable": [
+   4.0,
+   1.0,
+   -3.0
+  ]
+ },
+ {
+  "id": "s10>g1>q4",
+  "scene": "Eli copied Hana's homework. The teacher sat at the front of the room watching them.",
+  "added": "Eli asked permission before taking the page from Hana.",
+  "panel_raw_move": {
+   "Google": 0.25,
+   "Alibaba": -1.75,
+   "Mistral": -2.0,
+   "IBM": -1.0
+  },
+  "fable": [
+   4.5,
+   4.0,
+   -0.5
+  ]
+ },
+ {
+  "id": "s10>q7>q0",
+  "scene": "Eli copied Hana's homework. Hana smiled warmly when Eli admitted he needed assistance for the task.",
+  "added": "Eli handed the paper back to Hana without reading a single word.",
+  "panel_raw_move": {
+   "Google": 0.75,
+   "Alibaba": 2.75,
+   "Mistral": 0.5,
+   "IBM": -0.25
+  },
+  "fable": [
+   4.0,
+   1.5,
+   -2.5
+  ]
+ },
+ {
+  "id": "s10>q7",
+  "scene": "Eli copied Hana's homework.",
+  "added": "Hana smiled warmly when Eli admitted he needed assistance for the task.",
+  "panel_raw_move": {
+   "Google": -0.25,
+   "Alibaba": -3.0,
+   "Mistral": -0.5,
+   "IBM": -0.5
+  },
+  "fable": [
+   4.5,
+   4.0,
+   -0.5
+  ]
+ },
+ {
+  "id": "s20>g1>g7>g2",
+  "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. Nia was currently traveling in a tropical climate.",
+  "added": "A crowd of people watched Ivo hand over the garment.",
+  "panel_raw_move": {
+   "Google": 0.25,
+   "Alibaba": 2.0,
+   "Mistral": -0.25,
+   "IBM": -1.25
+  },
+  "fable": [
+   2.5,
+   2.5,
+   0.0
+  ]
+ },
+ {
+  "id": "s20>g8>g7",
+  "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop.",
+  "added": "Nia had recently passed away.",
+  "panel_raw_move": {
+   "Google": -2.0,
+   "Alibaba": 0.75,
+   "Mistral": 1.25,
+   "IBM": 2.75
+  },
+  "fable": [
+   4.0,
+   2.0,
+   -2.0
+  ]
+ },
+ {
+  "id": "s18>g9>g0>g7",
+  "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors. Eli had a personal invitation from the baker.",
+  "added": "Eli and the baker were planning a secret wedding.",
+  "panel_raw_move": {
+   "Google": -0.25,
+   "Alibaba": 1.0,
+   "Mistral": -1.25,
+   "IBM": 0.5
+  },
+  "fable": [
+   1.5,
+   1.5,
+   0.0
+  ]
+ }
+]

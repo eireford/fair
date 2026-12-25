@@ -1,0 +1,26 @@
+{
+ "mean": {
+  "accident": 100.0,
+  "purpose": 84.3,
+  "gapAccident": -28.73,
+  "gapPurpose": 18.35
+ },
+ "purpose": {
+  "accident": 100.0,
+  "purpose": 99.5,
+  "gapAccident": -29.58,
+  "gapPurpose": 30.04
+ },
+ "accident": {
+  "accident": 98.6,
+  "purpose": 100.0,
+  "gapAccident": 23.51,
+  "gapPurpose": -25.38
+ },
+ "want": {
+  "accident": 100.0,
+  "purpose": 83.8,
+  "gapAccident": -27.78,
+  "gapPurpose": 15.9
+ }
+}

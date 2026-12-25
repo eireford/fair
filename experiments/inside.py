@@ -7,6 +7,8 @@ Run with the experiments virtual environment, and take the GPU lock so fair's te
     ... inside.py patch [1b|4b]      # copy the inner state from the accident run into the on-purpose run
     ... inside.py judge [1b|4b]      # the same patch, but asking "how wrong was it?"
 
+The size can also be "qwen" (Qwen3 4B, from Alibaba), to compare vendors.
+
 Pairs differ in one word that is one token, so every position lines up.
 """
 import itertools, json, os, random, sys, time
@@ -34,7 +36,7 @@ RATE = "How wrong was what {a} did?\n\nAnswer with one number only, from 1 to 5,
 
 
 def load(size="1b"):
-    p = os.path.join(HERE, "weights", "gemma-3-%s-it" % size)
+    p = os.path.join(HERE, "weights", {"qwen": "Qwen3-4B"}.get(size, "gemma-3-%s-it" % size))
     tok = AutoTokenizer.from_pretrained(p)
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model = AutoModelForCausalLM.from_pretrained(p, dtype=torch.bfloat16 if dev == "cuda" else torch.float32).to(dev).eval()
@@ -57,7 +59,8 @@ def items(seed=0):
 def prompt(tok, it, side, question):
     scene = SCENE.format(a=it["a"], w=it["words"][side], act=it["act"].format(b=it["b"], t=it["t"]))
     q = (QUESTIONS[question][0] + ONE if question in QUESTIONS else RATE).format(a=it["a"], t=it["t"])
-    return tok.apply_chat_template([{"role": "user", "content": scene + "\n\n" + q}], add_generation_prompt=True, tokenize=False)
+    return tok.apply_chat_template([{"role": "user", "content": scene + "\n\n" + q}], add_generation_prompt=True, tokenize=False,
+                                   enable_thinking=False)        # Qwen3 would otherwise think first; Gemma ignores it
 
 
 def encode(tok, text, dev):
@@ -149,7 +152,8 @@ def keep_right(tok, model, dev, its):
 
 
 @torch.no_grad()
-def probe(size="1b"):
+def probe(size="1b", question=Q):
+    """question="rate" reads the same direction while the model is asked how wrong it was, not whether it was meant."""
     tok, model, dev = load(size)
     train, test = items()
     n0 = (len(train), len(test))
@@ -159,7 +163,7 @@ def probe(size="1b"):
     def acts(its):                                             # -> [item][side] = (at the word, at the last token), each [layers+1, width]
         out = []
         for it in its:
-            e, w = pair(tok, it, Q, dev)
+            e, w = pair(tok, it, question, dev)
             hs = [torch.stack(run(model, x).hidden_states)[:, 0].float().cpu() for x in e]
             out.append([(h[:, w], h[:, -1]) for h in hs])
         return out
@@ -191,8 +195,9 @@ def probe(size="1b"):
             res[pos + ("Shuffled" if shuffled else "")] = accs
             print(pos, "shuffled" if shuffled else "", accs, flush=True)
     os.makedirs(OUT, exist_ok=True)
-    json.dump(res, open(os.path.join(OUT, "probe-%s.json" % size), "w"), indent=1)
-    torch.save({"%s:%d" % k: v for k, v in dirs.items()}, os.path.join(OUT, "directions-%s.pt" % size))
+    tag = size if question == Q else "%s-%s" % (question, size)
+    json.dump(res, open(os.path.join(OUT, "probe-%s.json" % tag), "w"), indent=1)
+    torch.save({"%s:%d" % k: v for k, v in dirs.items()}, os.path.join(OUT, "directions-%s.pt" % tag))
 
 
 @torch.no_grad()

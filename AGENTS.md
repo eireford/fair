@@ -61,6 +61,16 @@ In Gemma 3 4B the fact moves from the word (to layer 7) through the scene and th
 Take the GPU lock to run it (`flock /home/eire/code/.gpu-first.lock ...`), so the testing loop gives way. Not done:
 other acts and sentence shapes, a model from another vendor, steering, Gemma Scope.
 
+**The same study on a second vendor (2026-12-25): Qwen3 4B** (`inside.py ... qwen`; weights in
+`experiments/weights/Qwen3-4B`, Apache 2.0, not committed). It answers "on purpose?" right on 143 of 144 pairs and
+moves the fact by the same kind of route (word to layer 10, question 13 to 22, answer position from 23), but rates
+the accident and the deliberate act both 5.00 when the thing broke. With the ending "It was not damaged." its rating
+does separate (3.44 against 4.82) and patching moves it fully. So Qwen holds the fact and can use it; a broken thing
+outweighs it. "unintentionally" is two tokens for Qwen, so that word pair drops out. **To learn and explain the
+study: `experiments/inside.ipynb`** (built and run by `experiments/make_notebook.py`; a copy is in Eire's Google
+Drive as `fair-inside-study.ipynb` and opens in Colab). Closest published work and the niches it leaves:
+`docs/research-closest-work.md`.
+
 **Setup (2026-12-24).** `experiments/.venv` has PyTorch, transformers and
 TransformerLens (this is the one place outside the standard library; the core stays without it).
 `experiments/weights/` holds Gemma 3 1B and 4B, chat-tuned, from Hugging Face under Google's licence, which Eire

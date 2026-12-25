@@ -99,6 +99,8 @@ configs:
 
 *Do models use facts they can read?*
 
+By Eire Ford.
+
 **Status: research prototype, version 0.1, built {built}. Licence: CC BY 4.0.**
 
 Short scenes, the questions asked about them, and every raw answer that {models} small open models gave:
@@ -169,6 +171,12 @@ checks, names, sampling settings, the digest and quantisation of every model, an
   answering high, or of answering "no", can be told apart from a judgement.
 - Models ran on one PC through Ollama with thinking off and default sampling. Answers are sampled, not greedy.
 - Built from code version `{commit}`. The same command rebuilds it from the raw runs.
+
+## Related work
+
+- Su and Cardie (2026), "Knowing but Not Showing: LLMs Recognize Ambiguity but Rarely Ask Clarifying Questions",
+  arXiv 2605.25284. The nearest framing: a model holds something that its behaviour does not show.
+- Scherrer et al. (2023), MoralChoice. Easy and hard moral scenarios; used here privately as an outside check.
 
 ## Licence
 

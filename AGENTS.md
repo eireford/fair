@@ -183,7 +183,7 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   train another model. Not legal advice. Name: no dataset, model or Space on Hugging Face and no paper found by
   web search uses "Knows or Cares"; nearest is the 2026 paper "Knowing but Not Showing" (ambiguity). "No hurry to make it
   public" (Eire). The dataset carries a version (`VERSION` in `dataset.py`, now 0.1; Eire agreed the first release is 0.1);
-  tag the repo and the dataset `v0.1` when it is released, not before. A paper comes later, once there are results (Eire). Project page: `python3 experiments/make_site.py` writes `site/index.html`, kept as a private
+  tag the repo and the dataset `v0.1` when it is released, not before. A paper comes later, once there are results (Eire). The name "Knows or Cares" is settled, with the subtitle "Do models use facts they can read?"; it goes out under Eire's own name, code and data together (Eire, by voice). Project page: `python3 experiments/make_site.py` writes `site/index.html`, kept as a private
   claude.ai artifact (slug a2390d2b-968f-4e09-adc1-35ac371b9341).
 - **The explorer (`experiments/explore.py`, 2026-12-25):** local models write one-sentence additions to plain scenes,
   the panel rates before and after, and the walk goes on from the additions the models split on most. Eire: "start

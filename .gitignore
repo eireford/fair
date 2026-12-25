@@ -2,3 +2,5 @@ __pycache__/
 .pytest_cache/
 *.jsonl
 experiments/runs/
+experiments/.venv/
+experiments/weights/

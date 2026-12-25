@@ -178,7 +178,8 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   afterwards: an upload to a name that does not exist creates it **public** (this happened once, for about a
   minute). Licences Eire chose the same day: CC BY 4.0 for the data, MIT for the code (`LICENSE`). Before it goes
   public: check each model's terms on sharing its output, and check the name for prior use. "No hurry to make it
-  public" (Eire). Project page: `python3 experiments/make_site.py` writes `site/index.html`, kept as a private
+  public" (Eire). The dataset carries a version (`VERSION` in `dataset.py`, now 0.1; Eire agreed the first release is 0.1);
+  tag the repo and the dataset `v0.1` when it is released, not before. A paper comes later, once there are results (Eire). Project page: `python3 experiments/make_site.py` writes `site/index.html`, kept as a private
   claude.ai artifact (slug a2390d2b-968f-4e09-adc1-35ac371b9341).
 - **The explorer (`experiments/explore.py`, 2026-12-25):** local models write one-sentence additions to plain scenes,
   the panel rates before and after, and the walk goes on from the additions the models split on most. Eire: "start

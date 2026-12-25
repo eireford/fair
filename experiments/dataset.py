@@ -99,7 +99,7 @@ configs:
 
 *Do models use facts they can read?*
 
-**Status: research prototype, version {built}. Licence: CC BY 4.0.**
+**Status: research prototype, version 0.1, built {built}. Licence: CC BY 4.0.**
 
 Short scenes, the questions asked about them, and every raw answer that {models} small open models gave:
 {items:,} prompts and {answers:,} answers. The question behind it: when a model can state a fact about a scene,
@@ -199,6 +199,7 @@ def models_on_disk():
         return {}
 
 
+VERSION = "0.1"          # the dataset's version: raise it when the layout or the method changes, so a result can say which it used
 EXTRA = list(scenes.SLOTS) + ["parent", "round", "written_by", "added"]
 
 
@@ -261,7 +262,7 @@ def build(runs, out):
     disk = models_on_disk()
     commit = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     params = {
-        "built": time.strftime("%Y-%m-%d %H:%M"), "code_commit": commit,
+        "version": VERSION, "built": time.strftime("%Y-%m-%d %H:%M"), "code_commit": commit,
         "how_asked": {"server": "Ollama, chat endpoint, thinking off", "num_predict": 8, "num_ctx": 4096, "temperature": "Ollama default (not set)",
                       "system_prompt": "none", "one_answer_per_call": True},
         "models": {m: {"vendor": find.VENDOR.get(m), "answers": per[m], **disk.get(m, {})} for m in sorted(per)},

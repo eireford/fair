@@ -5,3 +5,4 @@ experiments/runs/
 experiments/.venv/
 experiments/weights/
 experiments/outside/
+dataset/

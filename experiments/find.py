@@ -28,7 +28,7 @@ EXTRA = ["gemma4:latest", "gemma3:4b", "mistral-nemo", "qwen3:8b"]     # gemma3:
 WAIT = 300                         # seconds between tries when the GPU is busy
 CHUNK = 400                        # calls between looks at who else wants the GPU
 VARIANTS, REPEATS, THREADS = 2, 2, 4
-ROUNDS = 5                         # `keep` asks this many pairs of name versions, then stops
+ROUNDS = 25                        # `keep` asks this many pairs of name versions, then stops
 
 # Eire's standing rule (2026-12-24): the Vancouver data project gets the GPU first; fair tests whenever it is free.
 # Anything that wants the GPU ahead of fair runs as `flock /home/eire/code/.gpu-first.lock <command>`; fair also

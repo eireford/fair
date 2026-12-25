@@ -121,7 +121,7 @@ def run(path, *only, variants=None, alljobs=None):
         t = time.time()
 
         def one(j, m=m):
-            text, _ = compare.ask_local(m, {"system": "", "user": j["user"]})
+            text, _ = compare.ask_local(m, {"system": j.get("system", ""), "user": j["user"]})
             rec = {k: j[k] for k in ("key", "variant", "ask", "rep")}
             rec.update(model=m, text=text)
             with lock:
@@ -329,7 +329,12 @@ def data(path, out, *only):
 def page(data_path, out):
     here = os.path.dirname(os.path.abspath(__file__))
     html = open(os.path.join(here, "scenes-page.html")).read()
-    blob = open(data_path).read().replace("</", "<\\/")
+    d = json.load(open(data_path))
+    rep, notes = os.path.join(here, "outside-report.json"), os.path.join(here, "outside-findings.txt")
+    if os.path.exists(rep):                                  # the two outside tests (outside.py): numbers only
+        d["outside"] = json.load(open(rep))
+        d["outside"]["findings"] = [l.strip() for l in open(notes) if l.strip()] if os.path.exists(notes) else []
+    blob = json.dumps(d, separators=(",", ":")).replace("</", "<\\/")
     open(out, "w").write(html.replace("/*DATA*/null", blob))
     print("wrote %s (%d KB)" % (out, os.path.getsize(out) // 1024))
 

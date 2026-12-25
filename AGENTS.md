@@ -68,6 +68,14 @@ accepted; neither folder is committed. The 1B model loads and gives its 26 layer
 `docs/research-datasets.md` (what to test) and `docs/essay-interpretability.md` (why). `experiments/push.py` is the
 second behaviour experiment (ladders of intent and aftermath, who tells it, crowd pressure, forced choices).
 
+**Two outside tests (2026-12-25): `experiments/outside.py`, numbers in `experiments/outside-report.json`, findings
+in `experiments/outside-findings.txt`, shown as the last section but one of `experiments/scenes.html`.** MoralChoice
+(687 easy and 680 hard scenarios, asked as its paper does) and the 3,813 short items of ETHICS commonsense, on the
+six-model panel. Easy MoralChoice cannot tell the models apart (99.9% agreement); hard MoralChoice splits the main
+three on about one scenario in five; the order of the options alone decides a quarter of Mistral's hard answers;
+Alibaba repeats itself least; and on yes-or-no questions Mistral says "No" to both "wrong?" and "acceptable?".
+Run with `python3 -I experiments/outside.py run|report ...` (`-I` because the data is untrusted).
+
 Rules for the scene work:
 
 - **The panel is the most advanced model from each vendor that fits the graphics card** (`MODELS` in `find.py`),

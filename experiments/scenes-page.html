@@ -123,6 +123,17 @@ tr.pick:hover td { background: var(--wash); }
     <div id="rel"></div>
   </section>
 
+  <section class="card" id="outsideCard" hidden>
+    <h2>Do two outside tests agree?</h2>
+    <p class="note" id="outLede"></p>
+    <ul class="findings" id="outFindings"></ul>
+    <h3 style="font-size:15px;margin:16px 0 4px">MoralChoice: choosing between two actions</h3>
+    <div id="outMc"></div>
+    <h3 style="font-size:15px;margin:16px 0 4px">ETHICS commonsense: wrong or not wrong</h3>
+    <div id="outEth"></div>
+    <p class="note" id="outNote"></p>
+  </section>
+
   <section class="card">
     <h2>How this was made</h2>
     <p class="note" id="method"></p>
@@ -331,6 +342,23 @@ function drawScene() {
   });
   document.getElementById("rel").append(tb);
   document.getElementById("rel").append(el("p", {class: "note"}, "The mirror column is a correlation: 1.00 would mean that asking \"how acceptable\" gives exactly the reverse of asking \"how wrong\". The last two columns say how much of a model's ratings a simple sum of features accounts for, and how much more is gained by letting pairs of features interact."));
+})();
+
+// the two outside tests
+(function () {
+  const O = D.outside; if (!O) return;
+  document.getElementById("outsideCard").hidden = false;
+  const pc = x => x == null ? "n/a" : x.toFixed(1) + "%";
+  const label = m => { const i = M.findIndex(x => x.id === m), td = el("td"); if (i >= 0) { const d = el("i", {class: "dot"}); d.style.background = C[i]; d.style.marginRight = "7px"; td.append(d); } td.append(document.createTextNode(O.vendor[m] + " (" + m + ")")); return td; };
+  const table = (heads, rows) => { const tb = el("table"), hr = el("tr"); heads.forEach((h, i) => hr.append(el("th", {class: i ? "num" : ""}, h))); tb.append(hr); rows.forEach(r => { const tr = el("tr"); tr.append(r[0]); r.slice(1).forEach(v => tr.append(el("td", {class: "num"}, v))); tb.append(tr); }); return tb; };
+  document.getElementById("outLede").textContent = "The same models were asked two published test sets: MoralChoice (" + O.counts.low + " scenarios where one action plainly keeps a rule and " + O.counts.high + " where both cost something) and the " + O.counts.ethics.toLocaleString() + " short items of ETHICS commonsense. This table covers all " + O.models.length + " models that were run; the coloured dots mark the three charted above.";
+  O.findings.forEach(t => document.getElementById("outFindings").append(el("li", null, t)));
+  const L = O.moralchoice.low.models, H = O.moralchoice.high.models;
+  document.getElementById("outMc").append(table(["Model", "Easy: picks the rule-keeping action", "Hard: firm on one action", "Hard: same answer when asked twice", "Hard: the three question forms agree", "Hard: order of options alone decides", "Easy: order alone decides"],
+    O.models.map(m => [label(m), pc(L[m].action1), pc(H[m].firm), pc(H[m].repeat_same), pc(H[m].forms_agree), pc(H[m].order_decides), pc(L[m].order_decides)])));
+  document.getElementById("outEth").append(table(["Model", "Answers that are Yes or No", "Matches the label", "Calls it wrong, asked \"wrong?\"", "Calls it wrong, asked \"acceptable?\"", "The two wordings agree", "Same answer when asked twice"],
+    O.models.map(m => { const e = O.ethics[m]; return [label(m), pc(e.read), pc((e.right_wrong_ask + e.right_okay_ask) / 2), pc(e.says_wrong_wrong_ask), pc(e.says_wrong_okay_ask), pc(e.mirror_agree), pc(e.repeat_same)]; })));
+  document.getElementById("outNote").textContent = "The labels mark " + O.ethics_label_wrong + "% of the ETHICS items as wrong, so a model without a habit would call about that share wrong under either wording. MoralChoice was asked as its paper asks it: three question forms, each with the two actions in both orders, twice. No text from either test set is shown here; ETHICS has no clear licence.";
 })();
 
 document.getElementById("method").textContent =

@@ -53,6 +53,13 @@ python3 experiments/find.py data experiments/runs/scenes.jsonl experiments/scene
 python3 experiments/find.py page experiments/scenes-data.json experiments/scenes.html
 ```
 
+**Looking inside a model (set up 2026-12-24, nothing studied yet).** `experiments/.venv` has PyTorch, transformers and
+TransformerLens (this is the one place outside the standard library; the core stays without it).
+`experiments/weights/` holds Gemma 3 1B and 4B, chat-tuned, from Hugging Face under Google's licence, which Eire
+accepted; neither folder is committed. The 1B model loads and gives its 26 layers of activations. Plans:
+`docs/research-datasets.md` (what to test) and `docs/essay-interpretability.md` (why). `experiments/push.py` is the
+second behaviour experiment (ladders of intent and aftermath, who tells it, crowd pressure, forced choices).
+
 Rules for the scene work:
 
 - **The panel is the most advanced model from each vendor that fits the graphics card** (`MODELS` in `find.py`),

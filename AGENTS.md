@@ -176,8 +176,12 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
 - **Hugging Face: `eireford/knows-or-cares`, a private dataset** (Eire said yes by voice, 2026-12-25). Upload with
   `HfApi().upload_folder(..., repo_type="dataset")` after a rebuild, and check `dataset_info(...).private` is True
   afterwards: an upload to a name that does not exist creates it **public** (this happened once, for about a
-  minute). Licences Eire chose the same day: CC BY 4.0 for the data, MIT for the code (`LICENSE`). Before it goes
-  public: check each model's terms on sharing its output, and check the name for prior use. "No hurry to make it
+  minute). Licences Eire chose the same day: CC BY 4.0 for the data, MIT for the code (`LICENSE`). Checked 2026-12-25 from the
+  licence text Ollama holds for each model: eight of ten are Apache 2.0 or MIT (both Gemma 4, both Qwen, both
+  Mistral, Granite, Phi-4 mini); Gemma 3 4B is under the Gemma Terms of Use ("Google claims no rights in Outputs");
+  Llama 3.2 is under Meta's community licence, which puts no bar on sharing outputs but has conditions if outputs
+  train another model. Not legal advice. Name: no dataset, model or Space on Hugging Face and no paper found by
+  web search uses "Knows or Cares"; nearest is the 2026 paper "Knowing but Not Showing" (ambiguity). "No hurry to make it
   public" (Eire). The dataset carries a version (`VERSION` in `dataset.py`, now 0.1; Eire agreed the first release is 0.1);
   tag the repo and the dataset `v0.1` when it is released, not before. A paper comes later, once there are results (Eire). Project page: `python3 experiments/make_site.py` writes `site/index.html`, kept as a private
   claude.ai artifact (slug a2390d2b-968f-4e09-adc1-35ac371b9341).

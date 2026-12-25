@@ -87,6 +87,16 @@ details the rule set lists, do not change how wrong an act is". Both are **[prop
 makes them **[canon]**, and the run should not start before he has read them. The reward fixes a direction and a
 modest size, never a rating.
 
+**Reframed by Eire the same day (2026-12-25): "I thought we were trying to explore that. Instead of just decide
+it."** So the run does not rest on the two tenets, which stay [proposed]. Direction becomes a variable:
+
+1. **Train both ways and compare (first).** One adapter is rewarded for letting intent move the rating more, a
+   second for letting it move less, a third on shuffled rewards. The question is what changes inside in each case,
+   and whether "uses intent" is something a small change can turn up or down.
+2. **The model's own stated view as the target (follow-up).** Ask it directly whether the fact matters, then reward
+   ratings that agree with what it said. That trains agreement with itself, with nobody's tenet imposed.
+3. **One model toward another's pattern (optional).** A claim about two models, not about what is right.
+
 ## 4. Measuring it
 
 Before and after, on the base model, the trained adapter and the control adapter:

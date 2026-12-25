@@ -163,6 +163,16 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   until Eire asks.
 - **Results from two places:** the notebook saves one small tagged file per run, to `experiments/results/` on the PC
   (committed) and to the Drive folder `fair-results` in Colab; `python3 experiments/merge.py` puts them side by side.
+- **The common store (Eire, 2026-12-25: "one large data set", "a common record of these exploratory runs so that
+  we won't repeat and so we can mark progress").** Four parts: `experiments/ledger.jsonl` (one line per run: id,
+  date, study, question, varied, models, size, files, status, found, next; add a line when a run is planned and
+  update it when it ends, `python3 experiments/ledger.py`); `python3 experiments/dataset.py experiments/runs dataset`
+  builds the dataset folder (parameters, items, answers, runs; not committed, 4 MB); `experiments/results/` holds
+  one tagged file per notebook run from any place (committed); `python3 experiments/merge.py` reads them. Drive:
+  `fair-data` (a copy of the dataset folder for Colab) and `fair-results` (what Colab runs save). Notebooks:
+  `inside.ipynb` (the inside study) and `explore.ipynb` (look at the record and add to it), both built by a
+  `make_*.py` script and both in Drive. Order of work (Eire): the research, then the dataset, then the training
+  trial. Nothing is public yet.
 - **The explorer (`experiments/explore.py`, 2026-12-25):** local models write one-sentence additions to plain scenes,
   the panel rates before and after, and the walk goes on from the additions the models split on most. Eire: "start
   with the intent, and consent, and basic like ethics ... but hopefully the system will just explore on its own";

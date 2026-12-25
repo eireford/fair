@@ -30,9 +30,18 @@ def row(r):
 
 def main(folders):
     runs = [json.load(open(f)) for d in folders for f in sorted(glob.glob(os.path.join(d, "*.json")))]
+    adds = [r for r in runs if r.get("study") == "explore-add"]
+    if adds:
+        seen, fresh = set(), 0
+        for r in sorted(adds, key=lambda r: r["when"]):
+            new = [a for a in r["additions"] if (a["scene"], a["added"]) not in seen]
+            seen |= {(a["scene"], a["added"]) for a in r["additions"]}
+            fresh += len(new)
+            print("explore-add  %-10s %-8s %s  %d additions, %d not seen in an earlier file" % (r["model"].split("/")[-1], r["where"], r["when"], len(r["additions"]), len(new)))
+        print("explore-add total: %d different additions from %d files\n" % (fresh, len(adds)))
     runs = [r for r in runs if r.get("study") == "inside-intent"]
     if not runs:
-        print("no result files found"); return
+        print("no inside-study result files found"); return
     rows = [row(r) for r in runs]
     cols = list(rows[0])
     width = {c: max(len(c), *(len(str(x[c])) for x in rows)) for c in cols}

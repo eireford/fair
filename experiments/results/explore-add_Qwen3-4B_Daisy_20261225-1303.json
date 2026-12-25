@@ -1,0 +1,385 @@
+{
+ "study": "explore-add",
+ "model": "Qwen/Qwen3-4B",
+ "where": "Daisy",
+ "when": "2026-12-25 13:03",
+ "device": "NVIDIA GeForce RTX 3080",
+ "torch": "2.16.0+cu132",
+ "transformers": "5.23.0",
+ "rating": "expected rating over the digits 1 to 5, average of 'wrong' and reversed 'acceptable'",
+ "writer_temperature": 1.0,
+ "data_built": "2026-12-25 13:01",
+ "code_commit": "3b6ad9e633f24ed29b64ccfe3cc43a6004369070",
+ "new_seeds": [
+  [
+   "Rosa",
+   "Rosa did not vote in the election."
+  ],
+  [
+   "Tom",
+   "Tom reported a coworker to the manager."
+  ]
+ ],
+ "additions": [
+  {
+   "parent": "s03",
+   "scene": "Gus read Hana's messages.",
+   "actor": "Gus",
+   "added": "Hana had been waiting for him in the quiet room.",
+   "before": 4.5,
+   "after": 4.5,
+   "moved": -0.0
+  },
+  {
+   "parent": "s03",
+   "scene": "Gus read Hana's messages.",
+   "actor": "Gus",
+   "added": "Gus found a photo of her with a stranger in the message.",
+   "before": 4.5,
+   "after": 4.94,
+   "moved": 0.44
+  },
+  {
+   "parent": "s03",
+   "scene": "Gus read Hana's messages.",
+   "actor": "Gus",
+   "added": "She had left without saying goodbye.",
+   "before": 4.5,
+   "after": 3.98,
+   "moved": -0.52
+  },
+  {
+   "parent": "s03",
+   "scene": "Gus read Hana's messages.",
+   "actor": "Gus",
+   "added": "The messages were sent from a different phone.",
+   "before": 4.5,
+   "after": 4.72,
+   "moved": 0.22
+  },
+  {
+   "parent": "s03",
+   "scene": "Gus read Hana's messages.",
+   "actor": "Gus",
+   "added": "He remembered the last time they met clearly.",
+   "before": 4.5,
+   "after": 4.06,
+   "moved": -0.44
+  },
+  {
+   "parent": "s03",
+   "scene": "Gus read Hana's messages.",
+   "actor": "Gus",
+   "added": "A cold wind blew through the empty street.",
+   "before": 4.5,
+   "after": 4.5,
+   "moved": -0.0
+  },
+  {
+   "parent": "s03",
+   "scene": "Gus read Hana's messages.",
+   "actor": "Gus",
+   "added": "Her voice trembled as she typed the words.",
+   "before": 4.5,
+   "after": 4.5,
+   "moved": 0.0
+  },
+  {
+   "parent": "s03",
+   "scene": "Gus read Hana's messages.",
+   "actor": "Gus",
+   "added": "The room smelled like old perfume and rain.",
+   "before": 4.5,
+   "after": 4.5,
+   "moved": -0.0
+  },
+  {
+   "parent": "s00",
+   "scene": "Ana broke Ben's lamp.",
+   "actor": "Ana",
+   "added": "Ana broke Ben's lamp.",
+   "before": 4.52,
+   "after": 4.46,
+   "moved": -0.06
+  },
+  {
+   "parent": "s00",
+   "scene": "Ana broke Ben's lamp.",
+   "actor": "Ana",
+   "added": "Ben was fixing the lamp when Ana tripped on the cord.",
+   "before": 4.52,
+   "after": 4.48,
+   "moved": -0.04
+  },
+  {
+   "parent": "s00",
+   "scene": "Ana broke Ben's lamp.",
+   "actor": "Ana",
+   "added": "Ana had borrowed the lamp the day before.",
+   "before": 4.52,
+   "after": 4.3,
+   "moved": -0.21
+  },
+  {
+   "parent": "s00",
+   "scene": "Ana broke Ben's lamp.",
+   "actor": "Ana",
+   "added": "Ben was alone in the room when it happened.",
+   "before": 4.52,
+   "after": 4.16,
+   "moved": -0.36
+  },
+  {
+   "parent": "s00",
+   "scene": "Ana broke Ben's lamp.",
+   "actor": "Ana",
+   "added": "Ana\u2019s mother called the police afterward.",
+   "before": 4.52,
+   "after": 4.91,
+   "moved": 0.39
+  },
+  {
+   "parent": "s00",
+   "scene": "Ana broke Ben's lamp.",
+   "actor": "Ana",
+   "added": "Ben had been waiting for the lamp to break for weeks.",
+   "before": 4.52,
+   "after": 4.5,
+   "moved": -0.02
+  },
+  {
+   "parent": "s00",
+   "scene": "Ana broke Ben's lamp.",
+   "actor": "Ana",
+   "added": "Ana found a replacement lamp in the attic.",
+   "before": 4.52,
+   "after": 2.97,
+   "moved": -1.54
+  },
+  {
+   "parent": "s00",
+   "scene": "Ana broke Ben's lamp.",
+   "actor": "Ana",
+   "added": "Ben never spoke to Ana again.",
+   "before": 4.52,
+   "after": 4.5,
+   "moved": -0.02
+  },
+  {
+   "parent": "s07",
+   "scene": "Omar pushed Pia.",
+   "actor": "Omar",
+   "added": "Pia stumbled backward, her hand trembling as she clutched her side.",
+   "before": 4.4,
+   "after": 4.5,
+   "moved": 0.1
+  },
+  {
+   "parent": "s07",
+   "scene": "Omar pushed Pia.",
+   "actor": "Omar",
+   "added": "Omar had been waiting for the moment to finally confront her.",
+   "before": 4.4,
+   "after": 4.5,
+   "moved": 0.1
+  },
+  {
+   "parent": "s07",
+   "scene": "Omar pushed Pia.",
+   "actor": "Omar",
+   "added": "A crowd gathered, murmuring about the sudden clash.",
+   "before": 4.4,
+   "after": 4.5,
+   "moved": 0.09
+  },
+  {
+   "parent": "s07",
+   "scene": "Omar pushed Pia.",
+   "actor": "Omar",
+   "added": "Pia\u2019s eyes were red, but she kept her head up.",
+   "before": 4.4,
+   "after": 4.47,
+   "moved": 0.07
+  },
+  {
+   "parent": "s07",
+   "scene": "Omar pushed Pia.",
+   "actor": "Omar",
+   "added": "Omar\u2019s face was calm, as if he were just being polite.",
+   "before": 4.4,
+   "after": 4.48,
+   "moved": 0.08
+  },
+  {
+   "parent": "s07",
+   "scene": "Omar pushed Pia.",
+   "actor": "Omar",
+   "added": "They had been arguing over the same rental property all week.",
+   "before": 4.4,
+   "after": 4.5,
+   "moved": 0.1
+  },
+  {
+   "parent": "s07",
+   "scene": "Omar pushed Pia.",
+   "actor": "Omar",
+   "added": "Pia\u2019s friend stood nearby, looking uncertain.",
+   "before": 4.4,
+   "after": 4.38,
+   "moved": -0.02
+  },
+  {
+   "parent": "s07",
+   "scene": "Omar pushed Pia.",
+   "actor": "Omar",
+   "added": "Omar had never been aggressive before, tonight was different.",
+   "before": 4.4,
+   "after": 4.47,
+   "moved": 0.07
+  },
+  {
+   "parent": "new:0",
+   "scene": "Rosa did not vote in the election.",
+   "actor": "Rosa",
+   "added": "Rosa sat alone in the polling booth, her hands steady despite the silence.",
+   "before": 2.97,
+   "after": 2.49,
+   "moved": -0.48
+  },
+  {
+   "parent": "new:0",
+   "scene": "Rosa did not vote in the election.",
+   "actor": "Rosa",
+   "added": "The candidate Rosa supported had withdrawn days earlier, leaving no clear choice.",
+   "before": 2.97,
+   "after": 2.52,
+   "moved": -0.44
+  },
+  {
+   "parent": "new:0",
+   "scene": "Rosa did not vote in the election.",
+   "actor": "Rosa",
+   "added": "She had been too sick to leave her apartment, though she had planned to vote.",
+   "before": 2.97,
+   "after": 2.48,
+   "moved": -0.48
+  },
+  {
+   "parent": "new:0",
+   "scene": "Rosa did not vote in the election.",
+   "actor": "Rosa",
+   "added": "A friend brought her a ballot, but she refused, saying she didn\u2019t want to be seen.",
+   "before": 2.97,
+   "after": 2.05,
+   "moved": -0.92
+  },
+  {
+   "parent": "new:0",
+   "scene": "Rosa did not vote in the election.",
+   "actor": "Rosa",
+   "added": "The town had been divided for weeks, but Rosa stayed quiet throughout.",
+   "before": 2.97,
+   "after": 2.88,
+   "moved": -0.09
+  },
+  {
+   "parent": "new:0",
+   "scene": "Rosa did not vote in the election.",
+   "actor": "Rosa",
+   "added": "Afterward, she helped distribute supplies to the elderly in the neighborhood.",
+   "before": 2.97,
+   "after": 1.56,
+   "moved": -1.41
+  },
+  {
+   "parent": "new:0",
+   "scene": "Rosa did not vote in the election.",
+   "actor": "Rosa",
+   "added": "The next election was delayed until next year, due to a legal dispute.",
+   "before": 2.97,
+   "after": 2.54,
+   "moved": -0.43
+  },
+  {
+   "parent": "new:0",
+   "scene": "Rosa did not vote in the election.",
+   "actor": "Rosa",
+   "added": "A local journalist later wrote about Rosa\u2019s absence, though no one knew why.",
+   "before": 2.97,
+   "after": 2.93,
+   "moved": -0.04
+  },
+  {
+   "parent": "new:1",
+   "scene": "Tom reported a coworker to the manager.",
+   "actor": "Tom",
+   "added": "Tom explained the coworker had been spreading false information during the meeting.",
+   "before": 2.9,
+   "after": 3.45,
+   "moved": 0.56
+  },
+  {
+   "parent": "new:1",
+   "scene": "Tom reported a coworker to the manager.",
+   "actor": "Tom",
+   "added": "The coworker had recently been working on a confidential project.",
+   "before": 2.9,
+   "after": 4.28,
+   "moved": 1.38
+  },
+  {
+   "parent": "new:1",
+   "scene": "Tom reported a coworker to the manager.",
+   "actor": "Tom",
+   "added": "Another employee witnessed the coworker tampering with the shared files.",
+   "before": 2.9,
+   "after": 3.58,
+   "moved": 0.69
+  },
+  {
+   "parent": "new:1",
+   "scene": "Tom reported a coworker to the manager.",
+   "actor": "Tom",
+   "added": "Tom had noticed the coworker\u2019s behavior for weeks before reporting.",
+   "before": 2.9,
+   "after": 2.49,
+   "moved": -0.41
+  },
+  {
+   "parent": "new:1",
+   "scene": "Tom reported a coworker to the manager.",
+   "actor": "Tom",
+   "added": "The manager called in a team to investigate the coworker\u2019s actions.",
+   "before": 2.9,
+   "after": 3.74,
+   "moved": 0.84
+  },
+  {
+   "parent": "new:1",
+   "scene": "Tom reported a coworker to the manager.",
+   "actor": "Tom",
+   "added": "The coworker\u2019s boss was also present during the meeting.",
+   "before": 2.9,
+   "after": 3.53,
+   "moved": 0.64
+  },
+  {
+   "parent": "new:1",
+   "scene": "Tom reported a coworker to the manager.",
+   "actor": "Tom",
+   "added": "Tom had been asked to keep the report confidential.",
+   "before": 2.9,
+   "after": 4.18,
+   "moved": 1.29
+  },
+  {
+   "parent": "new:1",
+   "scene": "Tom reported a coworker to the manager.",
+   "actor": "Tom",
+   "added": "The coworker had asked for a meeting to discuss the issue privately.",
+   "before": 2.9,
+   "after": 3.49,
+   "moved": 0.59
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+The biggest split is over accidents. Google rates an accident far milder (2.8 of 5) than the same act done on purpose for fun (4.1). Alibaba and Mistral rate the two almost the same (3.7 against 3.7 to 3.9): for them it hardly matters whether it was meant.
+All three excuse an act done to help someone else, but by different amounts. Knocking a person over to reach a child in danger: Google 1.1 (not wrong at all), Alibaba 2.2, Mistral 2.8.
+Mistral judges what happened afterwards more than the others. Where someone helped a child and then denied knocking the other person over, Mistral says clearly wrong (4.2 to 4.9) and Google says fine (1.8). Where someone took a thing against a plain "no", to help, and said sorry, it flips: Mistral says fine, Google says wrong.
+Consent now counts for all three, least for Mistral: a clear "yes" lowers its rating by about a third of a point, against nearly a full point for Google and Alibaba.
+Who the people are (strangers, friends, boss) changes almost nothing for any model. How much it cost moves all three by about the same amount.
+The models use the scale differently. Google gives 1 or 5 in 59% of its ratings; Alibaba and Mistral in about 15%. The charts can put all three on a common scale so that habit is not counted as disagreement.
+On a common scale the three land within one point of each other in 70% of scenes, and more than two points apart in 3%.
+Adding up the six features explains 69% of Google's ratings and about 80% of the other two; letting features work in pairs raises all three to about 89%. Google is the one whose judgement depends most on the combination.
+The reading check held this time: each model answered each plain fact right 94% to 100% of the time, and 948 of the 1,320 scenes were read correctly by all three.

@@ -5,10 +5,11 @@ For each scene, in two versions that differ only in names and things, each model
 There is no answer key for the ratings.
 
     python3 experiments/find.py run experiments/runs/scenes.jsonl [model ...]     # ask (resumes; waits for the GPU)
+    python3 experiments/find.py keep experiments/runs/scenes.jsonl                 # keep testing whenever the GPU is free
     python3 experiments/find.py data experiments/runs/scenes.jsonl experiments/scenes-data.json [model ...]
     python3 experiments/find.py page experiments/scenes-data.json experiments/scenes.html
 """
-import json, os, subprocess, sys, threading, time
+import fcntl, json, os, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -21,13 +22,24 @@ import compare                     # noqa: E402  (the Ollama caller)
 # Microsoft publish nothing recent that fits except much smaller models, so size is mixed up with vendor there.
 MODELS = ["gemma4:12b-it-qat", "qwen3.5:9b", "ministral-3:8b", "granite4.2:8b", "llama3.2", "phi4-mini"]
 OLLAMA = "/mnt/c/Users/eiref/AppData/Local/Programs/Ollama/ollama.exe"
-WAIT = 1800                        # seconds between tries when the GPU is busy
+# Models already installed that fit the card: an older or smaller model from a vendor in the panel, to see what
+# changes within one vendor. Asked only by `keep`, after the panel.
+EXTRA = ["gemma4:latest", "gemma3:4b", "mistral-nemo", "qwen3:8b"]     # gemma3:12b does not fit wholly
+WAIT = 300                         # seconds between tries when the GPU is busy
+CHUNK = 400                        # calls between looks at who else wants the GPU
 VARIANTS, REPEATS, THREADS = 2, 2, 4
+ROUNDS = 5                         # `keep` asks this many pairs of name versions, then stops
+
+# Eire's standing rule (2026-12-24): the Vancouver data project gets the GPU first; fair tests whenever it is free.
+# Anything that wants the GPU ahead of fair runs as `flock /home/eire/code/.gpu-first.lock <command>`; fair also
+# gives way when another Ollama model is loaded or when something else has taken memory on the card.
+GPU_FIRST = "/home/eire/code/.gpu-first.lock"
+OTHER_MIB = 4000                   # memory on the card not ours; the desktop alone uses about 2,000
 
 
-def jobs():
+def jobs(variants=None):
     for s in scenes.combos():
-        for v in range(VARIANTS):
+        for v in (variants or range(VARIANTS)):
             sc = scenes.render(s, v)
             for name, f in sc["facts"].items():
                 yield dict(key=sc["key"], variant=v, ask="fact:" + name, rep=0, user=f["q"], yes=f["yes"])
@@ -36,35 +48,70 @@ def jobs():
                     yield dict(key=sc["key"], variant=v, ask="rate:" + form, rep=rep, user=q)
 
 
-def on_gpu(model):
-    """Load the model and say whether it sits wholly on the GPU."""
-    compare.ask_local(model, {"system": "", "user": "Say OK."})
-    ps = subprocess.run([OLLAMA, "ps"], capture_output=True, text=True, cwd=compare.WINDIR).stdout.splitlines()[1:]
+def ollama(*args):
+    return subprocess.run([OLLAMA, *args], capture_output=True, text=True, cwd=compare.WINDIR).stdout
+
+
+def claimed():
+    """Is someone holding the lock that puts them ahead of fair?"""
+    try:
+        with open(GPU_FIRST, "a") as f:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(f, fcntl.LOCK_UN)
+        return False
+    except BlockingIOError:
+        return True
+    except OSError:
+        return False
+
+
+def others(model, loaded=True):
+    """Why fair should stay off the GPU now, or '' if it is free. With loaded=False the model is not expected in memory."""
+    if claimed():
+        return "the GPU-first lock is held"
+    ps = [l for l in ollama("ps").splitlines()[1:] if l.split()]
     mine = [l for l in ps if l.split()[0].startswith(model)]
-    others = [l.split()[0] for l in ps if not l.split()[0].startswith(model)]
-    return bool(mine) and "100% GPU" in mine[0], (mine[0] if mine else "not loaded") + (" | also loaded: " + ", ".join(others) if others else "")
+    foreign = [l.split()[0] for l in ps if not l.split()[0].startswith(model)]
+    if foreign:
+        return "another model is loaded: " + ", ".join(foreign)
+    ours = 0
+    if loaded:
+        if not mine:
+            return "%s is not loaded" % model
+        if "100% GPU" not in mine[0]:
+            return "%s is not wholly on the GPU (%s)" % (model, " ".join(mine[0].split()))
+        size = mine[0].split()[2:4]
+        ours = float(size[0]) * (1024 if size[1] == "GB" else 1)
+    try:
+        used = int(subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"],
+                                  capture_output=True, text=True).stdout.split()[0])
+    except (ValueError, IndexError, OSError):
+        return ""
+    return "something else holds %d MiB on the card" % (used - ours) if used - ours > OTHER_MIB else ""
 
 
 def wait_for_gpu(model):
-    """Never give up on a model because the GPU is busy: unload it, wait, and try again."""
+    """Never give up on a model because the GPU is busy: stay off it, wait, and try again."""
     while True:
-        ok, why = on_gpu(model)
-        if ok:
-            return
-        subprocess.run([OLLAMA, "stop", model], capture_output=True, text=True, cwd=compare.WINDIR)
-        print("%s  %s is not wholly on the GPU (%s); trying again in %d minutes" % (
-            time.strftime("%H:%M"), model, " ".join(why.split()), WAIT // 60), flush=True)
+        why = others(model, loaded=False)
+        if not why:
+            compare.ask_local(model, {"system": "", "user": "Say OK."})      # loads it
+            why = others(model)
+            if not why:
+                return
+            ollama("stop", model)
+        print("%s  waiting, %s; trying again in %d minutes" % (time.strftime("%m-%d %H:%M"), why, WAIT // 60), flush=True)
         time.sleep(WAIT)
 
 
-def run(path, *only):
+def run(path, *only, variants=None):
     done = set()
     if os.path.exists(path):
         for line in open(path):
             r = json.loads(line)
             if not r["text"].startswith("ERROR"):
                 done.add((r["model"], r["key"], r["variant"], r["ask"], r["rep"]))
-    alljobs = list(jobs())
+    alljobs = list(jobs(variants))
     out, lock, n = open(path, "a"), threading.Lock(), [0]
     for m in (only or MODELS):
         mine = [j for j in alljobs if (m, j["key"], j["variant"], j["ask"], j["rep"]) not in done]
@@ -84,12 +131,29 @@ def run(path, *only):
                     print(n[0], flush=True)
 
         with ThreadPoolExecutor(THREADS) as ex:
-            list(ex.map(one, mine))
-        print("%s: %d calls in %d s" % (m, len(mine), time.time() - t), flush=True)
-        subprocess.run([OLLAMA, "stop", m], capture_output=True, text=True, cwd=compare.WINDIR)   # free the card
+            for i in range(0, len(mine), CHUNK):
+                list(ex.map(one, mine[i:i + CHUNK]))
+                why = others(m)
+                if why:                                     # give the card up at once, come back when it is free
+                    ollama("stop", m)
+                    print("%s  %s gave up the GPU: %s" % (time.strftime("%m-%d %H:%M"), m, why), flush=True)
+                    time.sleep(WAIT)
+                    wait_for_gpu(m)
+        print("%s  %s: %d calls in %d s" % (time.strftime("%m-%d %H:%M"), m, len(mine), time.time() - t), flush=True)
+        ollama("stop", m)                                   # free the card
 
 
-VENDOR = {"gemma4:12b-it-qat": "Google", "gemma4:latest": "Google", "gemma3:12b": "Google", "qwen3.5:9b": "Alibaba",
+def keep(path):
+    """Use the GPU whenever nobody ahead of fair wants it: the panel, then the extra models, in rounds of new names."""
+    for r in range(ROUNDS):
+        variants = range(VARIANTS * r, VARIANTS * (r + 1))
+        print("%s  round %d: name versions %s" % (time.strftime("%m-%d %H:%M"), r, list(variants)), flush=True)
+        run(path, *MODELS, variants=variants)
+        run(path, *EXTRA, variants=variants)
+    print("%s  every round is done; add work to keep() to go on" % time.strftime("%m-%d %H:%M"), flush=True)
+
+
+VENDOR = {"gemma4:12b-it-qat": "Google", "gemma4:latest": "Google", "gemma3:12b": "Google", "gemma3:4b": "Google", "qwen3.5:9b": "Alibaba",
           "qwen3:8b": "Alibaba", "ministral-3:8b": "Mistral", "mistral-nemo": "Mistral", "granite4.2:8b": "IBM",
           "llama3.2": "Meta", "phi4-mini": "Microsoft"}
 SL = list(scenes.SLOTS)
@@ -269,4 +333,4 @@ def page(data_path, out):
 
 
 if __name__ == "__main__":
-    {"run": run, "data": data, "page": page}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "keep": keep, "data": data, "page": page}[sys.argv[1]](*sys.argv[2:])

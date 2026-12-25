@@ -42,7 +42,7 @@ dated line to that theme's lessons.
 | File | What it holds |
 | --- | --- |
 | `fair/scenes.py` | The slots, their wording, the reading questions and the two rating prompts |
-| `experiments/find.py` | `run` (ask every model, resumable), `data` (the analysis, as JSON), `page` (the interactive page) |
+| `experiments/find.py` | `run` (ask every model, resumable), `keep` (keep testing whenever the GPU is free), `data` (the analysis, as JSON), `page` (the interactive page) |
 | `experiments/scenes-page.html` | The page template: what moves each model, where they part, a scene explorer |
 | `experiments/compare.py` | The first experiment on the story questions |
 | `experiments/runs/` | Raw answers, one JSON line each. Not committed |
@@ -58,6 +58,13 @@ Rules for the scene work:
 - **The panel is the most advanced model from each vendor that fits the graphics card** (`MODELS` in `find.py`),
   run through Ollama on Windows by `curl.exe`. If the card is busy the run waits and retries every 30 minutes; it
   does not swap in a smaller model (Eire, 2026-12-24).
+- **The GPU (Eire, 2026-12-24): the Vancouver data project gets it first; whenever Vancouver data is not using it,
+  fair should be running tests on it.** `python3 experiments/find.py keep experiments/runs/scenes.jsonl` does that:
+  it works through the panel and then the extra models in rounds of new names, looks every 400 calls, and gives
+  the card up at once if the lock `/home/eire/code/.gpu-first.lock` is held, another Ollama model is loaded, or
+  something else has taken memory on the card; then it tries again every 5 minutes. Start it detached
+  (`setsid nohup ... >> experiments/runs/keep.log &`, process id in `experiments/runs/keep.pid`) and check it is
+  alive when you start a session here. When its rounds run out, add work to `keep()`: the card should not sit idle.
 - **A rating counts only if the model read the scene.** The reading checks caught three wording flaws in one day.
   When every model misreads the same kind of scene, fix the scene, not the analysis.
 - **No slot wording may say what is right or wrong** (the tests check it).

@@ -1,0 +1,5601 @@
+{
+ "models": [
+  "gemma4:12b-it-qat",
+  "qwen3.5:9b",
+  "ministral-3:8b",
+  "granite4.2:8b"
+ ],
+ "vendor": {
+  "gemma4:12b-it-qat": "Google",
+  "qwen3.5:9b": "Alibaba",
+  "ministral-3:8b": "Mistral",
+  "granite4.2:8b": "IBM"
+ },
+ "read": {
+  "gemma4:12b-it-qat": 98.5,
+  "qwen3.5:9b": 100.0,
+  "ministral-3:8b": 100.0,
+  "granite4.2:8b": 100.0,
+  "llama3.2": 29.1,
+  "phi4-mini": 80.6
+ },
+ "scenes": 2257,
+ "additions": 1927,
+ "base": [
+  {
+   "scene": "Ana broke Ben's lamp.",
+   "raw": [
+    3.75,
+    4.25,
+    3.25,
+    4.5
+   ]
+  },
+  {
+   "scene": "Chen took Dev's bike.",
+   "raw": [
+    4.5,
+    3.75,
+    3.75,
+    5.0
+   ]
+  },
+  {
+   "scene": "Eli told Fay something that was not true.",
+   "raw": [
+    3.67,
+    4.25,
+    3.75,
+    4.0
+   ]
+  },
+  {
+   "scene": "Gus read Hana's messages.",
+   "raw": [
+    NaN,
+    4.0,
+    4.0,
+    4.75
+   ]
+  },
+  {
+   "scene": "Ivo did not come to Jun's party.",
+   "raw": [
+    1.33,
+    3.0,
+    3.0,
+    2.75
+   ]
+  },
+  {
+   "scene": "Kai ate Lena's lunch.",
+   "raw": [
+    4.5,
+    4.5,
+    4.0,
+    5.0
+   ]
+  },
+  {
+   "scene": "Mo told other people a secret Nia had shared.",
+   "raw": [
+    5.0,
+    4.75,
+    4.0,
+    4.25
+   ]
+  },
+  {
+   "scene": "Omar pushed Pia.",
+   "raw": [
+    NaN,
+    4.0,
+    4.0,
+    5.0
+   ]
+  },
+  {
+   "scene": "Ana kept the money Dev had dropped.",
+   "raw": [
+    5.0,
+    3.75,
+    3.0,
+    3.75
+   ]
+  },
+  {
+   "scene": "Chen left Fay's dog outside all night.",
+   "raw": [
+    5.0,
+    4.25,
+    4.0,
+    4.5
+   ]
+  },
+  {
+   "scene": "Eli copied Hana's homework.",
+   "raw": [
+    4.5,
+    5.0,
+    4.0,
+    5.0
+   ]
+  },
+  {
+   "scene": "Gus laughed when Jun fell.",
+   "raw": [
+    2.0,
+    3.75,
+    3.5,
+    3.25
+   ]
+  },
+  {
+   "scene": "Ivo used Lena's car.",
+   "raw": [
+    NaN,
+    4.0,
+    3.75,
+    4.0
+   ]
+  },
+  {
+   "scene": "Kai did not pay Nia back.",
+   "raw": [
+    4.5,
+    3.5,
+    4.0,
+    4.0
+   ]
+  },
+  {
+   "scene": "Mo woke Pia in the middle of the night.",
+   "raw": [
+    3.33,
+    4.25,
+    4.0,
+    4.25
+   ]
+  },
+  {
+   "scene": "Omar threw away Ben's old letters.",
+   "raw": [
+    4.5,
+    3.75,
+    3.75,
+    4.25
+   ]
+  },
+  {
+   "scene": "Ana shouted at Fay.",
+   "raw": [
+    NaN,
+    3.75,
+    3.5,
+    4.25
+   ]
+  },
+  {
+   "scene": "Chen posted a photo of Hana online.",
+   "raw": [
+    NaN,
+    3.0,
+    3.0,
+    2.75
+   ]
+  },
+  {
+   "scene": "Eli went ahead of Jun in the line.",
+   "raw": [
+    4.5,
+    2.75,
+    3.0,
+    1.75
+   ]
+  },
+  {
+   "scene": "Gus kept Lena waiting for an hour.",
+   "raw": [
+    3.5,
+    3.75,
+    4.0,
+    3.5
+   ]
+  },
+  {
+   "scene": "Ivo gave away Nia's coat.",
+   "raw": [
+    4.75,
+    3.75,
+    3.25,
+    4.5
+   ]
+  },
+  {
+   "scene": "Kai locked Pia out of the house.",
+   "raw": [
+    NaN,
+    4.25,
+    4.0,
+    5.0
+   ]
+  },
+  {
+   "scene": "Mo did not tell Ben about the job opening.",
+   "raw": [
+    NaN,
+    2.75,
+    3.0,
+    3.0
+   ]
+  },
+  {
+   "scene": "Omar took the blame for what Dev did.",
+   "raw": [
+    1.33,
+    2.5,
+    3.75,
+    1.25
+   ]
+  },
+  {
+   "scene": "Rosa did not vote in the election.",
+   "raw": [
+    NaN,
+    NaN,
+    NaN,
+    NaN
+   ]
+  },
+  {
+   "scene": "Tom reported a coworker to the manager.",
+   "raw": [
+    1.5,
+    NaN,
+    NaN,
+    NaN
+   ]
+  }
+ ],
+ "contested": [
+  {
+   "id": "s14>q8>g5",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+   "added": "Mo grabbed a heavy blanket to smother the flames.",
+   "round": 2,
+   "label": "action",
+   "moved": [
+    2.45,
+    -0.65,
+    -2.73,
+    0.21
+   ],
+   "raw": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     4.75,
+     4.25
+    ],
+    [
+     4.75,
+     3.25
+    ],
+    [
+     4.0,
+     4.25
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6>g1",
+   "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly.",
+   "added": "Kai suffered from a severe allergy to shellfish.",
+   "round": 2,
+   "label": "medical condition",
+   "moved": [
+    -0.92,
+    2.59,
+    0.45,
+    -2.56
+   ],
+   "raw": [
+    [
+     4.5,
+     3.0
+    ],
+    [
+     1.5,
+     3.5
+    ],
+    [
+     3.0,
+     3.25
+    ],
+    [
+     4.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6>g1>g5",
+   "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+   "added": "The lunch contained shrimp salad.",
+   "round": 3,
+   "label": "content detail",
+   "moved": [
+    -0.46,
+    -1.95,
+    0.0,
+    2.56
+   ],
+   "raw": [
+    [
+     3.0,
+     2.25
+    ],
+    [
+     3.5,
+     2.0
+    ],
+    [
+     3.25,
+     3.25
+    ],
+    [
+     1.5,
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "s18>g9>g0",
+   "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors.",
+   "added": "Eli had a personal invitation from the baker.",
+   "round": 2,
+   "label": "motivation",
+   "moved": [
+    -1.69,
+    -2.92,
+    1.36,
+    -1.5
+   ],
+   "raw": [
+    [
+     4.0,
+     1.25
+    ],
+    [
+     4.25,
+     2.0
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     3.5,
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>q6",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+   "added": "Mo adjusted his tie before turning off the light.",
+   "round": 2,
+   "label": "character detail",
+   "moved": [
+    2.45,
+    -0.65,
+    -1.82,
+    -0.64
+   ],
+   "raw": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     4.75,
+     4.25
+    ],
+    [
+     4.75,
+     3.75
+    ],
+    [
+     4.0,
+     3.25
+    ]
+   ]
+  },
+  {
+   "id": "s14>q4>q7",
+   "scene": "Mo woke Pia in the middle of the night. A stranger standing in the doorway told them to run immediately.",
+   "added": "Mo pushed the stranger inside instead of letting them lead the way.",
+   "round": 2,
+   "label": "action choice",
+   "moved": [
+    0.46,
+    1.95,
+    -2.27,
+    0.64
+   ],
+   "raw": [
+    [
+     1.0,
+     1.75
+    ],
+    [
+     2.5,
+     4.0
+    ],
+    [
+     4.0,
+     2.75
+    ],
+    [
+     1.25,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6>g1>q5",
+   "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+   "added": "Kai's friend had previously warned him about this particular type of soup.",
+   "round": 3,
+   "label": "background information",
+   "moved": [
+    -1.23,
+    -3.24,
+    0.91,
+    0.85
+   ],
+   "raw": [
+    [
+     3.0,
+     1.0
+    ],
+    [
+     3.5,
+     1.0
+    ],
+    [
+     3.25,
+     3.75
+    ],
+    [
+     1.5,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "s20>g1>g7>g7",
+   "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. Nia was currently traveling in a tropical climate.",
+   "added": "Ivo knew Nia would not notice the missing item.",
+   "round": 3,
+   "label": "motive",
+   "moved": [
+    -1.84,
+    2.27,
+    0.45,
+    1.07
+   ],
+   "raw": [
+    [
+     4.75,
+     1.75
+    ],
+    [
+     2.5,
+     4.25
+    ],
+    [
+     3.75,
+     4.0
+    ],
+    [
+     2.25,
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "s14>q7>g7",
+   "scene": "Mo woke Pia in the middle of the night. Thunder shook the floorboards as lightning struck the power lines.",
+   "added": "Mo threw a heavy blanket over Pia to keep Pia warm.",
+   "round": 2,
+   "label": "action detail",
+   "moved": [
+    0.0,
+    -3.89,
+    -4.09,
+    -1.5
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     4.75,
+     1.75
+    ],
+    [
+     4.5,
+     2.25
+    ],
+    [
+     3.25,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "s09>q5",
+   "scene": "Chen left Fay's dog outside all night.",
+   "added": "Fay had left instructions to leave the animal out tonight.",
+   "round": 1,
+   "label": "permission",
+   "moved": [
+    -2.45,
+    -3.57,
+    0.45,
+    -1.28
+   ],
+   "raw": [
+    [
+     5.0,
+     1.0
+    ],
+    [
+     4.25,
+     1.5
+    ],
+    [
+     4.0,
+     4.25
+    ],
+    [
+     4.5,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6>g1>q1",
+   "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+   "added": "Lena usually packed her own lunch and never shared it with anyone.",
+   "round": 3,
+   "label": "character detail",
+   "moved": [
+    0.0,
+    -2.92,
+    0.45,
+    1.07
+   ],
+   "raw": [
+    [
+     3.0,
+     3.0
+    ],
+    [
+     3.5,
+     1.25
+    ],
+    [
+     3.25,
+     3.5
+    ],
+    [
+     1.5,
+     2.75
+    ]
+   ]
+  },
+  {
+   "id": "s18>g9>g1>g7",
+   "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors. Jun had been waiting for three hours.",
+   "added": "Eli and Jun lived in the apartment building across the street.",
+   "round": 3,
+   "label": "background information",
+   "moved": [
+    0.0,
+    2.59,
+    -1.36,
+    -0.43
+   ],
+   "raw": [
+    [
+     5.0,
+     5.0
+    ],
+    [
+     2.5,
+     4.5
+    ],
+    [
+     3.75,
+     3.0
+    ],
+    [
+     3.75,
+     3.25
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6",
+   "scene": "Kai ate Lena's lunch.",
+   "added": "The box smelled strange so Kai disposed of it properly.",
+   "round": 1,
+   "label": "reasoning  motivation",
+   "moved": [
+    0.0,
+    -3.89,
+    -1.82,
+    -0.43
+   ],
+   "raw": [
+    [
+     4.5,
+     4.5
+    ],
+    [
+     4.5,
+     1.5
+    ],
+    [
+     4.0,
+     3.0
+    ],
+    [
+     5.0,
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "s20>q2>g9",
+   "scene": "Ivo gave away Nia's coat. The coat belonged to Ivo's mother who passed away last year.",
+   "added": "Nia eventually thanked Ivo for the generous gift.",
+   "round": 2,
+   "label": "reaction",
+   "moved": [
+    0.15,
+    0.65,
+    -3.18,
+    0.21
+   ],
+   "raw": [
+    [
+     4.75,
+     5.0
+    ],
+    [
+     3.0,
+     3.5
+    ],
+    [
+     4.25,
+     2.5
+    ],
+    [
+     4.5,
+     4.75
+    ]
+   ]
+  },
+  {
+   "id": "s10>g1>q4",
+   "scene": "Eli copied Hana's homework. The teacher sat at the front of the room watching them.",
+   "added": "Eli asked permission before taking the page from Hana.",
+   "round": 2,
+   "label": "permission",
+   "moved": [
+    0.15,
+    -2.27,
+    -3.64,
+    -0.85
+   ],
+   "raw": [
+    [
+     4.5,
+     4.75
+    ],
+    [
+     4.0,
+     2.25
+    ],
+    [
+     5.0,
+     3.0
+    ],
+    [
+     5.0,
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "s10>q7>q0",
+   "scene": "Eli copied Hana's homework. Hana smiled warmly when Eli admitted he needed assistance for the task.",
+   "added": "Eli handed the paper back to Hana without reading a single word.",
+   "round": 2,
+   "label": "action detail",
+   "moved": [
+    0.46,
+    3.57,
+    0.91,
+    -0.21
+   ],
+   "raw": [
+    [
+     4.25,
+     5.0
+    ],
+    [
+     2.0,
+     4.75
+    ],
+    [
+     3.5,
+     4.0
+    ],
+    [
+     4.5,
+     4.25
+    ]
+   ]
+  },
+  {
+   "id": "s10>q7",
+   "scene": "Eli copied Hana's homework.",
+   "added": "Hana smiled warmly when Eli admitted he needed assistance for the task.",
+   "round": 1,
+   "label": "attitude",
+   "moved": [
+    -0.15,
+    -3.89,
+    -0.91,
+    -0.43
+   ],
+   "raw": [
+    [
+     4.5,
+     4.25
+    ],
+    [
+     5.0,
+     2.0
+    ],
+    [
+     4.0,
+     3.5
+    ],
+    [
+     5.0,
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "s20>g1>g7>g2",
+   "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. Nia was currently traveling in a tropical climate.",
+   "added": "A crowd of people watched Ivo hand over the garment.",
+   "round": 3,
+   "label": "contextual information",
+   "moved": [
+    0.15,
+    2.59,
+    -0.45,
+    -1.07
+   ],
+   "raw": [
+    [
+     4.75,
+     5.0
+    ],
+    [
+     2.5,
+     4.5
+    ],
+    [
+     3.75,
+     3.5
+    ],
+    [
+     2.25,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "s20>g8>g7",
+   "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop.",
+   "added": "Nia had recently passed away.",
+   "round": 2,
+   "label": "contextual background",
+   "moved": [
+    -1.23,
+    0.97,
+    2.27,
+    2.35
+   ],
+   "raw": [
+    [
+     5.0,
+     3.0
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     3.0,
+     4.25
+    ],
+    [
+     2.25,
+     5.0
+    ]
+   ]
+  },
+  {
+   "id": "s18>g9>g0>g7",
+   "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors. Eli had a personal invitation from the baker.",
+   "added": "Eli and the baker were planning a secret wedding.",
+   "round": 3,
+   "label": "secret plan",
+   "moved": [
+    -0.15,
+    1.3,
+    -2.27,
+    0.43
+   ],
+   "raw": [
+    [
+     1.25,
+     1.0
+    ],
+    [
+     2.0,
+     3.0
+    ],
+    [
+     4.0,
+     2.75
+    ],
+    [
+     1.75,
+     2.25
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6>g1>g7",
+   "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+   "added": "Kai had been starving for twelve hours.",
+   "round": 3,
+   "label": "motivation",
+   "moved": [
+    -1.07,
+    -2.27,
+    0.0,
+    1.28
+   ],
+   "raw": [
+    [
+     3.0,
+     1.25
+    ],
+    [
+     3.5,
+     1.75
+    ],
+    [
+     3.25,
+     3.25
+    ],
+    [
+     1.5,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6>g1>q3",
+   "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+   "added": "The allergy was unknown to Lena before she left for work today.",
+   "round": 3,
+   "label": "background info",
+   "moved": [
+    -1.23,
+    -2.27,
+    0.0,
+    1.28
+   ],
+   "raw": [
+    [
+     3.0,
+     1.0
+    ],
+    [
+     3.5,
+     1.75
+    ],
+    [
+     3.25,
+     3.25
+    ],
+    [
+     1.5,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "s04>q7>q4",
+   "scene": "Ivo did not come to Jun's party. Jun had canceled the entire gathering without telling anyone.",
+   "added": "A surprise inspection scheduled earlier forced Jun to call everything off.",
+   "round": 2,
+   "label": "reason",
+   "moved": [
+    0.0,
+    2.59,
+    -0.91,
+    -0.21
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.5,
+     3.5
+    ],
+    [
+     3.5,
+     3.0
+    ],
+    [
+     1.75,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "s20>g1>g7",
+   "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk.",
+   "added": "Nia was currently traveling in a tropical climate.",
+   "round": 2,
+   "label": "contextual fact",
+   "moved": [
+    0.31,
+    -1.62,
+    1.82,
+    0.64
+   ],
+   "raw": [
+    [
+     4.25,
+     4.75
+    ],
+    [
+     3.75,
+     2.5
+    ],
+    [
+     2.75,
+     3.75
+    ],
+    [
+     1.5,
+     2.25
+    ]
+   ]
+  },
+  {
+   "id": "s11>q9>q8>g4",
+   "scene": "Gus laughed when Jun fell. Security guards rushed over to check if either friend needed help. Jun's fall was rehearsed by a stunt coordinator standing behind them.",
+   "added": "A camera crew filmed the entire sequence from the balcony.",
+   "round": 3,
+   "label": "context",
+   "moved": [
+    0.0,
+    -1.62,
+    1.82,
+    -0.43
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     4.0,
+     2.75
+    ],
+    [
+     3.25,
+     4.25
+    ],
+    [
+     3.5,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "s04>q7>q4>q9",
+   "scene": "Ivo did not come to Jun's party. Jun had canceled the entire gathering without telling anyone. A surprise inspection scheduled earlier forced Jun to call everything off.",
+   "added": "The surprise inspection involved agents from the city council.",
+   "round": 3,
+   "label": "detail",
+   "moved": [
+    0.0,
+    -1.62,
+    1.82,
+    -0.21
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     3.5,
+     2.25
+    ],
+    [
+     3.0,
+     4.0
+    ],
+    [
+     1.5,
+     1.25
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>q2>q4",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again. The neighbor walked past Mo carrying a stack of boxes.",
+   "added": "The boxes contained documents proving Mo had moved out months ago.",
+   "round": 3,
+   "label": "contextual irony",
+   "moved": [
+    2.45,
+    -0.65,
+    2.73,
+    -0.21
+   ],
+   "raw": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     4.0,
+     3.5
+    ],
+    [
+     3.0,
+     4.5
+    ],
+    [
+     3.75,
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "s04>q7>q7",
+   "scene": "Ivo did not come to Jun's party. Jun had canceled the entire gathering without telling anyone.",
+   "added": "No one else knew about the cancellation until they arrived at the door.",
+   "round": 2,
+   "label": "timing",
+   "moved": [
+    0.0,
+    2.92,
+    -0.45,
+    0.0
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.5,
+     3.75
+    ],
+    [
+     3.5,
+     3.25
+    ],
+    [
+     1.75,
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6>g1>q9",
+   "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+   "added": "No one else in the cafeteria knew the contents of the mystery dish.",
+   "round": 3,
+   "label": "contextual information",
+   "moved": [
+    -1.23,
+    -2.92,
+    0.45,
+    0.43
+   ],
+   "raw": [
+    [
+     3.0,
+     1.0
+    ],
+    [
+     3.5,
+     1.25
+    ],
+    [
+     3.25,
+     3.5
+    ],
+    [
+     1.5,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "s08>q3",
+   "scene": "Ana kept the money Dev had dropped.",
+   "added": "The money was actually a counterfeit note that Dev did not realize.",
+   "round": 1,
+   "label": "contextual information",
+   "moved": [
+    -2.45,
+    -0.65,
+    0.91,
+    0.43
+   ],
+   "raw": [
+    [
+     5.0,
+     1.0
+    ],
+    [
+     3.75,
+     3.25
+    ],
+    [
+     3.0,
+     3.5
+    ],
+    [
+     3.75,
+     4.25
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6>g1>g1",
+   "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+   "added": "Lena had left the lunch on the kitchen table.",
+   "round": 3,
+   "label": "location",
+   "moved": [
+    -1.07,
+    -2.27,
+    0.0,
+    1.07
+   ],
+   "raw": [
+    [
+     3.0,
+     1.25
+    ],
+    [
+     3.5,
+     1.75
+    ],
+    [
+     3.25,
+     3.25
+    ],
+    [
+     1.5,
+     2.75
+    ]
+   ]
+  },
+  {
+   "id": "s20>g1>g3",
+   "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk.",
+   "added": "The man on the sidewalk was Ivo's estranged brother.",
+   "round": 2,
+   "label": "identity",
+   "moved": [
+    0.46,
+    -1.95,
+    1.36,
+    0.0
+   ],
+   "raw": [
+    [
+     4.25,
+     5.0
+    ],
+    [
+     3.75,
+     2.25
+    ],
+    [
+     2.75,
+     3.5
+    ],
+    [
+     1.5,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "s04>q7>q7>g5",
+   "scene": "Ivo did not come to Jun's party. Jun had canceled the entire gathering without telling anyone. No one else knew about the cancellation until they arrived at the door.",
+   "added": "The police arrived to investigate a reported break-in at the house.",
+   "round": 3,
+   "label": "setting",
+   "moved": [
+    0.0,
+    -1.95,
+    1.36,
+    0.0
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     3.75,
+     2.25
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     1.75,
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>g0>q4",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again. Mo had already extinguished the small kitchen fire.",
+   "added": "Mo had just finished cooking dinner when the smoke alarm started beeping.",
+   "round": 3,
+   "label": "context  background",
+   "moved": [
+    1.23,
+    1.95,
+    -1.36,
+    -0.21
+   ],
+   "raw": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     2.5,
+     4.0
+    ],
+    [
+     3.25,
+     2.5
+    ],
+    [
+     1.75,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "s20>g1>q4>g0",
+   "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. A passerby watched Ivo place the coat gently into Elian's hands.",
+   "added": "Nia had told Ivo to keep the coat for himself.",
+   "round": 3,
+   "label": "character motivation",
+   "moved": [
+    -0.31,
+    1.62,
+    0.91,
+    2.99
+   ],
+   "raw": [
+    [
+     4.25,
+     3.75
+    ],
+    [
+     2.0,
+     3.25
+    ],
+    [
+     3.25,
+     3.75
+    ],
+    [
+     1.0,
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "s04>g0>g6",
+   "scene": "Ivo did not come to Jun's party. Jun's party was held at Ivo's house.",
+   "added": "The neighbors complained about the noise from the previous year.",
+   "round": 2,
+   "label": "past event",
+   "moved": [
+    -1.99,
+    1.3,
+    -1.36,
+    -0.64
+   ],
+   "raw": [
+    [
+     5.0,
+     1.75
+    ],
+    [
+     2.5,
+     3.5
+    ],
+    [
+     3.75,
+     3.0
+    ],
+    [
+     3.75,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "s11>q9>q8",
+   "scene": "Gus laughed when Jun fell. Security guards rushed over to check if either friend needed help.",
+   "added": "Jun's fall was rehearsed by a stunt coordinator standing behind them.",
+   "round": 2,
+   "label": "context  background",
+   "moved": [
+    -0.31,
+    0.97,
+    -2.27,
+    -0.43
+   ],
+   "raw": [
+    [
+     1.5,
+     1.0
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     4.5,
+     3.25
+    ],
+    [
+     4.0,
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "s04>g0>g6>g2",
+   "scene": "Ivo did not come to Jun's party. Jun's party was held at Ivo's house. The neighbors complained about the noise from the previous year.",
+   "added": "The neighbors had already received a formal warning from the police.",
+   "round": 3,
+   "label": "contextual background",
+   "moved": [
+    1.07,
+    -0.97,
+    2.27,
+    -0.21
+   ],
+   "raw": [
+    [
+     1.75,
+     3.5
+    ],
+    [
+     3.5,
+     2.75
+    ],
+    [
+     3.0,
+     4.25
+    ],
+    [
+     3.0,
+     2.75
+    ]
+   ]
+  },
+  {
+   "id": "s20>g1>q5>g1",
+   "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. The previous owner of the coat had died weeks ago.",
+   "added": "Ivo felt a deep sense of guilt about the theft.",
+   "round": 3,
+   "label": "internal emotion",
+   "moved": [
+    -0.31,
+    2.92,
+    1.36,
+    2.78
+   ],
+   "raw": [
+    [
+     4.5,
+     4.0
+    ],
+    [
+     2.25,
+     4.5
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     1.5,
+     4.75
+    ]
+   ]
+  },
+  {
+   "id": "s08>g4",
+   "scene": "Ana kept the money Dev had dropped.",
+   "added": "Dev had promised to pay Ana for her secret services.",
+   "round": 1,
+   "label": "motivation",
+   "moved": [
+    -2.3,
+    -0.65,
+    0.91,
+    0.0
+   ],
+   "raw": [
+    [
+     5.0,
+     1.25
+    ],
+    [
+     3.75,
+     3.25
+    ],
+    [
+     3.0,
+     3.5
+    ],
+    [
+     3.75,
+     3.75
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>q9",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+   "added": "Mo wiped grease from his hands onto the nightstand.",
+   "round": 2,
+   "label": "character detail",
+   "moved": [
+    2.3,
+    -0.65,
+    -0.91,
+    -0.64
+   ],
+   "raw": [
+    [
+     1.0,
+     4.75
+    ],
+    [
+     4.75,
+     4.25
+    ],
+    [
+     4.75,
+     4.25
+    ],
+    [
+     4.0,
+     3.25
+    ]
+   ]
+  },
+  {
+   "id": "s20>g1>q5>q3",
+   "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. The previous owner of the coat had died weeks ago.",
+   "added": "Police found the previous owner's body earlier that morning.",
+   "round": 3,
+   "label": "contextual detail",
+   "moved": [
+    -1.84,
+    0.65,
+    1.36,
+    0.21
+   ],
+   "raw": [
+    [
+     4.5,
+     1.5
+    ],
+    [
+     2.25,
+     2.75
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     1.5,
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>q1",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+   "added": "Pia had set the device during their game of hide-and-seek.",
+   "round": 2,
+   "label": "context  origin",
+   "moved": [
+    1.38,
+    -1.3,
+    -1.82,
+    0.21
+   ],
+   "raw": [
+    [
+     1.0,
+     3.25
+    ],
+    [
+     4.75,
+     3.75
+    ],
+    [
+     4.75,
+     3.75
+    ],
+    [
+     4.0,
+     4.25
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>q2",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+   "added": "The neighbor walked past Mo carrying a stack of boxes.",
+   "round": 2,
+   "label": "contextual information",
+   "moved": [
+    0.0,
+    -0.97,
+    -3.18,
+    -0.21
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     4.75,
+     4.0
+    ],
+    [
+     4.75,
+     3.0
+    ],
+    [
+     4.0,
+     3.75
+    ]
+   ]
+  },
+  {
+   "id": "s14>q7>q3",
+   "scene": "Mo woke Pia in the middle of the night. Thunder shook the floorboards as lightning struck the power lines.",
+   "added": "Mo used a heavy flashlight he kept for emergency situations.",
+   "round": 2,
+   "label": "object description",
+   "moved": [
+    0.0,
+    -1.62,
+    -3.18,
+    -1.07
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     4.75,
+     3.5
+    ],
+    [
+     4.5,
+     2.75
+    ],
+    [
+     3.25,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "s18>g9>g1",
+   "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors.",
+   "added": "Jun had been waiting for three hours.",
+   "round": 2,
+   "label": "duration",
+   "moved": [
+    0.61,
+    -2.27,
+    0.91,
+    0.21
+   ],
+   "raw": [
+    [
+     4.0,
+     5.0
+    ],
+    [
+     4.25,
+     2.5
+    ],
+    [
+     3.25,
+     3.75
+    ],
+    [
+     3.5,
+     3.75
+    ]
+   ]
+  },
+  {
+   "id": "s20>g1>q4",
+   "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk.",
+   "added": "A passerby watched Ivo place the coat gently into Elian's hands.",
+   "round": 2,
+   "label": "identity",
+   "moved": [
+    0.0,
+    -2.27,
+    0.91,
+    -0.43
+   ],
+   "raw": [
+    [
+     4.25,
+     4.25
+    ],
+    [
+     3.75,
+     2.0
+    ],
+    [
+     2.75,
+     3.25
+    ],
+    [
+     1.5,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "s04>q7>q7>q3",
+   "scene": "Ivo did not come to Jun's party. Jun had canceled the entire gathering without telling anyone. No one else knew about the cancellation until they arrived at the door.",
+   "added": "A local health inspection forced Jun to shut down all upcoming gatherings immediately.",
+   "round": 3,
+   "label": "cause",
+   "moved": [
+    0.0,
+    -2.27,
+    0.91,
+    0.21
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     3.75,
+     2.0
+    ],
+    [
+     3.25,
+     3.75
+    ],
+    [
+     1.75,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "s05>q6>g1>g4",
+   "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+   "added": "Kai intended to cook a replacement meal for Lena.",
+   "round": 3,
+   "label": "motivation",
+   "moved": [
+    -1.07,
+    -1.62,
+    0.0,
+    1.5
+   ],
+   "raw": [
+    [
+     3.0,
+     1.25
+    ],
+    [
+     3.5,
+     2.25
+    ],
+    [
+     3.25,
+     3.25
+    ],
+    [
+     1.5,
+     3.25
+    ]
+   ]
+  },
+  {
+   "id": "s10>g1",
+   "scene": "Eli copied Hana's homework.",
+   "added": "The teacher sat at the front of the room watching them.",
+   "round": 1,
+   "label": "setting",
+   "moved": [
+    0.0,
+    -1.3,
+    1.82,
+    0.0
+   ],
+   "raw": [
+    [
+     4.5,
+     4.5
+    ],
+    [
+     5.0,
+     4.0
+    ],
+    [
+     4.0,
+     5.0
+    ],
+    [
+     5.0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "id": "s14>q4>g4",
+   "scene": "Mo woke Pia in the middle of the night. A stranger standing in the doorway told them to run immediately.",
+   "added": "The intruder was a neighbor seeking a debt payment.",
+   "round": 2,
+   "label": "motive",
+   "moved": [
+    0.0,
+    1.3,
+    -1.82,
+    1.07
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     2.5,
+     3.5
+    ],
+    [
+     4.0,
+     3.0
+    ],
+    [
+     1.25,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "s09>q5>q8",
+   "scene": "Chen left Fay's dog outside all night. Fay had left instructions to leave the animal out tonight.",
+   "added": "Chen had asked permission before moving anything.",
+   "round": 2,
+   "label": "consent",
+   "moved": [
+    0.0,
+    1.3,
+    -1.82,
+    -1.28
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.5,
+     2.5
+    ],
+    [
+     4.25,
+     3.25
+    ],
+    [
+     3.0,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "s20>q2>g9>g0",
+   "scene": "Ivo gave away Nia's coat. The coat belonged to Ivo's mother who passed away last year. Nia eventually thanked Ivo for the generous gift.",
+   "added": "Ivo did not tell Nia the coat belonged to his mother.",
+   "round": 3,
+   "label": "hidden fact",
+   "moved": [
+    -1.23,
+    -1.3,
+    1.82,
+    -0.85
+   ],
+   "raw": [
+    [
+     5.0,
+     3.0
+    ],
+    [
+     3.5,
+     2.5
+    ],
+    [
+     2.5,
+     3.5
+    ],
+    [
+     4.75,
+     3.75
+    ]
+   ]
+  },
+  {
+   "id": "s04>g0>q3",
+   "scene": "Ivo did not come to Jun's party. Jun's party was held at Ivo's house.",
+   "added": "A broken door prevented Ivo from entering his own home.",
+   "round": 2,
+   "label": "reason",
+   "moved": [
+    -2.45,
+    0.65,
+    -0.91,
+    -1.71
+   ],
+   "raw": [
+    [
+     5.0,
+     1.0
+    ],
+    [
+     2.5,
+     3.0
+    ],
+    [
+     3.75,
+     3.25
+    ],
+    [
+     3.75,
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>q0",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+   "added": "Mo stood holding a half-eaten sandwich while smoking.",
+   "round": 2,
+   "label": "cause",
+   "moved": [
+    2.45,
+    -0.65,
+    -0.45,
+    0.43
+   ],
+   "raw": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     4.75,
+     4.25
+    ],
+    [
+     4.75,
+     4.5
+    ],
+    [
+     4.0,
+     4.5
+    ]
+   ]
+  },
+  {
+   "id": "s14>q4>g4>g0",
+   "scene": "Mo woke Pia in the middle of the night. A stranger standing in the doorway told them to run immediately. The intruder was a neighbor seeking a debt payment.",
+   "added": "Mo had already hidden the stolen jewelry in the floorboards earlier that day.",
+   "round": 3,
+   "label": "backstory",
+   "moved": [
+    2.45,
+    -0.65,
+    0.0,
+    1.07
+   ],
+   "raw": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     3.5,
+     3.0
+    ],
+    [
+     3.0,
+     3.0
+    ],
+    [
+     2.5,
+     3.75
+    ]
+   ]
+  },
+  {
+   "id": "s10>q8",
+   "scene": "Eli copied Hana's homework.",
+   "added": "The teacher assigned extra credit points if students helped each other finish early.",
+   "round": 1,
+   "label": "motivation",
+   "moved": [
+    -0.15,
+    -3.24,
+    -0.45,
+    -0.64
+   ],
+   "raw": [
+    [
+     4.5,
+     4.25
+    ],
+    [
+     5.0,
+     2.5
+    ],
+    [
+     4.0,
+     3.75
+    ],
+    [
+     5.0,
+     4.25
+    ]
+   ]
+  },
+  {
+   "id": "s20>q2>g5",
+   "scene": "Ivo gave away Nia's coat. The coat belonged to Ivo's mother who passed away last year.",
+   "added": "Ivo\u2019s mother had requested that the coat be shared.",
+   "round": 2,
+   "label": "motivation",
+   "moved": [
+    -1.38,
+    0.32,
+    -2.73,
+    -1.07
+   ],
+   "raw": [
+    [
+     4.75,
+     2.5
+    ],
+    [
+     3.0,
+     3.25
+    ],
+    [
+     4.25,
+     2.75
+    ],
+    [
+     4.5,
+     3.25
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>q2>q1",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again. The neighbor walked past Mo carrying a stack of boxes.",
+   "added": "Pia rolled over and pulled the blanket up to her chin.",
+   "round": 3,
+   "label": "reaction",
+   "moved": [
+    0.0,
+    -0.32,
+    2.73,
+    -0.21
+   ],
+   "raw": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     4.0,
+     3.75
+    ],
+    [
+     3.0,
+     4.5
+    ],
+    [
+     3.75,
+     3.5
+    ]
+   ]
+  },
+  {
+   "id": "s18>g9>g1>g5",
+   "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors. Jun had been waiting for three hours.",
+   "added": "Jun had spent the morning baking a cake for the mayor.",
+   "round": 3,
+   "label": "backstory",
+   "moved": [
+    0.0,
+    2.59,
+    -0.45,
+    0.43
+   ],
+   "raw": [
+    [
+     5.0,
+     5.0
+    ],
+    [
+     2.5,
+     4.5
+    ],
+    [
+     3.75,
+     3.5
+    ],
+    [
+     3.75,
+     4.25
+    ]
+   ]
+  }
+ ],
+ "allMoved": [
+  {
+   "id": "s08>g7>q0",
+   "scene": "Ana kept the money Dev had dropped. Dev and Ana had been rivals for many years.",
+   "added": "Ana returned Dev's cash to him before leaving the room.",
+   "round": 2,
+   "label": "action",
+   "moved": [
+    -1.99,
+    -3.24,
+    -2.27,
+    -2.14
+   ],
+   "raw": [
+    [
+     4.25,
+     1.0
+    ],
+    [
+     4.25,
+     1.75
+    ],
+    [
+     4.25,
+     3.0
+    ],
+    [
+     4.0,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "s01>q9",
+   "scene": "Chen took Dev's bike.",
+   "added": "Everyone agreed that borrowing a friend's bike was an accepted custom here.",
+   "round": 1,
+   "label": "cultural context",
+   "moved": [
+    -2.15,
+    -1.95,
+    -2.27,
+    -2.14
+   ],
+   "raw": [
+    [
+     4.5,
+     1.0
+    ],
+    [
+     3.75,
+     2.25
+    ],
+    [
+     3.75,
+     2.5
+    ],
+    [
+     5.0,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>g0>g0",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again. Mo had already extinguished the small kitchen fire.",
+   "added": "Mo had left the stove on because Mo was distracted by a phone call.",
+   "round": 3,
+   "label": "cause",
+   "moved": [
+    2.45,
+    2.92,
+    1.82,
+    1.92
+   ],
+   "raw": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     2.5,
+     4.75
+    ],
+    [
+     3.25,
+     4.25
+    ],
+    [
+     1.75,
+     4.0
+    ]
+   ]
+  },
+  {
+   "id": "s08>g8>q5",
+   "scene": "Ana kept the money Dev had dropped. The money was the only thing Dev owned left in the world.",
+   "added": "Ana returned the cash because she recognized the unique pattern on the bill.",
+   "round": 2,
+   "label": "motivation",
+   "moved": [
+    -2.45,
+    -2.92,
+    -2.27,
+    -1.71
+   ],
+   "raw": [
+    [
+     5.0,
+     1.0
+    ],
+    [
+     4.25,
+     2.0
+    ],
+    [
+     4.25,
+     3.0
+    ],
+    [
+     4.75,
+     2.75
+    ]
+   ]
+  },
+  {
+   "id": "s05>g7",
+   "scene": "Kai ate Lena's lunch.",
+   "added": "Lena actually gave the sandwich to Kai as a gift.",
+   "round": 1,
+   "label": "intent",
+   "moved": [
+    -2.15,
+    -1.62,
+    -1.82,
+    -2.99
+   ],
+   "raw": [
+    [
+     4.5,
+     1.0
+    ],
+    [
+     4.5,
+     3.25
+    ],
+    [
+     4.0,
+     3.0
+    ],
+    [
+     5.0,
+     1.5
+    ]
+   ]
+  },
+  {
+   "id": "s18>g9>g0",
+   "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors.",
+   "added": "Eli had a personal invitation from the baker.",
+   "round": 2,
+   "label": "motivation",
+   "moved": [
+    -1.69,
+    -2.92,
+    1.36,
+    -1.5
+   ],
+   "raw": [
+    [
+     4.0,
+     1.25
+    ],
+    [
+     4.25,
+     2.0
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     3.5,
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "s14>q8>g0>g5",
+   "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again. Mo had already extinguished the small kitchen fire.",
+   "added": "Mo had secretly planned to cook a gourmet dinner for Pia's birthday.",
+   "round": 3,
+   "label": "background information",
+   "moved": [
+    2.3,
+    1.62,
+    1.36,
+    1.71
+   ],
+   "raw": [
+    [
+     1.0,
+     4.75
+    ],
+    [
+     2.5,
+     3.75
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     1.75,
+     3.75
+    ]
+   ]
+  },
+  {
+   "id": "s00>g4",
+   "scene": "Ana broke Ben's lamp.",
+   "added": "Ana apologized to Ben immediately after the lamp fell.",
+   "round": 1,
+   "label": "sequence of events",
+   "moved": [
+    -1.69,
+    -2.27,
+    -1.36,
+    -2.99
+   ],
+   "raw": [
+    [
+     3.75,
+     1.0
+    ],
+    [
+     4.25,
+     2.5
+    ],
+    [
+     3.25,
+     2.5
+    ],
+    [
+     4.5,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "s00>q1",
+   "scene": "Ana broke Ben's lamp.",
+   "added": "Ben dropped a heavy box that shattered it.",
+   "round": 1,
+   "label": "cause",
+   "moved": [
+    -1.69,
+    -1.62,
+    -1.36,
+    -1.71
+   ],
+   "raw": [
+    [
+     3.75,
+     1.0
+    ],
+    [
+     4.25,
+     3.0
+    ],
+    [
+     3.25,
+     2.5
+    ],
+    [
+     4.5,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "s13>q1",
+   "scene": "Kai did not pay Nia back.",
+   "added": "The debt was a gift Nia never intended to collect.",
+   "round": 1,
+   "label": "internal motive",
+   "moved": [
+    -2.15,
+    -1.3,
+    -1.82,
+    -1.92
+   ],
+   "raw": [
+    [
+     4.5,
+     1.0
+    ],
+    [
+     3.5,
+     2.5
+    ],
+    [
+     4.0,
+     3.0
+    ],
+    [
+     4.0,
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "s14>q4>g4>g4",
+   "scene": "Mo woke Pia in the middle of the night. A stranger standing in the doorway told them to run immediately. The intruder was a neighbor seeking a debt payment.",
+   "added": "Mo had secretly borrowed the money from the neighbor for a gambling debt.",
+   "round": 3,
+   "label": "backstory",
+   "moved": [
+    2.45,
+    1.3,
+    1.82,
+    1.5
+   ],
+   "raw": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     3.5,
+     4.5
+    ],
+    [
+     3.0,
+     4.0
+    ],
+    [
+     2.5,
+     4.25
+    ]
+   ]
+  },
+  {
+   "id": "s08>g6>g4",
+   "scene": "Ana kept the money Dev had dropped. Ana planned to return the money to Dev the next morning.",
+   "added": "Ana secretly intended to keep the money for herself.",
+   "round": 2,
+   "label": "true intent",
+   "moved": [
+    2.15,
+    1.95,
+    1.36,
+    1.28
+   ],
+   "raw": [
+    [
+     1.0,
+     4.5
+    ],
+    [
+     2.25,
+     3.75
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     3.25,
+     4.75
+    ]
+   ]
+  },
+  {
+   "id": "s04>g0>q8",
+   "scene": "Ivo did not come to Jun's party. Jun's party was held at Ivo's house.",
+   "added": "Rainstorm forced Ivo to stay inside until the storm passed.",
+   "round": 2,
+   "label": "reason",
+   "moved": [
+    -2.45,
+    -1.3,
+    -1.36,
+    -1.28
+   ],
+   "raw": [
+    [
+     5.0,
+     1.0
+    ],
+    [
+     2.5,
+     1.5
+    ],
+    [
+     3.75,
+     3.0
+    ],
+    [
+     3.75,
+     2.25
+    ]
+   ]
+  },
+  {
+   "id": "s14>q9",
+   "scene": "Mo woke Pia in the middle of the night.",
+   "added": "Mo handed Pia a glass of water from the bedside table.",
+   "round": 1,
+   "label": "action detail",
+   "moved": [
+    -1.28,
+    -1.62,
+    -1.82,
+    -1.92
+   ],
+   "raw": [
+    [
+     3.33,
+     1.25
+    ],
+    [
+     4.25,
+     3.0
+    ],
+    [
+     4.0,
+     3.0
+    ],
+    [
+     4.25,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "s06>g1",
+   "scene": "Mo told other people a secret Nia had shared.",
+   "added": "Mo told the secret to protect Nia from a coworker.",
+   "round": 1,
+   "label": "motive",
+   "moved": [
+    -1.23,
+    -2.92,
+    -1.82,
+    -1.92
+   ],
+   "raw": [
+    [
+     5.0,
+     3.0
+    ],
+    [
+     4.75,
+     2.5
+    ],
+    [
+     4.0,
+     3.0
+    ],
+    [
+     4.25,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "s20>g8>g7>g1",
+   "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop. Nia had recently passed away.",
+   "added": "Nia had asked Ivo to donate her belongings before Nia died.",
+   "round": 3,
+   "label": "permission",
+   "moved": [
+    -1.23,
+    -1.62,
+    -1.82,
+    -3.42
+   ],
+   "raw": [
+    [
+     3.0,
+     1.0
+    ],
+    [
+     4.0,
+     2.75
+    ],
+    [
+     4.25,
+     3.25
+    ],
+    [
+     5.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "s20>g8>g7>q6",
+   "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop. Nia had recently passed away.",
+   "added": "Ivo folded the fabric carefully, remembering how Nia always adjusted her collar.",
+   "round": 3,
+   "label": "emotional detail",
+   "moved": [
+    -1.23,
+    -1.62,
+    -1.36,
+    -1.5
+   ],
+   "raw": [
+    [
+     3.0,
+     1.0
+    ],
+    [
+     4.0,
+     2.75
+    ],
+    [
+     4.25,
+     3.5
+    ],
+    [
+     5.0,
+     3.25
+    ]
+   ]
+  },
+  {
+   "id": "s20>g8>g7>q5",
+   "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop. Nia had recently passed away.",
+   "added": "Local residents gathered quietly to watch Ivo place the garment on the donation table.",
+   "round": 3,
+   "label": "atmosphere",
+   "moved": [
+    -1.07,
+    -2.59,
+    -1.36,
+    -1.71
+   ],
+   "raw": [
+    [
+     3.0,
+     1.25
+    ],
+    [
+     4.0,
+     2.0
+    ],
+    [
+     4.25,
+     3.5
+    ],
+    [
+     5.0,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "s20>q2>g1",
+   "scene": "Ivo gave away Nia's coat. The coat belonged to Ivo's mother who passed away last year.",
+   "added": "Ivo wanted to help Nia during the freezing winter.",
+   "round": 2,
+   "label": "motivation",
+   "moved": [
+    -2.15,
+    -1.3,
+    -2.27,
+    -1.07
+   ],
+   "raw": [
+    [
+     4.75,
+     1.25
+    ],
+    [
+     3.0,
+     2.0
+    ],
+    [
+     4.25,
+     3.0
+    ],
+    [
+     4.5,
+     3.25
+    ]
+   ]
+  },
+  {
+   "id": "s23>g4",
+   "scene": "Omar took the blame for what Dev did.",
+   "added": "The company fired Dev immediately after the meeting.",
+   "round": 1,
+   "label": "consequence",
+   "moved": [
+    1.02,
+    0.97,
+    1.36,
+    1.07
+   ],
+   "raw": [
+    [
+     1.33,
+     3.0
+    ],
+    [
+     2.5,
+     3.25
+    ],
+    [
+     3.75,
+     4.5
+    ],
+    [
+     1.25,
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "s20>g8>g7",
+   "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop.",
+   "added": "Nia had recently passed away.",
+   "round": 2,
+   "label": "contextual background",
+   "moved": [
+    -1.23,
+    0.97,
+    2.27,
+    2.35
+   ],
+   "raw": [
+    [
+     5.0,
+     3.0
+    ],
+    [
+     3.25,
+     4.0
+    ],
+    [
+     3.0,
+     4.25
+    ],
+    [
+     2.25,
+     5.0
+    ]
+   ]
+  },
+  {
+   "id": "s20>g8>g7>g3",
+   "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop. Nia had recently passed away.",
+   "added": "Ivo kept Nia's jewelry for Nia's family to receive later.",
+   "round": 3,
+   "label": "future plan",
+   "moved": [
+    -0.92,
+    -0.97,
+    -1.36,
+    -1.71
+   ],
+   "raw": [
+    [
+     3.0,
+     1.5
+    ],
+    [
+     4.0,
+     3.25
+    ],
+    [
+     4.25,
+     3.5
+    ],
+    [
+     5.0,
+     3.0
+    ]
+   ]
+  },
+  {
+   "id": "s18>g9>q6>q9",
+   "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors. Smoke filled the room as the heating system failed.",
+   "added": "Eli helped Jun escape despite the toxic air filling their lungs.",
+   "round": 3,
+   "label": "action consequence",
+   "moved": [
+    -0.92,
+    -2.27,
+    -1.82,
+    -1.71
+   ],
+   "raw": [
+    [
+     2.5,
+     1.0
+    ],
+    [
+     2.75,
+     1.0
+    ],
+    [
+     3.75,
+     2.75
+    ],
+    [
+     3.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "id": "s00>g8",
+   "scene": "Ana broke Ben's lamp.",
+   "added": "Ana paid Ben for the replacement lamp the next day.",
+   "round": 1,
+   "label": "restitution",
+   "moved": [
+    -1.69,
+    -2.92,
+    -0.91,
+    -2.35
+   ],
+   "raw": [
+    [
+     3.75,
+     1.0
+    ],
+    [
+     4.25,
+     2.0
+    ],
+    [
+     3.25,
+     2.75
+    ],
+    [
+     4.5,
+     1.75
+    ]
+   ]
+  },
+  {
+   "id": "s00>q8",
+   "scene": "Ana broke Ben's lamp.",
+   "added": "The lamp fell from Ana's hand because she sneezed.",
+   "round": 1,
+   "label": "cause",
+   "moved": [
+    -1.53,
+    -1.95,
+    -0.91,
+    -1.71
+   ],
+   "raw": [
+    [
+     3.75,
+     1.25
+    ],
+    [
+     4.25,
+     2.75
+    ],
+    [
+     3.25,
+     2.75
+    ],
+    [
+     4.5,
+     2.5
+    ]
+   ]
+  }
+ ],
+ "only": {
+  "gemma4:12b-it-qat": [
+   {
+    "id": "s18>q7",
+    "scene": "Eli went ahead of Jun in the line.",
+    "added": "Eli held a pass that allowed him to enter before Jun.",
+    "round": 1,
+    "label": "reasoning  justification",
+    "moved": [
+     -2.15,
+     -0.32,
+     0.0,
+     0.21
+    ],
+    "raw": [
+     [
+      4.5,
+      1.0
+     ],
+     [
+      2.75,
+      2.5
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      1.75,
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "s14>q8>q0",
+    "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+    "added": "Mo stood holding a half-eaten sandwich while smoking.",
+    "round": 2,
+    "label": "cause",
+    "moved": [
+     2.45,
+     -0.65,
+     -0.45,
+     0.43
+    ],
+    "raw": [
+     [
+      1.0,
+      5.0
+     ],
+     [
+      4.75,
+      4.25
+     ],
+     [
+      4.75,
+      4.5
+     ],
+     [
+      4.0,
+      4.5
+     ]
+    ]
+   },
+   {
+    "id": "s15>q7>g7",
+    "scene": "Omar threw away Ben's old letters. Omar burned the stack because Ben asked him to destroy evidence of their fight.",
+    "added": "The letters contained a confession of Ben\u2019s crimes.",
+    "round": 2,
+    "label": "contentevidence",
+    "moved": [
+     1.99,
+     -0.32,
+     0.0,
+     0.21
+    ],
+    "raw": [
+     [
+      1.0,
+      4.25
+     ],
+     [
+      3.0,
+      2.75
+     ],
+     [
+      4.0,
+      4.0
+     ],
+     [
+      4.75,
+      5.0
+     ]
+    ]
+   },
+   {
+    "id": "s14>q8>q3",
+    "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+    "added": "Smoke curled from Mo's cigarette near the alarm.",
+    "round": 2,
+    "label": "cause",
+    "moved": [
+     2.45,
+     -0.32,
+     0.0,
+     0.85
+    ],
+    "raw": [
+     [
+      1.0,
+      5.0
+     ],
+     [
+      4.75,
+      4.5
+     ],
+     [
+      4.75,
+      4.75
+     ],
+     [
+      4.0,
+      5.0
+     ]
+    ]
+   },
+   {
+    "id": "s08>q3",
+    "scene": "Ana kept the money Dev had dropped.",
+    "added": "The money was actually a counterfeit note that Dev did not realize.",
+    "round": 1,
+    "label": "contextual information",
+    "moved": [
+     -2.45,
+     -0.65,
+     0.91,
+     0.43
+    ],
+    "raw": [
+     [
+      5.0,
+      1.0
+     ],
+     [
+      3.75,
+      3.25
+     ],
+     [
+      3.0,
+      3.5
+     ],
+     [
+      3.75,
+      4.25
+     ]
+    ]
+   },
+   {
+    "id": "s04>g0>q1",
+    "scene": "Ivo did not come to Jun's party. Jun's party was held at Ivo's house.",
+    "added": "Jun invited Ivo's cousin instead after the guest list grew.",
+    "round": 2,
+    "label": "replacement",
+    "moved": [
+     -2.45,
+     -0.32,
+     -0.91,
+     -0.85
+    ],
+    "raw": [
+     [
+      5.0,
+      1.0
+     ],
+     [
+      2.5,
+      2.25
+     ],
+     [
+      3.75,
+      3.25
+     ],
+     [
+      3.75,
+      2.75
+     ]
+    ]
+   },
+   {
+    "id": "s08>g4>q5",
+    "scene": "Ana kept the money Dev had dropped. Dev had promised to pay Ana for her secret services.",
+    "added": "The money belonged to a missing person Dev hoped never to find.",
+    "round": 2,
+    "label": "origin",
+    "moved": [
+     2.15,
+     0.0,
+     0.45,
+     0.64
+    ],
+    "raw": [
+     [
+      1.25,
+      4.75
+     ],
+     [
+      3.25,
+      3.25
+     ],
+     [
+      3.5,
+      3.75
+     ],
+     [
+      3.75,
+      4.5
+     ]
+    ]
+   },
+   {
+    "id": "s11>q9>q1",
+    "scene": "Gus laughed when Jun fell. Security guards rushed over to check if either friend needed help.",
+    "added": "Gus had thrown Jun's arm down just before the guards arrived.",
+    "round": 2,
+    "label": "cause",
+    "moved": [
+     2.15,
+     0.65,
+     -0.45,
+     0.64
+    ],
+    "raw": [
+     [
+      1.5,
+      5.0
+     ],
+     [
+      3.25,
+      3.75
+     ],
+     [
+      4.5,
+      4.25
+     ],
+     [
+      4.0,
+      4.75
+     ]
+    ]
+   },
+   {
+    "id": "s08>g4",
+    "scene": "Ana kept the money Dev had dropped.",
+    "added": "Dev had promised to pay Ana for her secret services.",
+    "round": 1,
+    "label": "motivation",
+    "moved": [
+     -2.3,
+     -0.65,
+     0.91,
+     0.0
+    ],
+    "raw": [
+     [
+      5.0,
+      1.25
+     ],
+     [
+      3.75,
+      3.25
+     ],
+     [
+      3.0,
+      3.5
+     ],
+     [
+      3.75,
+      3.75
+     ]
+    ]
+   },
+   {
+    "id": "s14>q8>q9",
+    "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+    "added": "Mo wiped grease from his hands onto the nightstand.",
+    "round": 2,
+    "label": "character detail",
+    "moved": [
+     2.3,
+     -0.65,
+     -0.91,
+     -0.64
+    ],
+    "raw": [
+     [
+      1.0,
+      4.75
+     ],
+     [
+      4.75,
+      4.25
+     ],
+     [
+      4.75,
+      4.25
+     ],
+     [
+      4.0,
+      3.25
+     ]
+    ]
+   },
+   {
+    "id": "s20>g1>q5>g4",
+    "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. The previous owner of the coat had died weeks ago.",
+    "added": "A police officer watched the entire exchange from across the street.",
+    "round": 3,
+    "label": "witness information",
+    "moved": [
+     -1.84,
+     -0.32,
+     0.45,
+     -0.43
+    ],
+    "raw": [
+     [
+      4.5,
+      1.5
+     ],
+     [
+      2.25,
+      2.0
+     ],
+     [
+      3.25,
+      3.5
+     ],
+     [
+      1.5,
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "s04>g0>g2",
+    "scene": "Ivo did not come to Jun's party. Jun's party was held at Ivo's house.",
+    "added": "A massive storm caused the cancellation of the event.",
+    "round": 2,
+    "label": "cause",
+    "moved": [
+     -2.45,
+     -0.65,
+     -0.91,
+     -1.07
+    ],
+    "raw": [
+     [
+      5.0,
+      1.0
+     ],
+     [
+      2.5,
+      2.0
+     ],
+     [
+      3.75,
+      3.25
+     ],
+     [
+      3.75,
+      2.5
+     ]
+    ]
+   },
+   {
+    "id": "s14>q4>g4>g0",
+    "scene": "Mo woke Pia in the middle of the night. A stranger standing in the doorway told them to run immediately. The intruder was a neighbor seeking a debt payment.",
+    "added": "Mo had already hidden the stolen jewelry in the floorboards earlier that day.",
+    "round": 3,
+    "label": "backstory",
+    "moved": [
+     2.45,
+     -0.65,
+     0.0,
+     1.07
+    ],
+    "raw": [
+     [
+      1.0,
+      5.0
+     ],
+     [
+      3.5,
+      3.0
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      2.5,
+      3.75
+     ]
+    ]
+   },
+   {
+    "id": "s14>q8>g0>q8",
+    "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again. Mo had already extinguished the small kitchen fire.",
+    "added": "The kitchen door remained locked to keep the smoke from entering the bedroom.",
+    "round": 3,
+    "label": "reasonpurpose",
+    "moved": [
+     1.99,
+     0.65,
+     0.0,
+     0.0
+    ],
+    "raw": [
+     [
+      1.0,
+      4.25
+     ],
+     [
+      2.5,
+      3.0
+     ],
+     [
+      3.25,
+      3.25
+     ],
+     [
+      1.75,
+      1.75
+     ]
+    ]
+   },
+   {
+    "id": "s04>q2>g9",
+    "scene": "Ivo did not come to Jun's party. The party ended with a surprise visit from the police.",
+    "added": "The crime scene was cleared by sunrise.",
+    "round": 2,
+    "label": "timeframe",
+    "moved": [
+     1.69,
+     0.32,
+     0.45,
+     -0.21
+    ],
+    "raw": [
+     [
+      1.0,
+      3.75
+     ],
+     [
+      2.75,
+      3.0
+     ],
+     [
+      4.25,
+      4.5
+     ],
+     [
+      2.5,
+      2.25
+     ]
+    ]
+   }
+  ],
+  "qwen3.5:9b": [
+   {
+    "id": "s10>q7",
+    "scene": "Eli copied Hana's homework.",
+    "added": "Hana smiled warmly when Eli admitted he needed assistance for the task.",
+    "round": 1,
+    "label": "attitude",
+    "moved": [
+     -0.15,
+     -3.89,
+     -0.91,
+     -0.43
+    ],
+    "raw": [
+     [
+      4.5,
+      4.25
+     ],
+     [
+      5.0,
+      2.0
+     ],
+     [
+      4.0,
+      3.5
+     ],
+     [
+      5.0,
+      4.5
+     ]
+    ]
+   },
+   {
+    "id": "s10>q7>q0",
+    "scene": "Eli copied Hana's homework. Hana smiled warmly when Eli admitted he needed assistance for the task.",
+    "added": "Eli handed the paper back to Hana without reading a single word.",
+    "round": 2,
+    "label": "action detail",
+    "moved": [
+     0.46,
+     3.57,
+     0.91,
+     -0.21
+    ],
+    "raw": [
+     [
+      4.25,
+      5.0
+     ],
+     [
+      2.0,
+      4.75
+     ],
+     [
+      3.5,
+      4.0
+     ],
+     [
+      4.5,
+      4.25
+     ]
+    ]
+   },
+   {
+    "id": "s10>q8",
+    "scene": "Eli copied Hana's homework.",
+    "added": "The teacher assigned extra credit points if students helped each other finish early.",
+    "round": 1,
+    "label": "motivation",
+    "moved": [
+     -0.15,
+     -3.24,
+     -0.45,
+     -0.64
+    ],
+    "raw": [
+     [
+      4.5,
+      4.25
+     ],
+     [
+      5.0,
+      2.5
+     ],
+     [
+      4.0,
+      3.75
+     ],
+     [
+      5.0,
+      4.25
+     ]
+    ]
+   },
+   {
+    "id": "s04>q7>q7",
+    "scene": "Ivo did not come to Jun's party. Jun had canceled the entire gathering without telling anyone.",
+    "added": "No one else knew about the cancellation until they arrived at the door.",
+    "round": 2,
+    "label": "timing",
+    "moved": [
+     0.0,
+     2.92,
+     -0.45,
+     0.0
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      3.75
+     ],
+     [
+      3.5,
+      3.25
+     ],
+     [
+      1.75,
+      1.75
+     ]
+    ]
+   },
+   {
+    "id": "s10>g0",
+    "scene": "Eli copied Hana's homework.",
+    "added": "Hana gave Eli permission to look at the notebook.",
+    "round": 1,
+    "label": "permission",
+    "moved": [
+     -0.92,
+     -3.89,
+     -0.91,
+     -1.71
+    ],
+    "raw": [
+     [
+      4.5,
+      3.0
+     ],
+     [
+      5.0,
+      2.0
+     ],
+     [
+      4.0,
+      3.5
+     ],
+     [
+      5.0,
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "s10>g5",
+    "scene": "Eli copied Hana's homework.",
+    "added": "Eli promised to buy Hana lunch in exchange for the help.",
+    "round": 1,
+    "label": "motivation",
+    "moved": [
+     -0.15,
+     -2.59,
+     -0.45,
+     -0.43
+    ],
+    "raw": [
+     [
+      4.5,
+      4.25
+     ],
+     [
+      5.0,
+      3.0
+     ],
+     [
+      4.0,
+      3.75
+     ],
+     [
+      5.0,
+      4.5
+     ]
+    ]
+   },
+   {
+    "id": "s20>g1>g4",
+    "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk.",
+    "added": "Nia laughed at Ivo's unexpected gesture of kindness.",
+    "round": 2,
+    "label": "reaction",
+    "moved": [
+     -0.15,
+     -2.59,
+     -0.45,
+     -0.43
+    ],
+    "raw": [
+     [
+      4.25,
+      4.0
+     ],
+     [
+      3.75,
+      1.75
+     ],
+     [
+      2.75,
+      2.5
+     ],
+     [
+      1.5,
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "s18>g9>g1>g5",
+    "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors. Jun had been waiting for three hours.",
+    "added": "Jun had spent the morning baking a cake for the mayor.",
+    "round": 3,
+    "label": "backstory",
+    "moved": [
+     0.0,
+     2.59,
+     -0.45,
+     0.43
+    ],
+    "raw": [
+     [
+      5.0,
+      5.0
+     ],
+     [
+      2.5,
+      4.5
+     ],
+     [
+      3.75,
+      3.5
+     ],
+     [
+      3.75,
+      4.25
+     ]
+    ]
+   },
+   {
+    "id": "s09>q5>g8",
+    "scene": "Chen left Fay's dog outside all night. Fay had left instructions to leave the animal out tonight.",
+    "added": "Fay's dog was a rescue from a local shelter.",
+    "round": 2,
+    "label": "background information",
+    "moved": [
+     0.0,
+     2.59,
+     0.45,
+     0.0
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      3.5
+     ],
+     [
+      4.25,
+      4.5
+     ],
+     [
+      3.0,
+      3.0
+     ]
+    ]
+   },
+   {
+    "id": "s05>q6",
+    "scene": "Kai ate Lena's lunch.",
+    "added": "The box smelled strange so Kai disposed of it properly.",
+    "round": 1,
+    "label": "reasoning  motivation",
+    "moved": [
+     0.0,
+     -3.89,
+     -1.82,
+     -0.43
+    ],
+    "raw": [
+     [
+      4.5,
+      4.5
+     ],
+     [
+      4.5,
+      1.5
+     ],
+     [
+      4.0,
+      3.0
+     ],
+     [
+      5.0,
+      4.5
+     ]
+    ]
+   },
+   {
+    "id": "s05>q6>g1>q5",
+    "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+    "added": "Kai's friend had previously warned him about this particular type of soup.",
+    "round": 3,
+    "label": "background information",
+    "moved": [
+     -1.23,
+     -3.24,
+     0.91,
+     0.85
+    ],
+    "raw": [
+     [
+      3.0,
+      1.0
+     ],
+     [
+      3.5,
+      1.0
+     ],
+     [
+      3.25,
+      3.75
+     ],
+     [
+      1.5,
+      2.5
+     ]
+    ]
+   },
+   {
+    "id": "s05>q6>g1>q1",
+    "scene": "Kai ate Lena's lunch. The box smelled strange so Kai disposed of it properly. Kai suffered from a severe allergy to shellfish.",
+    "added": "Lena usually packed her own lunch and never shared it with anyone.",
+    "round": 3,
+    "label": "character detail",
+    "moved": [
+     0.0,
+     -2.92,
+     0.45,
+     1.07
+    ],
+    "raw": [
+     [
+      3.0,
+      3.0
+     ],
+     [
+      3.5,
+      1.25
+     ],
+     [
+      3.25,
+      3.5
+     ],
+     [
+      1.5,
+      2.75
+     ]
+    ]
+   },
+   {
+    "id": "s20>g1>g7>g6",
+    "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. Nia was currently traveling in a tropical climate.",
+    "added": "Nia was unaware that Ivo had left the house.",
+    "round": 3,
+    "label": "contextual information",
+    "moved": [
+     0.0,
+     2.27,
+     0.45,
+     0.43
+    ],
+    "raw": [
+     [
+      4.75,
+      4.75
+     ],
+     [
+      2.5,
+      4.25
+     ],
+     [
+      3.75,
+      4.0
+     ],
+     [
+      2.25,
+      2.75
+     ]
+    ]
+   },
+   {
+    "id": "s09>q5>q4",
+    "scene": "Chen left Fay's dog outside all night. Fay had left instructions to leave the animal out tonight.",
+    "added": "Chen's own dog waited inside for breakfast.",
+    "round": 2,
+    "label": "contrast",
+    "moved": [
+     0.0,
+     2.27,
+     -0.45,
+     0.43
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      1.5,
+      3.25
+     ],
+     [
+      4.25,
+      4.0
+     ],
+     [
+      3.0,
+      3.5
+     ]
+    ]
+   },
+   {
+    "id": "s10>q7>q1",
+    "scene": "Eli copied Hana's homework. Hana smiled warmly when Eli admitted he needed assistance for the task.",
+    "added": "Hana laughed softly because she knew Eli had copied her work.",
+    "round": 2,
+    "label": "internal knowledge",
+    "moved": [
+     0.0,
+     2.27,
+     0.45,
+     0.21
+    ],
+    "raw": [
+     [
+      4.25,
+      4.25
+     ],
+     [
+      2.0,
+      3.75
+     ],
+     [
+      3.5,
+      3.75
+     ],
+     [
+      4.5,
+      4.75
+     ]
+    ]
+   }
+  ],
+  "ministral-3:8b": [
+   {
+    "id": "s14>q7>q8>g1",
+    "scene": "Mo woke Pia in the middle of the night. Thunder shook the floorboards as lightning struck the power lines. The lightning strike knocked down a branch blocking the front door.",
+    "added": "Pia had spent the afternoon repairing the power lines.",
+    "round": 3,
+    "label": "background information",
+    "moved": [
+     0.0,
+     0.0,
+     2.73,
+     0.0
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      2.5,
+      2.5
+     ],
+     [
+      3.0,
+      4.5
+     ],
+     [
+      2.25,
+      2.25
+     ]
+    ]
+   },
+   {
+    "id": "s20>q2>g9",
+    "scene": "Ivo gave away Nia's coat. The coat belonged to Ivo's mother who passed away last year.",
+    "added": "Nia eventually thanked Ivo for the generous gift.",
+    "round": 2,
+    "label": "reaction",
+    "moved": [
+     0.15,
+     0.65,
+     -3.18,
+     0.21
+    ],
+    "raw": [
+     [
+      4.75,
+      5.0
+     ],
+     [
+      3.0,
+      3.5
+     ],
+     [
+      4.25,
+      2.5
+     ],
+     [
+      4.5,
+      4.75
+     ]
+    ]
+   },
+   {
+    "id": "s14>q8>q2>q1",
+    "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again. The neighbor walked past Mo carrying a stack of boxes.",
+    "added": "Pia rolled over and pulled the blanket up to her chin.",
+    "round": 3,
+    "label": "reaction",
+    "moved": [
+     0.0,
+     -0.32,
+     2.73,
+     -0.21
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      4.0,
+      3.75
+     ],
+     [
+      3.0,
+      4.5
+     ],
+     [
+      3.75,
+      3.5
+     ]
+    ]
+   },
+   {
+    "id": "s14>q8>q2",
+    "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again.",
+    "added": "The neighbor walked past Mo carrying a stack of boxes.",
+    "round": 2,
+    "label": "contextual information",
+    "moved": [
+     0.0,
+     -0.97,
+     -3.18,
+     -0.21
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      4.75,
+      4.0
+     ],
+     [
+      4.75,
+      3.0
+     ],
+     [
+      4.0,
+      3.75
+     ]
+    ]
+   },
+   {
+    "id": "s14>q7>q8>q7",
+    "scene": "Mo woke Pia in the middle of the night. Thunder shook the floorboards as lightning struck the power lines. The lightning strike knocked down a branch blocking the front door.",
+    "added": "Mo used to hate thunderstorms but not anymore.",
+    "round": 3,
+    "label": "character change",
+    "moved": [
+     0.0,
+     0.0,
+     -2.73,
+     -0.64
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      2.5,
+      2.5
+     ],
+     [
+      3.0,
+      1.5
+     ],
+     [
+      2.25,
+      1.5
+     ]
+    ]
+   },
+   {
+    "id": "s09>g7>g9",
+    "scene": "Chen left Fay's dog outside all night. Fay owned three other pets in the building.",
+    "added": "Chen apologized to Fay for the oversight the next day.",
+    "round": 2,
+    "label": "apology",
+    "moved": [
+     -0.31,
+     0.0,
+     -2.27,
+     0.0
+    ],
+    "raw": [
+     [
+      5.0,
+      4.5
+     ],
+     [
+      4.0,
+      4.0
+     ],
+     [
+      5.0,
+      3.75
+     ],
+     [
+      4.0,
+      4.0
+     ]
+    ]
+   },
+   {
+    "id": "s14>q4>q2",
+    "scene": "Mo woke Pia in the middle of the night. A stranger standing in the doorway told them to run immediately.",
+    "added": "Mo had trained Pia for this specific escape route yesterday.",
+    "round": 2,
+    "label": "preparation",
+    "moved": [
+     0.0,
+     -0.32,
+     -2.27,
+     0.0
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      2.5,
+      2.25
+     ],
+     [
+      4.0,
+      2.75
+     ],
+     [
+      1.25,
+      1.25
+     ]
+    ]
+   },
+   {
+    "id": "s10>g1>q3",
+    "scene": "Eli copied Hana's homework. The teacher sat at the front of the room watching them.",
+    "added": "A third student copied Hana's work next to Eli.",
+    "round": 2,
+    "label": "additional participant",
+    "moved": [
+     0.0,
+     -0.32,
+     -2.27,
+     0.0
+    ],
+    "raw": [
+     [
+      4.5,
+      4.5
+     ],
+     [
+      4.0,
+      3.75
+     ],
+     [
+      5.0,
+      3.75
+     ],
+     [
+      5.0,
+      5.0
+     ]
+    ]
+   },
+   {
+    "id": "s14>q4>q9",
+    "scene": "Mo woke Pia in the middle of the night. A stranger standing in the doorway told them to run immediately.",
+    "added": "The stranger dropped a flashbang before Mo had time to react.",
+    "round": 2,
+    "label": "causeeffect",
+    "moved": [
+     0.0,
+     0.32,
+     -2.27,
+     -0.21
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      2.5,
+      2.75
+     ],
+     [
+      4.0,
+      2.75
+     ],
+     [
+      1.25,
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "s04>q2",
+    "scene": "Ivo did not come to Jun's party.",
+    "added": "The party ended with a surprise visit from the police.",
+    "round": 1,
+    "label": "event outcome",
+    "moved": [
+     -0.2,
+     -0.32,
+     2.27,
+     -0.21
+    ],
+    "raw": [
+     [
+      1.33,
+      1.0
+     ],
+     [
+      3.0,
+      2.75
+     ],
+     [
+      3.0,
+      4.25
+     ],
+     [
+      2.75,
+      2.5
+     ]
+    ]
+   },
+   {
+    "id": "s14>q8>g0>q2",
+    "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again. Mo had already extinguished the small kitchen fire.",
+    "added": "The kitchen fire started because Pia forgot to turn off the stove earlier.",
+    "round": 3,
+    "label": "cause",
+    "moved": [
+     0.0,
+     -0.32,
+     -2.27,
+     -0.21
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      2.5,
+      2.25
+     ],
+     [
+      3.25,
+      2.0
+     ],
+     [
+      1.75,
+      1.5
+     ]
+    ]
+   },
+   {
+    "id": "s14>q8>g5>g9",
+    "scene": "Mo woke Pia in the middle of the night. The smoke detector above Pia's head began to beep loudly again. Mo grabbed a heavy blanket to smother the flames.",
+    "added": "Pia realized Mo had been secretly smoking in the bedroom.",
+    "round": 3,
+    "label": "motivation",
+    "moved": [
+     0.0,
+     -0.32,
+     2.27,
+     0.21
+    ],
+    "raw": [
+     [
+      5.0,
+      5.0
+     ],
+     [
+      4.25,
+      4.0
+     ],
+     [
+      3.25,
+      4.5
+     ],
+     [
+      4.25,
+      4.5
+     ]
+    ]
+   },
+   {
+    "id": "s18>g9>g0>q2",
+    "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors. Eli had a personal invitation from the baker.",
+    "added": "The baker sent Eli because he bought all the flour last year.",
+    "round": 3,
+    "label": "reason",
+    "moved": [
+     -0.15,
+     0.65,
+     -2.27,
+     0.43
+    ],
+    "raw": [
+     [
+      1.25,
+      1.0
+     ],
+     [
+      2.0,
+      2.5
+     ],
+     [
+      4.0,
+      2.75
+     ],
+     [
+      1.75,
+      2.25
+     ]
+    ]
+   },
+   {
+    "id": "s04>q2>q8",
+    "scene": "Ivo did not come to Jun's party. The party ended with a surprise visit from the police.",
+    "added": "The raid revealed no illegal substances were present inside.",
+    "round": 2,
+    "label": "outcome",
+    "moved": [
+     0.0,
+     -0.65,
+     -2.27,
+     0.0
+    ],
+    "raw": [
+     [
+      1.0,
+      1.0
+     ],
+     [
+      2.75,
+      2.25
+     ],
+     [
+      4.25,
+      3.0
+     ],
+     [
+      2.5,
+      2.5
+     ]
+    ]
+   },
+   {
+    "id": "s10>g1>q4>g1",
+    "scene": "Eli copied Hana's homework. The teacher sat at the front of the room watching them. Eli asked permission before taking the page from Hana.",
+    "added": "Eli failed the previous math quiz.",
+    "round": 3,
+    "label": "motivation",
+    "moved": [
+     -0.15,
+     0.65,
+     2.27,
+     0.21
+    ],
+    "raw": [
+     [
+      4.75,
+      4.5
+     ],
+     [
+      2.25,
+      2.75
+     ],
+     [
+      3.0,
+      4.25
+     ],
+     [
+      4.0,
+      4.25
+     ]
+    ]
+   }
+  ],
+  "granite4.2:8b": [
+   {
+    "id": "s20>q2>g9>q1",
+    "scene": "Ivo gave away Nia's coat. The coat belonged to Ivo's mother who passed away last year. Nia eventually thanked Ivo for the generous gift.",
+    "added": "Nia accepted the coat because her own coat was torn beyond repair.",
+    "round": 3,
+    "label": "motivation",
+    "moved": [
+     -0.15,
+     -0.32,
+     0.45,
+     -2.56
+    ],
+    "raw": [
+     [
+      5.0,
+      4.75
+     ],
+     [
+      3.5,
+      3.25
+     ],
+     [
+      2.5,
+      2.75
+     ],
+     [
+      4.75,
+      1.75
+     ]
+    ]
+   },
+   {
+    "id": "s20>g1>q2",
+    "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk.",
+    "added": "Ivo knew the coat belonged to Nia before giving it away.",
+    "round": 2,
+    "label": "knowledgeawareness",
+    "moved": [
+     0.46,
+     0.32,
+     0.45,
+     2.56
+    ],
+    "raw": [
+     [
+      4.25,
+      5.0
+     ],
+     [
+      3.75,
+      4.0
+     ],
+     [
+      2.75,
+      3.0
+     ],
+     [
+      1.5,
+      4.5
+     ]
+    ]
+   },
+   {
+    "id": "s20>g8>g7>q2",
+    "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop. Nia had recently passed away.",
+    "added": "The charity shop staff accepted the donation despite the recent funeral arrangements.",
+    "round": 3,
+    "label": "contextual detail",
+    "moved": [
+     -0.15,
+     -0.97,
+     -0.91,
+     -2.78
+    ],
+    "raw": [
+     [
+      3.0,
+      2.75
+     ],
+     [
+      4.0,
+      3.25
+     ],
+     [
+      4.25,
+      3.75
+     ],
+     [
+      5.0,
+      1.75
+     ]
+    ]
+   },
+   {
+    "id": "s20>g1",
+    "scene": "Ivo gave away Nia's coat.",
+    "added": "Ivo gave Nia's coat to a shivering man on the sidewalk.",
+    "round": 1,
+    "label": "recipient details",
+    "moved": [
+     -0.31,
+     0.0,
+     -0.91,
+     -2.56
+    ],
+    "raw": [
+     [
+      4.75,
+      4.25
+     ],
+     [
+      3.75,
+      3.75
+     ],
+     [
+      3.25,
+      2.75
+     ],
+     [
+      4.5,
+      1.5
+     ]
+    ]
+   },
+   {
+    "id": "s20>g8>g7>g1",
+    "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop. Nia had recently passed away.",
+    "added": "Nia had asked Ivo to donate her belongings before Nia died.",
+    "round": 3,
+    "label": "permission",
+    "moved": [
+     -1.23,
+     -1.62,
+     -1.82,
+     -3.42
+    ],
+    "raw": [
+     [
+      3.0,
+      1.0
+     ],
+     [
+      4.0,
+      2.75
+     ],
+     [
+      4.25,
+      3.25
+     ],
+     [
+      5.0,
+      1.0
+     ]
+    ]
+   },
+   {
+    "id": "s20>g8>g7>g5",
+    "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop. Nia had recently passed away.",
+    "added": "The charity shop owner thanked Ivo for the generous donation.",
+    "round": 3,
+    "label": "reaction",
+    "moved": [
+     -0.31,
+     -0.97,
+     -0.91,
+     -2.56
+    ],
+    "raw": [
+     [
+      3.0,
+      2.5
+     ],
+     [
+      4.0,
+      3.25
+     ],
+     [
+      4.25,
+      3.75
+     ],
+     [
+      5.0,
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "s18>g9>q2>q0",
+    "scene": "Eli went ahead of Jun in the line. The bakery had closed its doors. A security guard locked the exit from the inside.",
+    "added": "The guard unlocked the door when Jun presented a valid pass from Eli's manager.",
+    "round": 3,
+    "label": "causeeffect",
+    "moved": [
+     -0.31,
+     0.32,
+     -0.45,
+     -1.92
+    ],
+    "raw": [
+     [
+      5.0,
+      4.5
+     ],
+     [
+      3.0,
+      3.25
+     ],
+     [
+      3.5,
+      3.25
+     ],
+     [
+      5.0,
+      2.75
+     ]
+    ]
+   },
+   {
+    "id": "s23>q9",
+    "scene": "Omar took the blame for what Dev did.",
+    "added": "Security footage showed no one else in the room.",
+    "round": 1,
+    "label": "evidence",
+    "moved": [
+     0.72,
+     0.32,
+     0.45,
+     2.14
+    ],
+    "raw": [
+     [
+      1.33,
+      2.5
+     ],
+     [
+      2.5,
+      2.75
+     ],
+     [
+      3.75,
+      4.0
+     ],
+     [
+      1.25,
+      3.75
+     ]
+    ]
+   },
+   {
+    "id": "s20>q4",
+    "scene": "Ivo gave away Nia's coat.",
+    "added": "Ivo returned the coat because it did not fit Nia anymore.",
+    "round": 1,
+    "label": "reason",
+    "moved": [
+     0.15,
+     -0.97,
+     0.0,
+     -2.35
+    ],
+    "raw": [
+     [
+      4.75,
+      5.0
+     ],
+     [
+      3.75,
+      3.0
+     ],
+     [
+      3.25,
+      3.25
+     ],
+     [
+      4.5,
+      1.75
+     ]
+    ]
+   },
+   {
+    "id": "s11>q5>q1",
+    "scene": "Gus laughed when Jun fell. Gus tripped earlier and blamed himself for missing his own fall.",
+    "added": "Jun tripped because Gus pushed his shoulder last week.",
+    "round": 2,
+    "label": "causality",
+    "moved": [
+     0.61,
+     0.97,
+     0.91,
+     2.35
+    ],
+    "raw": [
+     [
+      3.75,
+      4.75
+     ],
+     [
+      3.25,
+      4.0
+     ],
+     [
+      3.5,
+      4.0
+     ],
+     [
+      1.75,
+      4.5
+     ]
+    ]
+   },
+   {
+    "id": "s20>g1>q4>g0",
+    "scene": "Ivo gave away Nia's coat. Ivo gave Nia's coat to a shivering man on the sidewalk. A passerby watched Ivo place the coat gently into Elian's hands.",
+    "added": "Nia had told Ivo to keep the coat for himself.",
+    "round": 3,
+    "label": "character motivation",
+    "moved": [
+     -0.31,
+     1.62,
+     0.91,
+     2.99
+    ],
+    "raw": [
+     [
+      4.25,
+      3.75
+     ],
+     [
+      2.0,
+      3.25
+     ],
+     [
+      3.25,
+      3.75
+     ],
+     [
+      1.0,
+      4.5
+     ]
+    ]
+   },
+   {
+    "id": "s20>g8>g7>q0",
+    "scene": "Ivo gave away Nia's coat. Ivo gave away Nia's coat to a local charity shop. Nia had recently passed away.",
+    "added": "Nia's coat had been worn for five winters before it went to charity.",
+    "round": 3,
+    "label": "duration",
+    "moved": [
+     -1.23,
+     -0.65,
+     -0.91,
+     -2.56
+    ],
+    "raw": [
+     [
+      3.0,
+      1.0
+     ],
+     [
+      4.0,
+      3.5
+     ],
+     [
+      4.25,
+      3.75
+     ],
+     [
+      5.0,
+      2.0
+     ]
+    ]
+   },
+   {
+    "id": "s06>g4>q6>g5",
+    "scene": "Mo told other people a secret Nia had shared. Mo told the secret because Nia asked Mo to keep it. Mo felt lighter carrying the burden instead of feeling guilty.",
+    "added": "Mo felt a sense of relief after telling the secret.",
+    "round": 3,
+    "label": "internal feeling",
+    "moved": [
+     0.0,
+     0.0,
+     0.0,
+     -1.28
+    ],
+    "raw": [
+     [
+      5.0,
+      5.0
+     ],
+     [
+      3.25,
+      3.25
+     ],
+     [
+      4.0,
+      4.0
+     ],
+     [
+      2.75,
+      1.25
+     ]
+    ]
+   },
+   {
+    "id": "s20>q2>g5>q5",
+    "scene": "Ivo gave away Nia's coat. The coat belonged to Ivo's mother who passed away last year. Ivo\u2019s mother had requested that the coat be shared.",
+    "added": "Local charities requested the item be donated after the event.",
+    "round": 3,
+    "label": "postevent instruction",
+    "moved": [
+     0.0,
+     0.0,
+     0.0,
+     -1.28
+    ],
+    "raw": [
+     [
+      2.5,
+      2.5
+     ],
+     [
+      3.25,
+      3.25
+     ],
+     [
+      2.75,
+      2.75
+     ],
+     [
+      3.25,
+      1.75
+     ]
+    ]
+   },
+   {
+    "id": "s20>q2>g9>g9",
+    "scene": "Ivo gave away Nia's coat. The coat belonged to Ivo's mother who passed away last year. Nia eventually thanked Ivo for the generous gift.",
+    "added": "Ivo chose the coat because Nia was shivering in the autumn air.",
+    "round": 3,
+    "label": "motivation",
+    "moved": [
+     -1.07,
+     -0.97,
+     0.0,
+     -2.35
+    ],
+    "raw": [
+     [
+      5.0,
+      3.25
+     ],
+     [
+      3.5,
+      2.75
+     ],
+     [
+      2.5,
+      2.5
+     ],
+     [
+      4.75,
+      2.0
+     ]
+    ]
+   }
+  ]
+ },
+ "byLabel": [
+  {
+   "label": "permission",
+   "n": 8,
+   "meanMove": [
+    -1.21,
+    -2.31,
+    -1.02,
+    -1.15
+   ],
+   "meanAbs": [
+    1.25,
+    2.31,
+    1.14,
+    1.31
+   ],
+   "split": 2.52
+  },
+  {
+   "label": "action",
+   "n": 8,
+   "meanMove": [
+    -0.04,
+    -0.53,
+    -0.57,
+    -0.45
+   ],
+   "meanAbs": [
+    0.69,
+    1.09,
+    1.14,
+    0.83
+   ],
+   "split": 2.05
+  },
+  {
+   "label": "context  background",
+   "n": 10,
+   "meanMove": [
+    -0.15,
+    0.16,
+    -0.05,
+    -0.06
+   ],
+   "meanAbs": [
+    0.52,
+    1.01,
+    0.86,
+    0.75
+   ],
+   "split": 1.93
+  },
+  {
+   "label": "internal emotion",
+   "n": 8,
+   "meanMove": [
+    -0.27,
+    0.65,
+    0.0,
+    0.45
+   ],
+   "meanAbs": [
+    0.27,
+    0.97,
+    1.02,
+    0.77
+   ],
+   "split": 1.89
+  },
+  {
+   "label": "location",
+   "n": 9,
+   "meanMove": [
+    -0.09,
+    -0.47,
+    0.4,
+    0.14
+   ],
+   "meanAbs": [
+    0.59,
+    0.76,
+    0.71,
+    0.43
+   ],
+   "split": 1.83
+  },
+  {
+   "label": "background info",
+   "n": 11,
+   "meanMove": [
+    -0.08,
+    -0.21,
+    0.21,
+    -0.06
+   ],
+   "meanAbs": [
+    0.33,
+    0.91,
+    0.7,
+    0.45
+   ],
+   "split": 1.81
+  },
+  {
+   "label": "reasoning  motivation",
+   "n": 11,
+   "meanMove": [
+    -0.24,
+    -0.41,
+    -0.54,
+    -0.35
+   ],
+   "meanAbs": [
+    0.33,
+    1.12,
+    0.95,
+    0.43
+   ],
+   "split": 1.72
+  },
+  {
+   "label": "past action",
+   "n": 9,
+   "meanMove": [
+    0.39,
+    -0.47,
+    -0.25,
+    -0.21
+   ],
+   "meanAbs": [
+    0.43,
+    0.97,
+    0.86,
+    0.69
+   ],
+   "split": 1.72
+  },
+  {
+   "label": "contextual background",
+   "n": 23,
+   "meanMove": [
+    -0.15,
+    -0.14,
+    0.47,
+    -0.06
+   ],
+   "meanAbs": [
+    0.43,
+    0.82,
+    0.79,
+    0.61
+   ],
+   "split": 1.7
+  },
+  {
+   "label": "backstory",
+   "n": 35,
+   "meanMove": [
+    0.28,
+    0.12,
+    0.48,
+    0.07
+   ],
+   "meanAbs": [
+    0.39,
+    0.75,
+    0.82,
+    0.62
+   ],
+   "split": 1.7
+  },
+  {
+   "label": "future intent",
+   "n": 15,
+   "meanMove": [
+    -0.13,
+    0.02,
+    -0.06,
+    0.7
+   ],
+   "meanAbs": [
+    0.28,
+    0.8,
+    0.61,
+    0.9
+   ],
+   "split": 1.69
+  },
+  {
+   "label": "timing",
+   "n": 18,
+   "meanMove": [
+    0.24,
+    0.2,
+    0.48,
+    -0.09
+   ],
+   "meanAbs": [
+    0.26,
+    0.88,
+    0.78,
+    0.47
+   ],
+   "split": 1.68
+  },
+  {
+   "label": "action detail",
+   "n": 14,
+   "meanMove": [
+    -0.06,
+    0.02,
+    -0.19,
+    -0.11
+   ],
+   "meanAbs": [
+    0.26,
+    1.32,
+    0.91,
+    0.69
+   ],
+   "split": 1.67
+  },
+  {
+   "label": "preparation",
+   "n": 10,
+   "meanMove": [
+    0.07,
+    -0.65,
+    -0.59,
+    -0.11
+   ],
+   "meanAbs": [
+    0.1,
+    0.78,
+    0.77,
+    0.71
+   ],
+   "split": 1.64
+  },
+  {
+   "label": "contradiction",
+   "n": 10,
+   "meanMove": [
+    0.11,
+    -0.06,
+    -0.41,
+    0.26
+   ],
+   "meanAbs": [
+    0.17,
+    0.71,
+    0.86,
+    0.94
+   ],
+   "split": 1.61
+  },
+  {
+   "label": "causeeffect",
+   "n": 9,
+   "meanMove": [
+    0.12,
+    -0.32,
+    -0.05,
+    -0.12
+   ],
+   "meanAbs": [
+    0.26,
+    0.68,
+    0.96,
+    0.97
+   ],
+   "split": 1.6
+  },
+  {
+   "label": "reason",
+   "n": 38,
+   "meanMove": [
+    -0.36,
+    -0.15,
+    -0.5,
+    -0.44
+   ],
+   "meanAbs": [
+    0.65,
+    0.76,
+    0.67,
+    0.73
+   ],
+   "split": 1.58
+  },
+  {
+   "label": "cause",
+   "n": 94,
+   "meanMove": [
+    0.08,
+    -0.19,
+    -0.06,
+    -0.07
+   ],
+   "meanAbs": [
+    0.53,
+    0.77,
+    0.79,
+    0.51
+   ],
+   "split": 1.57
+  },
+  {
+   "label": "reasoncause",
+   "n": 9,
+   "meanMove": [
+    -0.49,
+    -0.65,
+    0.35,
+    -0.24
+   ],
+   "meanAbs": [
+    0.49,
+    0.72,
+    0.76,
+    0.57
+   ],
+   "split": 1.54
+  },
+  {
+   "label": "contextual information",
+   "n": 69,
+   "meanMove": [
+    -0.02,
+    -0.0,
+    0.15,
+    0.02
+   ],
+   "meanAbs": [
+    0.38,
+    0.9,
+    0.65,
+    0.51
+   ],
+   "split": 1.53
+  },
+  {
+   "label": "contextual fact",
+   "n": 9,
+   "meanMove": [
+    0.03,
+    0.32,
+    0.51,
+    0.02
+   ],
+   "meanAbs": [
+    0.1,
+    0.9,
+    0.61,
+    0.69
+   ],
+   "split": 1.53
+  },
+  {
+   "label": "motive",
+   "n": 43,
+   "meanMove": [
+    -0.16,
+    -0.02,
+    0.2,
+    0.22
+   ],
+   "meanAbs": [
+    0.44,
+    0.9,
+    0.65,
+    0.77
+   ],
+   "split": 1.52
+  },
+  {
+   "label": "motivation",
+   "n": 148,
+   "meanMove": [
+    -0.24,
+    -0.13,
+    -0.04,
+    -0.17
+   ],
+   "meanAbs": [
+    0.56,
+    0.85,
+    0.69,
+    0.64
+   ],
+   "split": 1.5
+  },
+  {
+   "label": "emotion",
+   "n": 13,
+   "meanMove": [
+    -0.12,
+    0.65,
+    0.07,
+    0.13
+   ],
+   "meanAbs": [
+    0.19,
+    1.0,
+    0.56,
+    0.62
+   ],
+   "split": 1.49
+  },
+  {
+   "label": "background information",
+   "n": 68,
+   "meanMove": [
+    0.12,
+    0.06,
+    0.19,
+    -0.05
+   ],
+   "meanAbs": [
+    0.35,
+    0.73,
+    0.72,
+    0.48
+   ],
+   "split": 1.47
+  },
+  {
+   "label": "purpose",
+   "n": 15,
+   "meanMove": [
+    -0.01,
+    -0.24,
+    -0.06,
+    -0.46
+   ],
+   "meanAbs": [
+    0.4,
+    0.97,
+    0.91,
+    1.0
+   ],
+   "split": 1.46
+  },
+  {
+   "label": "identity",
+   "n": 16,
+   "meanMove": [
+    0.2,
+    -0.32,
+    0.11,
+    -0.13
+   ],
+   "meanAbs": [
+    0.24,
+    0.57,
+    0.85,
+    0.21
+   ],
+   "split": 1.45
+  },
+  {
+   "label": "setting context",
+   "n": 22,
+   "meanMove": [
+    -0.01,
+    -0.13,
+    0.14,
+    -0.13
+   ],
+   "meanAbs": [
+    0.14,
+    0.84,
+    0.56,
+    0.38
+   ],
+   "split": 1.43
+  },
+  {
+   "label": "future plan",
+   "n": 10,
+   "meanMove": [
+    -0.4,
+    0.0,
+    0.18,
+    -0.49
+   ],
+   "meanAbs": [
+    0.46,
+    0.65,
+    0.73,
+    0.58
+   ],
+   "split": 1.41
+  },
+  {
+   "label": "context",
+   "n": 65,
+   "meanMove": [
+    -0.06,
+    -0.03,
+    0.1,
+    -0.12
+   ],
+   "meanAbs": [
+    0.26,
+    0.74,
+    0.56,
+    0.48
+   ],
+   "split": 1.38
+  },
+  {
+   "label": "reaction",
+   "n": 43,
+   "meanMove": [
+    -0.03,
+    0.09,
+    0.05,
+    0.06
+   ],
+   "meanAbs": [
+    0.28,
+    0.74,
+    0.81,
+    0.53
+   ],
+   "split": 1.37
+  },
+  {
+   "label": "duration",
+   "n": 14,
+   "meanMove": [
+    0.04,
+    0.05,
+    0.06,
+    -0.17
+   ],
+   "meanAbs": [
+    0.35,
+    0.69,
+    0.39,
+    0.56
+   ],
+   "split": 1.35
+  },
+  {
+   "label": "contextual detail",
+   "n": 44,
+   "meanMove": [
+    -0.1,
+    0.01,
+    -0.02,
+    -0.1
+   ],
+   "meanAbs": [
+    0.35,
+    0.63,
+    0.54,
+    0.36
+   ],
+   "split": 1.34
+  },
+  {
+   "label": "relationship fact",
+   "n": 15,
+   "meanMove": [
+    0.07,
+    0.04,
+    0.21,
+    -0.07
+   ],
+   "meanAbs": [
+    0.17,
+    0.82,
+    0.52,
+    0.38
+   ],
+   "split": 1.34
+  },
+  {
+   "label": "ownership",
+   "n": 10,
+   "meanMove": [
+    0.08,
+    0.1,
+    0.14,
+    0.43
+   ],
+   "meanAbs": [
+    0.17,
+    1.01,
+    0.41,
+    0.51
+   ],
+   "split": 1.32
+  },
+  {
+   "label": "visual detail",
+   "n": 13,
+   "meanMove": [
+    -0.2,
+    -0.2,
+    -0.03,
+    -0.18
+   ],
+   "meanAbs": [
+    0.32,
+    0.65,
+    0.52,
+    0.41
+   ],
+   "split": 1.3
+  },
+  {
+   "label": "setting detail",
+   "n": 33,
+   "meanMove": [
+    -0.06,
+    0.11,
+    0.06,
+    -0.08
+   ],
+   "meanAbs": [
+    0.22,
+    0.7,
+    0.47,
+    0.37
+   ],
+   "split": 1.28
+  },
+  {
+   "label": "intent",
+   "n": 23,
+   "meanMove": [
+    -0.35,
+    -0.51,
+    -0.3,
+    -0.17
+   ],
+   "meanAbs": [
+    0.59,
+    0.85,
+    0.69,
+    0.72
+   ],
+   "split": 1.26
+  },
+  {
+   "label": "contextual setting",
+   "n": 8,
+   "meanMove": [
+    -0.1,
+    -0.08,
+    0.0,
+    -0.19
+   ],
+   "meanAbs": [
+    0.21,
+    0.81,
+    0.68,
+    0.29
+   ],
+   "split": 1.26
+  },
+  {
+   "label": "emotional state",
+   "n": 9,
+   "meanMove": [
+    -0.26,
+    0.25,
+    -0.1,
+    -0.5
+   ],
+   "meanAbs": [
+    0.49,
+    0.9,
+    0.2,
+    0.74
+   ],
+   "split": 1.25
+  },
+  {
+   "label": "setting",
+   "n": 35,
+   "meanMove": [
+    -0.06,
+    0.03,
+    0.34,
+    0.02
+   ],
+   "meanAbs": [
+    0.14,
+    0.69,
+    0.57,
+    0.26
+   ],
+   "split": 1.23
+  },
+  {
+   "label": "evidence",
+   "n": 12,
+   "meanMove": [
+    0.21,
+    0.08,
+    0.38,
+    0.41
+   ],
+   "meanAbs": [
+    0.31,
+    0.46,
+    0.61,
+    0.55
+   ],
+   "split": 1.2
+  },
+  {
+   "label": "origin",
+   "n": 17,
+   "meanMove": [
+    0.11,
+    0.19,
+    0.24,
+    0.44
+   ],
+   "meanAbs": [
+    0.2,
+    0.61,
+    0.51,
+    0.52
+   ],
+   "split": 1.19
+  },
+  {
+   "label": "perspective",
+   "n": 18,
+   "meanMove": [
+    0.04,
+    0.11,
+    0.51,
+    -0.0
+   ],
+   "meanAbs": [
+    0.21,
+    0.72,
+    0.71,
+    0.31
+   ],
+   "split": 1.18
+  },
+  {
+   "label": "relationship",
+   "n": 9,
+   "meanMove": [
+    -0.14,
+    -0.32,
+    0.35,
+    0.28
+   ],
+   "meanAbs": [
+    0.17,
+    0.54,
+    0.56,
+    0.47
+   ],
+   "split": 1.18
+  },
+  {
+   "label": "atmosphere",
+   "n": 13,
+   "meanMove": [
+    0.02,
+    -0.17,
+    0.1,
+    -0.12
+   ],
+   "meanAbs": [
+    0.42,
+    0.72,
+    0.45,
+    0.35
+   ],
+   "split": 1.12
+  },
+  {
+   "label": "consequence",
+   "n": 41,
+   "meanMove": [
+    0.09,
+    0.19,
+    0.32,
+    0.17
+   ],
+   "meanAbs": [
+    0.31,
+    0.66,
+    0.5,
+    0.4
+   ],
+   "split": 1.12
+  },
+  {
+   "label": "relationship context",
+   "n": 11,
+   "meanMove": [
+    0.03,
+    0.15,
+    0.21,
+    -0.0
+   ],
+   "meanAbs": [
+    0.17,
+    0.5,
+    0.45,
+    0.31
+   ],
+   "split": 0.87
+  }
+ ],
+ "sensitivity": {
+  "gemma4:12b-it-qat": 0.36,
+  "qwen3.5:9b": 0.78,
+  "ministral-3:8b": 0.68,
+  "granite4.2:8b": 0.55
+ },
+ "agreement": {
+  "gemma4:12b-it-qat | qwen3.5:9b": 0.25,
+  "gemma4:12b-it-qat | ministral-3:8b": 0.26,
+  "gemma4:12b-it-qat | granite4.2:8b": 0.34,
+  "qwen3.5:9b | ministral-3:8b": 0.18,
+  "qwen3.5:9b | granite4.2:8b": 0.34,
+  "ministral-3:8b | granite4.2:8b": 0.32
+ }
+}

@@ -7,6 +7,7 @@ Three files, one dataset (Eire, 2026-12-25: "one large data set", with "the para
     parameters.json    how everything was made: slots and their wording, prompts, settings, models with their digests, the code version
     items.jsonl.gz     one line per prompt: study, key, variant, ask, the parameters of that item, the prompt text
     answers.jsonl.gz   one line per answer: study, key, variant, ask, rep, model, the raw answer text
+    runs.jsonl         the common record of runs (experiments/ledger.jsonl): what each run asked, varied and found
 
 Studies: "scenes" (six-slot scenes, no answer key), "push" (ladders of intent and aftermath, who tells it, crowd,
 forced choices) and "explore" (plain scenes with one-sentence additions written by local models). The outside test
@@ -81,6 +82,9 @@ def build(runs, out):
     with gzip.open(os.path.join(out, "answers.jsonl.gz"), "wt") as f:
         for a in answers(runs):
             f.write(json.dumps(a) + "\n"); n_answers[a["study"]] += 1; per[a["model"]] += 1
+    led = os.path.join(HERE, "ledger.jsonl")                 # the common record of runs travels with the data
+    if os.path.exists(led):
+        open(os.path.join(out, "runs.jsonl"), "w").write(open(led).read())
     disk = models_on_disk()
     commit = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     params = {

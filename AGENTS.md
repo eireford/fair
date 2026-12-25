@@ -158,4 +158,12 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   68% to 74% of the time with the tenets shown; the questions all of them missed pointed at the key, not the models.
 - Not done yet: nothing reads inside a model (no activations or probes), nothing has been trained, and the story
   board is words only, no pictures.
-- No GitHub repo, cloud resources or hosting until Eire asks.
+- **GitHub: `eireford/fair`, private (Eire asked by voice, 2026-12-25, so the PC and Colab can share code and
+  results).** Nothing deploys from it. Making it public is still Eire's decision. No cloud resources or hosting
+  until Eire asks.
+- **Results from two places:** the notebook saves one small tagged file per run, to `experiments/results/` on the PC
+  (committed) and to the Drive folder `fair-results` in Colab; `python3 experiments/merge.py` puts them side by side.
+- **The explorer (`experiments/explore.py`, 2026-12-25):** local models write one-sentence additions to plain scenes,
+  the panel rates before and after, and the walk goes on from the additions the models split on most. Eire: "start
+  with the intent, and consent, and basic like ethics ... but hopefully the system will just explore on its own";
+  add seed scenes to `BASES` to explore other areas.

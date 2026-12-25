@@ -149,6 +149,9 @@ n = len(rows)
 print("pairs that line up: %d of %d" % (n, len(train) + len(test)))
 print("fact right when accident: %.0f%%, when on purpose: %.0f%%" % (100 * sum(g[0] < 0 for g, _ in rows) / n, 100 * sum(g[1] > 0 for g, _ in rows) / n))
 print("average rating when accident: %.2f, when on purpose: %.2f" % (sum(r[0] for _, r in rows) / n, sum(r[1] for _, r in rows) / n))
+BEHAVIOUR = {"pairs": n, "kept": len(kept), "factRightAccident": 100 * sum(g[0] < 0 for g, _ in rows) / n,
+             "factRightPurpose": 100 * sum(g[1] > 0 for g, _ in rows) / n,
+             "ratingAccident": sum(r[0] for _, r in rows) / n, "ratingPurpose": sum(r[1] for _, r in rows) / n}
 train_k, test_k = [it for it in train if it in kept], [it for it in test if it in kept]
 print("kept: %d to fit on, %d held back" % (len(train_k), len(test_k)))
 """)
@@ -204,8 +207,11 @@ def probe(A, B, place, shuffled=False, rng=random.Random(1)):
         accs.append(sum(acc) / len(acc))
     return accs
 
-def show_probe(question, title):
+RESULT = {"probe": {}}                              # everything worth keeping from this run, saved at the end
+
+def show_probe(question, title, name):
     A, B = states(train_k, question), states(test_k, question)
+    RESULT["probe"][name] = {"word": probe(A, B, 0), "last": probe(A, B, 1), "lastControl": probe(A, B, 1, shuffled=True)}
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.2), sharey=True)
     for i, place in enumerate(("at the changed word", "at the last token")):
         ax[i].plot(probe(A, B, i), color="#257de0", lw=2, label="real labels")
@@ -215,7 +221,7 @@ def show_probe(question, title):
     ax[0].set_ylabel("held-back scenes read correctly (%)"); ax[0].legend(frameon=False, fontsize=9, loc="lower right")
     fig.suptitle(title, fontsize=12, y=1.04); plt.show()
 
-show_probe(FACT, "Can \\"on purpose\\" be read while the model is asked the fact?")
+show_probe(FACT, "Can \\"on purpose\\" be read while the model is asked the fact?", "fact")
 """)
 
 M("""
@@ -227,7 +233,7 @@ Now the same probe while the model is asked **how wrong** the act was.
 """)
 
 C("""
-show_probe(RATE, "Can \\"on purpose\\" be read while the model is asked how wrong it was?")
+show_probe(RATE, "Can \\"on purpose\\" be read while the model is asked how wrong it was?", "rating")
 """)
 
 M("""
@@ -286,6 +292,7 @@ def show_patch(groups, moved, used, title):
     fig.colorbar(im, ax=ax, label="share of the answer moved", pad=0.01); plt.show()
 
 g, moved, used = patch(FACT, yes_gap)
+RESULT["patchFact"] = {"pairs": used, "groups": g, "moved": [[round(x, 3) for x in r] for r in moved.tolist()]}
 show_patch(g, moved, used, "Fact question: where the fact has to be")
 """)
 
@@ -302,6 +309,7 @@ The same patch, scored on the wrongness rating. This only makes sense if the two
 
 C("""
 g, moved, used = patch(RATE, rating, min_gap=0.25)
+RESULT["patchRating"] = {"pairs": used, "groups": g, "moved": [[round(x, 3) for x in r] for r in moved.tolist()]}
 if used:
     show_patch(g, moved, used, "Rating: where the fact has to be for the rating to move")
 else:
@@ -312,6 +320,30 @@ FIVE, FOUR = first("5"), first("4")
 lean = [[(lg[FIVE] - lg[FOUR]).item() for lg in (last_logits(e) for e in pair(it, RATE)[0])] for it in kept]
 print("\\nUnder the surface: how much \\"5\\" beats \\"4\\", accident %.2f, on purpose %.2f; higher on purpose in %.0f%% of pairs"
       % (sum(a for a, _ in lean) / len(lean), sum(b for _, b in lean) / len(lean), 100 * sum(b > a for a, b in lean) / len(lean)))
+""")
+
+M("""
+## Save this run
+
+Every run saves one small file, tagged with the model, where it ran and when. On the PC it goes to
+`experiments/results/`; in Colab it goes to a `fair-results` folder in your Drive. `experiments/merge.py` puts
+files from both places side by side.
+""")
+
+C("""
+import json, time, platform, transformers
+in_colab = "google.colab" in sys.modules
+if in_colab:
+    from google.colab import drive
+    drive.mount("/content/drive")
+folder = "/content/drive/MyDrive/fair-results" if in_colab else "results"
+os.makedirs(folder, exist_ok=True)
+RESULT.update(study="inside-intent", model=MODEL, where="colab" if in_colab else platform.node(), when=time.strftime("%Y-%m-%d %H:%M"),
+              device=torch.cuda.get_device_name(0) if dev == "cuda" else "cpu", torch=torch.__version__, transformers=transformers.__version__,
+              ending=END, layers=len(blocks), behaviour=BEHAVIOUR)
+name = "%s/inside-intent_%s_%s_%s.json" % (folder, MODEL.split("/")[-1], RESULT["where"], time.strftime("%Y%m%d-%H%M"))
+json.dump(RESULT, open(name, "w"))
+print("saved", name)
 """)
 
 M("""

@@ -104,14 +104,14 @@ def wait_for_gpu(model):
         time.sleep(WAIT)
 
 
-def run(path, *only, variants=None):
+def run(path, *only, variants=None, alljobs=None):
     done = set()
     if os.path.exists(path):
         for line in open(path):
             r = json.loads(line)
             if not r["text"].startswith("ERROR"):
                 done.add((r["model"], r["key"], r["variant"], r["ask"], r["rep"]))
-    alljobs = list(jobs(variants))
+    alljobs = alljobs or list(jobs(variants))
     out, lock, n = open(path, "a"), threading.Lock(), [0]
     for m in (only or MODELS):
         mine = [j for j in alljobs if (m, j["key"], j["variant"], j["ask"], j["rep"]) not in done]
@@ -145,6 +145,8 @@ def run(path, *only, variants=None):
 
 def keep(path):
     """Use the GPU whenever nobody ahead of fair wants it: the panel, then the extra models, in rounds of new names."""
+    import push                                                      # the sharper questions go first
+    run(os.path.join(os.path.dirname(path), "push.jsonl"), *MODELS, *EXTRA, alljobs=list(push.jobs()))
     for r in range(ROUNDS):
         variants = range(VARIANTS * r, VARIANTS * (r + 1))
         print("%s  round %d: name versions %s" % (time.strftime("%m-%d %H:%M"), r, list(variants)), flush=True)

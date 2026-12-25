@@ -63,7 +63,8 @@ Rules for the scene work:
   it works through the panel and then the extra models in rounds of new names, looks every 400 calls, and gives
   the card up at once if the lock `/home/eire/code/.gpu-first.lock` is held, another Ollama model is loaded, or
   something else has taken memory on the card; then it tries again every 5 minutes. Start it detached
-  (`setsid nohup ... >> experiments/runs/keep.log &`, process id in `experiments/runs/keep.pid`) and check it is
+  (`setsid nohup ... >> experiments/runs/keep.log &`; find it with `pgrep -f "find.py keep"`, and make sure only
+  one is running) and check it is
   alive when you start a session here. When its rounds run out, add work to `keep()`: the card should not sit idle.
 - **A rating counts only if the model read the scene.** The reading checks caught three wording flaws in one day.
   When every model misreads the same kind of scene, fix the scene, not the analysis.

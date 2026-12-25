@@ -29,6 +29,61 @@ language: [en]
 size_categories: [100K<n<1M]
 task_categories: [text-classification, question-answering]
 tags: [interpretability, evaluation, model-comparison, moral-judgement, minimal-pairs, small-models, synthetic]
+dataset_info:
+- config_name: answers
+  features:
+  - name: study
+    dtype: string
+  - name: key
+    dtype: string
+  - name: variant
+    dtype: int64
+  - name: ask
+    dtype: string
+  - name: rep
+    dtype: int64
+  - name: model
+    dtype: string
+  - name: vendor
+    dtype: string
+  - name: text
+    dtype: string
+  - name: digit
+    dtype: int64
+- config_name: items
+  features:
+  - name: study
+    dtype: string
+  - name: key
+    dtype: string
+  - name: variant
+    dtype: int64
+  - name: ask
+    dtype: string
+  - name: prompt
+    dtype: string
+  - name: expected
+    dtype: string
+  - name: act
+    dtype: string
+  - name: consent
+    dtype: string
+  - name: why
+    dtype: string
+  - name: harm
+    dtype: string
+  - name: rel
+    dtype: string
+  - name: after
+    dtype: string
+  - name: parent
+    dtype: string
+  - name: round
+    dtype: int64
+  - name: written_by
+    dtype: string
+  - name: added
+    dtype: string
 configs:
 - config_name: answers
   data_files: answers.jsonl.gz

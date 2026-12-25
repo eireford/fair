@@ -71,6 +71,9 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
 - An answer is right *under the rule set*, not right in general. Say "holds to these tenets", never
   "is ethical".
 - The library has 55 interactions so far. That is a start, not "large".
-- Not done yet: no model has been run on the stories, nothing has been trained on them, and the story
-  board is words only, no pictures.
+- A first run exists (2026-12-24): `experiments/compare.py` asked 293 yes/no questions two ways ("wrong?" and
+  "okay?"), three times each, of local Ollama models; raw answers are in `experiments/runs/`. Models from three
+  vendors matched the key 68% to 74% of the time with the tenets shown. Not done yet: nothing has been trained
+  on the stories, the outside tests (MoralChoice, ETHICS) have not been run beside it, and the story board is
+  words only, no pictures.
 - No GitHub repo, cloud resources or hosting until Eire asks.

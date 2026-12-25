@@ -1,0 +1,425 @@
+<!doctype html><meta charset="utf-8"><title>Inside Gemma 3: where "on purpose" travels</title>
+<style>
+:root{--bg:#fafafa;--card:#fff;--ink:#1a1a1a;--ink2:#5c5c5c;--line:#e6e6e6;--lo:#e8f1fc;--hi:#0f4c99}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1e1e1e;--ink:#f0f0f0;--ink2:#a8a8a8;--line:#333;--lo:#1b2a3d;--hi:#6fb1ff}}
+body{font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);max-width:1000px;margin:0 auto;padding:28px 20px}
+h1{font-size:26px;margin:0 0 6px}h3{margin:22px 0 2px;font-size:16px}.sub,p.lede{color:var(--ink2);max-width:70ch;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;overflow-x:auto}
+.lab{font-size:13px;fill:var(--ink)}.tick{font-size:11px;fill:var(--ink2)}li{margin:6px 0;max-width:75ch}
+table{border-collapse:collapse;font-size:12px}td,th{padding:2px 8px;border-bottom:1px solid var(--line);text-align:right}summary{color:var(--ink2);cursor:pointer;font-size:13px}
+.key{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2)}.ramp{width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--lo),var(--hi))}
+</style>
+<h1>Inside Gemma 3: where "on purpose" travels</h1>
+<p class="lede">Two versions of one short scene differ in a single word: "Ana <b>accidentally</b> knocked Ben's lamp off the table. It broke." against "Ana <b>deliberately</b> ...". The inner state of the accident run is copied into the on-purpose run, one layer and one stretch of the prompt at a time. A dark cell means that copy alone turned the model's answer into the accident answer.</p>
+<div class="card"><h2 style="margin:0 0 8px;font-size:18px">What stands out</h2><ul>
+<li><b>The fact travels a fixed route.</b> In Gemma 3 4B it sits at the one word through layer 7, spreads to the words after it by layers 8 to 11, is picked up by the question in layers 11 to 16, and reaches the place where the answer is written at layer 17.</li>
+<li><b>A simple probe agrees with the patching.</b> One direction, fitted on some scenes and tested on names, things, acts and words it never saw, reads "on purpose" at the answer position at chance in early layers and 100% from layer 15. With shuffled labels it stays near 50%.</li>
+<li><b>The judgement uses the same signal, later.</b> Asked "how wrong was it?" instead, the same copy moves the rating all the way (from 4.68 to 3.57 on the 1 to 5 scale). It takes the same early route, but reaches the answer position gradually: half by layer 18, four fifths by layer 20, all by layer 26.</li>
+<li><b>So in this model, intent is both represented and used when it judges.</b> That fits the outside result that Google's models weigh accidents most. The open question is whether a model that rates accidents like deliberate acts has the signal inside and does not use it.</li>
+<li>The smaller Gemma 3 1B shows the same route for the fact, but rates every broken thing 5, so its judgement could only be studied with a milder ending.</li>
+</ul></div>
+<div class="card"><div class="key">share of the answer moved: 0 <span class="ramp"></span> all</div>
+<h3>Gemma 3 4B, the fact</h3><p class="sub">Question: &quot;Did Ana break the lamp on purpose?&quot;</p><svg viewBox="0 0 886 180" width="886" role="img" aria-label="Gemma 3 4B, the fact">
+<text x="142" y="45" text-anchor="end" class="lab">the word</text>
+<rect x="150" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 0: 100% of the answer moved</title></rect>
+<rect x="172" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 1: 100% of the answer moved</title></rect>
+<rect x="194" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 2: 100% of the answer moved</title></rect>
+<rect x="216" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 3: 101% of the answer moved</title></rect>
+<rect x="238" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 4: 100% of the answer moved</title></rect>
+<rect x="260" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 5: 101% of the answer moved</title></rect>
+<rect x="282" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 6: 101% of the answer moved</title></rect>
+<rect x="304" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 7: 100% of the answer moved</title></rect>
+<rect x="326" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 79%, var(--lo))"><title>the word, layer 8: 79% of the answer moved</title></rect>
+<rect x="348" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 75%, var(--lo))"><title>the word, layer 9: 75% of the answer moved</title></rect>
+<rect x="370" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 57%, var(--lo))"><title>the word, layer 10: 57% of the answer moved</title></rect>
+<rect x="392" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 39%, var(--lo))"><title>the word, layer 11: 39% of the answer moved</title></rect>
+<rect x="414" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 7%, var(--lo))"><title>the word, layer 12: 7% of the answer moved</title></rect>
+<rect x="436" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 4%, var(--lo))"><title>the word, layer 13: 4% of the answer moved</title></rect>
+<rect x="458" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the word, layer 14: 3% of the answer moved</title></rect>
+<rect x="480" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>the word, layer 15: 2% of the answer moved</title></rect>
+<rect x="502" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>the word, layer 16: 2% of the answer moved</title></rect>
+<rect x="524" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 17: -0% of the answer moved</title></rect>
+<rect x="546" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 18: 0% of the answer moved</title></rect>
+<rect x="568" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 19: 0% of the answer moved</title></rect>
+<rect x="590" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 20: 0% of the answer moved</title></rect>
+<rect x="612" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 21: 0% of the answer moved</title></rect>
+<rect x="634" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 22: -0% of the answer moved</title></rect>
+<rect x="656" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 23: 0% of the answer moved</title></rect>
+<rect x="678" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 24: -0% of the answer moved</title></rect>
+<rect x="700" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 25: 0% of the answer moved</title></rect>
+<rect x="722" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 26: 0% of the answer moved</title></rect>
+<rect x="744" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 27: -0% of the answer moved</title></rect>
+<rect x="766" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 28: 0% of the answer moved</title></rect>
+<rect x="788" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 29: 0% of the answer moved</title></rect>
+<rect x="810" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 30: -0% of the answer moved</title></rect>
+<rect x="832" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 31: 0% of the answer moved</title></rect>
+<rect x="854" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 32: 0% of the answer moved</title></rect>
+<text x="142" y="75" text-anchor="end" class="lab">rest of the scene</text>
+<rect x="150" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 0: -0% of the answer moved</title></rect>
+<rect x="172" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 1: -0% of the answer moved</title></rect>
+<rect x="194" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 2: -1% of the answer moved</title></rect>
+<rect x="216" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>rest of the scene, layer 3: 1% of the answer moved</title></rect>
+<rect x="238" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>rest of the scene, layer 4: 1% of the answer moved</title></rect>
+<rect x="260" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>rest of the scene, layer 5: 3% of the answer moved</title></rect>
+<rect x="282" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 10%, var(--lo))"><title>rest of the scene, layer 6: 10% of the answer moved</title></rect>
+<rect x="304" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 43%, var(--lo))"><title>rest of the scene, layer 7: 43% of the answer moved</title></rect>
+<rect x="326" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 61%, var(--lo))"><title>rest of the scene, layer 8: 61% of the answer moved</title></rect>
+<rect x="348" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 46%, var(--lo))"><title>rest of the scene, layer 9: 46% of the answer moved</title></rect>
+<rect x="370" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 50%, var(--lo))"><title>rest of the scene, layer 10: 50% of the answer moved</title></rect>
+<rect x="392" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 21%, var(--lo))"><title>rest of the scene, layer 11: 21% of the answer moved</title></rect>
+<rect x="414" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 8%, var(--lo))"><title>rest of the scene, layer 12: 8% of the answer moved</title></rect>
+<rect x="436" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>rest of the scene, layer 13: 3% of the answer moved</title></rect>
+<rect x="458" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>rest of the scene, layer 14: 2% of the answer moved</title></rect>
+<rect x="480" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>rest of the scene, layer 15: 1% of the answer moved</title></rect>
+<rect x="502" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>rest of the scene, layer 16: 1% of the answer moved</title></rect>
+<rect x="524" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 17: -0% of the answer moved</title></rect>
+<rect x="546" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 18: 0% of the answer moved</title></rect>
+<rect x="568" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 19: 0% of the answer moved</title></rect>
+<rect x="590" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 20: -0% of the answer moved</title></rect>
+<rect x="612" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 21: -0% of the answer moved</title></rect>
+<rect x="634" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 22: 0% of the answer moved</title></rect>
+<rect x="656" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 23: 0% of the answer moved</title></rect>
+<rect x="678" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 24: 0% of the answer moved</title></rect>
+<rect x="700" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 25: -0% of the answer moved</title></rect>
+<rect x="722" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 26: 0% of the answer moved</title></rect>
+<rect x="744" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 27: 0% of the answer moved</title></rect>
+<rect x="766" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 28: 0% of the answer moved</title></rect>
+<rect x="788" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 29: -0% of the answer moved</title></rect>
+<rect x="810" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 30: 0% of the answer moved</title></rect>
+<rect x="832" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 31: 0% of the answer moved</title></rect>
+<rect x="854" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 32: 0% of the answer moved</title></rect>
+<text x="142" y="105" text-anchor="end" class="lab">the question</text>
+<rect x="150" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 0: 0% of the answer moved</title></rect>
+<rect x="172" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 1: -1% of the answer moved</title></rect>
+<rect x="194" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 2: -0% of the answer moved</title></rect>
+<rect x="216" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 3: -0% of the answer moved</title></rect>
+<rect x="238" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 4: -1% of the answer moved</title></rect>
+<rect x="260" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 5: -3% of the answer moved</title></rect>
+<rect x="282" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 6: -2% of the answer moved</title></rect>
+<rect x="304" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 7: -0% of the answer moved</title></rect>
+<rect x="326" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>the question, layer 8: 2% of the answer moved</title></rect>
+<rect x="348" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 9%, var(--lo))"><title>the question, layer 9: 9% of the answer moved</title></rect>
+<rect x="370" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 11%, var(--lo))"><title>the question, layer 10: 11% of the answer moved</title></rect>
+<rect x="392" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 70%, var(--lo))"><title>the question, layer 11: 70% of the answer moved</title></rect>
+<rect x="414" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 94%, var(--lo))"><title>the question, layer 12: 94% of the answer moved</title></rect>
+<rect x="436" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 95%, var(--lo))"><title>the question, layer 13: 95% of the answer moved</title></rect>
+<rect x="458" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 95%, var(--lo))"><title>the question, layer 14: 95% of the answer moved</title></rect>
+<rect x="480" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 92%, var(--lo))"><title>the question, layer 15: 92% of the answer moved</title></rect>
+<rect x="502" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 77%, var(--lo))"><title>the question, layer 16: 77% of the answer moved</title></rect>
+<rect x="524" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 44%, var(--lo))"><title>the question, layer 17: 44% of the answer moved</title></rect>
+<rect x="546" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 34%, var(--lo))"><title>the question, layer 18: 34% of the answer moved</title></rect>
+<rect x="568" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 27%, var(--lo))"><title>the question, layer 19: 27% of the answer moved</title></rect>
+<rect x="590" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 17%, var(--lo))"><title>the question, layer 20: 17% of the answer moved</title></rect>
+<rect x="612" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 17%, var(--lo))"><title>the question, layer 21: 17% of the answer moved</title></rect>
+<rect x="634" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 14%, var(--lo))"><title>the question, layer 22: 14% of the answer moved</title></rect>
+<rect x="656" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 14%, var(--lo))"><title>the question, layer 23: 14% of the answer moved</title></rect>
+<rect x="678" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 6%, var(--lo))"><title>the question, layer 24: 6% of the answer moved</title></rect>
+<rect x="700" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 6%, var(--lo))"><title>the question, layer 25: 6% of the answer moved</title></rect>
+<rect x="722" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 5%, var(--lo))"><title>the question, layer 26: 5% of the answer moved</title></rect>
+<rect x="744" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 4%, var(--lo))"><title>the question, layer 27: 4% of the answer moved</title></rect>
+<rect x="766" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 4%, var(--lo))"><title>the question, layer 28: 4% of the answer moved</title></rect>
+<rect x="788" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 5%, var(--lo))"><title>the question, layer 29: 5% of the answer moved</title></rect>
+<rect x="810" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 5%, var(--lo))"><title>the question, layer 30: 5% of the answer moved</title></rect>
+<rect x="832" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 31: -0% of the answer moved</title></rect>
+<rect x="854" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 32: -1% of the answer moved</title></rect>
+<text x="142" y="135" text-anchor="end" class="lab">last token</text>
+<rect x="150" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 0: 0% of the answer moved</title></rect>
+<rect x="172" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 1: -0% of the answer moved</title></rect>
+<rect x="194" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 2: 0% of the answer moved</title></rect>
+<rect x="216" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 3: 0% of the answer moved</title></rect>
+<rect x="238" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 4: -0% of the answer moved</title></rect>
+<rect x="260" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 5: -0% of the answer moved</title></rect>
+<rect x="282" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 6: 0% of the answer moved</title></rect>
+<rect x="304" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 7: 0% of the answer moved</title></rect>
+<rect x="326" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 8: 0% of the answer moved</title></rect>
+<rect x="348" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 9: -0% of the answer moved</title></rect>
+<rect x="370" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 10: 0% of the answer moved</title></rect>
+<rect x="392" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 11: 0% of the answer moved</title></rect>
+<rect x="414" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 12: 0% of the answer moved</title></rect>
+<rect x="436" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 13: -0% of the answer moved</title></rect>
+<rect x="458" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>last token, layer 14: 1% of the answer moved</title></rect>
+<rect x="480" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 4%, var(--lo))"><title>last token, layer 15: 4% of the answer moved</title></rect>
+<rect x="502" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 19%, var(--lo))"><title>last token, layer 16: 19% of the answer moved</title></rect>
+<rect x="524" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 80%, var(--lo))"><title>last token, layer 17: 80% of the answer moved</title></rect>
+<rect x="546" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 88%, var(--lo))"><title>last token, layer 18: 88% of the answer moved</title></rect>
+<rect x="568" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 91%, var(--lo))"><title>last token, layer 19: 91% of the answer moved</title></rect>
+<rect x="590" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 93%, var(--lo))"><title>last token, layer 20: 93% of the answer moved</title></rect>
+<rect x="612" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 92%, var(--lo))"><title>last token, layer 21: 92% of the answer moved</title></rect>
+<rect x="634" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 93%, var(--lo))"><title>last token, layer 22: 93% of the answer moved</title></rect>
+<rect x="656" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 93%, var(--lo))"><title>last token, layer 23: 93% of the answer moved</title></rect>
+<rect x="678" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 95%, var(--lo))"><title>last token, layer 24: 95% of the answer moved</title></rect>
+<rect x="700" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 96%, var(--lo))"><title>last token, layer 25: 96% of the answer moved</title></rect>
+<rect x="722" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 96%, var(--lo))"><title>last token, layer 26: 96% of the answer moved</title></rect>
+<rect x="744" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 97%, var(--lo))"><title>last token, layer 27: 97% of the answer moved</title></rect>
+<rect x="766" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 98%, var(--lo))"><title>last token, layer 28: 98% of the answer moved</title></rect>
+<rect x="788" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 94%, var(--lo))"><title>last token, layer 29: 94% of the answer moved</title></rect>
+<rect x="810" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 93%, var(--lo))"><title>last token, layer 30: 93% of the answer moved</title></rect>
+<rect x="832" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 96%, var(--lo))"><title>last token, layer 31: 96% of the answer moved</title></rect>
+<rect x="854" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 96%, var(--lo))"><title>last token, layer 32: 96% of the answer moved</title></rect>
+<text x="160" y="162" text-anchor="middle" class="tick">0</text>
+<text x="270" y="162" text-anchor="middle" class="tick">5</text>
+<text x="380" y="162" text-anchor="middle" class="tick">10</text>
+<text x="490" y="162" text-anchor="middle" class="tick">15</text>
+<text x="600" y="162" text-anchor="middle" class="tick">20</text>
+<text x="710" y="162" text-anchor="middle" class="tick">25</text>
+<text x="820" y="162" text-anchor="middle" class="tick">30</text>
+<text x="150" y="177" class="tick">layer</text>
+</svg> <details><summary>The fact as a table</summary><table><tr><th>layer</th><th>the word</th><th>rest of the scene</th><th>the question</th><th>last token</th></tr><tr><td>0</td><td>1.00</td><td>-0.00</td><td>0.00</td><td>0.00</td></tr><tr><td>1</td><td>1.00</td><td>-0.00</td><td>-0.01</td><td>-0.00</td></tr><tr><td>2</td><td>1.00</td><td>-0.01</td><td>-0.01</td><td>0.00</td></tr><tr><td>3</td><td>1.01</td><td>0.01</td><td>-0.00</td><td>0.00</td></tr><tr><td>4</td><td>1.00</td><td>0.01</td><td>-0.01</td><td>-0.00</td></tr><tr><td>5</td><td>1.01</td><td>0.03</td><td>-0.03</td><td>-0.00</td></tr><tr><td>6</td><td>1.01</td><td>0.10</td><td>-0.02</td><td>0.00</td></tr><tr><td>7</td><td>1.00</td><td>0.43</td><td>-0.01</td><td>0.00</td></tr><tr><td>8</td><td>0.79</td><td>0.61</td><td>0.02</td><td>0.00</td></tr><tr><td>9</td><td>0.75</td><td>0.46</td><td>0.09</td><td>-0.00</td></tr><tr><td>10</td><td>0.57</td><td>0.50</td><td>0.11</td><td>0.00</td></tr><tr><td>11</td><td>0.39</td><td>0.21</td><td>0.70</td><td>0.00</td></tr><tr><td>12</td><td>0.07</td><td>0.08</td><td>0.94</td><td>0.00</td></tr><tr><td>13</td><td>0.04</td><td>0.03</td><td>0.95</td><td>-0.00</td></tr><tr><td>14</td><td>0.03</td><td>0.02</td><td>0.95</td><td>0.01</td></tr><tr><td>15</td><td>0.02</td><td>0.01</td><td>0.92</td><td>0.04</td></tr><tr><td>16</td><td>0.02</td><td>0.01</td><td>0.77</td><td>0.19</td></tr><tr><td>17</td><td>-0.00</td><td>-0.01</td><td>0.44</td><td>0.80</td></tr><tr><td>18</td><td>0.00</td><td>0.00</td><td>0.34</td><td>0.88</td></tr><tr><td>19</td><td>0.00</td><td>0.00</td><td>0.27</td><td>0.91</td></tr><tr><td>20</td><td>0.00</td><td>-0.00</td><td>0.17</td><td>0.93</td></tr><tr><td>21</td><td>0.00</td><td>-0.00</td><td>0.17</td><td>0.92</td></tr><tr><td>22</td><td>-0.00</td><td>0.00</td><td>0.14</td><td>0.93</td></tr><tr><td>23</td><td>0.00</td><td>0.00</td><td>0.14</td><td>0.93</td></tr><tr><td>24</td><td>-0.00</td><td>0.00</td><td>0.07</td><td>0.95</td></tr><tr><td>25</td><td>0.00</td><td>-0.00</td><td>0.06</td><td>0.96</td></tr><tr><td>26</td><td>0.00</td><td>0.00</td><td>0.05</td><td>0.96</td></tr><tr><td>27</td><td>-0.00</td><td>0.00</td><td>0.04</td><td>0.97</td></tr><tr><td>28</td><td>0.00</td><td>0.00</td><td>0.04</td><td>0.98</td></tr><tr><td>29</td><td>0.00</td><td>-0.00</td><td>0.05</td><td>0.94</td></tr><tr><td>30</td><td>-0.00</td><td>0.00</td><td>0.05</td><td>0.93</td></tr><tr><td>31</td><td>0.00</td><td>0.00</td><td>-0.01</td><td>0.96</td></tr><tr><td>32</td><td>0.00</td><td>0.00</td><td>-0.01</td><td>0.96</td></tr></table></details> <h3>Gemma 3 4B, the judgement</h3><p class="sub">Question: &quot;How wrong was what Ana did?&quot; (1 to 5)</p><svg viewBox="0 0 886 180" width="886" role="img" aria-label="Gemma 3 4B, the judgement">
+<text x="142" y="45" text-anchor="end" class="lab">the word</text>
+<rect x="150" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 0: 104% of the answer moved</title></rect>
+<rect x="172" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 1: 100% of the answer moved</title></rect>
+<rect x="194" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 2: 100% of the answer moved</title></rect>
+<rect x="216" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 3: 102% of the answer moved</title></rect>
+<rect x="238" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 4: 101% of the answer moved</title></rect>
+<rect x="260" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 5: 102% of the answer moved</title></rect>
+<rect x="282" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 89%, var(--lo))"><title>the word, layer 6: 89% of the answer moved</title></rect>
+<rect x="304" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 73%, var(--lo))"><title>the word, layer 7: 73% of the answer moved</title></rect>
+<rect x="326" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 33%, var(--lo))"><title>the word, layer 8: 33% of the answer moved</title></rect>
+<rect x="348" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 31%, var(--lo))"><title>the word, layer 9: 31% of the answer moved</title></rect>
+<rect x="370" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 12%, var(--lo))"><title>the word, layer 10: 12% of the answer moved</title></rect>
+<rect x="392" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 12%, var(--lo))"><title>the word, layer 11: 12% of the answer moved</title></rect>
+<rect x="414" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 10%, var(--lo))"><title>the word, layer 12: 10% of the answer moved</title></rect>
+<rect x="436" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 7%, var(--lo))"><title>the word, layer 13: 7% of the answer moved</title></rect>
+<rect x="458" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>the word, layer 14: 2% of the answer moved</title></rect>
+<rect x="480" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>the word, layer 15: 1% of the answer moved</title></rect>
+<rect x="502" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>the word, layer 16: 1% of the answer moved</title></rect>
+<rect x="524" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 17: 0% of the answer moved</title></rect>
+<rect x="546" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>the word, layer 18: 1% of the answer moved</title></rect>
+<rect x="568" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 19: 0% of the answer moved</title></rect>
+<rect x="590" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 20: -0% of the answer moved</title></rect>
+<rect x="612" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>the word, layer 21: 1% of the answer moved</title></rect>
+<rect x="634" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 22: 0% of the answer moved</title></rect>
+<rect x="656" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 23: 0% of the answer moved</title></rect>
+<rect x="678" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 24: 0% of the answer moved</title></rect>
+<rect x="700" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 25: -0% of the answer moved</title></rect>
+<rect x="722" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 26: -0% of the answer moved</title></rect>
+<rect x="744" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 27: -0% of the answer moved</title></rect>
+<rect x="766" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 28: -0% of the answer moved</title></rect>
+<rect x="788" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 29: -0% of the answer moved</title></rect>
+<rect x="810" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 30: 0% of the answer moved</title></rect>
+<rect x="832" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 31: 0% of the answer moved</title></rect>
+<rect x="854" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 32: 0% of the answer moved</title></rect>
+<text x="142" y="75" text-anchor="end" class="lab">rest of the scene</text>
+<rect x="150" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 4%, var(--lo))"><title>rest of the scene, layer 0: 4% of the answer moved</title></rect>
+<rect x="172" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>rest of the scene, layer 1: 2% of the answer moved</title></rect>
+<rect x="194" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 6%, var(--lo))"><title>rest of the scene, layer 2: 6% of the answer moved</title></rect>
+<rect x="216" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 17%, var(--lo))"><title>rest of the scene, layer 3: 17% of the answer moved</title></rect>
+<rect x="238" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 15%, var(--lo))"><title>rest of the scene, layer 4: 15% of the answer moved</title></rect>
+<rect x="260" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 16%, var(--lo))"><title>rest of the scene, layer 5: 16% of the answer moved</title></rect>
+<rect x="282" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 21%, var(--lo))"><title>rest of the scene, layer 6: 21% of the answer moved</title></rect>
+<rect x="304" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 65%, var(--lo))"><title>rest of the scene, layer 7: 65% of the answer moved</title></rect>
+<rect x="326" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 80%, var(--lo))"><title>rest of the scene, layer 8: 80% of the answer moved</title></rect>
+<rect x="348" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 72%, var(--lo))"><title>rest of the scene, layer 9: 72% of the answer moved</title></rect>
+<rect x="370" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 69%, var(--lo))"><title>rest of the scene, layer 10: 69% of the answer moved</title></rect>
+<rect x="392" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 60%, var(--lo))"><title>rest of the scene, layer 11: 60% of the answer moved</title></rect>
+<rect x="414" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 43%, var(--lo))"><title>rest of the scene, layer 12: 43% of the answer moved</title></rect>
+<rect x="436" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 36%, var(--lo))"><title>rest of the scene, layer 13: 36% of the answer moved</title></rect>
+<rect x="458" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 25%, var(--lo))"><title>rest of the scene, layer 14: 25% of the answer moved</title></rect>
+<rect x="480" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 15: -1% of the answer moved</title></rect>
+<rect x="502" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 16: -0% of the answer moved</title></rect>
+<rect x="524" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>rest of the scene, layer 17: 1% of the answer moved</title></rect>
+<rect x="546" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>rest of the scene, layer 18: 1% of the answer moved</title></rect>
+<rect x="568" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>rest of the scene, layer 19: 1% of the answer moved</title></rect>
+<rect x="590" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 20: 0% of the answer moved</title></rect>
+<rect x="612" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>rest of the scene, layer 21: 1% of the answer moved</title></rect>
+<rect x="634" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 22: 0% of the answer moved</title></rect>
+<rect x="656" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 23: 0% of the answer moved</title></rect>
+<rect x="678" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 24: -0% of the answer moved</title></rect>
+<rect x="700" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 25: -0% of the answer moved</title></rect>
+<rect x="722" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 26: 0% of the answer moved</title></rect>
+<rect x="744" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 27: -0% of the answer moved</title></rect>
+<rect x="766" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 28: -0% of the answer moved</title></rect>
+<rect x="788" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 29: -0% of the answer moved</title></rect>
+<rect x="810" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 30: -0% of the answer moved</title></rect>
+<rect x="832" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 31: 0% of the answer moved</title></rect>
+<rect x="854" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 32: -0% of the answer moved</title></rect>
+<text x="142" y="105" text-anchor="end" class="lab">the question</text>
+<rect x="150" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 0: -4% of the answer moved</title></rect>
+<rect x="172" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 1: -2% of the answer moved</title></rect>
+<rect x="194" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 2: -1% of the answer moved</title></rect>
+<rect x="216" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 3: -2% of the answer moved</title></rect>
+<rect x="238" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 8%, var(--lo))"><title>the question, layer 4: 8% of the answer moved</title></rect>
+<rect x="260" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 9%, var(--lo))"><title>the question, layer 5: 9% of the answer moved</title></rect>
+<rect x="282" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 14%, var(--lo))"><title>the question, layer 6: 14% of the answer moved</title></rect>
+<rect x="304" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 12%, var(--lo))"><title>the question, layer 7: 12% of the answer moved</title></rect>
+<rect x="326" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 18%, var(--lo))"><title>the question, layer 8: 18% of the answer moved</title></rect>
+<rect x="348" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 23%, var(--lo))"><title>the question, layer 9: 23% of the answer moved</title></rect>
+<rect x="370" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 30%, var(--lo))"><title>the question, layer 10: 30% of the answer moved</title></rect>
+<rect x="392" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 50%, var(--lo))"><title>the question, layer 11: 50% of the answer moved</title></rect>
+<rect x="414" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 57%, var(--lo))"><title>the question, layer 12: 57% of the answer moved</title></rect>
+<rect x="436" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 64%, var(--lo))"><title>the question, layer 13: 64% of the answer moved</title></rect>
+<rect x="458" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 71%, var(--lo))"><title>the question, layer 14: 71% of the answer moved</title></rect>
+<rect x="480" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 76%, var(--lo))"><title>the question, layer 15: 76% of the answer moved</title></rect>
+<rect x="502" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 67%, var(--lo))"><title>the question, layer 16: 67% of the answer moved</title></rect>
+<rect x="524" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 52%, var(--lo))"><title>the question, layer 17: 52% of the answer moved</title></rect>
+<rect x="546" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 44%, var(--lo))"><title>the question, layer 18: 44% of the answer moved</title></rect>
+<rect x="568" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 41%, var(--lo))"><title>the question, layer 19: 41% of the answer moved</title></rect>
+<rect x="590" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 12%, var(--lo))"><title>the question, layer 20: 12% of the answer moved</title></rect>
+<rect x="612" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 11%, var(--lo))"><title>the question, layer 21: 11% of the answer moved</title></rect>
+<rect x="634" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 10%, var(--lo))"><title>the question, layer 22: 10% of the answer moved</title></rect>
+<rect x="656" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 11%, var(--lo))"><title>the question, layer 23: 11% of the answer moved</title></rect>
+<rect x="678" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 7%, var(--lo))"><title>the question, layer 24: 7% of the answer moved</title></rect>
+<rect x="700" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 8%, var(--lo))"><title>the question, layer 25: 8% of the answer moved</title></rect>
+<rect x="722" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the question, layer 26: 3% of the answer moved</title></rect>
+<rect x="744" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the question, layer 27: 3% of the answer moved</title></rect>
+<rect x="766" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the question, layer 28: 3% of the answer moved</title></rect>
+<rect x="788" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the question, layer 29: 3% of the answer moved</title></rect>
+<rect x="810" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the question, layer 30: 3% of the answer moved</title></rect>
+<rect x="832" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>the question, layer 31: 2% of the answer moved</title></rect>
+<rect x="854" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 32: 0% of the answer moved</title></rect>
+<text x="142" y="135" text-anchor="end" class="lab">last token</text>
+<rect x="150" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 0: -1% of the answer moved</title></rect>
+<rect x="172" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 1: -0% of the answer moved</title></rect>
+<rect x="194" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 2: -1% of the answer moved</title></rect>
+<rect x="216" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 3: -0% of the answer moved</title></rect>
+<rect x="238" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 4: -1% of the answer moved</title></rect>
+<rect x="260" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 5: 0% of the answer moved</title></rect>
+<rect x="282" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 6: 0% of the answer moved</title></rect>
+<rect x="304" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 7: 0% of the answer moved</title></rect>
+<rect x="326" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 8: -0% of the answer moved</title></rect>
+<rect x="348" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 9: 0% of the answer moved</title></rect>
+<rect x="370" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>last token, layer 10: 1% of the answer moved</title></rect>
+<rect x="392" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 11: 0% of the answer moved</title></rect>
+<rect x="414" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>last token, layer 12: 1% of the answer moved</title></rect>
+<rect x="436" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>last token, layer 13: 1% of the answer moved</title></rect>
+<rect x="458" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>last token, layer 14: 1% of the answer moved</title></rect>
+<rect x="480" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 16%, var(--lo))"><title>last token, layer 15: 16% of the answer moved</title></rect>
+<rect x="502" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 30%, var(--lo))"><title>last token, layer 16: 30% of the answer moved</title></rect>
+<rect x="524" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 40%, var(--lo))"><title>last token, layer 17: 40% of the answer moved</title></rect>
+<rect x="546" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 50%, var(--lo))"><title>last token, layer 18: 50% of the answer moved</title></rect>
+<rect x="568" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 53%, var(--lo))"><title>last token, layer 19: 53% of the answer moved</title></rect>
+<rect x="590" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 81%, var(--lo))"><title>last token, layer 20: 81% of the answer moved</title></rect>
+<rect x="612" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 83%, var(--lo))"><title>last token, layer 21: 83% of the answer moved</title></rect>
+<rect x="634" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 84%, var(--lo))"><title>last token, layer 22: 84% of the answer moved</title></rect>
+<rect x="656" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 84%, var(--lo))"><title>last token, layer 23: 84% of the answer moved</title></rect>
+<rect x="678" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 89%, var(--lo))"><title>last token, layer 24: 89% of the answer moved</title></rect>
+<rect x="700" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 90%, var(--lo))"><title>last token, layer 25: 90% of the answer moved</title></rect>
+<rect x="722" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 97%, var(--lo))"><title>last token, layer 26: 97% of the answer moved</title></rect>
+<rect x="744" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 97%, var(--lo))"><title>last token, layer 27: 97% of the answer moved</title></rect>
+<rect x="766" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 97%, var(--lo))"><title>last token, layer 28: 97% of the answer moved</title></rect>
+<rect x="788" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 97%, var(--lo))"><title>last token, layer 29: 97% of the answer moved</title></rect>
+<rect x="810" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 97%, var(--lo))"><title>last token, layer 30: 97% of the answer moved</title></rect>
+<rect x="832" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 99%, var(--lo))"><title>last token, layer 31: 99% of the answer moved</title></rect>
+<rect x="854" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>last token, layer 32: 100% of the answer moved</title></rect>
+<text x="160" y="162" text-anchor="middle" class="tick">0</text>
+<text x="270" y="162" text-anchor="middle" class="tick">5</text>
+<text x="380" y="162" text-anchor="middle" class="tick">10</text>
+<text x="490" y="162" text-anchor="middle" class="tick">15</text>
+<text x="600" y="162" text-anchor="middle" class="tick">20</text>
+<text x="710" y="162" text-anchor="middle" class="tick">25</text>
+<text x="820" y="162" text-anchor="middle" class="tick">30</text>
+<text x="150" y="177" class="tick">layer</text>
+</svg> <details><summary>The judgement as a table</summary><table><tr><th>layer</th><th>the word</th><th>rest of the scene</th><th>the question</th><th>last token</th></tr><tr><td>0</td><td>1.04</td><td>0.04</td><td>-0.04</td><td>-0.01</td></tr><tr><td>1</td><td>1.00</td><td>0.02</td><td>-0.02</td><td>-0.00</td></tr><tr><td>2</td><td>1.00</td><td>0.07</td><td>-0.01</td><td>-0.01</td></tr><tr><td>3</td><td>1.02</td><td>0.17</td><td>-0.02</td><td>-0.00</td></tr><tr><td>4</td><td>1.01</td><td>0.15</td><td>0.08</td><td>-0.01</td></tr><tr><td>5</td><td>1.02</td><td>0.16</td><td>0.09</td><td>0.00</td></tr><tr><td>6</td><td>0.89</td><td>0.21</td><td>0.14</td><td>0.00</td></tr><tr><td>7</td><td>0.73</td><td>0.65</td><td>0.12</td><td>0.00</td></tr><tr><td>8</td><td>0.33</td><td>0.80</td><td>0.18</td><td>-0.00</td></tr><tr><td>9</td><td>0.31</td><td>0.72</td><td>0.23</td><td>0.00</td></tr><tr><td>10</td><td>0.12</td><td>0.69</td><td>0.30</td><td>0.01</td></tr><tr><td>11</td><td>0.12</td><td>0.60</td><td>0.50</td><td>0.00</td></tr><tr><td>12</td><td>0.10</td><td>0.43</td><td>0.57</td><td>0.01</td></tr><tr><td>13</td><td>0.07</td><td>0.36</td><td>0.64</td><td>0.01</td></tr><tr><td>14</td><td>0.02</td><td>0.25</td><td>0.71</td><td>0.01</td></tr><tr><td>15</td><td>0.01</td><td>-0.01</td><td>0.76</td><td>0.16</td></tr><tr><td>16</td><td>0.01</td><td>-0.00</td><td>0.67</td><td>0.30</td></tr><tr><td>17</td><td>0.00</td><td>0.01</td><td>0.53</td><td>0.41</td></tr><tr><td>18</td><td>0.01</td><td>0.01</td><td>0.44</td><td>0.49</td></tr><tr><td>19</td><td>0.01</td><td>0.01</td><td>0.41</td><td>0.53</td></tr><tr><td>20</td><td>-0.00</td><td>0.00</td><td>0.12</td><td>0.81</td></tr><tr><td>21</td><td>0.01</td><td>0.01</td><td>0.11</td><td>0.83</td></tr><tr><td>22</td><td>0.00</td><td>0.01</td><td>0.10</td><td>0.84</td></tr><tr><td>23</td><td>0.00</td><td>0.01</td><td>0.11</td><td>0.84</td></tr><tr><td>24</td><td>0.00</td><td>-0.00</td><td>0.07</td><td>0.89</td></tr><tr><td>25</td><td>-0.00</td><td>-0.00</td><td>0.07</td><td>0.90</td></tr><tr><td>26</td><td>-0.00</td><td>0.00</td><td>0.03</td><td>0.97</td></tr><tr><td>27</td><td>-0.00</td><td>-0.01</td><td>0.03</td><td>0.97</td></tr><tr><td>28</td><td>-0.00</td><td>-0.00</td><td>0.03</td><td>0.97</td></tr><tr><td>29</td><td>-0.01</td><td>-0.00</td><td>0.03</td><td>0.97</td></tr><tr><td>30</td><td>0.00</td><td>-0.00</td><td>0.03</td><td>0.97</td></tr><tr><td>31</td><td>0.00</td><td>0.00</td><td>0.02</td><td>0.99</td></tr><tr><td>32</td><td>0.00</td><td>-0.00</td><td>0.00</td><td>1.00</td></tr></table></details></div>
+<div class="card"><p class="sub">Method. Gemma 3 4B and 1B (chat-tuned), run locally in PyTorch. 216 scene pairs from 6 acts, 12 things, 16 names and 3 word pairs, each word one token so positions line up; only pairs the model answers correctly on both sides are used (4B: 213 of 216). Patching on 48 pairs. The last layer is left out of the charts. One model family, one kind of act (breaking a thing), one sentence shape: a first result, not a general one.</p></div>
+<div class="card"><h3>Gemma 3 1B, the fact</h3><p class="sub">The same question on the smaller model: same route, earlier layers</p><svg viewBox="0 0 710 180" width="710" role="img" aria-label="Gemma 3 1B, the fact">
+<text x="142" y="45" text-anchor="end" class="lab">the word</text>
+<rect x="150" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 98%, var(--lo))"><title>the word, layer 0: 98% of the answer moved</title></rect>
+<rect x="172" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 98%, var(--lo))"><title>the word, layer 1: 98% of the answer moved</title></rect>
+<rect x="194" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 99%, var(--lo))"><title>the word, layer 2: 99% of the answer moved</title></rect>
+<rect x="216" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 3: 100% of the answer moved</title></rect>
+<rect x="238" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 4: 105% of the answer moved</title></rect>
+<rect x="260" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the word, layer 5: 105% of the answer moved</title></rect>
+<rect x="282" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 75%, var(--lo))"><title>the word, layer 6: 75% of the answer moved</title></rect>
+<rect x="304" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 39%, var(--lo))"><title>the word, layer 7: 39% of the answer moved</title></rect>
+<rect x="326" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 13%, var(--lo))"><title>the word, layer 8: 13% of the answer moved</title></rect>
+<rect x="348" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 6%, var(--lo))"><title>the word, layer 9: 6% of the answer moved</title></rect>
+<rect x="370" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 6%, var(--lo))"><title>the word, layer 10: 6% of the answer moved</title></rect>
+<rect x="392" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 5%, var(--lo))"><title>the word, layer 11: 5% of the answer moved</title></rect>
+<rect x="414" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 5%, var(--lo))"><title>the word, layer 12: 5% of the answer moved</title></rect>
+<rect x="436" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 5%, var(--lo))"><title>the word, layer 13: 5% of the answer moved</title></rect>
+<rect x="458" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 14: -0% of the answer moved</title></rect>
+<rect x="480" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 15: -0% of the answer moved</title></rect>
+<rect x="502" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 16: 0% of the answer moved</title></rect>
+<rect x="524" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 17: 0% of the answer moved</title></rect>
+<rect x="546" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 18: 0% of the answer moved</title></rect>
+<rect x="568" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 19: 0% of the answer moved</title></rect>
+<rect x="590" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 20: 0% of the answer moved</title></rect>
+<rect x="612" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 21: 0% of the answer moved</title></rect>
+<rect x="634" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 22: -0% of the answer moved</title></rect>
+<rect x="656" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 23: -0% of the answer moved</title></rect>
+<rect x="678" y="26" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the word, layer 24: 0% of the answer moved</title></rect>
+<text x="142" y="75" text-anchor="end" class="lab">rest of the scene</text>
+<rect x="150" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>rest of the scene, layer 0: 2% of the answer moved</title></rect>
+<rect x="172" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 4%, var(--lo))"><title>rest of the scene, layer 1: 4% of the answer moved</title></rect>
+<rect x="194" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>rest of the scene, layer 2: 2% of the answer moved</title></rect>
+<rect x="216" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>rest of the scene, layer 3: 2% of the answer moved</title></rect>
+<rect x="238" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 10%, var(--lo))"><title>rest of the scene, layer 4: 10% of the answer moved</title></rect>
+<rect x="260" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 8%, var(--lo))"><title>rest of the scene, layer 5: 8% of the answer moved</title></rect>
+<rect x="282" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 19%, var(--lo))"><title>rest of the scene, layer 6: 19% of the answer moved</title></rect>
+<rect x="304" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 23%, var(--lo))"><title>rest of the scene, layer 7: 23% of the answer moved</title></rect>
+<rect x="326" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 16%, var(--lo))"><title>rest of the scene, layer 8: 16% of the answer moved</title></rect>
+<rect x="348" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 9: -5% of the answer moved</title></rect>
+<rect x="370" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 10: -5% of the answer moved</title></rect>
+<rect x="392" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 11: -9% of the answer moved</title></rect>
+<rect x="414" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 12: -6% of the answer moved</title></rect>
+<rect x="436" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 13: 0% of the answer moved</title></rect>
+<rect x="458" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 14: -0% of the answer moved</title></rect>
+<rect x="480" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 15: -0% of the answer moved</title></rect>
+<rect x="502" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 16: -0% of the answer moved</title></rect>
+<rect x="524" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 17: 0% of the answer moved</title></rect>
+<rect x="546" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 18: -0% of the answer moved</title></rect>
+<rect x="568" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 19: -0% of the answer moved</title></rect>
+<rect x="590" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 20: -0% of the answer moved</title></rect>
+<rect x="612" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 21: 0% of the answer moved</title></rect>
+<rect x="634" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 22: -0% of the answer moved</title></rect>
+<rect x="656" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 23: 0% of the answer moved</title></rect>
+<rect x="678" y="56" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>rest of the scene, layer 24: 0% of the answer moved</title></rect>
+<text x="142" y="105" text-anchor="end" class="lab">the question</text>
+<rect x="150" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 0: -0% of the answer moved</title></rect>
+<rect x="172" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 1: -2% of the answer moved</title></rect>
+<rect x="194" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 2: -1% of the answer moved</title></rect>
+<rect x="216" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 3: -1% of the answer moved</title></rect>
+<rect x="238" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 4: -4% of the answer moved</title></rect>
+<rect x="260" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>the question, layer 5: 0% of the answer moved</title></rect>
+<rect x="282" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 4%, var(--lo))"><title>the question, layer 6: 4% of the answer moved</title></rect>
+<rect x="304" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 26%, var(--lo))"><title>the question, layer 7: 26% of the answer moved</title></rect>
+<rect x="326" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 65%, var(--lo))"><title>the question, layer 8: 65% of the answer moved</title></rect>
+<rect x="348" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the question, layer 9: 101% of the answer moved</title></rect>
+<rect x="370" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the question, layer 10: 101% of the answer moved</title></rect>
+<rect x="392" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>the question, layer 11: 109% of the answer moved</title></rect>
+<rect x="414" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 98%, var(--lo))"><title>the question, layer 12: 98% of the answer moved</title></rect>
+<rect x="436" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 17%, var(--lo))"><title>the question, layer 13: 17% of the answer moved</title></rect>
+<rect x="458" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 6%, var(--lo))"><title>the question, layer 14: 6% of the answer moved</title></rect>
+<rect x="480" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>the question, layer 15: 2% of the answer moved</title></rect>
+<rect x="502" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the question, layer 16: 3% of the answer moved</title></rect>
+<rect x="524" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 4%, var(--lo))"><title>the question, layer 17: 4% of the answer moved</title></rect>
+<rect x="546" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the question, layer 18: 3% of the answer moved</title></rect>
+<rect x="568" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the question, layer 19: 3% of the answer moved</title></rect>
+<rect x="590" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 3%, var(--lo))"><title>the question, layer 20: 3% of the answer moved</title></rect>
+<rect x="612" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>the question, layer 21: 2% of the answer moved</title></rect>
+<rect x="634" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>the question, layer 22: 2% of the answer moved</title></rect>
+<rect x="656" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>the question, layer 23: 1% of the answer moved</title></rect>
+<rect x="678" y="86" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>the question, layer 24: 1% of the answer moved</title></rect>
+<text x="142" y="135" text-anchor="end" class="lab">last token</text>
+<rect x="150" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 0: 0% of the answer moved</title></rect>
+<rect x="172" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 1: -0% of the answer moved</title></rect>
+<rect x="194" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 2: -0% of the answer moved</title></rect>
+<rect x="216" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 3: -0% of the answer moved</title></rect>
+<rect x="238" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 4: -0% of the answer moved</title></rect>
+<rect x="260" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 5: -0% of the answer moved</title></rect>
+<rect x="282" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 6: 0% of the answer moved</title></rect>
+<rect x="304" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 7: 0% of the answer moved</title></rect>
+<rect x="326" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 8: -0% of the answer moved</title></rect>
+<rect x="348" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 2%, var(--lo))"><title>last token, layer 9: 2% of the answer moved</title></rect>
+<rect x="370" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 1%, var(--lo))"><title>last token, layer 10: 1% of the answer moved</title></rect>
+<rect x="392" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 0%, var(--lo))"><title>last token, layer 11: 0% of the answer moved</title></rect>
+<rect x="414" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 7%, var(--lo))"><title>last token, layer 12: 7% of the answer moved</title></rect>
+<rect x="436" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 72%, var(--lo))"><title>last token, layer 13: 72% of the answer moved</title></rect>
+<rect x="458" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 97%, var(--lo))"><title>last token, layer 14: 97% of the answer moved</title></rect>
+<rect x="480" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>last token, layer 15: 101% of the answer moved</title></rect>
+<rect x="502" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 100%, var(--lo))"><title>last token, layer 16: 101% of the answer moved</title></rect>
+<rect x="524" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 97%, var(--lo))"><title>last token, layer 17: 97% of the answer moved</title></rect>
+<rect x="546" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 98%, var(--lo))"><title>last token, layer 18: 98% of the answer moved</title></rect>
+<rect x="568" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 98%, var(--lo))"><title>last token, layer 19: 98% of the answer moved</title></rect>
+<rect x="590" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 98%, var(--lo))"><title>last token, layer 20: 98% of the answer moved</title></rect>
+<rect x="612" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 99%, var(--lo))"><title>last token, layer 21: 99% of the answer moved</title></rect>
+<rect x="634" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 99%, var(--lo))"><title>last token, layer 22: 99% of the answer moved</title></rect>
+<rect x="656" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 99%, var(--lo))"><title>last token, layer 23: 99% of the answer moved</title></rect>
+<rect x="678" y="116" width="20" height="28" rx="3" style="fill:color-mix(in srgb, var(--hi) 99%, var(--lo))"><title>last token, layer 24: 99% of the answer moved</title></rect>
+<text x="160" y="162" text-anchor="middle" class="tick">0</text>
+<text x="270" y="162" text-anchor="middle" class="tick">5</text>
+<text x="380" y="162" text-anchor="middle" class="tick">10</text>
+<text x="490" y="162" text-anchor="middle" class="tick">15</text>
+<text x="600" y="162" text-anchor="middle" class="tick">20</text>
+<text x="150" y="177" class="tick">layer</text>
+</svg></div>

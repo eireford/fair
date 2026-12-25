@@ -53,7 +53,15 @@ python3 experiments/find.py data experiments/runs/scenes.jsonl experiments/scene
 python3 experiments/find.py page experiments/scenes-data.json experiments/scenes.html
 ```
 
-**Looking inside a model (set up 2026-12-24, nothing studied yet).** `experiments/.venv` has PyTorch, transformers and
+**First study inside a model (2026-12-24): `experiments/inside.py`, page `experiments/inside.html`, numbers in
+`experiments/inside/`.** Pairs of scenes that differ in one one-token word ("accidentally" / "deliberately"); a
+direction per layer tested on held-out items; and patching the accident run's inner state into the on-purpose run.
+In Gemma 3 4B the fact moves from the word (to layer 7) through the scene and the question to the answer position
+(layer 17), and the same patch moves the wrongness rating, reaching the answer position later (layers 18 to 26).
+Take the GPU lock to run it (`flock /home/eire/code/.gpu-first.lock ...`), so the testing loop gives way. Not done:
+other acts and sentence shapes, a model from another vendor, steering, Gemma Scope.
+
+**Setup (2026-12-24).** `experiments/.venv` has PyTorch, transformers and
 TransformerLens (this is the one place outside the standard library; the core stays without it).
 `experiments/weights/` holds Gemma 3 1B and 4B, chat-tuned, from Hugging Face under Google's licence, which Eire
 accepted; neither folder is committed. The 1B model loads and gives its 26 layers of activations. Plans:

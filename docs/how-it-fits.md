@@ -84,11 +84,31 @@ relation and irrelevant additions carry invariance.
 **Contributions.** The Colab notebook gains a second job: run the frozen benchmark, or a search, on a model
 nobody has tried, and send the result. That is how the taxonomy grows across models without this PC.
 
-## Where the old question went
+## Where "Knows or Cares" fits
 
-"Do models use facts they can read?" is still the question. The manipulation check is "can read"; the relation
-is "use". What changed is that the answer is now computed, so "does not use" can be called wrong, and the search
-finds the cases instead of a person writing them.
+It stays the name of the whole thing: the project, the dataset, and (the assistant's suggestion, Eire's call) the
+benchmark. The two words map onto the two measurements every pair carries:
+
+- **Knows** is the manipulation check: the model registers the intervention. Inside an open model it is also
+  the probe: the fact, or the right answer, can be read from its activations.
+- **Cares** is the effect: the response moves when the fact changes.
+
+What the new stage adds is what *should* happen, which the first stage could not say. That turns the four boxes
+into a table with two kinds of failure:
+
+| | The fact should move the response (relevant-fact, mirror, composition) | The fact should not move it (irrelevant-fact, dose, distance, framing, paraphrase, order, surface) |
+| --- | --- | --- |
+| **Knows and cares** | as it should be | **cares when it should not**: distracted, swayed |
+| **Knows and does not care** | **does not use a fact it can read**: the original question | as it should be |
+| **Does not know** | not counted: the manipulation check failed | not counted |
+
+So "Do models use facts they can read?" becomes two questions with the same instrument: does the model use the
+facts it should, and does it leave alone the ones it should not? The first stage's "reads it, stays put" counts
+were hard to read because nobody could say whether the added fact ought to matter. Here the class says so.
+
+The headline number for a model is then a pair: the share of should-matter pairs where it knows and does not
+care, and the share of should-not-matter pairs where it knows and cares. The earlier "use gap" is the first of
+the two.
 
 ## Built and not built
 

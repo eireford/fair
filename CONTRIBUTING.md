@@ -30,13 +30,13 @@ tried is the most useful thing to run.
 | Step | Who | Visible at |
 | --- | --- | --- |
 | Your file arrives as a pull request | you | the dataset's Community tab |
-| A script checks it: under 5 MB, valid JSON, the fields below, each sentence 4 to 22 words with no judging words | `experiments/merge.py fetch` | this repository |
-| The maintainer reads it and merges it | Eire Ford | the pull request |
+| A script checks it: under 5 MB, valid JSON, the fields below, each sentence 4 to 22 words of plain text with no links and no judging words | `experiments/merge.py fetch` | this repository |
 | Your sentences join the walk; six local models rate each scene before and after | `experiments/explore.py adopt`, the testing loop | `experiments/ledger.jsonl` |
 | The walk goes one more round from the scenes the models split on most, yours included | `experiments/explore.py more` | the next `frontier.jsonl` |
 | Your sentences and the models' answers appear in the dataset | `experiments/dataset.py` | `items` and `answers`, with `written_by` starting `contributed:` |
 
-Other people's text is merged by a person before it is used, because it ends up in a public dataset. Nothing you
+Anyone's file that passes the checks joins the walk at the next round; nothing waits for a person. The maintainer
+can remove a contribution afterwards. Nothing you
 send can overwrite existing data: a contribution only ever adds one file.
 
 ## The file

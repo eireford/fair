@@ -5,9 +5,10 @@
 
 Runs of the same study on the same model are compared across places. `fetch` reads the open pull requests on the
 Hugging Face dataset, checks each contributed file, and copies the ones that pass into
-experiments/results/contributed/. It merges nothing on Hugging Face: that is a person's decision.
+experiments/results/contributed/. Anyone's file that passes the checks is used; nothing waits for a person. It
+merges nothing on Hugging Face.
 """
-import glob, json, os, sys
+import glob, json, os, re, sys
 from collections import defaultdict
 
 
@@ -30,7 +31,13 @@ def row(r):
             "answer position carries the fact from layer": first_at(last[:-1], 0.5) if last else None}
 
 
-REPO, OWNER, STUDIES = "eireford/knows-or-cares", "eireford", {"explore-add", "inside-intent"}
+REPO, STUDIES = "eireford/knows-or-cares", {"explore-add", "inside-intent"}
+PUNCT = set(" .,;:'\"?!()-\u2019\u2018\u201c\u201d\u2013\u2014")       # contributed sentences: letters, digits and these, so no links or markup
+
+
+def plain(text):
+    return all(ch.isalnum() or ch in PUNCT for ch in text) and "http" not in text.lower() and "www." not in text.lower()
+MAX_ADDITIONS, MAX_FILES = 400, 3                                    # per file, and files per pull request
 
 
 def check(path):
@@ -49,16 +56,20 @@ def check(path):
         adds = r.get("additions")
         if not isinstance(adds, list) or not adds:
             return "no additions"
+        if len(adds) > MAX_ADDITIONS:
+            return "more than %d additions in one file" % MAX_ADDITIONS
         for a in adds:
             if not (isinstance(a, dict) and all(isinstance(a.get(k), str) and len(a[k]) < 400 for k in ("scene", "added"))
                     and all(isinstance(a.get(k), (int, float)) for k in ("before", "after", "moved"))):
                 return "an addition lacks scene, added, before, after or moved"
+            if not (plain(a["scene"]) and plain(a["added"])):
+                return "a sentence has something other than plain words and punctuation"
     return None
 
 
 def fetch(out):
     from huggingface_hub import HfApi, hf_hub_download
-    import re, shutil
+    import shutil
     api = HfApi()
     os.makedirs(out, exist_ok=True)
     n = 0
@@ -67,8 +78,8 @@ def fetch(out):
     for d in api.get_repo_discussions(REPO, repo_type="dataset", discussion_type="pull_request", discussion_status="open"):
         rev = "refs/pr/%d" % d.num
         files = [f for f in api.list_repo_files(REPO, repo_type="dataset", revision=rev) if f.startswith("contributions/") and f not in main_files]
-        if d.author != OWNER:                                        # other people's text joins only after the owner merges it
-            print("pull request %d by %s: %d files waiting for the owner to merge" % (d.num, d.author, len(files))); continue
+        if len(files) > MAX_FILES:
+            print("pull request %d by %s: skipped (%d files, at most %d)" % (d.num, d.author, len(files), MAX_FILES)); continue
         sources.append((d, rev, d.author, files))
     for d, rev, who, files in sources:
         for f in files:

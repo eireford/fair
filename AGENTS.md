@@ -175,12 +175,14 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   result file to the dataset as a pull request under `contributions/`, using the contributor's own token.
   `experiments/.venv/bin/python experiments/merge.py fetch` checks the open pull requests and copies files that
   pass into `experiments/results/contributed/`; contributed files are untrusted data, read as JSON only. Merging a
-  pull request on Hugging Face is Eire's call. **Contributions feed the walk** (Eire: "run the Colab notebook ...
+  pull request on Hugging Face is Eire's call, and the walk does not wait for it. **Contributions feed the walk** (Eire: "run the Colab notebook ...
   and it will contribute to the walk"): at the start of every round the testing loop (`find.contributions`) fetches,
   runs `explore.adopt` (contributed additions and new seed scenes become scenes in the walk, after the same
   sentence filter as model-written ones), has the panel rate them, and walks one more round (`explore.more`) from
-  the open ends the panel splits on most. Pull requests opened by `eireford` are adopted at once; anyone else's
-  text joins only after Eire merges it, because adopted text ends up in the public dataset under his name. In
+  the open ends the panel splits on most. Anyone's pull request that passes the script checks is adopted at once (Eire, 2026-12-25: "i wanted a
+  system where anyone could contribute"); the checks allow plain words and punctuation only, at most 400 additions
+  a file and 3 files a pull request. Adopted text ends up in the public dataset, so look over new contributions
+  and tell Eire about anything that should come out. In
   Colab the notebooks send by default when a token is in Colab's Secrets as `HF_TOKEN`.
   The process is public and written in `CONTRIBUTING.md` and on the dataset card (Eire, 2026-12-25); the dataset
   carries `frontier.jsonl`, the 60 open ends the panel splits on most, and the explore notebook grows from those.

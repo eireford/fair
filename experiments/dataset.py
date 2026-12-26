@@ -188,8 +188,8 @@ The search is open. Anyone can add to it, and every step is visible here.
 3. Its last cell sends one small JSON file here as a **pull request** under `contributions/`. You need a free
    Hugging Face account and a token saved in Colab's Secrets as `HF_TOKEN`. Nothing else in the dataset changes.
 4. The pull request is public: see the [Community tab](https://huggingface.co/datasets/eireford/knows-or-cares/discussions).
-   The file is checked by a script (size, format, sentence length, no judging words) and read by the maintainer.
-5. Once merged, the project's PC adds your sentences to the walk, six local models rate them, and the walk goes on
+   The file is checked by a script (size, format, sentence length, plain words only, no judging words).
+5. If it passes, the project's PC adds your sentences to the walk, six local models rate them, and the walk goes on
    from the ones the models split on most. Your additions then appear in `items` and `answers` with
    `written_by` set to `contributed:` and your model's name, and the next `frontier.jsonl` reflects them.
 

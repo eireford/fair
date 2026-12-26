@@ -24,6 +24,16 @@ raised but not agreed. This file records principles only; nothing here is built 
    mistake on and off. Two failures are on the same island when the same flip works on both. So every break must
    be reproducible.
 
+3. **Generate data, don't hold it out.** (Eire, by voice, 2026-12-25: "we don't need to hold out data. We need
+   to be able to generate data.") The generator can always make fresh items, so there is no sealed test set to
+   protect, and anyone can read the generator.
+4. **Understand, don't only predict.** (Eire, by voice, 2026-12-25: prediction is "a poor stand-in for some sort
+   of understanding. I want to understand"; "interpretability is going to lend a lot of value to understanding
+   these discrepancies.") Two layers. The maths: how often a failure appears in an area compared with chance,
+   with confidence intervals, so we can say how sure we are that the area is vulnerable. The cause: on open
+   models, look inside to find where the fact is lost, change that spot, and see whether the failure goes away.
+   A failure is explained when the change removes it.
+
 ## Candidates, not yet agreed
 
 - **Answers have ground truth.** A question counts only if its right answer follows from the facts the scene
@@ -51,10 +61,11 @@ raised but not agreed. This file records principles only; nothing here is built 
 
 ## Suggested by the assistant, not yet discussed
 
+- **Predict before testing.** Write down where the next failures should be before generating them. Eire's view:
+  useful as a check, but not understanding by itself.
+
 - **Calibrate against a baseline.** Check that people or a solver get the item right, so a hard question is not
   mistaken for a broken model.
-- **Keep held-out data fresh.** Generate new held-out items on demand so the test cannot be trained on. (Keeping
-  the generator itself private would conflict with the project being open; fresh seeds may be enough.)
 - **Publish the map, including the empty regions**, so people can see where nothing broke.
 
 ## Raised by Eire, still being turned over

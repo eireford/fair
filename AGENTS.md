@@ -57,7 +57,9 @@ base task per world and a status per cell; fresh pairs per cell went from 30 to 
 lets a model write its answer, to check a reading. First results are in the ledger (`hunt-hf-1`, `hunt-1`,
 `explain-1`, `strategy-arms-1`). The search asks the base task first (60 plain first scenes a world, `base_task`, saved as
 `base-<model>.json`) and leaves out the worlds that fail, so the whole budget goes to worlds that count; runs
-begun before this keep all their arms. Still to do: the explain step should run per cell.
+begun before this keep all their arms. The explain step runs per cell and only in worlds the model passes; for every world it first
+studies the base task from inside (`explain.base`: a direction for the computed answer, learned on half the
+scenes and scored on the other half, beside the response and a shuffled-answer control).
 
 **How the parts fit (`docs/how-it-fits.md`, 2026-12-25):** the search finds failure types; interpretability explains them on open
 models; the benchmark (named **the Knows or Cares benchmark** by Eire, 2026-12-25) is the search with the adapting switched off, so models can be compared; the dataset holds

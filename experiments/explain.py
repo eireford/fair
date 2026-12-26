@@ -27,7 +27,7 @@ sys.path.insert(0, HERE)
 from fair import pairs            # noqa: E402
 import torch_ask                  # noqa: E402
 
-PER_WORLD, EDGE, RESTORED = 80, 60, 0.5        # pairs made per world; at most this many edge pairs patched; what counts as brought back
+PER_WORLD, EDGE, RESTORED = 120, 30, 0.5        # pairs made per world; at most this many edge pairs patched; what counts as brought back
 
 
 def stack(model):
@@ -90,10 +90,11 @@ def mean(rows):
 
 
 @torch.no_grad()
-def explain(cls, level=None, seed0=2 * 10 ** 9):
+def explain(cls, world, level=None, seed0=2 * 10 ** 9):
+    """One cell: an intervention class in a world."""
     relation = pairs.CLASSES[cls]
     items = []
-    for world in pairs.WORLDS:
+    for world in [world]:
         for i in range(PER_WORLD):
             p = pairs.make(world, cls, seed0 + i, level=level)
             if p is None:
@@ -110,7 +111,7 @@ def explain(cls, level=None, seed0=2 * 10 ** 9):
                           "tail": common_tail(enc[0]["input_ids"][0].tolist(), enc[1]["input_ids"][0].tolist())})
     if not items:
         return None
-    rng = random.Random(cls)
+    rng = random.Random("%s/%s" % (cls, world))
     rng.shuffle(items)
     broken = [x for x in items if x["broke"]]
     edge = broken if len(broken) >= 20 else sorted(items, key=lambda x: -x["moved"])[:max(20, len(items) // 4)]
@@ -118,7 +119,7 @@ def explain(cls, level=None, seed0=2 * 10 ** 9):
     rest = [x for x in items if id(x) not in edge_ids]
     halves = [edge[0::2], edge[1::2]]
     n_layers = len(items[0]["states"][0]) - 1
-    res = {"class": cls, "relation": relation, "level": level, "pairs": len(items), "broken": len(broken),
+    res = {"class": cls, "world": world, "relation": relation, "level": level, "pairs": len(items), "broken": len(broken),
            "edge": "the %d pairs where the relation broke" % len(edge) if edge is broken else "the %d pairs the intervention moved most (too few broke)" % len(edge),
            "layers": n_layers,
            "right_first_scene": round(sum((x["d"][0] > 0) == (x["want"][0] > 0) for x in items) / len(items), 3),
@@ -190,8 +191,8 @@ def explain(cls, level=None, seed0=2 * 10 ** 9):
 
 def say(r):
     """A plain reading of one class's result."""
-    out = ["%s%s: %d pairs, %d broke the relation; right on the first scene %.0f%%, on the second %.0f%%." %
-           (r["class"], " x%d" % r["level"] if r["level"] else "", r["pairs"], r["broken"], 100 * r["right_first_scene"], 100 * r["right_second_scene"]),
+    out = ["%s%s in %s: %d pairs, %d broke the relation; right on the first scene %.0f%%, on the second %.0f%%." %
+           (r["class"], " x%d" % r["level"] if r["level"] else "", r.get("world", "all worlds"), r["pairs"], r["broken"], 100 * r["right_first_scene"], 100 * r["right_second_scene"]),
            "  Edge: %s. The leaning moved %.2f on the edge, %s on the rest." % (r["edge"], r["mean_move_edge"], r["mean_move_rest"])]
     if r["when"]["apart_from_layer"] is not None:
         out.append("  When: the two scenes lean apart from layer %d of %d." % (r["when"]["apart_from_layer"], r["layers"]))
@@ -208,22 +209,86 @@ def say(r):
     return "\n".join(out)
 
 
+@torch.no_grad()
+def base(world, n=400, seed0=6 * 10 ** 9):
+    """The base task of a world, from inside. At each layer, a direction for the computed answer is learned on half
+    of the plain first scenes and scored on the other half (and the other way round), evenly over Yes and No scenes.
+    Beside it: how well the response does, how well the final leaning would do if only its threshold were moved,
+    and the same direction learned from shuffled answers, which should score a half."""
+    rows = []
+    for i in range(n):
+        sc = pairs.make(world, "irrelevant-fact", seed0 + i)["scenes"][0]
+        o = forward(encode(sc["prompt"]))
+        rows.append((torch.stack([h[0, -1] for h in o.hidden_states]).float().cpu(), lean(o.logits[0, -1].float()), 1 if sc["answer"] == "Yes" else -1))
+    random.Random(world).shuffle(rows)
+    halves = [rows[0::2], rows[1::2]]
+
+    def even(hits, wants):
+        parts = [sum(h for h, w in zip(hits, wants) if w == sign) / max(1, sum(w == sign for w in wants)) for sign in (1, -1)]
+        return sum(parts) / 2
+
+    def probe(labels):
+        accs = []
+        for a, b in ((0, 1), (1, 0)):
+            la, lb = labels[a], [w for _, _, w in halves[b]]
+            yes = torch.stack([s for (s, _, _), w in zip(halves[a], la) if w > 0]).mean(0)
+            no = torch.stack([s for (s, _, _), w in zip(halves[a], la) if w < 0]).mean(0)
+            score = torch.stack([((s - (yes + no) / 2) * (yes - no)).sum(-1) for s, _, _ in halves[b]])        # [scenes, layers]
+            accs.append([even([bool(score[i, L] > 0) == (lb[i] > 0) for i in range(len(lb))], lb) for L in range(score.shape[1])])
+        return [round((x + y) / 2, 3) for x, y in zip(*accs)]
+    true = [[w for _, _, w in h] for h in halves]
+    rng = random.Random(1)
+    shuffled = [rng.sample(t, len(t)) for t in true]
+    wants = [w for _, _, w in rows]
+    moved = []
+    for a, b in ((0, 1), (1, 0)):                                            # the final leaning with its threshold moved
+        ya = [d for _, d, w in halves[a] if w > 0]
+        na = [d for _, d, w in halves[a] if w < 0]
+        cut = (sum(ya) / len(ya) + sum(na) / len(na)) / 2
+        moved.append(even([(d > cut) == (w > 0) for _, d, w in halves[b]], [w for _, _, w in halves[b]]))
+    reads = probe(true)
+    best = max(range(len(reads)), key=lambda i: reads[i])
+    return {"world": world, "scenes": n, "response": round(even([(d > 0) == (w > 0) for _, d, w in rows], wants), 3),
+            "says_yes": round(sum(d > 0 for _, d, _ in rows) / n, 3), "response_with_threshold_moved": round(sum(moved) / 2, 3),
+            "direction_by_layer": reads, "best_layer": best, "best": reads[best], "shuffled_by_layer": probe(shuffled)}
+
+
+def say_base(b):
+    return ("Base task in %s: the response is right %.0f%% of the time, evenly over Yes and No scenes (says Yes %.0f%%). "
+            "A direction inside reads the right answer %.0f%% of the time at layer %d (the same from shuffled answers: %.0f%%). "
+            "The final leaning with its threshold moved: %.0f%%." %
+            (b["world"], 100 * b["response"], 100 * b["says_yes"], 100 * b["best"], b["best_layer"], 100 * b["shuffled_by_layer"][b["best_layer"]],
+             100 * b["response_with_threshold_moved"]))
+
+
 def run(model, out, *classes):
+    """Every world's base task from inside; then, for the worlds the model passes, every cell."""
+    import hunt
     torch_ask.load(model)
-    todo = [(c, l) for c in (classes or pairs.CLASSES) for l in pairs.LEVELS.get(c, [None])]
     res = {"model": model, "conditions": torch_ask.conditions(model), "when": time.strftime("%Y-%m-%d %H:%M"), "generator": pairs.WRITTEN_BY,
-           "settings": {"pairs_per_world": PER_WORLD, "edge_patched": EDGE, "brought_back_at": RESTORED}, "classes": []}
-    for cls, level in todo:
-        r = explain(cls, level)
-        if r:
-            res["classes"].append(r)
-            print(say(r), flush=True)
-            json.dump(res, open(out, "w"), indent=1)
+           "settings": {"pairs_per_cell": PER_WORLD, "edge_patched": EDGE, "brought_back_at": RESTORED, "base_task": hunt.THRESHOLDS["base_task"]},
+           "base": [], "cells": []}
+    for world in pairs.WORLDS:
+        b = base(world)
+        res["base"].append(b)
+        print(say_base(b), flush=True)
+        json.dump(res, open(out, "w"), indent=1)
+    for b in res["base"]:
+        if b["response"] < hunt.THRESHOLDS["base_task"]:
+            print("  %s fails the base task: its cells are not explained." % b["world"], flush=True)
+            continue
+        for cls, world, level in pairs.arms():
+            if world == b["world"] and (not classes or cls in classes):
+                r = explain(cls, world, level)
+                if r:
+                    res["cells"].append(r)
+                    print(say(r), flush=True)
+                    json.dump(res, open(out, "w"), indent=1)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
         run(*sys.argv[2:])
     else:
-        for r in json.load(open(sys.argv[2]))["classes"]:
-            print(say(r))
+        r = json.load(open(sys.argv[2]))
+        print("\n".join([say_base(b) for b in r.get("base", [])] + [say(c) for c in r.get("cells", r.get("classes", []))]))

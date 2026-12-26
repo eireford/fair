@@ -20,7 +20,7 @@ behaviour measured from outside; nothing here reads inside a model yet. Say so w
 The hub one folder up (`../AGENTS.md`, `../docs/`) holds the rules shared by every project. Read
 `../docs/status.md` first.
 
-**The next stage (2026-12-25): `docs/design-principles.md`.** Eight principles for finding where models are
+**The next stage (2026-12-25): `docs/design-principles.md`.** Twelve principles for finding where models are
 inconsistent, a fixed grid of intervention classes and relations, and what counts as a confirmed violation. The
 numbers and the class list are [proposed]; nothing is built yet. Read it before designing anything new here, with
 `docs/research-related-work.md` (what exists and what to cite) and `docs/model-terms.md` (what the terms allow).

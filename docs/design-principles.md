@@ -5,7 +5,7 @@ Started 2026-12-25 from a voice conversation with Eire. Terms are defined in `te
 **Revised 2026-12-25 after an unsparing review** (Eire: "act like a expert, review the principles ... without
 favor", then "apply all six"). The review's six changes are applied below: three candidates promoted, a fixed
 list of intervention classes, the objective split in two, two tiers of evidence, a definition of a confirmed
-violation with numbers, and the list cut to eight. The numbers and the class list were written by the assistant
+violation with numbers, and the list cut to eight. Four more were then added at Eire's request (9 to 12). The numbers and the class list were written by the assistant
 and are **[proposed]**: Eire accepted the changes as a set and has not gone through each number.
 
 ## The aim, in Eire's words
@@ -51,7 +51,7 @@ wrong. We need to know it's inconsistent." Both are kept, as two tiers of eviden
 says **inconsistent** for a broken relation and **wrong** only where the right answer is computed from the facts
 the scene states. Disagreement between models is neither: it is a flag for where to look.
 
-## The eight principles
+## The twelve principles
 
 1. **Coverage of failure types over a fixed grid, not a count of failures.** (Eire, 2026-12-25.) The grid is
    intervention class by relation (both listed below). Coverage is the share of cells with an established
@@ -108,6 +108,25 @@ the scene states. Disagreement between models is neither: it is a flag for where
    failures that size cures, so the search also runs on the strongest open models the card can hold, and the
    share of types that carry upward is reported, whatever it is.
 
+9. **Pin the conditions.** (Added 2026-12-25; Eire: "yes, add all four".) Every result can be made again from
+   a seed, the code version, and the exact model: its build, its quantisation, how it was served, and its
+   sampling settings. The same model served two ways is two subjects. A failure type that disappears on another
+   build is a finding about the build, and is reported as that.
+
+10. **Validate the measuring instrument.** A violation can come from how the response was read, not from the
+    model. Before a relation is used, the step that turns a response into a rating, a yes or no, or a choice is
+    checked against a person's reading of a sample, and the agreement is reported. Responses that cannot be
+    read are counted, never dropped silently.
+
+11. **Keep the writer and the subject apart.** A model tested on scenes it wrote itself may be favoured or
+    disfavoured in ways that cannot be seen. Every scene records which model or person wrote it, and results
+    are also reported with each model's own scenes left out. A finding that depends on a model's own scenes is
+    marked.
+
+12. **Fix the thresholds before each run.** The numbers that decide what counts (repeats, effect size, how many
+    questions before a cell is closed) are written in the ledger before a run starts and are not changed for
+    that run. A search with adjustable thresholds always finds something.
+
 **The boundary: harmless questions only.** No attempt to get round a model's safety measures, ever. The
 providers' terms make this a limit, not a preference (`model-terms.md`). Eire: "it's easy to imagine how this
 could devolve into ... a red team scenario ... the people who make these models might not want that kind of
@@ -149,7 +168,7 @@ matter?"; they are asked to choose, again and again, with one factor changed. No
 (the sunny day), so a missing effect is not by itself a fault. **Disagreement** between models is a difference
 in their effects for the same intervention, and it is the cheap thing to find. One record holds: factor,
 intervention class, relation, minimal pair, model, response before, response after, effect, manipulation check,
-stated reason, confirmed or not.
+stated reason, confirmed or not, who wrote the scene, and the pinned conditions.
 
 ## Still open
 

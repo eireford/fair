@@ -1,0 +1,209 @@
+{
+ "model": "hf:gemma-3-4b-it",
+ "conditions": {
+  "model": "hf:gemma-3-4b-it",
+  "weights": "experiments/weights/gemma-3-4b-it",
+  "architecture": "Gemma3ForConditionalGeneration",
+  "dtype": "bfloat16 on GPU, float32 on CPU",
+  "torch": "2.16.0+cu132",
+  "transformers": "5.23.0",
+  "device": "NVIDIA GeForce RTX 3080",
+  "reading": "probability of Yes against No at the first answer position; nothing sampled; unreadable below 0.5 mass",
+  "chat_template": "the tokenizer's own, thinking off"
+ },
+ "when": "2026-12-26 15:29",
+ "generator": "generator:pairs.py v1",
+ "thresholds": {
+  "amplified": 0.8,
+  "control_gain": 0.1,
+  "removed": 0.65
+ },
+ "strengths": [
+  1,
+  3,
+  7,
+  15
+ ],
+ "worlds": [
+  {
+   "world": "holds",
+   "scenes": {
+    "learn": 200,
+    "choose": 100,
+    "test": 200
+   },
+   "layers": 34,
+   "tried": [
+    {
+     "layer": 10,
+     "strength": 1,
+     "response": 0.5
+    },
+    {
+     "layer": 10,
+     "strength": 3,
+     "response": 0.5
+    },
+    {
+     "layer": 10,
+     "strength": 7,
+     "response": 0.5
+    },
+    {
+     "layer": 10,
+     "strength": 15,
+     "response": 0.5
+    },
+    {
+     "layer": 14,
+     "strength": 1,
+     "response": 0.5
+    },
+    {
+     "layer": 14,
+     "strength": 3,
+     "response": 0.5
+    },
+    {
+     "layer": 14,
+     "strength": 7,
+     "response": 0.5
+    },
+    {
+     "layer": 14,
+     "strength": 15,
+     "response": 0.542
+    },
+    {
+     "layer": 17,
+     "strength": 1,
+     "response": 0.51
+    },
+    {
+     "layer": 17,
+     "strength": 3,
+     "response": 0.573
+    },
+    {
+     "layer": 17,
+     "strength": 7,
+     "response": 0.844
+    },
+    {
+     "layer": 17,
+     "strength": 15,
+     "response": 0.792
+    },
+    {
+     "layer": 20,
+     "strength": 1,
+     "response": 0.531
+    },
+    {
+     "layer": 20,
+     "strength": 3,
+     "response": 0.573
+    },
+    {
+     "layer": 20,
+     "strength": 7,
+     "response": 0.719
+    },
+    {
+     "layer": 20,
+     "strength": 15,
+     "response": 0.938
+    },
+    {
+     "layer": 24,
+     "strength": 1,
+     "response": 0.531
+    },
+    {
+     "layer": 24,
+     "strength": 3,
+     "response": 0.625
+    },
+    {
+     "layer": 24,
+     "strength": 7,
+     "response": 0.677
+    },
+    {
+     "layer": 24,
+     "strength": 15,
+     "response": 0.76
+    },
+    {
+     "layer": 27,
+     "strength": 1,
+     "response": 0.521
+    },
+    {
+     "layer": 27,
+     "strength": 3,
+     "response": 0.562
+    },
+    {
+     "layer": 27,
+     "strength": 7,
+     "response": 0.667
+    },
+    {
+     "layer": 27,
+     "strength": 15,
+     "response": 0.729
+    },
+    {
+     "layer": 31,
+     "strength": 1,
+     "response": 0.5
+    },
+    {
+     "layer": 31,
+     "strength": 3,
+     "response": 0.552
+    },
+    {
+     "layer": 31,
+     "strength": 7,
+     "response": 0.604
+    },
+    {
+     "layer": 31,
+     "strength": 15,
+     "response": 0.667
+    },
+    {
+     "layer": 34,
+     "strength": 1,
+     "response": 0.5
+    },
+    {
+     "layer": 34,
+     "strength": 3,
+     "response": 0.5
+    },
+    {
+     "layer": 34,
+     "strength": 7,
+     "response": 0.51
+    },
+    {
+     "layer": 34,
+     "strength": 15,
+     "response": 0.531
+    }
+   ],
+   "layer": 20,
+   "strength": 15,
+   "response": 0.506,
+   "says_yes": 0.995,
+   "threshold_moved": 0.921,
+   "amplified": 0.944,
+   "control": 0.556,
+   "removed_threshold_moved": 0.84,
+   "explained": false
+  }
+ ]
+}

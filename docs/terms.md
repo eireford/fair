@@ -31,8 +31,13 @@ word in the last column, they mean the same thing.
 | **Invariance relation** | The intervention should not change the response (it was a sunny day) | invariance test |
 | **Directional relation** | The intervention should move the response one known way, or not the other way | directional expectation test |
 | **Violation** | A pair of responses that breaks a relation | violation, inconsistency |
+| **Intervention class** | One of the ten fixed kinds of change: irrelevant-fact, paraphrase, order, surface, distance, mirror, relevant-fact, dose, framing, composition | perturbation type |
+| **Confirmed violation** | A violation that passed the manipulation check, replicated, and held on fresh scenes (numbers in `design-principles.md`) | replicated finding |
+| **Noise rate** | How often the same prompt asked twice gives responses that would count as a violation | test-retest noise |
+| **False discovery rate** | The share of flagged violations that fail confirmation | false discovery rate |
+| **Tier A, tier B** | Inconsistent (a relation broken) and wrong (differs from an answer computed from the stated facts) | relation-based and oracle-based testing |
 | **Oracle** | Whatever decides a response is right; a relation stands in for it | test oracle |
-| **Failure type** | A set of violations switched on and off by the same intervention | failure mode | 
+| **Failure type** | A set of confirmed violations switched on and off by interventions of the same class | failure mode |
 
 Older words: "break", "inconsistency", "island" (a failure type and the scenes around it), "exploit".
 

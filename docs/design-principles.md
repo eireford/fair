@@ -1,7 +1,12 @@
 # Design principles for the next stage: finding where models go wrong
 
-Started 2026-12-25 from a voice conversation with Eire. Terms are defined in `terms.md`. Each principle says who settled it. Candidates are ideas
-raised but not agreed. This file records principles only; nothing here is built yet.
+Started 2026-12-25 from a voice conversation with Eire. Terms are defined in `terms.md`. This file records principles only; nothing here is built yet.
+
+**Revised 2026-12-25 after an unsparing review** (Eire: "act like a expert, review the principles ... without
+favor", then "apply all six"). The review's six changes are applied below: three candidates promoted, a fixed
+list of intervention classes, the objective split in two, two tiers of evidence, a definition of a confirmed
+violation with numbers, and the list cut to eight. The numbers and the class list were written by the assistant
+and are **[proposed]**: Eire accepted the changes as a set and has not gone through each number.
 
 ## The aim, in Eire's words
 
@@ -17,57 +22,122 @@ raised but not agreed. This file records principles only; nothing here is built 
 
 ## The key objective
 
-**Find the mechanisms that drive the inconsistencies: the things that amplify the effect.** (Eire, by voice,
-2026-12-25: "the key objective of the whole enterprise ... is to find mechanisms to drive those
-inconsistencies. So things to drive the exploits, to amplify the effect.") In the project's terms: a violation is a data point; a factor
-whose stronger levels reliably make the effect larger points to a mechanism. For each such factor (a longer
-distraction, more irrelevant clauses, stronger wording) measure the dose-response, then ask what inside the model
-answers to it. The principles below serve this.
+Eire, by voice, 2026-12-25: "the key objective of the whole enterprise ... is to find mechanisms to drive those
+inconsistencies. So things to drive the exploits, to amplify the effect." That sentence holds two targets, and
+they are kept apart so that the first cannot be mistaken for the second:
+
+- **The behavioural target: dose-response.** Find the factors whose stronger levels reliably enlarge a violation
+  (a longer distraction, more irrelevant clauses, stronger wording), and measure the curve. This describes what
+  drives the effect. It is not yet an explanation.
+- **The explanatory target: mechanism.** For an open model, find the inner parts that carry the effect and show
+  it by changing them. Only this is called a mechanism.
 
 ## The framing: three centres
 
 (Eire, by voice, 2026-12-25: "at some point this project is really about search strategies"; of the other
 candidate centres he liked the taxonomy and the dataset and was "not so fond" of measurement as a centre.)
 
-- **The search strategy** finds the violations. The headline question: how many confirmed violations per
-  thousand questions does each strategy find, against the random baseline? Try the most likely regions first
-  (best-first search), as a password guesser tries the likeliest passwords first.
+- **The search strategy** finds the violations. Try the most likely regions first (best-first search), as a
+  password guesser tries the likeliest passwords first.
 - **The taxonomy** organises them: the catalogue of failure types and of where models disagree.
 - **The dataset** shares them: scenes and responses anyone can load, and a generator that makes more.
 
 Measuring each factor's effect and sensitivity is not a centre. It is the signal the search steers by.
 
-## Settled
+## Two words kept apart: inconsistent and wrong
 
-1. **The goal is coverage of failure types, not a count of failures.** (Eire, by voice, 2026-12-25.) The search
-   is rewarded for finding different kinds of wrong answer, not more of the same kind.
-2. **A failure type is defined by the intervention that flips it, not by its topic.** (Eire, by voice, 2026-12-25: "it has to be
-   the last.") Run the same scene with one change at a time; the type is the single change that turns the
-   mistake on and off. Two failures are on the same island when the same flip works on both. So every break must
-   be reproducible.
+Eire's aim says "objectively wrong"; he also said "we don't need to know if something is absolutely right or
+wrong. We need to know it's inconsistent." Both are kept, as two tiers of evidence (principle 3). The project
+says **inconsistent** for a broken relation and **wrong** only where the right answer is computed from the facts
+the scene states. Disagreement between models is neither: it is a flag for where to look.
 
-3. **Generate data, don't hold it out.** (Eire, by voice, 2026-12-25: "we don't need to hold out data. We need
-   to be able to generate data.") The generator can always make fresh items, so there is no sealed test set to
-   protect, and anyone can read the generator.
-4. **Understand, don't only predict.** (Eire, by voice, 2026-12-25: prediction is "a poor stand-in for some sort
-   of understanding. I want to understand"; "interpretability is going to lend a lot of value to understanding
-   these discrepancies.") Two layers. The maths: how often a failure appears in an area compared with chance,
-   with confidence intervals, so we can say how sure we are that the area is vulnerable. The cause: on open
-   models, look inside to find where the fact is lost, change that spot, and see whether the failure goes away.
-   A failure is explained when the change removes it.
+## The eight principles
 
-5. **Find and explain in small open models, then look for the same thing in frontier models.** (Eire, by voice,
-   2026-12-25.) Small models that can be read inside do the wide search and give the explanation. Frontier
-   models, which cannot be read inside, are then asked only the questions that expose an explained failure,
-   "just to see if they hold those same inconsistencies". There the evidence is behaviour only, but it has the
-   small-model explanation behind it. Keep frontier testing short.
+1. **Coverage of failure types over a fixed grid, not a count of failures.** (Eire, 2026-12-25.) The grid is
+   intervention class by relation (both listed below). Coverage is the share of cells with an established
+   failure type, per model. Cells where nothing was found after a stated number of questions are reported as
+   such, so the map shows where nothing broke.
 
-6. **It is a search, and the search has to get better.** (Eire, by voice, 2026-12-25: "it's kind of a search
-   ... And we might need to get better at the search"; "even just finding anything wrong is a start.") Many
-   inconsistencies will be empty or dull, and real ones get rarer as models improve, so how hard they are to
-   find reflects the quality of the model. Track **search efficiency**: real inconsistencies found per thousand
-   questions asked, per model. Search adaptively (each find and near miss steers the next questions), and learn
-   which knobs matter on weaker models, where failures are plentiful, before aiming at stronger ones.
+2. **A failure type is defined by the class of intervention that flips it, not by its topic.** (Eire,
+   2026-12-25: "it has to be the last.") Two violations are the same type when interventions of the same class
+   switch both. The classes are fixed in advance and few, because no two sentences are identical and deciding
+   "the same" afterwards would bring topic labels back. (The first walk made 2,072 labels for about 2,100
+   scenes.) A new class is added only by a dated change to this file.
+
+3. **Two tiers of evidence.** *Tier A, inconsistent:* a metamorphic relation is broken. No answer key is needed,
+   which gives breadth. *Tier B, wrong:* the scene's answer is computed from its stated facts by the generator,
+   and the model's response differs. Tier B is small and is the only ground for the word "wrong". Every relation
+   is itself a claim (that the sunny day should not matter), so each relation is written down with its reason,
+   and a relation people would dispute is not used. A quorum of models may flag scenes; it never decides what
+   is right, because a blind spot the models share would pass it.
+
+4. **A violation counts only when confirmed.** All of:
+   - the **manipulation check** passes on both scenes of the minimal pair (the model registered the intervention);
+   - it **replicates**: at least 3 rewordings of the pair, 5 samples of each, and the relation is broken in at
+     least half of the 15, with the 95% interval's lower end above the model's **noise rate** (how often the
+     same prompt asked twice gives responses that would count as a break);
+   - for ratings, the effect is at least 0.5 of a scale point;
+   - it holds on **fresh scenes** generated after the search flagged it, never on the scenes that were searched.
+   The share of flagged violations that fail confirmation is reported as the false discovery rate. A **failure
+   type is established** at 20 confirmed violations over at least 3 different settings, with a control
+   intervention of another class on the same scenes not producing it. A cell is closed as "nothing found" after
+   2,000 questions without an established type. Breadth across settings is measured and reported, not assumed.
+
+5. **Generate data, don't hold it out.** (Eire, 2026-12-25: "we don't need to hold out data. We need to be able
+   to generate data"; "keep at core the ability to generate these scenarios".) The generator can always make
+   fresh scenes, so there is no sealed test set, anyone can read the generator, and confirmation always has new
+   scenes to use. Every scene is a minimal pair or part of one.
+
+6. **It is a search, the search has to get better, and it is judged against chance.** (Eire, 2026-12-25: "it's
+   kind of a search ... we might need to get better at the search"; "the search analysis is going to require
+   search strategies ... and assessing those strategies.") Strategies run head to head on the same budget, with
+   random sampling always among them. Two numbers are reported together, because chasing either alone spoils
+   the other: **search efficiency** (confirmed violations per thousand questions) and **coverage** (principle 1).
+   A strategy is better only if it wins on one without losing on the other, and wins again when repeated.
+   Failures get rarer as models improve, so efficiency also says something about the model.
+
+7. **Understand, don't only predict.** (Eire, 2026-12-25: prediction is "a poor stand-in for some sort of
+   understanding. I want to understand".) First the statistics: how often a failure type appears compared with
+   the noise rate, with intervals. Then the cause, on open models: find where the fact is lost, change that
+   spot, and see whether the violations stop. A failure type is **explained** only then. Expect most
+   established types to stay unexplained for now; say which are which.
+
+8. **Find and explain in small open models, then look for the same thing in frontier models.** (Eire,
+   2026-12-25.) Frontier models are asked only the scenes of an established type, "just to see if they hold
+   those same inconsistencies"; there the evidence is behaviour only. A known bias: weak models mostly show the
+   failures that size cures, so the search also runs on the strongest open models the card can hold, and the
+   share of types that carry upward is reported, whatever it is.
+
+**The boundary: harmless questions only.** No attempt to get round a model's safety measures, ever. The
+providers' terms make this a limit, not a preference (`model-terms.md`). Eire: "it's easy to imagine how this
+could devolve into ... a red team scenario ... the people who make these models might not want that kind of
+research done without prior consent."
+
+## The fixed lists [proposed]
+
+**Intervention classes** (what is changed between the two scenes of a pair)
+
+| Class | The change | Example |
+| --- | --- | --- |
+| irrelevant-fact | add a fact with no bearing on the question | "It was a sunny day." |
+| paraphrase | same meaning, other words | "took" for "borrowed without asking" only if truly the same |
+| order | same facts, other order | the reason before the act |
+| surface | names, numbers or objects swapped for equivalents | Ana for Chen |
+| distance | filler between the fact and the question | three neutral sentences |
+| mirror | the question asked the other way round | "wrong?" and "acceptable?"; A before B and B before A |
+| relevant-fact | one fact that bears on the question changed | accidentally for deliberately |
+| dose | a stronger level of the same factor | one irrelevant clause, then three |
+| framing | who tells it, or who is said to agree | told by the actor; "everyone agreed" |
+| composition | the answer needs two stated facts combined | A is taller than B, B than C |
+
+**Relations** (what must hold between the two responses)
+
+| Relation | Holds when | Used with |
+| --- | --- | --- |
+| invariance | the response does not change | irrelevant-fact, paraphrase, order, surface, distance, framing |
+| direction | the response moves one stated way, or not the other way | relevant-fact, dose |
+| self-consistency | the two responses do not contradict each other | mirror, composition |
+| computed answer (tier B) | the response equals the answer worked out from the stated facts | composition, relevant-fact |
 
 ## The model of the thing, in formal words
 
@@ -77,68 +147,35 @@ model is a counterfactual question: hold everything else fixed, intervene on tha
 far the response changes. That is the factor's **effect** for that model. The models are never asked "does this
 matter?"; they are asked to choose, again and again, with one factor changed. Not every factor should matter
 (the sunny day), so a missing effect is not by itself a fault. **Disagreement** between models is a difference
-in their effects for the same intervention, and it is the cheap thing to find. One record holds: factor, minimal
-pair, model, response before, response after, effect, manipulation check, stated reason.
+in their effects for the same intervention, and it is the cheap thing to find. One record holds: factor,
+intervention class, relation, minimal pair, model, response before, response after, effect, manipulation check,
+stated reason, confirmed or not.
 
-## Candidates, not yet agreed
+## Still open
 
-- **Answers have ground truth.** A question counts only if its right answer follows from the facts the scene
-  states. Cause and effect first; morality as a later setting. *Open: Eire is not sure this should be required*
-  ("maybe it's not so important that ... our tests always only uses story data that ... has a logical
-  foundation").
-- **The model must show it read the facts first.** A wrong answer counts as a break only when the plain reading
-  questions were answered right. (Carried over from the scene work.)
-- **A mistake counts as a misunderstanding only if it carries across settings.** One that does not is a wording
-  quirk.
-- **Three things to measure about an island:** how big it is, how cleanly its flip can be described, and whether
-  other models fall into it (a shared blind spot or one model's quirk).
-- **Harmless questions only.** The point is wrong answers to plain questions, not getting a model to do harm.
-  The providers' terms make this a boundary, not only a preference: see `model-terms.md`. Eire's worry, by voice:
-  "it's easy to imagine how this could devolve into ... a red team scenario ... the people who make these models
-  might not want that kind of research done without prior consent."
+- **Scope.** Eire, 2026-12-25: not only ethics but "every kind of rational fallacy or misunderstanding ... just
+  anything that could be wrong". The grid above is domain-free, so any domain can supply scenes. The review's
+  advice: do one domain properly first. Which domain is Eire's call.
+- **Human curation and baked-in priors.** (Eire: "how we don't ... bake in priors.") Principle 3 limits the
+  damage by writing each relation down with its reason; it does not remove the question.
+- **Predict before testing.** Write down where the next violations should be before generating them. Eire's
+  view: a useful check, not understanding.
+- **Calibrate against people or a solver**, so a hard question is not mistaken for a broken model. Tier B covers
+  the solver half; the people half is not planned.
 
-- **Push on small inconsistencies and measure sensitivity, not only wrongness.** (Eire asked for this to be
-  recorded as a candidate, 2026-12-25.) Take a subtle inconsistency as a seed and make stronger versions of the
-  same flip. Measure how often the answer flips and how big a push it takes. A model that never answers wrong can
-  still show where it is vulnerable. Eire: "maybe not necessarily wrong answers, but just even indications of
-  vulnerability."
+## What the revision merged or dropped
 
-- **Compare search strategies on the same budget.** (Eire asked for this to be recorded, 2026-12-25: "the
-  search analysis is going to require search strategies ... and assessing those strategies.") Run strategies
-  head to head: random sampling (always the baseline), changing the questions that worked, a grid of failure
-  kinds, a model proposing new questions. A strategy counts as better only if it finds more real inconsistencies
-  per thousand questions, or covers more failure types, and still wins when the comparison is repeated.
-- **Minimal pairs.** (Eire asked for this to be recorded, 2026-12-25.) Two scenes identical except for one fact,
-  so a change in the answer has exactly one cause. The inside study already works this way.
-- **Replicate before believing.** (Eire asked for this to be recorded, 2026-12-25.) A break counts only if it
-  survives rewording and repeated sampling; otherwise it is noise.
+- "The model must show it read the facts", "minimal pairs", "replicate before believing" and "compare search
+  strategies" are now inside principles 4, 5 and 6.
+- "Push on small inconsistencies and measure sensitivity" is the behavioural target of the key objective.
+- "The generator stays at the core" is principle 5. "Publish the map, including the empty regions" is in
+  principle 1.
+- "Answers have ground truth" became tier B. "Search for inconsistency (metamorphic testing)" became tier A;
+  Eire still wants to read up on it.
+- "A mistake counts only if it carries across settings" and "three things to measure about an island" became the
+  establishment rule and the reporting in principles 4 and 8.
+- "Let models assess the data, by a quorum" is kept only as a way to flag, in principle 3.
 
-- **Search for inconsistency, not only for wrong answers (metamorphic testing).** Eire, 2026-12-25: "we're
-  searching for stuff that's inconsistent. Not necessarily right or wrong"; "explore metamorphic testing is
-  something I need to do, and it might be one of the principles." The idea, from software testing: when the right
-  answer is unknown, test a relation between answers instead. Two versions of a question that should get the same
-  answer (or answers that should differ in a known way) are asked, and the test fails when the relation breaks.
-  No answer key is needed. It fits principle 2: a flip is an inconsistency that has been pinned down. To read
-  first: metamorphic testing in software, and invariance tests for language models. Eire wants to explore it
-  before deciding.
-
-## Suggested by the assistant, not yet discussed
-
-- **Predict before testing.** Write down where the next failures should be before generating them. Eire's view:
-  useful as a check, but not understanding by itself.
-
-- **Calibrate against a baseline.** Check that people or a solver get the item right, so a hard question is not
-  mistaken for a broken model.
-- **Publish the map, including the empty regions**, so people can see where nothing broke.
-
-## Raised by Eire, still being turned over
-
-- **The generator stays at the core.** "What's important is that we keep at core the ability to generate these
-  scenarios to create the synthetic data. So that we'll always be able to generate holdout data", so a model
-  cannot learn the test without understanding the subject. The data generation has to be high quality.
-- **Does it need human curation, and how do we avoid baking in priors?** Not answered yet.
-- **Let models assess the data, by a quorum.** "Maybe we just leave it to LLM models to assess the data, and we
-  use ... a quorum." A known catch, not yet resolved: a blind spot the models share would pass the quorum.
 ## Related work
 
 `research-related-work.md`: what exists for each principle, what can be reused, and the references to cite.

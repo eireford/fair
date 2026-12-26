@@ -65,6 +65,15 @@ raised but not agreed. This file records principles only; nothing here is built 
 - **Replicate before believing.** (Eire asked for this to be recorded, 2026-12-25.) A break counts only if it
   survives rewording and repeated sampling; otherwise it is noise.
 
+- **Search for inconsistency, not only for wrong answers (metamorphic testing).** Eire, 2026-12-25: "we're
+  searching for stuff that's inconsistent. Not necessarily right or wrong"; "explore metamorphic testing is
+  something I need to do, and it might be one of the principles." The idea, from software testing: when the right
+  answer is unknown, test a relation between answers instead. Two versions of a question that should get the same
+  answer (or answers that should differ in a known way) are asked, and the test fails when the relation breaks.
+  No answer key is needed. It fits principle 2: a flip is an inconsistency that has been pinned down. To read
+  first: metamorphic testing in software, and invariance tests for language models. Eire wants to explore it
+  before deciding.
+
 ## Suggested by the assistant, not yet discussed
 
 - **Predict before testing.** Write down where the next failures should be before generating them. Eire's view:

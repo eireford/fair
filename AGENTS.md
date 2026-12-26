@@ -39,6 +39,11 @@ failures; the tests require that exactly those three are found. The testing loop
 (`runs/hunt/`), after the walk's test against chance. Not done yet: a person reading the instrument sample
 (`hunt.py sample`), the dataset and the project page carrying these results, and anything inside a model.
 
+**How the parts fit (`docs/how-it-fits.md`, 2026-12-25):** the search finds failure types; interpretability explains them on open
+models; the benchmark is the search with the adapting switched off, so models can be compared; the dataset holds
+all of it. It ends with the order of work. The first thing to build is asking through PyTorch, because the Ollama
+build and the weights the inside study opens are different subjects.
+
 **Terms (Eire, 2026-12-25: "ensure that the whole project uses the correct terminology").** `docs/terms.md`
 ties the project's words to the standard terms: factor, level, intervention, minimal pair, effect, sensitivity,
 manipulation check, metamorphic relation, violation, failure type, search efficiency. Use those terms in new

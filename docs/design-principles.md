@@ -91,6 +91,10 @@ raised but not agreed. This file records principles only; nothing here is built 
 - **Does it need human curation, and how do we avoid baking in priors?** Not answered yet.
 - **Let models assess the data, by a quorum.** "Maybe we just leave it to LLM models to assess the data, and we
   use ... a quorum." A known catch, not yet resolved: a blind spot the models share would pass the quorum.
+## Related work
+
+`research-related-work.md`: what exists for each principle, what can be reused, and the references to cite.
+
 ## Words for it
 
 Nearby published ideas, as starting points to read, not claims about this project: fuzzing (change inputs that

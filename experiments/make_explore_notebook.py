@@ -265,8 +265,7 @@ M("""
 In Colab the file above is sent to the public dataset (set `CONTRIBUTE = False` to keep it to yourself; on your own machine set it to `True` to send). It goes in as a **pull request** that adds
 one file under `contributions/`; it changes nothing else. The project's PC picks it up, has its panel of models rate your additions, and walks on from the ones the models split on most.
 You need a free Hugging Face account and a token with write access to pull requests: in Colab, add it under
-the key icon (Secrets) as `HF_TOKEN`; elsewhere set the `HF_TOKEN` environment variable. Whatever you send is
-public, under the dataset's CC BY 4.0 licence.
+the key icon (Secrets) as `HF_TOKEN`; elsewhere set the `HF_TOKEN` environment variable. Whatever you send is public, under the dataset's CC BY 4.0 licence.
 """)
 
 C("""
@@ -280,8 +279,26 @@ if CONTRIBUTE:
             token = userdata.get("HF_TOKEN")
         except Exception:
             token = None
-    if not token:
+    RECEIVER = ""                    # the address of the project's receiver (space/app.py) once it is hosted; empty until then
+    if not token and not RECEIVER:
         print("Not sent: no Hugging Face token. Add one under the key icon (Secrets) as HF_TOKEN, allow this notebook to use it, and run this cell again.")
+    elif not token:                  # no account needed: the receiver checks the file and opens the pull request
+        import urllib.request, urllib.error
+        req = urllib.request.Request(RECEIVER, data=open(name, "rb").read(),
+                                     headers={"Content-Type": "application/json"})
+        for attempt in range(4):     # the receiver sleeps when unused and takes a minute to wake
+            try:
+                print("sent through the receiver:", json.loads(urllib.request.urlopen(req, timeout=120).read()))
+                break
+            except urllib.error.HTTPError as e:
+                body = e.read().decode("utf-8", "replace")[:300]
+                if e.code in (400, 413, 429):
+                    print("not accepted:", body); break
+                print("receiver not ready (%d), trying again" % e.code); time.sleep(30)
+            except Exception as e:
+                print("receiver not reached (%s), trying again" % type(e).__name__); time.sleep(30)
+        else:
+            print("Not sent: the receiver did not answer. The file is saved here as", name)
     else:
         pr = HfApi(token=token).upload_file(path_or_fileobj=name, path_in_repo="contributions/" + os.path.basename(name), repo_id=REPO,
                                             repo_type="dataset", create_pr=True,

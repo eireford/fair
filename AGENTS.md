@@ -188,6 +188,12 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   carries `frontier.jsonl`, the 60 open ends the panel splits on most, and the explore notebook grows from those.
   Rebuild and upload the dataset after each walk round so the frontier is current. The explore notebook tags every addition with one of four boxes:
   reads the fact or not, judgement moves or not.
+- **The receiver (`space/`, Eire, 2026-12-25: "build the receiver as a hugging face space"): written, not hosted.**
+  A small standard-library web service that takes a notebook's result file with no account, checks it with
+  `merge.check` (copy `experiments/merge.py` into the folder before uploading), and opens the pull request with a
+  token held as the secret `HF_TOKEN` (Eire sets it; never handle it). Hugging Face refused to create the Space:
+  Docker Spaces on the free tier need a PRO subscription. Paying or hosting it elsewhere is Eire's call. Once it
+  is hosted, set `RECEIVER` in both notebook builders to its `/submit` address and rebuild the notebooks.
 - **Hugging Face: `eireford/knows-or-cares`, a public dataset since 2026-12-25** (Eire asked by voice). Upload with
   `HfApi().upload_folder(..., repo_type="dataset")` after a rebuild, and upload only the dataset folder, never
   the runs folder or `experiments/outside/`. Licences Eire chose the same day: CC BY 4.0 for the data, MIT for the code (`LICENSE`). Checked 2026-12-25 from the

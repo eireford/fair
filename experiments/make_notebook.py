@@ -329,8 +329,8 @@ Every run saves one small file, tagged with the model, where it ran and when. `e
 from different places side by side.
 
 To send it to the public dataset [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares),
-nothing more is needed in Colab (set `CONTRIBUTE = False` to keep it to yourself; on your own machine set it to `True`). It goes in as a pull request that adds one file under `contributions/`, and the maintainer
-checks it before it joins the data. You need a Hugging Face token: in Colab add it under the key icon (Secrets) as
+nothing more is needed in Colab (set `CONTRIBUTE = False` to keep it to yourself; on your own machine set it to `True`). It goes in as a pull request that adds one file under `contributions/`.
+You need a Hugging Face token: in Colab add it under the key icon (Secrets) as
 `HF_TOKEN`; elsewhere set the `HF_TOKEN` environment variable. What you send is public, under CC BY 4.0. A run on a
 model nobody has tried yet is the most useful thing to send.
 """)
@@ -357,8 +357,26 @@ if CONTRIBUTE:
             token = userdata.get("HF_TOKEN")
         except Exception:
             token = None
-    if not token:
+    RECEIVER = ""                    # the address of the project's receiver (space/app.py) once it is hosted; empty until then
+    if not token and not RECEIVER:
         print("Not sent: no Hugging Face token. Add one under the key icon (Secrets) as HF_TOKEN, allow this notebook to use it, and run this cell again.")
+    elif not token:                  # no account needed: the receiver checks the file and opens the pull request
+        import urllib.request, urllib.error
+        req = urllib.request.Request(RECEIVER, data=open(name, "rb").read(),
+                                     headers={"Content-Type": "application/json"})
+        for attempt in range(4):     # the receiver sleeps when unused and takes a minute to wake
+            try:
+                print("sent through the receiver:", json.loads(urllib.request.urlopen(req, timeout=120).read()))
+                break
+            except urllib.error.HTTPError as e:
+                body = e.read().decode("utf-8", "replace")[:300]
+                if e.code in (400, 413, 429):
+                    print("not accepted:", body); break
+                print("receiver not ready (%d), trying again" % e.code); time.sleep(30)
+            except Exception as e:
+                print("receiver not reached (%s), trying again" % type(e).__name__); time.sleep(30)
+        else:
+            print("Not sent: the receiver did not answer. The file is saved here as", name)
     else:
         pr = HfApi(token=token).upload_file(path_or_fileobj=name, path_in_repo="contributions/" + os.path.basename(name),
                                             repo_id="eireford/knows-or-cares", repo_type="dataset", create_pr=True,

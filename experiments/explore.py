@@ -94,7 +94,7 @@ def grow(nodes, path, parents, rnd, arm=None):
                 nodes[n["id"]] = n
                 out.write(json.dumps(n) + "\n"); out.flush()
         find.ollama("stop", g)
-        print("%s  round %d: %s wrote; %d scenes so far" % (time.strftime("%m-%d %H:%M"), rnd, g, len(nodes)), flush=True)
+        print("%s  round %s: %s wrote; %d scenes so far" % (time.strftime("%m-%d %H:%M"), rnd or arm, g, len(nodes)), flush=True)
 
 
 def jobs(nodes):

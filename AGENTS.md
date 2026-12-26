@@ -55,8 +55,9 @@ constant answer is ruled out before any class is credited: a world counts for a 
 task there (`THRESHOLDS["base_task"]`, 0.8, scored evenly over Yes and No scenes). `hunt.py report` prints the
 base task per world and a status per cell; fresh pairs per cell went from 30 to 60. `experiments/crosscheck.py`
 lets a model write its answer, to check a reading. First results are in the ledger (`hunt-hf-1`, `hunt-1`,
-`explain-1`, `strategy-arms-1`). Still to do: the search should skip worlds that fail the base task, and the
-explain step should run per cell.
+`explain-1`, `strategy-arms-1`). The search asks the base task first (60 plain first scenes a world, `base_task`, saved as
+`base-<model>.json`) and leaves out the worlds that fail, so the whole budget goes to worlds that count; runs
+begun before this keep all their arms. Still to do: the explain step should run per cell.
 
 **How the parts fit (`docs/how-it-fits.md`, 2026-12-25):** the search finds failure types; interpretability explains them on open
 models; the benchmark (named **the Knows or Cares benchmark** by Eire, 2026-12-25) is the search with the adapting switched off, so models can be compared; the dataset holds

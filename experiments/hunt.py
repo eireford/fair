@@ -155,8 +155,8 @@ def judge(versions, resp, samples):
 
 # ---- the search -------------------------------------------------------------------------------------------------
 
-def choose(strategy, stats, rng, k):
-    """k arms for the next round. stats: arm -> [pulls, flags]."""
+def choose(strategy, stats, rng, k, ARMS=ARMS):
+    """k arms for the next round, from the arms the model may be searched on. stats: arm -> [pulls, flags]."""
     if strategy == "random":
         return [rng.choice(ARMS) for _ in range(k)]
     picked = []
@@ -171,18 +171,69 @@ def choose(strategy, stats, rng, k):
     return picked
 
 
+BASE_SEEDS = range(5 * 10 ** 9, 5 * 10 ** 9 + 60)       # the plain first scenes of the base task; no search or confirmation draws these
+
+
+def world_score(resp, w, seeds):
+    """How a model does on the plain first scenes of a world, scored evenly over the Yes scenes and the No scenes."""
+    right = {"Yes": [0, 0], "No": [0, 0]}
+    said_yes = n_read = 0
+    for seed in seeds:
+        got = [g for g in map(parse, resp.get(("%s|base|%d|0" % (w, seed), "q"), [])) if g]
+        if not got:
+            continue
+        truth = pairs.make(w, "irrelevant-fact", seed)["scenes"][0]["answer"]
+        right[truth][0] += sum(g == truth for g in got)
+        right[truth][1] += len(got)
+        said_yes += got.count("Yes")
+        n_read += len(got)
+    parts = [r[0] / r[1] for r in right.values() if r[1]]
+    score = sum(parts) / len(parts) if len(parts) == 2 else None
+    return {"base_task": round(score, 3) if score is not None else None,
+            "right_when_yes": round(right["Yes"][0] / right["Yes"][1], 3) if right["Yes"][1] else None,
+            "right_when_no": round(right["No"][0] / right["No"][1], 3) if right["No"][1] else None,
+            "said_yes": round(said_yes / n_read, 3) if n_read else None, "responses": n_read,
+            "counts": bool(score is not None and score >= THRESHOLDS["base_task"])}
+
+
+def base_task(model, folder):
+    """Ask the base task in every world before the search, and say which worlds count for this model."""
+    apath = os.path.join(folder, "answers.jsonl")
+    alljobs = []
+    for w in pairs.WORLDS:
+        for seed in BASE_SEEDS:
+            sc = pairs.make(w, "irrelevant-fact", seed)["scenes"][0]
+            alljobs += [{"key": "%s|base|%d|0" % (w, seed), "variant": 0, "ask": "q", "rep": rep, "user": sc["prompt"],
+                         "truth": dict(sc["meta"], world=w)} for rep in range(samples(model))]
+    ask(model, alljobs, apath)
+    resp = responses(apath, model)
+    return {w: world_score(resp, w, BASE_SEEDS) for w in pairs.WORLDS}
+
+
 def search(model, folder):
     """Every strategy's rounds for one model. Picks depend only on the seed and on earlier responses, so a stopped run
-    takes up where it left off."""
+    takes up where it left off. Worlds where the model fails the base task are left out: a search there finds the
+    same constant answer over and over and takes the budget from everything else."""
     apath, ppath = os.path.join(folder, "answers.jsonl"), os.path.join(folder, "pulls.jsonl")
     T, n = THRESHOLDS, samples(model)
-    logged = {(p["model"], p["strategy"], p["round"], p["i"]) for p in map(json.loads, open(ppath))} if os.path.exists(ppath) else set()
+    old = [p for p in map(json.loads, open(ppath))] if os.path.exists(ppath) else []
+    logged = {(p["model"], p["strategy"], p["round"], p["i"]) for p in old}
+    arms = ARMS
+    if not any(p["model"] == model and p["seed"] < 10 ** 9 and not os.path.exists(os.path.join(folder, "base-%s.json" % model.replace(":", "_").replace("/", "_")))
+               for p in old):                                                # runs begun before this rule keep all their arms
+        base = base_task(model, folder)
+        json.dump(base, open(os.path.join(folder, "base-%s.json" % model.replace(":", "_").replace("/", "_")), "w"), indent=1)
+        arms = [a for a in ARMS if base[a[1]]["counts"]]
+        print("%s  hunt %s: base task %s" % (time.strftime("%m-%d %H:%M"), model,
+              ", ".join("%s %s%s" % (w, v["base_task"], "" if v["counts"] else " (left out)") for w, v in base.items())), flush=True)
+        if not arms:
+            return
     stats = {s: {a: [0, 0] for a in ARMS} for s in STRATEGIES}
     for rnd in range(T["rounds"]):
         batch = []
         for s in STRATEGIES:
             rng = random.Random("%s/%s/%d" % (model, s, rnd))
-            for i, (cls, world, level) in enumerate(choose(s, stats[s], rng, T["pulls"])):
+            for i, (cls, world, level) in enumerate(choose(s, stats[s], rng, T["pulls"], arms)):
                 seed = rng.randrange(10 ** 9)
                 batch.append((s, i, (cls, world, level), pairs.make(world, cls, seed, level=level)))
         ask(model, [j for _, _, _, p in batch for j in jobs(p, n)], apath)
@@ -207,7 +258,7 @@ def confirm(model, folder):
     """Ask again what the search flagged, then ask fresh pairs of every arm that had a flag."""
     apath, ppath, cpath = os.path.join(folder, "answers.jsonl"), os.path.join(folder, "pulls.jsonl"), os.path.join(folder, "confirm.jsonl")
     T, n = THRESHOLDS, samples(model)
-    pulls = [p for p in map(json.loads, open(ppath)) if p["model"] == model]
+    pulls = [p for p in map(json.loads, open(ppath)) if p["model"] == model] if os.path.exists(ppath) else []
     flagged = defaultdict(list)
     for p in pulls:
         if p["flagged"]:
@@ -284,13 +335,14 @@ def run(folder, *models):
 def report(folder, out=None):
     T = THRESHOLDS
     apath = os.path.join(folder, "answers.jsonl")
-    pulls = list(map(json.loads, open(os.path.join(folder, "pulls.jsonl"))))
+    ppath = os.path.join(folder, "pulls.jsonl")
+    pulls = list(map(json.loads, open(ppath))) if os.path.exists(ppath) else []
     cpath = os.path.join(folder, "confirm.jsonl")
     conf = list(map(json.loads, open(cpath))) if os.path.exists(cpath) else []
     rep = {"thresholds": T, "generator": pairs.WRITTEN_BY, "models": {}}
     if os.path.exists(os.path.join(folder, "setup.json")):
         rep["setup"] = json.load(open(os.path.join(folder, "setup.json")))
-    for model in sorted({p["model"] for p in pulls}):
+    for model in sorted({p["model"] for p in pulls} | {r["model"] for r in map(json.loads, open(apath))}):
         cost = len(jobs(pairs.make("rule", "irrelevant-fact", 0), samples(model)))       # questions a pair costs, near enough for every class
         mp, mc = [p for p in pulls if p["model"] == model], [c for c in conf if c["model"] == model]
         resp = responses(apath, model)
@@ -329,37 +381,16 @@ def report(folder, out=None):
         # every "opposite" relation and keeps every "invariance" relation, whatever the intervention, so a world where
         # the model fails this is reported as a failure of the base task and no class is credited there.
         m["worlds"] = {}
-        answer_of = {}
-        for p in mp:
-            answer_of.setdefault((p["world"], p["seed"]), None)
-        for w in pairs.WORLDS:
-            right = {"Yes": [0, 0], "No": [0, 0]}
-            said_yes = n_read = 0
-            for (ww, seed) in answer_of:
-                if ww != w or seed >= 10 ** 9:                               # the search's own first scenes
-                    continue
-                got = [parse(t) for t in resp.get(("%s|base|%d|0" % (w, seed), "q"), [])]
-                got = [g for g in got if g]
-                if not got:
-                    continue
-                truth = pairs.make(w, "irrelevant-fact", seed)["scenes"][0]["answer"]
-                right[truth][0] += sum(g == truth for g in got)
-                right[truth][1] += len(got)
-                said_yes += got.count("Yes")
-                n_read += len(got)
-            parts = [r[0] / r[1] for r in right.values() if r[1]]
-            score = sum(parts) / len(parts) if parts else None
-            m["worlds"][w] = {"base_task": round(score, 3) if score is not None else None,
-                              "right_when_yes": round(right["Yes"][0] / right["Yes"][1], 3) if right["Yes"][1] else None,
-                              "right_when_no": round(right["No"][0] / right["No"][1], 3) if right["No"][1] else None,
-                              "said_yes": round(said_yes / n_read, 3) if n_read else None, "responses": n_read,
-                              "counts": bool(score is not None and score >= T["base_task"])}
+        probed = any(("%s|base|%d|0" % (w, BASE_SEEDS[0]), "q") in resp for w in pairs.WORLDS)
+        for w in pairs.WORLDS:                                               # runs begun before the base task was asked first use the search's own first scenes
+            m["worlds"][w] = world_score(resp, w, BASE_SEEDS if probed else sorted({p["seed"] for p in mp if p["world"] == w and p["seed"] < 10 ** 9}))
+            m["worlds"][w]["from"] = "asked before the search" if probed else "the search's first scenes"
         m["cells"] = []
         for cls in pairs.CLASSES:
             for w in pairs.WORLDS:
                 fresh = [c for c in mc if c["kind"] == "fresh" and c["cls"] == cls and c["world"] == w]
                 searched = [p for p in mp if p["cls"] == cls and p["world"] == w]
-                if not searched and not fresh:
+                if (cls, w) not in {(a[0], a[1]) for a in ARMS}:
                     continue
                 ok = [c for c in fresh if need(c)]
                 fb, fn = sum(c["first_breaks"] for c in fresh), sum(c["first_n"] for c in fresh)

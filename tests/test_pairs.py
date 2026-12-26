@@ -92,5 +92,7 @@ def test_a_constant_answer_is_ruled_out_before_any_class_is_credited():
     assert not m["worlds"]["holds"]["counts"] and m["worlds"]["holds"]["base_task"] == 0.5
     assert m["worlds"]["order"]["counts"] and m["worlds"]["rule"]["counts"]
     holds = [c for c in m["cells"] if c["world"] == "holds"]
-    assert any(c["confirmed_fresh"] >= 20 for c in holds)                    # it would have been credited before
-    assert all(c["status"] == "not credited: base task failed" for c in holds)
+    assert holds and all(c["status"] == "not credited: base task failed" for c in holds)
+    assert all(c["searched_pairs"] == 0 for c in holds)                      # and the search spends nothing there
+    assert sum(c["searched_pairs"] for c in m["cells"]) == 3 * hunt.THRESHOLDS["rounds"] * hunt.THRESHOLDS["pulls"]
+    assert {c for c, v in m["classes"].items() if v["status"] == "established"} == {"framing", "dose", "mirror"}

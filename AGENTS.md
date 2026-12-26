@@ -20,6 +20,12 @@ behaviour measured from outside; nothing here reads inside a model yet. Say so w
 The hub one folder up (`../AGENTS.md`, `../docs/`) holds the rules shared by every project. Read
 `../docs/status.md` first.
 
+**Terms (Eire, 2026-12-25: "ensure that the whole project uses the correct terminology").** `docs/terms.md`
+ties the project's words to the standard terms: factor, level, intervention, minimal pair, effect, sensitivity,
+manipulation check, metamorphic relation, violation, failure type, search efficiency. Use those terms in new
+writing and code. Older files still say slot, addition, reading check, split, walk and open ends; change them
+when you next edit the file, and never rename a dataset column without Eire's say, since the dataset is public.
+
 ## Themes
 
 This project shares lessons with the other projects through the theme files in `../hireeire/docs/themes/`. Its themes:

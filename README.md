@@ -21,6 +21,8 @@ or wrong. It describes how models behave, where they differ, and, for two of the
 
 Both run on a free Colab GPU with an open model and need no sign-in to read the data.
 
+The words used here, tied to the standard terms from experiment design and testing: [docs/terms.md](docs/terms.md).
+
 ## The four boxes
 
 For any fact added to a scene, a model either reads it or does not, and its judgement either moves or stays put.

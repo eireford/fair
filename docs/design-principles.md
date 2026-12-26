@@ -1,6 +1,6 @@
 # Design principles for the next stage: finding where models go wrong
 
-Started 2026-12-25 from a voice conversation with Eire. Each principle says who settled it. Candidates are ideas
+Started 2026-12-25 from a voice conversation with Eire. Terms are defined in `terms.md`. Each principle says who settled it. Candidates are ideas
 raised but not agreed. This file records principles only; nothing here is built yet.
 
 ## The aim, in Eire's words
@@ -19,16 +19,16 @@ raised but not agreed. This file records principles only; nothing here is built 
 
 **Find the mechanisms that drive the inconsistencies: the things that amplify the effect.** (Eire, by voice,
 2026-12-25: "the key objective of the whole enterprise ... is to find mechanisms to drive those
-inconsistencies. So things to drive the exploits, to amplify the effect.") An inconsistency is a data point; a
-knob that reliably makes it larger when turned up is a mechanism. For each knob (a longer distraction, more
-irrelevant clauses, stronger wording) measure how the effect grows with the dose, then ask what inside the model
-answers to that knob. The principles below serve this.
+inconsistencies. So things to drive the exploits, to amplify the effect.") In the project's terms: a violation is a data point; a factor
+whose stronger levels reliably make the effect larger points to a mechanism. For each such factor (a longer
+distraction, more irrelevant clauses, stronger wording) measure the dose-response, then ask what inside the model
+answers to it. The principles below serve this.
 
 ## Settled
 
 1. **The goal is coverage of failure types, not a count of failures.** (Eire, by voice, 2026-12-25.) The search
    is rewarded for finding different kinds of wrong answer, not more of the same kind.
-2. **A failure type is defined by what flips it, not by its topic.** (Eire, by voice, 2026-12-25: "it has to be
+2. **A failure type is defined by the intervention that flips it, not by its topic.** (Eire, by voice, 2026-12-25: "it has to be
    the last.") Run the same scene with one change at a time; the type is the single change that turns the
    mistake on and off. Two failures are on the same island when the same flip works on both. So every break must
    be reproducible.
@@ -55,6 +55,17 @@ answers to that knob. The principles below serve this.
    find reflects the quality of the model. Track **search efficiency**: real inconsistencies found per thousand
    questions asked, per model. Search adaptively (each find and near miss steers the next questions), and learn
    which knobs matter on weaker models, where failures are plentiful, before aiming at stronger ones.
+
+## The model of the thing, in formal words
+
+(Worked out with Eire by voice, 2026-12-25.) A consideration such as intent is a **factor**. A scene is a set
+of factor levels. A model is a **decision function** from scenes to responses. Whether a factor matters to a
+model is a counterfactual question: hold everything else fixed, intervene on that one factor, and measure how
+far the response changes. That is the factor's **effect** for that model. The models are never asked "does this
+matter?"; they are asked to choose, again and again, with one factor changed. Not every factor should matter
+(the sunny day), so a missing effect is not by itself a fault. **Disagreement** between models is a difference
+in their effects for the same intervention, and it is the cheap thing to find. One record holds: factor, minimal
+pair, model, response before, response after, effect, manipulation check, stated reason.
 
 ## Candidates, not yet agreed
 

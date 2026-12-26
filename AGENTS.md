@@ -40,13 +40,20 @@ failures; the tests require that exactly those three are found. The testing loop
 named `hf:<folder>` is the weights in `experiments/weights/<folder>`; the response is read once as the
 probability of Yes against No (nothing sampled, so one sample and a noise rate of zero), and counted unreadable
 when Yes and No hold under half the next-word probability. Run it with the venv's Python under the GPU lock;
-results go to `runs/hunt-hf/`, apart from the Ollama builds, which are different subjects. Not done yet: a person reading the instrument sample
-(`hunt.py sample`), the dataset and the project page carrying these results, and anything inside a model.
+results go to `runs/hunt-hf/`, apart from the Ollama builds, which are different subjects. **The explain step** (`experiments/explain.py`,
+same venv and lock): for a class it makes fresh pairs, takes the edge (pairs where the relation broke, or the
+quarter the intervention moved most), and reports When (logit lens: from which layer the two scenes lean apart),
+Where (copying the first scene's state into the second's run, by layer, at the answer position and over the
+question; invariance classes only) and Knows (a direction for the computed answer, layer chosen on the other
+pairs, scored evenly over Yes and No scenes). Layers are reported only where two random halves agree. It places a
+failure by layer and position; it does not name the parts that carry it. Not done yet: a person reading the
+instrument sample (`hunt.py sample`), the dataset and the project page carrying these results, and a test that
+the explain step's findings hold on fresh pairs.
 
 **How the parts fit (`docs/how-it-fits.md`, 2026-12-25):** the search finds failure types; interpretability explains them on open
 models; the benchmark (named **the Knows or Cares benchmark** by Eire, 2026-12-25) is the search with the adapting switched off, so models can be compared; the dataset holds
 all of it. It ends with the order of work. Asking through PyTorch is built (the Ollama build and the weights the inside study opens are different
-subjects); next is the explain step.
+subjects), and so is the explain step; next is reading both runs, then freezing benchmark 0.1.
 
 **Terms (Eire, 2026-12-25: "ensure that the whole project uses the correct terminology").** `docs/terms.md`
 ties the project's words to the standard terms: factor, level, intervention, minimal pair, effect, sensitivity,

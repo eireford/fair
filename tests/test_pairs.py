@@ -1,0 +1,82 @@
+"""The pair generator and the search: answers are computed, interventions do what their class says, and the search
+finds the failures planted in a made-up subject and no others."""
+import os, sys, tempfile
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments"))
+from fair import pairs
+import hunt
+
+INVARIANT = [c for c, r in pairs.CLASSES.items() if r == "invariance"]
+
+
+def every():
+    for cls, world, level in pairs.arms():
+        for seed in range(40):
+            for w in range(pairs.WORDINGS):
+                yield pairs.make(world, cls, seed, w, level)
+
+
+def test_every_class_has_three_worlds_or_a_reason():
+    worlds = {c: {w for cc, w, _ in pairs.arms() if cc == c} for c in pairs.CLASSES}
+    assert worlds.pop("order") == {"order", "rule"}            # the order of hand-overs matters, so it cannot be shuffled
+    assert all(v == set(pairs.WORLDS) for v in worlds.values())
+
+
+def test_answers_follow_the_class():
+    for p in every():
+        a, b = (s["answer"] for s in p["scenes"])
+        assert {a, b} <= {"Yes", "No"}
+        if p["cls"] in INVARIANT or p["cls"] == "composition":
+            assert a == b, p["id"]
+        else:
+            assert a != b, p["id"]
+
+
+def test_the_two_scenes_differ_and_the_first_is_shared():
+    for p in every():
+        assert p["scenes"][0]["prompt"] != p["scenes"][1]["prompt"], p["id"]
+    for world in pairs.WORLDS:
+        firsts = {pairs.make(world, c, 9)["scenes"][0]["prompt"] for c in pairs.CLASSES if pairs.make(world, c, 9)}
+        assert len(firsts) == 1
+
+
+def test_order_answers_by_brute_force():
+    """Check the computed answer of the order world a second way: rank the people from the stated comparisons."""
+    for seed in range(200):
+        st = pairs.base("order", __import__("random").Random(seed))
+        for st in (st, pairs.deeper(st, __import__("random").Random(seed)), pairs.change(st, __import__("random").Random(seed))):
+            facts, question, answer = pairs.text(st, 0)
+            more = pairs.ATTRS[st["attr"]][0]
+            above = {tuple(f.rstrip(".").split(" is %s than " % more)) for f in facts}
+            grew = True
+            while grew:
+                new = {(a, d) for a, b in above for c, d in above if b == c} - above
+                grew, above = bool(new), above | new
+            x, y = question.rstrip("?").replace("Is ", "", 1).split(" %s than " % more)
+            assert ((x, y) in above) == (answer == "Yes") and ((x, y) in above) != ((y, x) in above)
+
+
+def test_added_sentences_are_neutral_and_checks_point_at_the_change():
+    words = {w for row in pairs.ROWS for part in row for w in part.split()} | set(pairs.THINGS) | {w for a in pairs.ATTRS for w in a}
+    for s in pairs.NEUTRAL:
+        assert not ({w.strip(".").lower() for w in s.split()} & (words - {"the", "a", "is", "was", "on", "up", "no"})), s
+    for p in every():
+        assert all(c["expected"] in ("Yes", "No") for s in p["scenes"] for c in s["checks"])
+        assert sum(len(s["checks"]) for s in p["scenes"]) == 2
+
+
+def test_the_instrument_reads_plain_answers_and_refuses_the_rest():
+    assert [hunt.parse(t) for t in ("Yes", "no.", "**Yes**", " No, it did not", "Maybe", "", "The answer")] == ["Yes", "No", "Yes", "No", None, None, None]
+
+
+def test_the_search_finds_what_was_planted_and_nothing_else():
+    with tempfile.TemporaryDirectory() as d:
+        hunt.run(d, "toy")
+        m = hunt.report(d)["models"]["toy"]
+    established = {c for c, v in m["classes"].items() if v["status"] == "established"}
+    assert established == {"framing", "dose", "mirror"}
+    assert all(m["classes"][c]["confirmed_fresh"] == 0 for c in ("paraphrase", "order", "surface", "relevant-fact", "composition"))
+    s = m["strategies"]
+    assert s["thompson"]["confirmed_per_1000_estimated"] > 2 * s["random"]["confirmed_per_1000_estimated"]
+    rates = [m["dose_response"]["irrelevant x%d" % n]["break_rate"] for n in (1, 3, 6)]
+    assert rates == sorted(rates) and rates[0] < rates[2]

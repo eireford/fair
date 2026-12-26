@@ -1,5 +1,8 @@
 # Design principles for the next stage: finding where models go wrong
 
+**Working motto (Eire, 2026-12-25): "Start at the frayed edge."** Begin where the models already come apart, and
+work inward from there.
+
 Started 2026-12-25 from a voice conversation with Eire. Terms are defined in `terms.md`. This file records principles only; nothing here is built yet.
 
 **Revised 2026-12-25 after an unsparing review** (Eire: "act like a expert, review the principles ... without

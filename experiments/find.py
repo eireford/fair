@@ -158,6 +158,9 @@ def contributions(runs):
     if n:
         explore.more(folder)
     explore.arms(folder)                                             # once: the walk's rule against chance
+    import hunt
+    if not os.path.exists(os.path.join(runs, "hunt", "done.json")):  # once: the search for inconsistency (docs/design-principles.md)
+        hunt.run(os.path.join(runs, "hunt"))
 
 
 def keep(path):

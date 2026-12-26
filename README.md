@@ -1,5 +1,7 @@
 # Knows or Cares
 
+*Start at the frayed edge.* (working motto)
+
 *Do models use facts they can read?*
 
 When a small language model can state a fact about a short scene, does its judgement of the scene move when only
@@ -68,6 +70,7 @@ Details, with numbers: `experiments/scenes-findings.txt`, `experiments/push-find
 | `experiments/inside.py` | The study inside a model (PyTorch) |
 | `experiments/dataset.py` | Builds the dataset from the raw runs |
 | `experiments/ledger.jsonl` | One line per experiment: its question, what it found, what comes next |
+| `fair/pairs.py`, `experiments/hunt.py` | The next stage: minimal pairs with computed answers, a search for where a model is inconsistent, and a confirmation step ([principles](docs/design-principles.md)) |
 | `experiments/merge.py` | Reads result files from any place, and checks contributions |
 | `docs/` | Designs, the closest published work, and an essay on why to look inside |
 | `fair/` (the rest) | The first design, set aside: first-reader stories with a known right and wrong |

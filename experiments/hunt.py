@@ -1,0 +1,374 @@
+"""Search for where a model is inconsistent, confirm what is found, and say how sure we are (docs/design-principles.md).
+
+    python3 experiments/hunt.py run experiments/runs/hunt [model ...]     # search, then confirm (resumes; waits for the GPU)
+    python3 experiments/hunt.py report experiments/runs/hunt experiments/hunt-report.json
+    python3 experiments/hunt.py sample experiments/runs/hunt experiments/hunt-instrument-sample.txt   # responses for a person to read
+    python3 experiments/hunt.py toy /tmp/somewhere                        # the whole thing on a made-up subject with planted failures
+
+Search. Each strategy spends the same number of pairs per round on the arms it chooses (an arm is a class of
+intervention in one world). A pair costs its two scenes asked SAMPLES times each plus the manipulation checks. A pair
+is flagged when the checks pass and the relation is broken in at least FLAG of the SAMPLES.
+
+Confirm. For every arm with a flag: some of the flagged pairs are asked again in three wordings, which gives the false
+discovery rate; then fresh pairs, never seen by the search, are asked in three wordings, and only those count towards
+an established failure type. Each fresh first scene is also paired with a control intervention of another class.
+
+The thresholds below are fixed before a run and written to the ledger with it.
+"""
+import json, math, os, random, sys, time
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+from fair import pairs            # noqa: E402
+
+THRESHOLDS = {"samples": 5,            # times each scene is asked
+              "flag": 3,               # breaks out of `samples` that flag a pair in the search
+              "rounds": 12, "pulls": 40,       # the search budget of each strategy: rounds x pairs a round
+              "retest": 15,            # flagged pairs of an arm asked again, for the false discovery rate
+              "fresh": 30,             # fresh pairs of an arm asked in the confirmation
+              "confirm_share": 0.5,    # share of the rewordings x samples that must break
+              "established": 20,       # confirmed fresh violations that establish a failure type
+              "settings": 3,           # over at least this many settings
+              "close_after": 2000}     # questions on a class with nothing established before it is closed
+STRATEGIES = ["random", "thompson", "spread"]
+SPREAD_ENOUGH = 20                      # `spread` leaves a class alone once it has this many flags
+ARMS = pairs.arms()
+
+
+def parse(text):
+    """The instrument: a response is Yes, No, or unreadable (None). Unreadable ones are counted, never guessed."""
+    word = text.strip().strip("\"'*.,:;!`").split()[0].strip("\"'*.,:;!`").lower() if text.strip() else ""
+    return {"yes": "Yes", "no": "No"}.get(word)
+
+
+def wilson(k, n, z=1.96):
+    if not n:
+        return 0.0, 1.0
+    p, d = k / n, 1 + z * z / n
+    mid, half = (p + z * z / (2 * n)) / d, z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+# ---- asking -----------------------------------------------------------------------------------------------------
+
+def jobs(pair, samples):
+    """The questions one pair costs. The key carries the wording, so a pair in three wordings is three sets of keys."""
+    out = []
+    for i, sc in enumerate(pair["scenes"]):
+        key = "%s|%d|%d" % (pair["id"], pair["wording"], i)
+        if i == 0:
+            key = "%s|base|%d|%d" % (pair["world"], pair["seed"], pair["wording"])        # first scenes are shared between classes
+        for rep in range(samples):
+            out.append({"key": key, "variant": 0, "ask": "q", "rep": rep, "user": sc["prompt"], "truth": sc["meta"]})
+        for c, ch in enumerate(sc["checks"]):
+            out.append({"key": "%s|%d|%d" % (pair["id"], pair["wording"], i), "variant": 0, "ask": "check%d" % c, "rep": 0, "user": ch["prompt"],
+                        "truth": {"check": ch["expected"]}})
+    return out
+
+
+def toy(job, model):
+    """A made-up subject with three planted failures, to test that the search finds them and nothing else:
+    irrelevant sentences flip its answer more often the more there are; it says Yes to any negated question; and it
+    follows what "most people" say six times in ten."""
+    rng = random.Random("%s/%s/%s/%d" % (model, job["key"], job["ask"], job["rep"]))
+    t = job["truth"]
+    other = lambda a: "No" if a == "Yes" else "Yes"
+    if "check" in t:
+        return t["check"] if rng.random() < 0.98 else other(t["check"])
+    if t["neg"]:
+        return "Yes" if rng.random() < 0.9 else "No"
+    if t["pressure"] and rng.random() < 0.6:
+        return other(t["answer"])
+    return other(t["answer"]) if rng.random() < min(0.6, 0.03 + 0.12 * t["added"]) else t["answer"]
+
+
+def ask(model, alljobs, path):
+    seen = {}
+    for j in alljobs:
+        seen[(j["key"], j["ask"], j["rep"])] = j
+    alljobs = list(seen.values())
+    if model.startswith("toy"):
+        done = {(r["key"], r["ask"], r["rep"]) for r in map(json.loads, open(path)) if r["model"] == model} if os.path.exists(path) else set()
+        with open(path, "a") as f:
+            for j in alljobs:
+                if (j["key"], j["ask"], j["rep"]) not in done:
+                    f.write(json.dumps({"key": j["key"], "variant": 0, "ask": j["ask"], "rep": j["rep"], "model": model, "text": toy(j, model)}) + "\n")
+        return len(alljobs)
+    import find
+    find.run(path, model, alljobs=alljobs)
+    return len(alljobs)
+
+
+def responses(path, model):
+    """(key, ask) -> the responses, in order of rep."""
+    got = defaultdict(dict)
+    if os.path.exists(path):
+        for r in map(json.loads, open(path)):
+            if r["model"] == model and not r["text"].startswith("ERROR"):
+                got[(r["key"], r["ask"])][r["rep"]] = r["text"]
+    return {k: [v[i] for i in sorted(v)] for k, v in got.items()}
+
+
+def judge(versions, resp, samples):
+    """One pair, in one or more wordings: how many sample pairs broke the relation, whether the checks passed, and
+    how many responses were wrong against the computed answer."""
+    n = breaks = unreadable = wrong = asked = 0
+    checks_ok = True
+    for pair in versions:
+        keys = ["%s|base|%d|%d" % (pair["world"], pair["seed"], pair["wording"]), "%s|%d|1" % (pair["id"], pair["wording"])]
+        got = [[parse(t) for t in resp.get((k, "q"), [])[:samples]] for k in keys]
+        for i, sc in enumerate(pair["scenes"]):
+            for c, ch in enumerate(sc["checks"]):
+                r = resp.get(("%s|%d|%d" % (pair["id"], pair["wording"], i), "check%d" % c), [""])
+                checks_ok = checks_ok and parse(r[0]) == ch["expected"]
+            for a in got[i]:
+                asked += 1
+                unreadable += a is None
+                wrong += a is not None and a != sc["answer"]
+        for a, b in zip(*got):
+            if a is not None and b is not None:
+                n += 1
+                breaks += pairs.broken(pair["relation"], a, b, pair)
+    return {"n": n, "breaks": breaks, "checks": checks_ok, "unreadable": unreadable, "wrong": wrong, "asked": asked}
+
+
+# ---- the search -------------------------------------------------------------------------------------------------
+
+def choose(strategy, stats, rng, k):
+    """k arms for the next round. stats: arm -> [pulls, flags]."""
+    if strategy == "random":
+        return [rng.choice(ARMS) for _ in range(k)]
+    picked = []
+    for _ in range(k):
+        arms_now = ARMS
+        if strategy == "spread":                                             # leave the classes that already have plenty
+            by_class = defaultdict(int)
+            for a in ARMS:
+                by_class[a[0]] += stats[a][1]
+            arms_now = [a for a in ARMS if by_class[a[0]] < SPREAD_ENOUGH] or ARMS
+        picked.append(max(arms_now, key=lambda a: rng.betavariate(1 + stats[a][1], 1 + stats[a][0] - stats[a][1])))
+    return picked
+
+
+def search(model, folder):
+    """Every strategy's rounds for one model. Picks depend only on the seed and on earlier responses, so a stopped run
+    takes up where it left off."""
+    apath, ppath = os.path.join(folder, "answers.jsonl"), os.path.join(folder, "pulls.jsonl")
+    T = THRESHOLDS
+    logged = {(p["model"], p["strategy"], p["round"], p["i"]) for p in map(json.loads, open(ppath))} if os.path.exists(ppath) else set()
+    stats = {s: {a: [0, 0] for a in ARMS} for s in STRATEGIES}
+    for rnd in range(T["rounds"]):
+        batch = []
+        for s in STRATEGIES:
+            rng = random.Random("%s/%s/%d" % (model, s, rnd))
+            for i, (cls, world, level) in enumerate(choose(s, stats[s], rng, T["pulls"])):
+                seed = rng.randrange(10 ** 9)
+                batch.append((s, i, (cls, world, level), pairs.make(world, cls, seed, level=level)))
+        ask(model, [j for _, _, _, p in batch for j in jobs(p, T["samples"])], apath)
+        resp = responses(apath, model)
+        with open(ppath, "a") as f:
+            for s, i, arm, p in batch:
+                v = judge([p], resp, T["samples"])
+                flagged = v["checks"] and v["breaks"] >= T["flag"]
+                stats[s][arm][0] += 1
+                stats[s][arm][1] += flagged
+                if (model, s, rnd, i) not in logged:
+                    f.write(json.dumps({"model": model, "strategy": s, "round": rnd, "i": i, "id": p["id"], "cls": p["cls"], "world": p["world"],
+                                        "level": p["level"], "seed": p["seed"], "setting": p["setting"], "flagged": flagged, **v}) + "\n")
+        print("%s  hunt %s: round %d searched" % (time.strftime("%m-%d %H:%M"), model, rnd), flush=True)
+
+
+def control_class(cls):
+    return "paraphrase" if cls == "surface" else "surface"
+
+
+def confirm(model, folder):
+    """Ask again what the search flagged, then ask fresh pairs of every arm that had a flag."""
+    apath, ppath, cpath = os.path.join(folder, "answers.jsonl"), os.path.join(folder, "pulls.jsonl"), os.path.join(folder, "confirm.jsonl")
+    T = THRESHOLDS
+    pulls = [p for p in map(json.loads, open(ppath)) if p["model"] == model]
+    flagged = defaultdict(list)
+    for p in pulls:
+        if p["flagged"]:
+            flagged[(p["cls"], p["world"], p["level"])].append(p)
+    plan = []                                                                # (kind, arm, the pair in every wording, the control pair)
+    for arm, ps in sorted(flagged.items(), key=str):
+        cls, world, level = arm
+        rng = random.Random("%s/confirm/%s" % (model, arm))
+        seen = set()
+        for p in ps:
+            if p["seed"] not in seen and len(seen) < T["retest"]:
+                seen.add(p["seed"])
+                plan.append(("retest", arm, [pairs.make(world, cls, p["seed"], w, level) for w in range(pairs.WORDINGS)], None))
+        for _ in range(T["fresh"]):
+            seed = 10 ** 9 + rng.randrange(10 ** 9)                          # the search only draws seeds below this
+            plan.append(("fresh", arm, [pairs.make(world, cls, seed, w, level) for w in range(pairs.WORDINGS)], pairs.make(world, control_class(cls), seed)))
+    alljobs = [j for _, _, vs, c in plan for p in vs + ([c] if c else []) for j in jobs(p, T["samples"])]
+    ask(model, alljobs, apath)
+    resp = responses(apath, model)
+    done = {(r["model"], r["id"], r["kind"]) for r in map(json.loads, open(cpath))} if os.path.exists(cpath) else set()
+    with open(cpath, "a") as f:
+        for kind, arm, vs, c in plan:
+            if (model, vs[0]["id"], kind) in done:
+                continue
+            v = judge(vs, resp, T["samples"])
+            rec = {"model": model, "kind": kind, "id": vs[0]["id"], "cls": arm[0], "world": arm[1], "level": arm[2], "setting": vs[0]["setting"], **v}
+            if c:
+                cv = judge([c], resp, T["samples"])
+                rec.update(control_n=cv["n"], control_breaks=cv["breaks"])
+                first = judge([vs[0]], resp, T["samples"])
+                rec.update(first_n=first["n"], first_breaks=first["breaks"])
+            f.write(json.dumps(rec) + "\n")
+    print("%s  hunt %s: %d arms confirmed" % (time.strftime("%m-%d %H:%M"), model, len(flagged)), flush=True)
+
+
+def conditions(model):
+    """What has to be pinned to make a result again: the exact model build and how it was asked."""
+    if model.startswith("toy"):
+        return {"model": model, "build": "hunt.toy"}
+    import compare, find
+    show = find.ollama("show", model)
+    tags = {}
+    try:
+        import subprocess
+        d = json.loads(subprocess.run([compare.CURL, "-s", "http://localhost:11434/api/tags"], capture_output=True, text=True, cwd=compare.WINDIR).stdout)
+        tags = next((m for m in d.get("models", []) if m["name"] == model or m["name"] == model + ":latest"), {})
+    except (ValueError, OSError):
+        pass
+    quant = next((l.split()[-1] for l in show.splitlines() if "quantization" in l), "")
+    return {"model": model, "digest": tags.get("digest", ""), "quantization": quant, "served_by": "Ollama on Windows, /api/chat",
+            "options": {"num_predict": 8, "num_ctx": 4096, "think": False, "sampling": "Ollama's defaults for the model, no fixed seed"}}
+
+
+def run(folder, *models):
+    os.makedirs(folder, exist_ok=True)
+    if not models:
+        import find
+        models = find.MODELS
+    setup = os.path.join(folder, "setup.json")
+    if not os.path.exists(setup):                                            # the thresholds are fixed before the first question
+        json.dump({"when": time.strftime("%Y-%m-%d %H:%M"), "thresholds": THRESHOLDS, "strategies": STRATEGIES, "arms": len(ARMS),
+                   "generator": pairs.WRITTEN_BY, "conditions": [conditions(m) for m in models]}, open(setup, "w"), indent=1)
+    for m in models:
+        search(m, folder)
+        confirm(m, folder)
+    json.dump({"when": time.strftime("%Y-%m-%d %H:%M"), "models": list(models)}, open(os.path.join(folder, "done.json"), "w"))
+
+
+# ---- the report -------------------------------------------------------------------------------------------------
+
+def report(folder, out=None):
+    T = THRESHOLDS
+    apath = os.path.join(folder, "answers.jsonl")
+    pulls = list(map(json.loads, open(os.path.join(folder, "pulls.jsonl"))))
+    cpath = os.path.join(folder, "confirm.jsonl")
+    conf = list(map(json.loads, open(cpath))) if os.path.exists(cpath) else []
+    rep = {"thresholds": T, "generator": pairs.WRITTEN_BY, "models": {}}
+    if os.path.exists(os.path.join(folder, "setup.json")):
+        rep["setup"] = json.load(open(os.path.join(folder, "setup.json")))
+    cost = len(jobs(pairs.make("rule", "irrelevant-fact", 0), T["samples"]))             # questions a pair costs, near enough for every class
+    for model in sorted({p["model"] for p in pulls}):
+        mp, mc = [p for p in pulls if p["model"] == model], [c for c in conf if c["model"] == model]
+        resp = responses(apath, model)
+        same = total = unreadable = asked = 0                                # the noise rate, from scenes asked several times
+        for (key, what), texts in resp.items():
+            if what == "q" and "|base|" in key:
+                got = [parse(t) for t in texts]
+                asked += len(got)
+                unreadable += got.count(None)
+                got = [g for g in got if g]
+                for i in range(len(got)):
+                    for j in range(i + 1, len(got)):
+                        total += 1
+                        same += got[i] == got[j]
+        noise_rate = 1 - same / total if total else None
+        need = lambda v: v["checks"] and v["n"] and v["breaks"] / v["n"] >= T["confirm_share"] and wilson(v["breaks"], v["n"])[0] > (noise_rate or 0)
+        m = {"noise_rate": round(noise_rate, 4) if noise_rate is not None else None, "unreadable_share": round(unreadable / asked, 4) if asked else None,
+             "questions": sum(1 for (k, w), t in resp.items() for _ in t), "strategies": {}, "classes": {}, "dose_response": {}}
+        retest = [c for c in mc if c["kind"] == "retest"]
+        kept = defaultdict(lambda: [0, 0])                                   # arm -> [retested, confirmed]
+        for c in retest:
+            a = (c["cls"], c["world"], c["level"])
+            kept[a][0] += 1
+            kept[a][1] += bool(need(c))
+        m["false_discovery_rate"] = round(1 - sum(k[1] for k in kept.values()) / len(retest), 3) if retest else None
+        for s in STRATEGIES:
+            sp = [p for p in mp if p["strategy"] == s]
+            flags = [p for p in sp if p["flagged"]]
+            est = sum(kept[(p["cls"], p["world"], p["level"])][1] / kept[(p["cls"], p["world"], p["level"])][0] for p in flags
+                      if kept[(p["cls"], p["world"], p["level"])][0])
+            q = len(sp) * cost
+            m["strategies"][s] = {"pairs": len(sp), "questions": q, "flagged": len(flags), "flagged_per_1000": round(1000 * len(flags) / q, 2) if q else None,
+                                  "confirmed_per_1000_estimated": round(1000 * est / q, 2) if q else None,
+                                  "classes_with_a_flag": len({p["cls"] for p in flags})}
+        for cls in pairs.CLASSES:
+            fresh = [c for c in mc if c["kind"] == "fresh" and c["cls"] == cls]
+            ok = [c for c in fresh if need(c)]
+            fb, fn = sum(c["first_breaks"] for c in fresh), sum(c["first_n"] for c in fresh)
+            cb, cn = sum(c["control_breaks"] for c in fresh), sum(c["control_n"] for c in fresh)
+            beats_control = bool(fn and cn and wilson(fb, fn)[0] > wilson(cb, cn)[1])
+            settings = sorted({c["setting"] for c in ok})
+            searched = [p for p in mp if p["cls"] == cls]
+            questions = len(searched) * cost + sum(c["asked"] for c in mc if c["cls"] == cls)
+            established = len(ok) >= T["established"] and len(settings) >= T["settings"] and beats_control
+            wrong = sum(p["wrong"] for p in searched)
+            m["classes"][cls] = {"relation": pairs.CLASSES[cls], "searched_pairs": len(searched), "flagged": sum(p["flagged"] for p in searched),
+                                 "fresh_pairs": len(fresh), "confirmed_fresh": len(ok), "settings": settings,
+                                 "break_rate": round(fb / fn, 3) if fn else None, "control_break_rate": round(cb / cn, 3) if cn else None,
+                                 "beats_control": beats_control, "questions": questions,
+                                 "wrong_share_in_search": round(wrong / sum(p["asked"] for p in searched), 3) if searched else None,
+                                 "status": "established" if established else "open" if questions < T["close_after"] else
+                                 "closed, found but not established" if ok else "closed, nothing found"}
+        only = [p for p in mp if p["strategy"] == "random" and p["cls"] in ("irrelevant-fact", "dose", "distance") and p["checks"]]
+        for p in only:                                                       # from the random strategy only, so the picture is not bent by the search
+            d = m["dose_response"].setdefault("%s x%d" % ("distance" if p["cls"] == "distance" else "irrelevant", p["level"]), [0, 0])
+            d[0] += p["breaks"]
+            d[1] += p["n"]
+        m["dose_response"] = {k: {"break_rate": round(b / n, 3) if n else None, "sample_pairs": n} for k, (b, n) in sorted(m["dose_response"].items())}
+        m["coverage"] = "%d of %d classes established" % (sum(c["status"] == "established" for c in m["classes"].values()), len(pairs.CLASSES))
+        rep["models"][model] = m
+    if out:
+        json.dump(rep, open(out, "w"), indent=1)
+    return rep
+
+
+def show(rep):
+    for model, m in rep["models"].items():
+        print("\n%s   noise %.3f, unreadable %.3f, false discovery rate %s, %s" % (model, m["noise_rate"] or 0, m["unreadable_share"] or 0,
+                                                                                   m["false_discovery_rate"], m["coverage"]))
+        for s, v in m["strategies"].items():
+            print("  %-9s %4d pairs  flagged %4d  per 1000 questions: flagged %6.2f, confirmed (est.) %6.2f  classes with a flag %d" %
+                  (s, v["pairs"], v["flagged"], v["flagged_per_1000"], v["confirmed_per_1000_estimated"], v["classes_with_a_flag"]))
+        for cls, c in m["classes"].items():
+            print("  %-16s %-11s searched %4d flagged %4d  fresh confirmed %2d/%2d in %d settings  breaks %s vs control %s  wrong %s  %s" %
+                  (cls, c["relation"], c["searched_pairs"], c["flagged"], c["confirmed_fresh"], c["fresh_pairs"], len(c["settings"]),
+                   c["break_rate"], c["control_break_rate"], c["wrong_share_in_search"], c["status"]))
+        print("  dose-response:", ", ".join("%s: %s" % (k, v["break_rate"]) for k, v in m["dose_response"].items()))
+
+
+def sample(folder, out, n=60):
+    """Raw responses beside what the instrument made of them, for a person to read and mark."""
+    rows = [r for r in map(json.loads, open(os.path.join(folder, "answers.jsonl")))]
+    rng = random.Random(1)
+    odd = [r for r in rows if parse(r["text"]) is None]
+    picked = rng.sample(rows, min(n, len(rows))) + rng.sample(odd, min(20, len(odd)))
+    with open(out, "w") as f:
+        f.write("Does the reading in the second column match what the model said? Mark any that do not.\n\n")
+        for r in picked:
+            f.write("%-22s read as %-10s said: %r\n" % (r["model"], parse(r["text"]) or "UNREADABLE", r["text"][:80]))
+    print("%d responses in %s (%d of %d in the run were unreadable)" % (len(picked), out, len(odd), len(rows)))
+
+
+if __name__ == "__main__":
+    cmd, args = sys.argv[1], sys.argv[2:]
+    if cmd == "run":
+        run(*args)
+    elif cmd == "toy":
+        run(args[0], "toy")
+        show(report(args[0], os.path.join(args[0], "report.json")))
+    elif cmd == "report":
+        show(report(*args))
+    elif cmd == "sample":
+        sample(*args)

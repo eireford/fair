@@ -20,10 +20,24 @@ behaviour measured from outside; nothing here reads inside a model yet. Say so w
 The hub one folder up (`../AGENTS.md`, `../docs/`) holds the rules shared by every project. Read
 `../docs/status.md` first.
 
+**Working motto (Eire, 2026-12-25): "Start at the frayed edge."** It is a working motto; keep the words exactly.
+
 **The next stage (2026-12-25): `docs/design-principles.md`.** Twelve principles for finding where models are
 inconsistent, a fixed grid of intervention classes and relations, and what counts as a confirmed violation. The
 numbers and the class list are [proposed]; nothing is built yet. Read it before designing anything new here, with
 `docs/research-related-work.md` (what exists and what to cite) and `docs/model-terms.md` (what the terms allow).
+
+**The system built on those principles (2026-12-25, Eire: "build the system").** `fair/pairs.py` makes minimal
+pairs in three worlds whose answers are computed from the stated facts (order, holds, rule), for the ten
+intervention classes, each with a manipulation check. `experiments/hunt.py` searches with three strategies on the
+same budget (random, thompson, spread), flags pairs, asks flagged and fresh pairs again in three wordings with a
+control, and reports per model: noise rate, false discovery rate, search efficiency, which classes are
+established, the dose-response to irrelevant sentences, and the share of answers that are wrong. Thresholds are
+in `THRESHOLDS` and are written to the run's `setup.json` and the ledger before the first question.
+`python3 experiments/hunt.py toy <folder>` runs it all in two seconds on a made-up subject with three planted
+failures; the tests require that exactly those three are found. The testing loop runs it once on the panel
+(`runs/hunt/`), after the walk's test against chance. Not done yet: a person reading the instrument sample
+(`hunt.py sample`), the dataset and the project page carrying these results, and anything inside a model.
 
 **Terms (Eire, 2026-12-25: "ensure that the whole project uses the correct terminology").** `docs/terms.md`
 ties the project's words to the standard terms: factor, level, intervention, minimal pair, effect, sensitivity,

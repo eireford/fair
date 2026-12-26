@@ -157,6 +157,7 @@ def contributions(runs):
     print("%s  contributions: %d new scenes joined the walk" % (time.strftime("%m-%d %H:%M"), n), flush=True)
     if n:
         explore.more(folder)
+    explore.arms(folder)                                             # once: the walk's rule against chance
 
 
 def keep(path):

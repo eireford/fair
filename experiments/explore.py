@@ -77,8 +77,10 @@ def read_nodes(path):
     return {n["id"]: n for n in map(json.loads, open(path))} if os.path.exists(path) else {}
 
 
-def grow(nodes, path, parents, rnd):
-    """Ask each generator for additions to each parent scene. One generator at a time, so the card holds one model."""
+def grow(nodes, path, parents, rnd, arm=None):
+    """Ask each generator for additions to each parent scene. One generator at a time, so the card holds one model.
+    `parents` is a list of ids, with one round for all, or a dict of id -> round. `arm` tags the new scenes."""
+    rounds = parents if isinstance(parents, dict) else {pid: rnd for pid in parents}
     out = open(path, "a")
     for g in GENERATORS:
         find.wait_for_gpu(g)
@@ -86,7 +88,9 @@ def grow(nodes, path, parents, rnd):
             if any(n["parent"] == pid and n["gen"] == g for n in nodes.values()):
                 continue
             for i, l in enumerate(lines(chat(g, WRITE.format(scene=text_of(nodes, pid), n=PER_SCENE, a=nodes[pid]["a"])))[:PER_SCENE]):
-                n = {"id": "%s>%s%d" % (pid, g[0], i), "parent": pid, "round": rnd, "gen": g, "text": l, "a": nodes[pid]["a"]}
+                n = {"id": "%s>%s%d" % (pid, g[0], i), "parent": pid, "round": rounds[pid], "gen": g, "text": l, "a": nodes[pid]["a"]}
+                if arm:
+                    n["arm"] = arm
                 nodes[n["id"]] = n
                 out.write(json.dumps(n) + "\n"); out.flush()
         find.ollama("stop", g)
@@ -195,6 +199,39 @@ def more(folder):
     print("%s  one more round from %d open ends; %d scenes so far" % (time.strftime("%m-%d %H:%M"), len(open_ends), len(nodes)), flush=True)
 
 
+def arms(folder, seed=1):
+    """Test the walk's rule against chance, once. From the same open ends at the same moment, add to the FRONTIER the
+    panel splits on most (the walk's rule) and to FRONTIER others picked at random; the new scenes carry which arm
+    they came from. `strategy.py` compares the two."""
+    npath, apath = os.path.join(folder, "explore-nodes.jsonl"), os.path.join(folder, "explore.jsonl")
+    nodes = read_nodes(npath)
+    plan = os.path.join(folder, "explore-arms.json")                 # the picks are kept, so a stopped run goes on with the same ones
+    if os.path.exists(plan):
+        got = json.load(open(plan))
+        if got.get("done"):
+            return 0
+        top, chance = got["split"], got["chance"]
+    else:
+        find.run(apath, *find.MODELS, alljobs=list(jobs(nodes)))
+        z, _, read = scores(nodes, apath)
+        eff = effects(nodes, z, usable(z, read))
+        parents_with_children = {n["parent"] for n in nodes.values()}
+        pool = sorted((k for k in eff if k not in parents_with_children), key=lambda k: -(max(eff[k]) - min(eff[k])))
+        top, rest = pool[:FRONTIER], pool[FRONTIER:]
+        if len(rest) < FRONTIER:
+            return 0
+        chance = random.Random(seed).sample(rest, FRONTIER)
+        got = {"when": time.strftime("%Y-%m-%d %H:%M"), "seed": seed, "pool": len(pool), "split": top, "chance": chance}
+        json.dump(got, open(plan, "w"))
+    before = len(nodes)
+    for arm, picked in (("split", top), ("chance", chance)):
+        grow(nodes, npath, {k: nodes[k]["round"] + 1 for k in picked}, None, arm)
+    find.run(apath, *find.MODELS, alljobs=list(jobs(nodes)))
+    json.dump(dict(got, done=True), open(plan, "w"))
+    print("%s  arms: %d scenes added from %d most-split and %d chance open ends" % (time.strftime("%m-%d %H:%M"), len(nodes) - before, len(top), len(chance)), flush=True)
+    return len(nodes) - before
+
+
 def walk(folder):
     os.makedirs(folder, exist_ok=True)
     npath, apath = os.path.join(folder, "explore-nodes.jsonl"), os.path.join(folder, "explore.jsonl")
@@ -274,6 +311,6 @@ def _corr(x, y):
 
 
 if __name__ == "__main__":
-    got = {"walk": walk, "label": label, "report": report, "adopt": adopt, "more": more}[sys.argv[1]](*sys.argv[2:])
+    got = {"walk": walk, "label": label, "report": report, "adopt": adopt, "more": more, "arms": arms}[sys.argv[1]](*sys.argv[2:])
     if got is not None:
         print(got)

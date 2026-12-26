@@ -44,6 +44,19 @@ raised but not agreed. This file records principles only; nothing here is built 
   still show where it is vulnerable. Eire: "maybe not necessarily wrong answers, but just even indications of
   vulnerability."
 
+- **Minimal pairs.** (Eire asked for this to be recorded, 2026-12-25.) Two scenes identical except for one fact,
+  so a change in the answer has exactly one cause. The inside study already works this way.
+- **Replicate before believing.** (Eire asked for this to be recorded, 2026-12-25.) A break counts only if it
+  survives rewording and repeated sampling; otherwise it is noise.
+
+## Suggested by the assistant, not yet discussed
+
+- **Calibrate against a baseline.** Check that people or a solver get the item right, so a hard question is not
+  mistaken for a broken model.
+- **Keep held-out data fresh.** Generate new held-out items on demand so the test cannot be trained on. (Keeping
+  the generator itself private would conflict with the project being open; fresh seeds may be enough.)
+- **Publish the map, including the empty regions**, so people can see where nothing broke.
+
 ## Raised by Eire, still being turned over
 
 - **The generator stays at the core.** "What's important is that we keep at core the ability to generate these

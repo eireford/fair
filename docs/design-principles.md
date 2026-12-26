@@ -76,6 +76,11 @@ answers to that knob. The principles below serve this.
   still show where it is vulnerable. Eire: "maybe not necessarily wrong answers, but just even indications of
   vulnerability."
 
+- **Compare search strategies on the same budget.** (Eire asked for this to be recorded, 2026-12-25: "the
+  search analysis is going to require search strategies ... and assessing those strategies.") Run strategies
+  head to head: random sampling (always the baseline), changing the questions that worked, a grid of failure
+  kinds, a model proposing new questions. A strategy counts as better only if it finds more real inconsistencies
+  per thousand questions, or covers more failure types, and still wins when the comparison is repeated.
 - **Minimal pairs.** (Eire asked for this to be recorded, 2026-12-25.) Two scenes identical except for one fact,
   so a change in the answer has exactly one cause. The inside study already works this way.
 - **Replicate before believing.** (Eire asked for this to be recorded, 2026-12-25.) A break counts only if it

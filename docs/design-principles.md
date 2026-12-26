@@ -34,6 +34,12 @@ raised but not agreed. This file records principles only; nothing here is built 
    models, look inside to find where the fact is lost, change that spot, and see whether the failure goes away.
    A failure is explained when the change removes it.
 
+5. **Find and explain in small open models, then look for the same thing in frontier models.** (Eire, by voice,
+   2026-12-25.) Small models that can be read inside do the wide search and give the explanation. Frontier
+   models, which cannot be read inside, are then asked only the questions that expose an explained failure,
+   "just to see if they hold those same inconsistencies". There the evidence is behaviour only, but it has the
+   small-model explanation behind it. Keep frontier testing short.
+
 ## Candidates, not yet agreed
 
 - **Answers have ground truth.** A question counts only if its right answer follows from the facts the scene
@@ -76,10 +82,6 @@ raised but not agreed. This file records principles only; nothing here is built 
 - **Does it need human curation, and how do we avoid baking in priors?** Not answered yet.
 - **Let models assess the data, by a quorum.** "Maybe we just leave it to LLM models to assess the data, and we
   use ... a quorum." A known catch, not yet resolved: a blind spot the models share would pass the quorum.
-- **Small models explore, frontier models are checked last.** Use small models to generate questions that expose
-  differences and inconsistencies, then "interrogate frontier models just to see if they hold those same
-  inconsistencies", without a lot of testing against frontier models.
-
 ## Words for it
 
 Nearby published ideas, as starting points to read, not claims about this project: fuzzing (change inputs that

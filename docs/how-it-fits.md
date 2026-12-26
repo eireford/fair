@@ -62,10 +62,10 @@ it has no sampling noise, and it gives a continuous effect for the dose-response
 A type is "explained" only if step 2 finds a place where patching removes the violation on fresh pairs
 (principle 7). Expect most not to be.
 
-**The benchmark: version 0.1 after the first real run.** For every class: 100 fresh pairs per world in three
+**The Knows or Cares benchmark: version 0.1 after the first real run.** For every class: 100 fresh pairs per world in three
 wordings. The score per model and class is the share of pairs with a confirmed violation, with an interval,
 beside the noise rate and the share of wrong answers. Frontier models are asked only this (principle 8), through
-an API key and in one short run (`model-terms.md`). It needs a name; that is Eire's.
+an API key and in one short run (`model-terms.md`).
 
 **The dataset: four new tables beside the three it has.**
 
@@ -86,8 +86,8 @@ nobody has tried, and send the result. That is how the taxonomy grows across mod
 
 ## Where "Knows or Cares" fits
 
-It stays the name of the whole thing: the project, the dataset, and (the assistant's suggestion, Eire's call) the
-benchmark. The two words map onto the two measurements every pair carries:
+It stays the name of the whole thing: the project, the dataset, and the benchmark, which is **the Knows or Cares
+benchmark** (Eire, 2026-12-25). The two words map onto the two measurements every pair carries:
 
 - **Knows** is the manipulation check: the model registers the intervention. Inside an open model it is also
   the probe: the fact, or the right answer, can be read from its activations.

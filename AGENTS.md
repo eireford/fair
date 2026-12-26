@@ -40,7 +40,7 @@ failures; the tests require that exactly those three are found. The testing loop
 (`hunt.py sample`), the dataset and the project page carrying these results, and anything inside a model.
 
 **How the parts fit (`docs/how-it-fits.md`, 2026-12-25):** the search finds failure types; interpretability explains them on open
-models; the benchmark is the search with the adapting switched off, so models can be compared; the dataset holds
+models; the benchmark (named **the Knows or Cares benchmark** by Eire, 2026-12-25) is the search with the adapting switched off, so models can be compared; the dataset holds
 all of it. It ends with the order of work. The first thing to build is asking through PyTorch, because the Ollama
 build and the weights the inside study opens are different subjects.
 

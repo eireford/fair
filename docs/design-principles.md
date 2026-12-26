@@ -24,6 +24,19 @@ whose stronger levels reliably make the effect larger points to a mechanism. For
 distraction, more irrelevant clauses, stronger wording) measure the dose-response, then ask what inside the model
 answers to it. The principles below serve this.
 
+## The framing: three centres
+
+(Eire, by voice, 2026-12-25: "at some point this project is really about search strategies"; of the other
+candidate centres he liked the taxonomy and the dataset and was "not so fond" of measurement as a centre.)
+
+- **The search strategy** finds the violations. The headline question: how many confirmed violations per
+  thousand questions does each strategy find, against the random baseline? Try the most likely regions first
+  (best-first search), as a password guesser tries the likeliest passwords first.
+- **The taxonomy** organises them: the catalogue of failure types and of where models disagree.
+- **The dataset** shares them: scenes and responses anyone can load, and a generator that makes more.
+
+Measuring each factor's effect and sensitivity is not a centre. It is the signal the search steers by.
+
 ## Settled
 
 1. **The goal is coverage of failure types, not a count of failures.** (Eire, by voice, 2026-12-25.) The search

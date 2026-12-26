@@ -15,6 +15,15 @@ raised but not agreed. This file records principles only; nothing here is built 
   islands, "categories or types", where finding one leads to more, and where something wrong in one model may be
   "consistently wrong in different models".
 
+## The key objective
+
+**Find the mechanisms that drive the inconsistencies: the things that amplify the effect.** (Eire, by voice,
+2026-12-25: "the key objective of the whole enterprise ... is to find mechanisms to drive those
+inconsistencies. So things to drive the exploits, to amplify the effect.") An inconsistency is a data point; a
+knob that reliably makes it larger when turned up is a mechanism. For each knob (a longer distraction, more
+irrelevant clauses, stronger wording) measure how the effect grows with the dose, then ask what inside the model
+answers to that knob. The principles below serve this.
+
 ## Settled
 
 1. **The goal is coverage of failure types, not a count of failures.** (Eire, by voice, 2026-12-25.) The search

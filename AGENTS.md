@@ -36,13 +36,17 @@ established, the dose-response to irrelevant sentences, and the share of answers
 in `THRESHOLDS` and are written to the run's `setup.json` and the ledger before the first question.
 `python3 experiments/hunt.py toy <folder>` runs it all in two seconds on a made-up subject with three planted
 failures; the tests require that exactly those three are found. The testing loop runs it once on the panel
-(`runs/hunt/`), after the walk's test against chance. Not done yet: a person reading the instrument sample
+(`runs/hunt/`), after the walk's test against chance. **Asking through PyTorch** (`experiments/torch_ask.py`): a model
+named `hf:<folder>` is the weights in `experiments/weights/<folder>`; the response is read once as the
+probability of Yes against No (nothing sampled, so one sample and a noise rate of zero), and counted unreadable
+when Yes and No hold under half the next-word probability. Run it with the venv's Python under the GPU lock;
+results go to `runs/hunt-hf/`, apart from the Ollama builds, which are different subjects. Not done yet: a person reading the instrument sample
 (`hunt.py sample`), the dataset and the project page carrying these results, and anything inside a model.
 
 **How the parts fit (`docs/how-it-fits.md`, 2026-12-25):** the search finds failure types; interpretability explains them on open
 models; the benchmark (named **the Knows or Cares benchmark** by Eire, 2026-12-25) is the search with the adapting switched off, so models can be compared; the dataset holds
-all of it. It ends with the order of work. The first thing to build is asking through PyTorch, because the Ollama
-build and the weights the inside study opens are different subjects.
+all of it. It ends with the order of work. Asking through PyTorch is built (the Ollama build and the weights the inside study opens are different
+subjects); next is the explain step.
 
 **Terms (Eire, 2026-12-25: "ensure that the whole project uses the correct terminology").** `docs/terms.md`
 ties the project's words to the standard terms: factor, level, intervention, minimal pair, effect, sensitivity,

@@ -115,7 +115,7 @@ the two.
 | | State |
 | --- | --- |
 | Generator, search, confirmation, report | built; tested on a made-up subject; first real run in progress |
-| Asking through PyTorch | **not built**; first thing to build |
+| Asking through PyTorch | built (`experiments/torch_ask.py`); first run on Qwen3 4B and Gemma 3 4B in progress |
 | Explain step | **not built**; the probe and patching code exists in `inside.py` for one word pair and needs to take pairs from the generator |
 | Benchmark | **not built**; needs the first real run to say which classes matter |
 | Dataset tables | **not built**; `dataset.py` knows three studies and needs a fourth |

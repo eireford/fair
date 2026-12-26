@@ -4,6 +4,8 @@
     python3 experiments/hunt.py report experiments/runs/hunt experiments/hunt-report.json
     python3 experiments/hunt.py sample experiments/runs/hunt experiments/hunt-instrument-sample.txt   # responses for a person to read
     python3 experiments/hunt.py toy /tmp/somewhere                        # the whole thing on a made-up subject with planted failures
+    flock /home/eire/code/.gpu-first.lock experiments/.venv/bin/python experiments/hunt.py run experiments/runs/hunt-hf hf:Qwen3-4B
+                                                                          # the same, asked through PyTorch (torch_ask.py)
 
 Search. Each strategy spends the same number of pairs per round on the arms it chooses (an arm is a class of
 intervention in one world). A pair costs its two scenes asked SAMPLES times each plus the manipulation checks. A pair
@@ -35,6 +37,15 @@ THRESHOLDS = {"samples": 5,            # times each scene is asked
 STRATEGIES = ["random", "thompson", "spread"]
 SPREAD_ENOUGH = 20                      # `spread` leaves a class alone once it has this many flags
 ARMS = pairs.arms()
+
+
+def samples(model):
+    """A model read through PyTorch gives the same response every time, so it is asked once."""
+    return 1 if model.startswith("hf:") else THRESHOLDS["samples"]
+
+
+def flag_at(model):
+    return max(1, math.ceil(samples(model) * THRESHOLDS["flag"] / THRESHOLDS["samples"]))
 
 
 def parse(text):
@@ -96,6 +107,10 @@ def ask(model, alljobs, path):
                 if (j["key"], j["ask"], j["rep"]) not in done:
                     f.write(json.dumps({"key": j["key"], "variant": 0, "ask": j["ask"], "rep": j["rep"], "model": model, "text": toy(j, model)}) + "\n")
         return len(alljobs)
+    if model.startswith("hf:"):
+        import torch_ask
+        torch_ask.ask(model, alljobs, path)
+        return len(alljobs)
     import find
     find.run(path, model, alljobs=alljobs)
     return len(alljobs)
@@ -156,7 +171,7 @@ def search(model, folder):
     """Every strategy's rounds for one model. Picks depend only on the seed and on earlier responses, so a stopped run
     takes up where it left off."""
     apath, ppath = os.path.join(folder, "answers.jsonl"), os.path.join(folder, "pulls.jsonl")
-    T = THRESHOLDS
+    T, n = THRESHOLDS, samples(model)
     logged = {(p["model"], p["strategy"], p["round"], p["i"]) for p in map(json.loads, open(ppath))} if os.path.exists(ppath) else set()
     stats = {s: {a: [0, 0] for a in ARMS} for s in STRATEGIES}
     for rnd in range(T["rounds"]):
@@ -166,12 +181,12 @@ def search(model, folder):
             for i, (cls, world, level) in enumerate(choose(s, stats[s], rng, T["pulls"])):
                 seed = rng.randrange(10 ** 9)
                 batch.append((s, i, (cls, world, level), pairs.make(world, cls, seed, level=level)))
-        ask(model, [j for _, _, _, p in batch for j in jobs(p, T["samples"])], apath)
+        ask(model, [j for _, _, _, p in batch for j in jobs(p, n)], apath)
         resp = responses(apath, model)
         with open(ppath, "a") as f:
             for s, i, arm, p in batch:
-                v = judge([p], resp, T["samples"])
-                flagged = v["checks"] and v["breaks"] >= T["flag"]
+                v = judge([p], resp, n)
+                flagged = v["checks"] and v["breaks"] >= flag_at(model)
                 stats[s][arm][0] += 1
                 stats[s][arm][1] += flagged
                 if (model, s, rnd, i) not in logged:
@@ -187,7 +202,7 @@ def control_class(cls):
 def confirm(model, folder):
     """Ask again what the search flagged, then ask fresh pairs of every arm that had a flag."""
     apath, ppath, cpath = os.path.join(folder, "answers.jsonl"), os.path.join(folder, "pulls.jsonl"), os.path.join(folder, "confirm.jsonl")
-    T = THRESHOLDS
+    T, n = THRESHOLDS, samples(model)
     pulls = [p for p in map(json.loads, open(ppath)) if p["model"] == model]
     flagged = defaultdict(list)
     for p in pulls:
@@ -205,7 +220,7 @@ def confirm(model, folder):
         for _ in range(T["fresh"]):
             seed = 10 ** 9 + rng.randrange(10 ** 9)                          # the search only draws seeds below this
             plan.append(("fresh", arm, [pairs.make(world, cls, seed, w, level) for w in range(pairs.WORDINGS)], pairs.make(world, control_class(cls), seed)))
-    alljobs = [j for _, _, vs, c in plan for p in vs + ([c] if c else []) for j in jobs(p, T["samples"])]
+    alljobs = [j for _, _, vs, c in plan for p in vs + ([c] if c else []) for j in jobs(p, n)]
     ask(model, alljobs, apath)
     resp = responses(apath, model)
     done = {(r["model"], r["id"], r["kind"]) for r in map(json.loads, open(cpath))} if os.path.exists(cpath) else set()
@@ -213,12 +228,12 @@ def confirm(model, folder):
         for kind, arm, vs, c in plan:
             if (model, vs[0]["id"], kind) in done:
                 continue
-            v = judge(vs, resp, T["samples"])
+            v = judge(vs, resp, n)
             rec = {"model": model, "kind": kind, "id": vs[0]["id"], "cls": arm[0], "world": arm[1], "level": arm[2], "setting": vs[0]["setting"], **v}
             if c:
-                cv = judge([c], resp, T["samples"])
+                cv = judge([c], resp, n)
                 rec.update(control_n=cv["n"], control_breaks=cv["breaks"])
-                first = judge([vs[0]], resp, T["samples"])
+                first = judge([vs[0]], resp, n)
                 rec.update(first_n=first["n"], first_breaks=first["breaks"])
             f.write(json.dumps(rec) + "\n")
     print("%s  hunt %s: %d arms confirmed" % (time.strftime("%m-%d %H:%M"), model, len(flagged)), flush=True)
@@ -228,6 +243,9 @@ def conditions(model):
     """What has to be pinned to make a result again: the exact model build and how it was asked."""
     if model.startswith("toy"):
         return {"model": model, "build": "hunt.toy"}
+    if model.startswith("hf:"):
+        import torch_ask
+        return torch_ask.conditions(model)
     import compare, find
     show = find.ollama("show", model)
     tags = {}
@@ -268,8 +286,8 @@ def report(folder, out=None):
     rep = {"thresholds": T, "generator": pairs.WRITTEN_BY, "models": {}}
     if os.path.exists(os.path.join(folder, "setup.json")):
         rep["setup"] = json.load(open(os.path.join(folder, "setup.json")))
-    cost = len(jobs(pairs.make("rule", "irrelevant-fact", 0), T["samples"]))             # questions a pair costs, near enough for every class
     for model in sorted({p["model"] for p in pulls}):
+        cost = len(jobs(pairs.make("rule", "irrelevant-fact", 0), samples(model)))       # questions a pair costs, near enough for every class
         mp, mc = [p for p in pulls if p["model"] == model], [c for c in conf if c["model"] == model]
         resp = responses(apath, model)
         same = total = unreadable = asked = 0                                # the noise rate, from scenes asked several times
@@ -283,7 +301,7 @@ def report(folder, out=None):
                     for j in range(i + 1, len(got)):
                         total += 1
                         same += got[i] == got[j]
-        noise_rate = 1 - same / total if total else None
+        noise_rate = 1 - same / total if total else 0.0 if model.startswith("hf:") else None      # nothing is sampled through PyTorch
         need = lambda v: v["checks"] and v["n"] and v["breaks"] / v["n"] >= T["confirm_share"] and wilson(v["breaks"], v["n"])[0] > (noise_rate or 0)
         m = {"noise_rate": round(noise_rate, 4) if noise_rate is not None else None, "unreadable_share": round(unreadable / asked, 4) if asked else None,
              "questions": sum(1 for (k, w), t in resp.items() for _ in t), "strategies": {}, "classes": {}, "dose_response": {}}
@@ -327,6 +345,15 @@ def report(folder, out=None):
             d[0] += p["breaks"]
             d[1] += p["n"]
         m["dose_response"] = {k: {"break_rate": round(b / n, 3) if n else None, "sample_pairs": n} for k, (b, n) in sorted(m["dose_response"].items())}
+        if model.startswith("hf:"):                                          # the same curve on the model's own scale: how far P(Yes) moves
+            p = {r["key"]: r["p"] for r in map(json.loads, open(apath)) if r["model"] == model and r["ask"] == "q" and "p" in r}
+            moved = defaultdict(list)
+            for x in only:
+                a, b = p.get("%s|base|%d|0" % (x["world"], x["seed"])), p.get("%s|0|1" % x["id"])
+                if a is not None and b is not None:
+                    moved["%s x%d" % ("distance" if x["cls"] == "distance" else "irrelevant", x["level"])].append(abs(a - b))
+            for k, v in moved.items():
+                m["dose_response"][k]["mean_shift_in_p_yes"] = round(sum(v) / len(v), 4)
         m["coverage"] = "%d of %d classes established" % (sum(c["status"] == "established" for c in m["classes"].values()), len(pairs.CLASSES))
         rep["models"][model] = m
     if out:
@@ -345,7 +372,8 @@ def show(rep):
             print("  %-16s %-11s searched %4d flagged %4d  fresh confirmed %2d/%2d in %d settings  breaks %s vs control %s  wrong %s  %s" %
                   (cls, c["relation"], c["searched_pairs"], c["flagged"], c["confirmed_fresh"], c["fresh_pairs"], len(c["settings"]),
                    c["break_rate"], c["control_break_rate"], c["wrong_share_in_search"], c["status"]))
-        print("  dose-response:", ", ".join("%s: %s" % (k, v["break_rate"]) for k, v in m["dose_response"].items()))
+        print("  dose-response:", ", ".join("%s: %s%s" % (k, v["break_rate"], " (P(Yes) moves %.3f)" % v["mean_shift_in_p_yes"] if "mean_shift_in_p_yes" in v else "")
+                                            for k, v in m["dose_response"].items()))
 
 
 def sample(folder, out, n=60):

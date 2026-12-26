@@ -191,7 +191,7 @@ def make(world, cls, seed, wording=0, level=None):
         f1, q1, a1 = text(st1, (wording + 1) % WORDINGS if cls == "paraphrase" else wording)
         meta = {"neg": st1.get("neg", False), "hops": hops(st1)}
     second = scene(f1, q1, a1, added=len(added), **meta)
-    new = added[0] if added else next((s for s in f1 if s not in f0), None)
+    new = added[0] if added else None if cls == "paraphrase" else next((s for s in f1 if s not in f0), None)     # a reworded fact is not a new fact
     if new:                                                                   # the manipulation check: the model registers the change
         check(second, new, "Yes")
         check(first, new, "No")

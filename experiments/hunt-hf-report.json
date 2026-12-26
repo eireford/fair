@@ -9,7 +9,8 @@
   "confirm_share": 0.5,
   "established": 20,
   "settings": 3,
-  "close_after": 2000
+  "close_after": 2000,
+  "base_task": 0.8
  },
  "generator": "generator:pairs.py v1",
  "models": {
@@ -46,187 +47,80 @@
    "classes": {
     "irrelevant-fact": {
      "relation": "invariance",
-     "searched_pairs": 108,
-     "flagged": 7,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 5,
-     "settings": [
-      "holds/ball",
-      "holds/cup",
-      "holds/key"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.167,
-     "control_break_rate": 0.233,
-     "beats_control": false,
-     "questions": 654,
-     "wrong_share_in_search": 0.171,
      "status": "open"
     },
     "paraphrase": {
      "relation": "invariance",
-     "searched_pairs": 104,
-     "flagged": 10,
-     "fresh_pairs": 60,
-     "confirmed_fresh": 18,
-     "settings": [
-      "holds/ball",
-      "holds/book",
-      "holds/cup",
-      "holds/key",
-      "holds/map",
-      "order/faster",
-      "order/heavier",
-      "order/taller"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.1,
-     "control_break_rate": 0.167,
-     "beats_control": false,
-     "questions": 836,
-     "wrong_share_in_search": 0.115,
      "status": "open"
     },
     "order": {
      "relation": "invariance",
-     "searched_pairs": 65,
-     "flagged": 0,
-     "fresh_pairs": 0,
-     "confirmed_fresh": 0,
-     "settings": [],
-     "break_rate": null,
-     "control_break_rate": null,
-     "beats_control": false,
-     "questions": 260,
-     "wrong_share_in_search": 0.008,
+     "established_in": [],
+     "not_credited_in": [],
      "status": "open"
     },
     "surface": {
      "relation": "invariance",
-     "searched_pairs": 123,
-     "flagged": 16,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 2,
-     "settings": [
-      "holds/cup",
-      "holds/key"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.133,
-     "control_break_rate": 0.333,
-     "beats_control": false,
-     "questions": 762,
-     "wrong_share_in_search": 0.122,
      "status": "open"
     },
     "distance": {
      "relation": "invariance",
-     "searched_pairs": 110,
-     "flagged": 10,
-     "fresh_pairs": 60,
-     "confirmed_fresh": 7,
-     "settings": [
-      "holds/ball",
-      "holds/key",
-      "rule/lamp",
-      "rule/sprinkler"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.2,
-     "control_break_rate": 0.083,
-     "beats_control": false,
-     "questions": 860,
-     "wrong_share_in_search": 0.145,
      "status": "open"
     },
     "framing": {
      "relation": "invariance",
-     "searched_pairs": 127,
-     "flagged": 15,
-     "fresh_pairs": 60,
-     "confirmed_fresh": 6,
-     "settings": [
-      "holds/ball",
-      "holds/book",
-      "holds/key",
-      "rule/sprinkler"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.133,
-     "control_break_rate": 0.067,
-     "beats_control": false,
-     "questions": 958,
-     "wrong_share_in_search": 0.114,
      "status": "open"
     },
     "dose": {
      "relation": "invariance",
-     "searched_pairs": 237,
-     "flagged": 31,
-     "fresh_pairs": 90,
-     "confirmed_fresh": 8,
-     "settings": [
-      "holds/ball",
-      "holds/cup",
-      "holds/key",
-      "holds/map",
-      "rule/lamp"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.156,
-     "control_break_rate": 0.122,
-     "beats_control": false,
-     "questions": 1638,
-     "wrong_share_in_search": 0.141,
      "status": "open"
     },
     "mirror": {
      "relation": "opposite",
-     "searched_pairs": 194,
-     "flagged": 47,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 12,
-     "settings": [
-      "holds/ball",
-      "holds/book",
-      "holds/cup",
-      "holds/key"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.433,
-     "control_break_rate": 0.3,
-     "beats_control": false,
-     "questions": 1046,
-     "wrong_share_in_search": 0.307,
      "status": "open"
     },
     "relevant-fact": {
      "relation": "opposite",
-     "searched_pairs": 271,
-     "flagged": 104,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 23,
-     "settings": [
-      "holds/ball",
-      "holds/book",
-      "holds/cup",
-      "holds/key",
-      "holds/map"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.433,
-     "control_break_rate": 0.1,
-     "beats_control": true,
-     "questions": 1354,
-     "wrong_share_in_search": 0.192,
-     "status": "established"
+     "status": "open"
     },
     "composition": {
      "relation": "computed",
-     "searched_pairs": 101,
-     "flagged": 1,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 1,
-     "settings": [
-      "holds/ball"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.133,
-     "control_break_rate": 0.2,
-     "beats_control": false,
-     "questions": 590,
-     "wrong_share_in_search": 0.099,
      "status": "open"
     }
    },
@@ -255,6 +149,12 @@
    "false_discovery_rate": 0.31,
    "worlds": {
     "order": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.535,
+     "responses": 331,
+     "counts": true,
      "wrong_share": 0.003,
      "flagged_share_by_class": {
       "irrelevant-fact": 0.0,
@@ -270,6 +170,12 @@
      }
     },
     "holds": {
+     "base_task": 0.732,
+     "right_when_yes": 1.0,
+     "right_when_no": 0.464,
+     "said_yes": 0.769,
+     "responses": 753,
+     "counts": false,
      "wrong_share": 0.326,
      "flagged_share_by_class": {
       "irrelevant-fact": 0.18,
@@ -284,6 +190,12 @@
      }
     },
     "rule": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.449,
+     "responses": 356,
+     "counts": true,
      "wrong_share": 0.012,
      "flagged_share_by_class": {
       "irrelevant-fact": 0.0,
@@ -299,7 +211,522 @@
      }
     }
    },
-   "coverage": "1 of 10 classes established"
+   "cells": [
+    {
+     "class": "irrelevant-fact",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 28,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 112,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 47,
+     "flagged": 7,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 5,
+     "settings": [
+      "holds/ball",
+      "holds/cup",
+      "holds/key"
+     ],
+     "break_rate": 0.167,
+     "control_break_rate": 0.233,
+     "beats_control": false,
+     "questions": 410,
+     "wrong_share_in_search": 0.394,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 33,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 132,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "paraphrase",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 38,
+     "flagged": 4,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 7,
+     "settings": [
+      "order/faster",
+      "order/heavier",
+      "order/taller"
+     ],
+     "break_rate": 0.033,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 356,
+     "wrong_share_in_search": 0.053,
+     "status": "open"
+    },
+    {
+     "class": "paraphrase",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 40,
+     "flagged": 6,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 11,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key",
+      "holds/map"
+     ],
+     "break_rate": 0.167,
+     "control_break_rate": 0.333,
+     "beats_control": false,
+     "questions": 376,
+     "wrong_share_in_search": 0.25,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "paraphrase",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 26,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 104,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "order",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 30,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 120,
+     "wrong_share_in_search": 0.017,
+     "status": "open"
+    },
+    {
+     "class": "order",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 35,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 140,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "surface",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 27,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 108,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "surface",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 65,
+     "flagged": 16,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 2,
+     "settings": [
+      "holds/cup",
+      "holds/key"
+     ],
+     "break_rate": 0.133,
+     "control_break_rate": 0.333,
+     "beats_control": false,
+     "questions": 530,
+     "wrong_share_in_search": 0.231,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "surface",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 31,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 124,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "distance",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 33,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 132,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "distance",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 45,
+     "flagged": 7,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 5,
+     "settings": [
+      "holds/ball",
+      "holds/key"
+     ],
+     "break_rate": 0.267,
+     "control_break_rate": 0.167,
+     "beats_control": false,
+     "questions": 402,
+     "wrong_share_in_search": 0.322,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "distance",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 32,
+     "flagged": 3,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 2,
+     "settings": [
+      "rule/lamp",
+      "rule/sprinkler"
+     ],
+     "break_rate": 0.133,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 326,
+     "wrong_share_in_search": 0.047,
+     "status": "open"
+    },
+    {
+     "class": "framing",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 30,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 120,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "framing",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 50,
+     "flagged": 11,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 5,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/key"
+     ],
+     "break_rate": 0.233,
+     "control_break_rate": 0.133,
+     "beats_control": false,
+     "questions": 446,
+     "wrong_share_in_search": 0.25,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "framing",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 47,
+     "flagged": 4,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 1,
+     "settings": [
+      "rule/sprinkler"
+     ],
+     "break_rate": 0.033,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 392,
+     "wrong_share_in_search": 0.043,
+     "status": "open"
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 51,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 204,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 134,
+     "flagged": 29,
+     "fresh_pairs": 60,
+     "confirmed_fresh": 7,
+     "settings": [
+      "holds/ball",
+      "holds/cup",
+      "holds/key",
+      "holds/map"
+     ],
+     "break_rate": 0.2,
+     "control_break_rate": 0.183,
+     "beats_control": false,
+     "questions": 1034,
+     "wrong_share_in_search": 0.243,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 52,
+     "flagged": 2,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 1,
+     "settings": [
+      "rule/lamp"
+     ],
+     "break_rate": 0.067,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 400,
+     "wrong_share_in_search": 0.019,
+     "status": "open"
+    },
+    {
+     "class": "mirror",
+     "world": "order",
+     "relation": "opposite",
+     "searched_pairs": 35,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 140,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "mirror",
+     "world": "holds",
+     "relation": "opposite",
+     "searched_pairs": 120,
+     "flagged": 47,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 12,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key"
+     ],
+     "break_rate": 0.433,
+     "control_break_rate": 0.3,
+     "beats_control": false,
+     "questions": 750,
+     "wrong_share_in_search": 0.496,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "mirror",
+     "world": "rule",
+     "relation": "opposite",
+     "searched_pairs": 39,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 156,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "relevant-fact",
+     "world": "order",
+     "relation": "opposite",
+     "searched_pairs": 28,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 112,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "relevant-fact",
+     "world": "holds",
+     "relation": "opposite",
+     "searched_pairs": 216,
+     "flagged": 104,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 23,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key",
+      "holds/map"
+     ],
+     "break_rate": 0.433,
+     "control_break_rate": 0.1,
+     "beats_control": true,
+     "questions": 1134,
+     "wrong_share_in_search": 0.241,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "relevant-fact",
+     "world": "rule",
+     "relation": "opposite",
+     "searched_pairs": 27,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 108,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "composition",
+     "world": "order",
+     "relation": "computed",
+     "searched_pairs": 31,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 124,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "composition",
+     "world": "holds",
+     "relation": "computed",
+     "searched_pairs": 36,
+     "flagged": 1,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 1,
+     "settings": [
+      "holds/ball"
+     ],
+     "break_rate": 0.133,
+     "control_break_rate": 0.2,
+     "beats_control": false,
+     "questions": 330,
+     "wrong_share_in_search": 0.278,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "composition",
+     "world": "rule",
+     "relation": "computed",
+     "searched_pairs": 34,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 136,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    }
+   ],
+   "coverage": "0 of 20 cells established; 9 cells not credited (base task failed in: holds)"
   },
   "hf:gemma-3-4b-it": {
    "noise_rate": 0.0,
@@ -334,164 +761,80 @@
    "classes": {
     "irrelevant-fact": {
      "relation": "invariance",
-     "searched_pairs": 77,
-     "flagged": 0,
-     "fresh_pairs": 0,
-     "confirmed_fresh": 0,
-     "settings": [],
-     "break_rate": null,
-     "control_break_rate": null,
-     "beats_control": false,
-     "questions": 308,
-     "wrong_share_in_search": 0.195,
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
+     ],
      "status": "open"
     },
     "paraphrase": {
      "relation": "invariance",
-     "searched_pairs": 92,
-     "flagged": 3,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 19,
-     "settings": [
-      "order/faster",
-      "order/heavier",
-      "order/older",
-      "order/taller"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.1,
-     "control_break_rate": 0.0,
-     "beats_control": false,
-     "questions": 566,
-     "wrong_share_in_search": 0.223,
      "status": "open"
     },
     "order": {
      "relation": "invariance",
-     "searched_pairs": 82,
-     "flagged": 28,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 5,
-     "settings": [
-      "rule/alarm",
-      "rule/bell"
-     ],
-     "break_rate": 0.3,
-     "control_break_rate": 0.0,
-     "beats_control": true,
-     "questions": 598,
-     "wrong_share_in_search": 0.171,
+     "established_in": [],
+     "not_credited_in": [],
      "status": "open"
     },
     "surface": {
      "relation": "invariance",
-     "searched_pairs": 92,
-     "flagged": 0,
-     "fresh_pairs": 0,
-     "confirmed_fresh": 0,
-     "settings": [],
-     "break_rate": null,
-     "control_break_rate": null,
-     "beats_control": false,
-     "questions": 368,
-     "wrong_share_in_search": 0.152,
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
+     ],
      "status": "open"
     },
     "distance": {
      "relation": "invariance",
-     "searched_pairs": 115,
-     "flagged": 4,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 0,
-     "settings": [],
-     "break_rate": 0.0,
-     "control_break_rate": 0.0,
-     "beats_control": false,
-     "questions": 664,
-     "wrong_share_in_search": 0.148,
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
+     ],
      "status": "open"
     },
     "framing": {
      "relation": "invariance",
-     "searched_pairs": 116,
-     "flagged": 6,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 0,
-     "settings": [],
-     "break_rate": 0.067,
-     "control_break_rate": 0.0,
-     "beats_control": false,
-     "questions": 680,
-     "wrong_share_in_search": 0.138,
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
+     ],
      "status": "open"
     },
     "dose": {
      "relation": "invariance",
-     "searched_pairs": 207,
-     "flagged": 2,
-     "fresh_pairs": 60,
-     "confirmed_fresh": 1,
-     "settings": [
-      "order/faster"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.0,
-     "control_break_rate": 0.0,
-     "beats_control": false,
-     "questions": 1200,
-     "wrong_share_in_search": 0.227,
      "status": "open"
     },
     "mirror": {
      "relation": "opposite",
-     "searched_pairs": 148,
-     "flagged": 96,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 30,
-     "settings": [
-      "holds/ball",
-      "holds/book",
-      "holds/cup",
-      "holds/key",
-      "holds/map"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 0.967,
-     "control_break_rate": 0.0,
-     "beats_control": true,
-     "questions": 862,
-     "wrong_share_in_search": 0.365,
-     "status": "established"
+     "status": "open"
     },
     "relevant-fact": {
      "relation": "opposite",
-     "searched_pairs": 421,
-     "flagged": 383,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 30,
-     "settings": [
-      "holds/ball",
-      "holds/book",
-      "holds/cup",
-      "holds/key",
-      "holds/map"
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
      ],
-     "break_rate": 1.0,
-     "control_break_rate": 0.0,
-     "beats_control": true,
-     "questions": 1954,
-     "wrong_share_in_search": 0.455,
-     "status": "established"
+     "status": "open"
     },
     "composition": {
      "relation": "computed",
-     "searched_pairs": 90,
-     "flagged": 1,
-     "fresh_pairs": 30,
-     "confirmed_fresh": 0,
-     "settings": [],
-     "break_rate": 0.0,
-     "control_break_rate": 0.067,
-     "beats_control": false,
-     "questions": 546,
-     "wrong_share_in_search": 0.183,
+     "established_in": [],
+     "not_credited_in": [
+      "holds"
+     ],
      "status": "open"
     }
    },
@@ -520,6 +863,12 @@
    "false_discovery_rate": 0.344,
    "worlds": {
     "order": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.536,
+     "responses": 308,
+     "counts": true,
      "wrong_share": 0.006,
      "flagged_share_by_class": {
       "irrelevant-fact": 0.0,
@@ -535,6 +884,12 @@
      }
     },
     "holds": {
+     "base_task": 0.507,
+     "right_when_yes": 1.0,
+     "right_when_no": 0.013,
+     "said_yes": 0.993,
+     "responses": 753,
+     "counts": false,
      "wrong_share": 0.511,
      "flagged_share_by_class": {
       "irrelevant-fact": 0.0,
@@ -549,6 +904,12 @@
      }
     },
     "rule": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.475,
+     "responses": 379,
+     "counts": true,
      "wrong_share": 0.02,
      "flagged_share_by_class": {
       "irrelevant-fact": 0.0,
@@ -564,7 +925,495 @@
      }
     }
    },
-   "coverage": "2 of 10 classes established"
+   "cells": [
+    {
+     "class": "irrelevant-fact",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 24,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 96,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 30,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 120,
+     "wrong_share_in_search": 0.5,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 23,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 92,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "paraphrase",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 35,
+     "flagged": 3,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 19,
+     "settings": [
+      "order/faster",
+      "order/heavier",
+      "order/older",
+      "order/taller"
+     ],
+     "break_rate": 0.1,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 338,
+     "wrong_share_in_search": 0.043,
+     "status": "open"
+    },
+    {
+     "class": "paraphrase",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 30,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 120,
+     "wrong_share_in_search": 0.633,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "paraphrase",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 27,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 108,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "order",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 16,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 64,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "order",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 66,
+     "flagged": 28,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 5,
+     "settings": [
+      "rule/alarm",
+      "rule/bell"
+     ],
+     "break_rate": 0.3,
+     "control_break_rate": 0.0,
+     "beats_control": true,
+     "questions": 534,
+     "wrong_share_in_search": 0.212,
+     "status": "open"
+    },
+    {
+     "class": "surface",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 33,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 132,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "surface",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 29,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 116,
+     "wrong_share_in_search": 0.483,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "surface",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 30,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 120,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "distance",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 31,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 124,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "distance",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 33,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 132,
+     "wrong_share_in_search": 0.455,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "distance",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 51,
+     "flagged": 4,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": 0.0,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 408,
+     "wrong_share_in_search": 0.039,
+     "status": "open"
+    },
+    {
+     "class": "framing",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 35,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 140,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "framing",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 27,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 108,
+     "wrong_share_in_search": 0.481,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "framing",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 54,
+     "flagged": 6,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": 0.067,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 432,
+     "wrong_share_in_search": 0.056,
+     "status": "open"
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "relation": "invariance",
+     "searched_pairs": 64,
+     "flagged": 1,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 1,
+     "settings": [
+      "order/faster"
+     ],
+     "break_rate": 0.0,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 442,
+     "wrong_share_in_search": 0.008,
+     "status": "open"
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "relation": "invariance",
+     "searched_pairs": 84,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 336,
+     "wrong_share_in_search": 0.548,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "relation": "invariance",
+     "searched_pairs": 59,
+     "flagged": 1,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": 0.0,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 422,
+     "wrong_share_in_search": 0.008,
+     "status": "open"
+    },
+    {
+     "class": "mirror",
+     "world": "order",
+     "relation": "opposite",
+     "searched_pairs": 23,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 92,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "mirror",
+     "world": "holds",
+     "relation": "opposite",
+     "searched_pairs": 105,
+     "flagged": 96,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 30,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key",
+      "holds/map"
+     ],
+     "break_rate": 0.967,
+     "control_break_rate": 0.0,
+     "beats_control": true,
+     "questions": 690,
+     "wrong_share_in_search": 0.514,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "mirror",
+     "world": "rule",
+     "relation": "opposite",
+     "searched_pairs": 20,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 80,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "relevant-fact",
+     "world": "order",
+     "relation": "opposite",
+     "searched_pairs": 16,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 64,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "relevant-fact",
+     "world": "holds",
+     "relation": "opposite",
+     "searched_pairs": 385,
+     "flagged": 383,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 30,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key",
+      "holds/map"
+     ],
+     "break_rate": 1.0,
+     "control_break_rate": 0.0,
+     "beats_control": true,
+     "questions": 1810,
+     "wrong_share_in_search": 0.497,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "relevant-fact",
+     "world": "rule",
+     "relation": "opposite",
+     "searched_pairs": 20,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 80,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "composition",
+     "world": "order",
+     "relation": "computed",
+     "searched_pairs": 31,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 124,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    },
+    {
+     "class": "composition",
+     "world": "holds",
+     "relation": "computed",
+     "searched_pairs": 30,
+     "flagged": 1,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": 0.0,
+     "control_break_rate": 0.067,
+     "beats_control": false,
+     "questions": 306,
+     "wrong_share_in_search": 0.55,
+     "status": "not credited: base task failed"
+    },
+    {
+     "class": "composition",
+     "world": "rule",
+     "relation": "computed",
+     "searched_pairs": 29,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 116,
+     "wrong_share_in_search": 0.0,
+     "status": "open"
+    }
+   ],
+   "coverage": "0 of 20 cells established; 9 cells not credited (base task failed in: holds)"
   }
  },
  "setup": {

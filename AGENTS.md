@@ -50,6 +50,14 @@ failure by layer and position; it does not name the parts that carry it. Not don
 instrument sample (`hunt.py sample`), the dataset and the project page carrying these results, and a test that
 the explain step's findings hold on fresh pairs.
 
+**The cell rule (Eire, 2026-12-26):** a failure type is an intervention class together with a world, and a
+constant answer is ruled out before any class is credited: a world counts for a model only if it passes the base
+task there (`THRESHOLDS["base_task"]`, 0.8, scored evenly over Yes and No scenes). `hunt.py report` prints the
+base task per world and a status per cell; fresh pairs per cell went from 30 to 60. `experiments/crosscheck.py`
+lets a model write its answer, to check a reading. First results are in the ledger (`hunt-hf-1`, `hunt-1`,
+`explain-1`, `strategy-arms-1`). Still to do: the search should skip worlds that fail the base task, and the
+explain step should run per cell.
+
 **How the parts fit (`docs/how-it-fits.md`, 2026-12-25):** the search finds failure types; interpretability explains them on open
 models; the benchmark (named **the Knows or Cares benchmark** by Eire, 2026-12-25) is the search with the adapting switched off, so models can be compared; the dataset holds
 all of it. It ends with the order of work. Asking through PyTorch is built (the Ollama build and the weights the inside study opens are different

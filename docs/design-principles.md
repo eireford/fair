@@ -57,7 +57,7 @@ the scene states. Disagreement between models is neither: it is a flag for where
 ## The twelve principles
 
 1. **Coverage of failure types over a fixed grid, not a count of failures.** (Eire, 2026-12-25.) The grid is
-   intervention class by relation (both listed below). Coverage is the share of cells with an established
+   intervention class by world (see the change under principle 2; each class carries its relation). Coverage is the share of cells with an established
    failure type, per model. Cells where nothing was found after a stated number of questions are reported as
    such, so the map shows where nothing broke.
 
@@ -66,6 +66,17 @@ the scene states. Disagreement between models is neither: it is a flag for where
    switch both. The classes are fixed in advance and few, because no two sentences are identical and deciding
    "the same" afterwards would bring topic labels back. (The first walk made 2,072 labels for about 2,100
    scenes.) A new class is added only by a dated change to this file.
+
+   **Changed 2026-12-26 (Eire, after the first search): a failure type is a class together with a world, and a
+   constant answer is ruled out before any class is credited.** A cell of the grid is now an intervention class
+   in a world. Before any cell of a world counts for a model, the model must pass the *base task* there: on the
+   plain first scenes it must be right at least 0.8 of the time, averaged over the scenes whose answer is Yes and
+   those whose answer is No, so that one answer for everything scores a half. Why: a model that says Yes to
+   every question in a world breaks every "opposite" relation there and keeps every "invariance" relation,
+   whatever the intervention, and the first search credited two classes with what was one constant answer. A
+   world that fails is reported as a failure of the base task, with the cells in it marked "not credited".
+   The 0.8 is [proposed], and it was chosen after seeing the first runs, which principle 12 forbids for a
+   result; it binds the runs from here on, and the first runs are reported under it with that said.
 
 3. **Two tiers of evidence.** *Tier A, inconsistent:* a metamorphic relation is broken. No answer key is needed,
    which gives breadth. *Tier B, wrong:* the scene's answer is computed from its stated facts by the generator,

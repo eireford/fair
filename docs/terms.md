@@ -37,7 +37,11 @@ word in the last column, they mean the same thing.
 | **False discovery rate** | The share of flagged violations that fail confirmation | false discovery rate |
 | **Tier A, tier B** | Inconsistent (a relation broken) and wrong (differs from an answer computed from the stated facts) | relation-based and oracle-based testing |
 | **Oracle** | Whatever decides a response is right; a relation stands in for it | test oracle |
-| **Failure type** | A set of confirmed violations switched on and off by interventions of the same class | failure mode |
+| **Failure type** | A set of confirmed violations switched on and off by interventions of the same class, in one world | failure mode |
+| **World** | A family of scenes with one way of computing the answer (order, holds, rule) | task, domain |
+| **Cell** | One intervention class in one world: the unit that is established, open or closed | cell (of a design) |
+| **Base task** | Answering the plain first scenes of a world; a model must pass it before any cell there is credited | baseline competence, sanity check |
+| **Constant answer** | The same response whatever the facts; it breaks or keeps a relation trivially | response bias, acquiescence bias |
 
 Older words: "break", "inconsistency", "island" (a failure type and the scenes around it), "exploit".
 

@@ -75,8 +75,22 @@ def test_the_search_finds_what_was_planted_and_nothing_else():
         m = hunt.report(d)["models"]["toy"]
     established = {c for c, v in m["classes"].items() if v["status"] == "established"}
     assert established == {"framing", "dose", "mirror"}
-    assert all(m["classes"][c]["confirmed_fresh"] == 0 for c in ("paraphrase", "order", "surface", "relevant-fact", "composition"))
+    assert all(v["counts"] for v in m["worlds"].values())
+    assert not [c for c in m["cells"] if c["class"] in ("paraphrase", "order", "surface", "relevant-fact", "composition") and c["confirmed_fresh"]]
     s = m["strategies"]
     assert s["thompson"]["confirmed_per_1000_estimated"] > 2 * s["random"]["confirmed_per_1000_estimated"]
     rates = [m["dose_response"]["irrelevant x%d" % n]["break_rate"] for n in (1, 3, 6)]
     assert rates == sorted(rates) and rates[0] < rates[2]
+
+
+def test_a_constant_answer_is_ruled_out_before_any_class_is_credited():
+    """A subject that says Yes to everything in one world breaks every opposite relation there. That is a failure of
+    the base task, and no intervention class may be credited with it."""
+    with tempfile.TemporaryDirectory() as d:
+        hunt.run(d, "toy-constant")
+        m = hunt.report(d)["models"]["toy-constant"]
+    assert not m["worlds"]["holds"]["counts"] and m["worlds"]["holds"]["base_task"] == 0.5
+    assert m["worlds"]["order"]["counts"] and m["worlds"]["rule"]["counts"]
+    holds = [c for c in m["cells"] if c["world"] == "holds"]
+    assert any(c["confirmed_fresh"] >= 20 for c in holds)                    # it would have been credited before
+    assert all(c["status"] == "not credited: base task failed" for c in holds)

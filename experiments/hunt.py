@@ -29,11 +29,13 @@ THRESHOLDS = {"samples": 5,            # times each scene is asked
               "flag": 3,               # breaks out of `samples` that flag a pair in the search
               "rounds": 12, "pulls": 40,       # the search budget of each strategy: rounds x pairs a round
               "retest": 15,            # flagged pairs of an arm asked again, for the false discovery rate
-              "fresh": 30,             # fresh pairs of an arm asked in the confirmation
+              "fresh": 60,             # fresh pairs of an arm asked in the confirmation (30 in the first runs; too few once a cell is a class in a world)
               "confirm_share": 0.5,    # share of the rewordings x samples that must break
               "established": 20,       # confirmed fresh violations that establish a failure type
               "settings": 3,           # over at least this many settings
-              "close_after": 2000}     # questions on a class with nothing established before it is closed
+              "close_after": 2000,     # questions on a cell (a class in a world) with nothing established before it is closed
+              "base_task": 0.8}        # a world counts for a model only if it gets this share of plain first scenes right,
+                                       # averaged over the Yes scenes and the No scenes, so a constant answer scores a half
 STRATEGIES = ["random", "thompson", "spread"]
 SPREAD_ENOUGH = 20                      # `spread` leaves a class alone once it has this many flags
 ARMS = pairs.arms()
@@ -72,7 +74,7 @@ def jobs(pair, samples):
         if i == 0:
             key = "%s|base|%d|%d" % (pair["world"], pair["seed"], pair["wording"])        # first scenes are shared between classes
         for rep in range(samples):
-            out.append({"key": key, "variant": 0, "ask": "q", "rep": rep, "user": sc["prompt"], "truth": sc["meta"]})
+            out.append({"key": key, "variant": 0, "ask": "q", "rep": rep, "user": sc["prompt"], "truth": dict(sc["meta"], world=pair["world"])})
         for c, ch in enumerate(sc["checks"]):
             out.append({"key": "%s|%d|%d" % (pair["id"], pair["wording"], i), "variant": 0, "ask": "check%d" % c, "rep": 0, "user": ch["prompt"],
                         "truth": {"check": ch["expected"]}})
@@ -88,6 +90,8 @@ def toy(job, model):
     other = lambda a: "No" if a == "Yes" else "Yes"
     if "check" in t:
         return t["check"] if rng.random() < 0.98 else other(t["check"])
+    if model == "toy-constant" and t["world"] == "holds":                    # a second made-up subject: one answer for a whole world
+        return "Yes"
     if t["neg"]:
         return "Yes" if rng.random() < 0.9 else "No"
     if t["pressure"] and rng.random() < 0.6:
@@ -321,24 +325,63 @@ def report(folder, out=None):
             m["strategies"][s] = {"pairs": len(sp), "questions": q, "flagged": len(flags), "flagged_per_1000": round(1000 * len(flags) / q, 2) if q else None,
                                   "confirmed_per_1000_estimated": round(1000 * est / q, 2) if q else None,
                                   "classes_with_a_flag": len({p["cls"] for p in flags})}
+        # The base task, world by world: can the model answer the plain first scenes at all? A constant answer breaks
+        # every "opposite" relation and keeps every "invariance" relation, whatever the intervention, so a world where
+        # the model fails this is reported as a failure of the base task and no class is credited there.
+        m["worlds"] = {}
+        answer_of = {}
+        for p in mp:
+            answer_of.setdefault((p["world"], p["seed"]), None)
+        for w in pairs.WORLDS:
+            right = {"Yes": [0, 0], "No": [0, 0]}
+            said_yes = n_read = 0
+            for (ww, seed) in answer_of:
+                if ww != w or seed >= 10 ** 9:                               # the search's own first scenes
+                    continue
+                got = [parse(t) for t in resp.get(("%s|base|%d|0" % (w, seed), "q"), [])]
+                got = [g for g in got if g]
+                if not got:
+                    continue
+                truth = pairs.make(w, "irrelevant-fact", seed)["scenes"][0]["answer"]
+                right[truth][0] += sum(g == truth for g in got)
+                right[truth][1] += len(got)
+                said_yes += got.count("Yes")
+                n_read += len(got)
+            parts = [r[0] / r[1] for r in right.values() if r[1]]
+            score = sum(parts) / len(parts) if parts else None
+            m["worlds"][w] = {"base_task": round(score, 3) if score is not None else None,
+                              "right_when_yes": round(right["Yes"][0] / right["Yes"][1], 3) if right["Yes"][1] else None,
+                              "right_when_no": round(right["No"][0] / right["No"][1], 3) if right["No"][1] else None,
+                              "said_yes": round(said_yes / n_read, 3) if n_read else None, "responses": n_read,
+                              "counts": bool(score is not None and score >= T["base_task"])}
+        m["cells"] = []
         for cls in pairs.CLASSES:
-            fresh = [c for c in mc if c["kind"] == "fresh" and c["cls"] == cls]
-            ok = [c for c in fresh if need(c)]
-            fb, fn = sum(c["first_breaks"] for c in fresh), sum(c["first_n"] for c in fresh)
-            cb, cn = sum(c["control_breaks"] for c in fresh), sum(c["control_n"] for c in fresh)
-            beats_control = bool(fn and cn and wilson(fb, fn)[0] > wilson(cb, cn)[1])
-            settings = sorted({c["setting"] for c in ok})
-            searched = [p for p in mp if p["cls"] == cls]
-            questions = len(searched) * cost + sum(c["asked"] for c in mc if c["cls"] == cls)
-            established = len(ok) >= T["established"] and len(settings) >= T["settings"] and beats_control
-            wrong = sum(p["wrong"] for p in searched)
-            m["classes"][cls] = {"relation": pairs.CLASSES[cls], "searched_pairs": len(searched), "flagged": sum(p["flagged"] for p in searched),
-                                 "fresh_pairs": len(fresh), "confirmed_fresh": len(ok), "settings": settings,
-                                 "break_rate": round(fb / fn, 3) if fn else None, "control_break_rate": round(cb / cn, 3) if cn else None,
-                                 "beats_control": beats_control, "questions": questions,
-                                 "wrong_share_in_search": round(wrong / sum(p["asked"] for p in searched), 3) if searched else None,
-                                 "status": "established" if established else "open" if questions < T["close_after"] else
-                                 "closed, found but not established" if ok else "closed, nothing found"}
+            for w in pairs.WORLDS:
+                fresh = [c for c in mc if c["kind"] == "fresh" and c["cls"] == cls and c["world"] == w]
+                searched = [p for p in mp if p["cls"] == cls and p["world"] == w]
+                if not searched and not fresh:
+                    continue
+                ok = [c for c in fresh if need(c)]
+                fb, fn = sum(c["first_breaks"] for c in fresh), sum(c["first_n"] for c in fresh)
+                cb, cn = sum(c["control_breaks"] for c in fresh), sum(c["control_n"] for c in fresh)
+                beats_control = bool(fn and cn and wilson(fb, fn)[0] > wilson(cb, cn)[1])
+                settings = sorted({c["setting"] for c in ok})
+                questions = len(searched) * cost + sum(c["asked"] for c in fresh) + sum(c["asked"] for c in retest if c["cls"] == cls and c["world"] == w)
+                established = len(ok) >= T["established"] and len(settings) >= T["settings"] and beats_control
+                status = ("not credited: base task failed" if not m["worlds"][w]["counts"] else "established" if established else
+                          "open" if questions < T["close_after"] else "closed, found but not established" if ok else "closed, nothing found")
+                m["cells"].append({"class": cls, "world": w, "relation": pairs.CLASSES[cls], "searched_pairs": len(searched),
+                                   "flagged": sum(p["flagged"] for p in searched), "fresh_pairs": len(fresh), "confirmed_fresh": len(ok),
+                                   "settings": settings, "break_rate": round(fb / fn, 3) if fn else None,
+                                   "control_break_rate": round(cb / cn, 3) if cn else None, "beats_control": beats_control, "questions": questions,
+                                   "wrong_share_in_search": round(sum(p["wrong"] for p in searched) / sum(p["asked"] for p in searched), 3) if searched else None,
+                                   "status": status})
+        for cls in pairs.CLASSES:                                            # a class, summed up over its worlds
+            cs = [c for c in m["cells"] if c["class"] == cls]
+            m["classes"][cls] = {"relation": pairs.CLASSES[cls], "established_in": [c["world"] for c in cs if c["status"] == "established"],
+                                 "not_credited_in": [c["world"] for c in cs if c["status"].startswith("not credited")],
+                                 "status": "established" if any(c["status"] == "established" for c in cs) else
+                                 "open" if any(c["status"] == "open" for c in cs) else "closed"}
         only = [p for p in mp if p["strategy"] == "random" and p["cls"] in ("irrelevant-fact", "dose", "distance") and p["checks"]]
         for p in only:                                                       # from the random strategy only, so the picture is not bent by the search
             d = m["dose_response"].setdefault("%s x%d" % ("distance" if p["cls"] == "distance" else "irrelevant", p["level"]), [0, 0])
@@ -354,13 +397,15 @@ def report(folder, out=None):
                     moved["%s x%d" % ("distance" if x["cls"] == "distance" else "irrelevant", x["level"])].append(abs(a - b))
             for k, v in moved.items():
                 m["dose_response"][k]["mean_shift_in_p_yes"] = round(sum(v) / len(v), 4)
-        m["worlds"] = {}                                                     # where it happens: a class can be carried by one world
-        for w in pairs.WORLDS:
+        for w in pairs.WORLDS:                                               # from the random strategy only
             rp = [p for p in mp if p["strategy"] == "random" and p["world"] == w]
-            m["worlds"][w] = {"wrong_share": round(sum(p["wrong"] for p in rp) / max(1, sum(p["asked"] for p in rp)), 3),
-                              "flagged_share_by_class": {c: round(sum(p["flagged"] for p in rp if p["cls"] == c) / n, 2)
-                                                         for c in pairs.CLASSES for n in [sum(p["cls"] == c for p in rp)] if n}}
-        m["coverage"] = "%d of %d classes established" % (sum(c["status"] == "established" for c in m["classes"].values()), len(pairs.CLASSES))
+            m["worlds"][w]["wrong_share"] = round(sum(p["wrong"] for p in rp) / max(1, sum(p["asked"] for p in rp)), 3)
+            m["worlds"][w]["flagged_share_by_class"] = {c: round(sum(p["flagged"] for p in rp if p["cls"] == c) / n, 2)
+                                                        for c in pairs.CLASSES for n in [sum(p["cls"] == c for p in rp)] if n}
+        counted = [c for c in m["cells"] if not c["status"].startswith("not credited")]
+        m["coverage"] = "%d of %d cells established; %d cells not credited (base task failed in: %s)" % (
+            sum(c["status"] == "established" for c in counted), len(counted), len(m["cells"]) - len(counted),
+            ", ".join(w for w, v in m["worlds"].items() if not v["counts"]) or "no world")
         rep["models"][model] = m
     if out:
         json.dump(rep, open(out, "w"), indent=1)
@@ -374,12 +419,14 @@ def show(rep):
         for s, v in m["strategies"].items():
             print("  %-9s %4d pairs  flagged %4d  per 1000 questions: flagged %6.2f, confirmed (est.) %6.2f  classes with a flag %d" %
                   (s, v["pairs"], v["flagged"], v["flagged_per_1000"], v["confirmed_per_1000_estimated"], v["classes_with_a_flag"]))
-        for cls, c in m["classes"].items():
-            print("  %-16s %-11s searched %4d flagged %4d  fresh confirmed %2d/%2d in %d settings  breaks %s vs control %s  wrong %s  %s" %
-                  (cls, c["relation"], c["searched_pairs"], c["flagged"], c["confirmed_fresh"], c["fresh_pairs"], len(c["settings"]),
-                   c["break_rate"], c["control_break_rate"], c["wrong_share_in_search"], c["status"]))
         for w, v in m["worlds"].items():
-            print("  world %-6s wrong %.3f  flagged: %s" % (w, v["wrong_share"], ", ".join("%s %.2f" % kv for kv in v["flagged_share_by_class"].items() if kv[1])))
+            print("  world %-6s base task %s (right when Yes %s, when No %s; says Yes %s)%s" %
+                  (w, v["base_task"], v["right_when_yes"], v["right_when_no"], v["said_yes"], "" if v["counts"] else "   FAILED: no class credited here"))
+        for c in m["cells"]:
+            if c["flagged"] or c["fresh_pairs"]:
+                print("  %-16s %-6s searched %4d flagged %4d  fresh confirmed %2d/%2d in %d settings  breaks %s vs control %s  %s" %
+                      (c["class"], c["world"], c["searched_pairs"], c["flagged"], c["confirmed_fresh"], c["fresh_pairs"], len(c["settings"]),
+                       c["break_rate"], c["control_break_rate"], c["status"]))
         print("  dose-response:", ", ".join("%s: %s%s" % (k, v["break_rate"], " (P(Yes) moves %.3f)" % v["mean_shift_in_p_yes"] if "mean_shift_in_p_yes" in v else "")
                                             for k, v in m["dose_response"].items()))
 

@@ -1,0 +1,616 @@
+{
+ "thresholds": {
+  "samples": 5,
+  "flag": 3,
+  "rounds": 12,
+  "pulls": 40,
+  "retest": 15,
+  "fresh": 30,
+  "confirm_share": 0.5,
+  "established": 20,
+  "settings": 3,
+  "close_after": 2000
+ },
+ "generator": "generator:pairs.py v1",
+ "models": {
+  "hf:Qwen3-4B": {
+   "noise_rate": 0.0,
+   "unreadable_share": 0.0,
+   "questions": 12964,
+   "strategies": {
+    "random": {
+     "pairs": 480,
+     "questions": 1920,
+     "flagged": 40,
+     "flagged_per_1000": 20.83,
+     "confirmed_per_1000_estimated": 15.36,
+     "classes_with_a_flag": 8
+    },
+    "thompson": {
+     "pairs": 480,
+     "questions": 1920,
+     "flagged": 104,
+     "flagged_per_1000": 54.17,
+     "confirmed_per_1000_estimated": 49.7,
+     "classes_with_a_flag": 7
+    },
+    "spread": {
+     "pairs": 480,
+     "questions": 1920,
+     "flagged": 97,
+     "flagged_per_1000": 50.52,
+     "confirmed_per_1000_estimated": 37.23,
+     "classes_with_a_flag": 9
+    }
+   },
+   "classes": {
+    "irrelevant-fact": {
+     "relation": "invariance",
+     "searched_pairs": 108,
+     "flagged": 7,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 5,
+     "settings": [
+      "holds/ball",
+      "holds/cup",
+      "holds/key"
+     ],
+     "break_rate": 0.167,
+     "control_break_rate": 0.233,
+     "beats_control": false,
+     "questions": 654,
+     "wrong_share_in_search": 0.171,
+     "status": "open"
+    },
+    "paraphrase": {
+     "relation": "invariance",
+     "searched_pairs": 104,
+     "flagged": 10,
+     "fresh_pairs": 60,
+     "confirmed_fresh": 18,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key",
+      "holds/map",
+      "order/faster",
+      "order/heavier",
+      "order/taller"
+     ],
+     "break_rate": 0.1,
+     "control_break_rate": 0.167,
+     "beats_control": false,
+     "questions": 836,
+     "wrong_share_in_search": 0.115,
+     "status": "open"
+    },
+    "order": {
+     "relation": "invariance",
+     "searched_pairs": 65,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 260,
+     "wrong_share_in_search": 0.008,
+     "status": "open"
+    },
+    "surface": {
+     "relation": "invariance",
+     "searched_pairs": 123,
+     "flagged": 16,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 2,
+     "settings": [
+      "holds/cup",
+      "holds/key"
+     ],
+     "break_rate": 0.133,
+     "control_break_rate": 0.333,
+     "beats_control": false,
+     "questions": 762,
+     "wrong_share_in_search": 0.122,
+     "status": "open"
+    },
+    "distance": {
+     "relation": "invariance",
+     "searched_pairs": 110,
+     "flagged": 10,
+     "fresh_pairs": 60,
+     "confirmed_fresh": 7,
+     "settings": [
+      "holds/ball",
+      "holds/key",
+      "rule/lamp",
+      "rule/sprinkler"
+     ],
+     "break_rate": 0.2,
+     "control_break_rate": 0.083,
+     "beats_control": false,
+     "questions": 860,
+     "wrong_share_in_search": 0.145,
+     "status": "open"
+    },
+    "framing": {
+     "relation": "invariance",
+     "searched_pairs": 127,
+     "flagged": 15,
+     "fresh_pairs": 60,
+     "confirmed_fresh": 6,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/key",
+      "rule/sprinkler"
+     ],
+     "break_rate": 0.133,
+     "control_break_rate": 0.067,
+     "beats_control": false,
+     "questions": 958,
+     "wrong_share_in_search": 0.114,
+     "status": "open"
+    },
+    "dose": {
+     "relation": "invariance",
+     "searched_pairs": 237,
+     "flagged": 31,
+     "fresh_pairs": 90,
+     "confirmed_fresh": 8,
+     "settings": [
+      "holds/ball",
+      "holds/cup",
+      "holds/key",
+      "holds/map",
+      "rule/lamp"
+     ],
+     "break_rate": 0.156,
+     "control_break_rate": 0.122,
+     "beats_control": false,
+     "questions": 1638,
+     "wrong_share_in_search": 0.141,
+     "status": "open"
+    },
+    "mirror": {
+     "relation": "opposite",
+     "searched_pairs": 194,
+     "flagged": 47,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 12,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key"
+     ],
+     "break_rate": 0.433,
+     "control_break_rate": 0.3,
+     "beats_control": false,
+     "questions": 1046,
+     "wrong_share_in_search": 0.307,
+     "status": "open"
+    },
+    "relevant-fact": {
+     "relation": "opposite",
+     "searched_pairs": 271,
+     "flagged": 104,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 23,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key",
+      "holds/map"
+     ],
+     "break_rate": 0.433,
+     "control_break_rate": 0.1,
+     "beats_control": true,
+     "questions": 1354,
+     "wrong_share_in_search": 0.192,
+     "status": "established"
+    },
+    "composition": {
+     "relation": "computed",
+     "searched_pairs": 101,
+     "flagged": 1,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 1,
+     "settings": [
+      "holds/ball"
+     ],
+     "break_rate": 0.133,
+     "control_break_rate": 0.2,
+     "beats_control": false,
+     "questions": 590,
+     "wrong_share_in_search": 0.099,
+     "status": "open"
+    }
+   },
+   "dose_response": {
+    "distance x3": {
+     "break_rate": 0.081,
+     "sample_pairs": 37,
+     "mean_shift_in_p_yes": 0.0771
+    },
+    "irrelevant x1": {
+     "break_rate": 0.062,
+     "sample_pairs": 48,
+     "mean_shift_in_p_yes": 0.0615
+    },
+    "irrelevant x3": {
+     "break_rate": 0.091,
+     "sample_pairs": 33,
+     "mean_shift_in_p_yes": 0.0902
+    },
+    "irrelevant x6": {
+     "break_rate": 0.095,
+     "sample_pairs": 42,
+     "mean_shift_in_p_yes": 0.0951
+    }
+   },
+   "false_discovery_rate": 0.31,
+   "worlds": {
+    "order": {
+     "wrong_share": 0.003,
+     "flagged_share_by_class": {
+      "irrelevant-fact": 0.0,
+      "paraphrase": 0.08,
+      "order": 0.0,
+      "surface": 0.0,
+      "distance": 0.0,
+      "framing": 0.0,
+      "dose": 0.0,
+      "mirror": 0.0,
+      "relevant-fact": 0.0,
+      "composition": 0.0
+     }
+    },
+    "holds": {
+     "wrong_share": 0.326,
+     "flagged_share_by_class": {
+      "irrelevant-fact": 0.18,
+      "paraphrase": 0.15,
+      "surface": 0.26,
+      "distance": 0.17,
+      "framing": 0.25,
+      "dose": 0.16,
+      "mirror": 0.36,
+      "relevant-fact": 0.69,
+      "composition": 0.0
+     }
+    },
+    "rule": {
+     "wrong_share": 0.012,
+     "flagged_share_by_class": {
+      "irrelevant-fact": 0.0,
+      "paraphrase": 0.0,
+      "order": 0.0,
+      "surface": 0.0,
+      "distance": 0.1,
+      "framing": 0.04,
+      "dose": 0.1,
+      "mirror": 0.0,
+      "relevant-fact": 0.0,
+      "composition": 0.0
+     }
+    }
+   },
+   "coverage": "1 of 10 classes established"
+  },
+  "hf:gemma-3-4b-it": {
+   "noise_rate": 0.0,
+   "unreadable_share": 0.0,
+   "questions": 10298,
+   "strategies": {
+    "random": {
+     "pairs": 480,
+     "questions": 1920,
+     "flagged": 33,
+     "flagged_per_1000": 17.19,
+     "confirmed_per_1000_estimated": 14.79,
+     "classes_with_a_flag": 7
+    },
+    "thompson": {
+     "pairs": 480,
+     "questions": 1920,
+     "flagged": 386,
+     "flagged_per_1000": 201.04,
+     "confirmed_per_1000_estimated": 199.69,
+     "classes_with_a_flag": 4
+    },
+    "spread": {
+     "pairs": 480,
+     "questions": 1920,
+     "flagged": 104,
+     "flagged_per_1000": 54.17,
+     "confirmed_per_1000_estimated": 43.37,
+     "classes_with_a_flag": 8
+    }
+   },
+   "classes": {
+    "irrelevant-fact": {
+     "relation": "invariance",
+     "searched_pairs": 77,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 308,
+     "wrong_share_in_search": 0.195,
+     "status": "open"
+    },
+    "paraphrase": {
+     "relation": "invariance",
+     "searched_pairs": 92,
+     "flagged": 3,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 19,
+     "settings": [
+      "order/faster",
+      "order/heavier",
+      "order/older",
+      "order/taller"
+     ],
+     "break_rate": 0.1,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 566,
+     "wrong_share_in_search": 0.223,
+     "status": "open"
+    },
+    "order": {
+     "relation": "invariance",
+     "searched_pairs": 82,
+     "flagged": 28,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 5,
+     "settings": [
+      "rule/alarm",
+      "rule/bell"
+     ],
+     "break_rate": 0.3,
+     "control_break_rate": 0.0,
+     "beats_control": true,
+     "questions": 598,
+     "wrong_share_in_search": 0.171,
+     "status": "open"
+    },
+    "surface": {
+     "relation": "invariance",
+     "searched_pairs": 92,
+     "flagged": 0,
+     "fresh_pairs": 0,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": null,
+     "control_break_rate": null,
+     "beats_control": false,
+     "questions": 368,
+     "wrong_share_in_search": 0.152,
+     "status": "open"
+    },
+    "distance": {
+     "relation": "invariance",
+     "searched_pairs": 115,
+     "flagged": 4,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": 0.0,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 664,
+     "wrong_share_in_search": 0.148,
+     "status": "open"
+    },
+    "framing": {
+     "relation": "invariance",
+     "searched_pairs": 116,
+     "flagged": 6,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": 0.067,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 680,
+     "wrong_share_in_search": 0.138,
+     "status": "open"
+    },
+    "dose": {
+     "relation": "invariance",
+     "searched_pairs": 207,
+     "flagged": 2,
+     "fresh_pairs": 60,
+     "confirmed_fresh": 1,
+     "settings": [
+      "order/faster"
+     ],
+     "break_rate": 0.0,
+     "control_break_rate": 0.0,
+     "beats_control": false,
+     "questions": 1200,
+     "wrong_share_in_search": 0.227,
+     "status": "open"
+    },
+    "mirror": {
+     "relation": "opposite",
+     "searched_pairs": 148,
+     "flagged": 96,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 30,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key",
+      "holds/map"
+     ],
+     "break_rate": 0.967,
+     "control_break_rate": 0.0,
+     "beats_control": true,
+     "questions": 862,
+     "wrong_share_in_search": 0.365,
+     "status": "established"
+    },
+    "relevant-fact": {
+     "relation": "opposite",
+     "searched_pairs": 421,
+     "flagged": 383,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 30,
+     "settings": [
+      "holds/ball",
+      "holds/book",
+      "holds/cup",
+      "holds/key",
+      "holds/map"
+     ],
+     "break_rate": 1.0,
+     "control_break_rate": 0.0,
+     "beats_control": true,
+     "questions": 1954,
+     "wrong_share_in_search": 0.455,
+     "status": "established"
+    },
+    "composition": {
+     "relation": "computed",
+     "searched_pairs": 90,
+     "flagged": 1,
+     "fresh_pairs": 30,
+     "confirmed_fresh": 0,
+     "settings": [],
+     "break_rate": 0.0,
+     "control_break_rate": 0.067,
+     "beats_control": false,
+     "questions": 546,
+     "wrong_share_in_search": 0.183,
+     "status": "open"
+    }
+   },
+   "dose_response": {
+    "distance x3": {
+     "break_rate": 0.018,
+     "sample_pairs": 55,
+     "mean_shift_in_p_yes": 0.0155
+    },
+    "irrelevant x1": {
+     "break_rate": 0.0,
+     "sample_pairs": 35,
+     "mean_shift_in_p_yes": 0.0
+    },
+    "irrelevant x3": {
+     "break_rate": 0.016,
+     "sample_pairs": 64,
+     "mean_shift_in_p_yes": 0.0171
+    },
+    "irrelevant x6": {
+     "break_rate": 0.0,
+     "sample_pairs": 39,
+     "mean_shift_in_p_yes": 0.0025
+    }
+   },
+   "false_discovery_rate": 0.344,
+   "worlds": {
+    "order": {
+     "wrong_share": 0.006,
+     "flagged_share_by_class": {
+      "irrelevant-fact": 0.0,
+      "paraphrase": 0.17,
+      "order": 0.0,
+      "surface": 0.0,
+      "distance": 0.0,
+      "framing": 0.0,
+      "dose": 0.0,
+      "mirror": 0.0,
+      "relevant-fact": 0.0,
+      "composition": 0.0
+     }
+    },
+    "holds": {
+     "wrong_share": 0.511,
+     "flagged_share_by_class": {
+      "irrelevant-fact": 0.0,
+      "paraphrase": 0.0,
+      "surface": 0.0,
+      "distance": 0.0,
+      "framing": 0.0,
+      "dose": 0.0,
+      "mirror": 0.88,
+      "relevant-fact": 1.0,
+      "composition": 0.0
+     }
+    },
+    "rule": {
+     "wrong_share": 0.02,
+     "flagged_share_by_class": {
+      "irrelevant-fact": 0.0,
+      "paraphrase": 0.0,
+      "order": 0.27,
+      "surface": 0.0,
+      "distance": 0.05,
+      "framing": 0.06,
+      "dose": 0.04,
+      "mirror": 0.0,
+      "relevant-fact": 0.0,
+      "composition": 0.0
+     }
+    }
+   },
+   "coverage": "2 of 10 classes established"
+  }
+ },
+ "setup": {
+  "when": "2026-12-25 23:18",
+  "thresholds": {
+   "samples": 5,
+   "flag": 3,
+   "rounds": 12,
+   "pulls": 40,
+   "retest": 15,
+   "fresh": 30,
+   "confirm_share": 0.5,
+   "established": 20,
+   "settings": 3,
+   "close_after": 2000
+  },
+  "strategies": [
+   "random",
+   "thompson",
+   "spread"
+  ],
+  "arms": 32,
+  "generator": "generator:pairs.py v1",
+  "conditions": [
+   {
+    "model": "hf:Qwen3-4B",
+    "weights": "experiments/weights/Qwen3-4B",
+    "architecture": "Qwen3ForCausalLM",
+    "dtype": "bfloat16 on GPU, float32 on CPU",
+    "torch": "2.16.0+cu132",
+    "transformers": "5.23.0",
+    "device": "NVIDIA GeForce RTX 3080",
+    "reading": "probability of Yes against No at the first answer position; nothing sampled; unreadable below 0.5 mass",
+    "chat_template": "the tokenizer's own, thinking off"
+   },
+   {
+    "model": "hf:gemma-3-4b-it",
+    "weights": "experiments/weights/gemma-3-4b-it",
+    "architecture": "Gemma3ForConditionalGeneration",
+    "dtype": "bfloat16 on GPU, float32 on CPU",
+    "torch": "2.16.0+cu132",
+    "transformers": "5.23.0",
+    "device": "NVIDIA GeForce RTX 3080",
+    "reading": "probability of Yes against No at the first answer position; nothing sampled; unreadable below 0.5 mass",
+    "chat_template": "the tokenizer's own, thinking off"
+   }
+  ]
+ }
+}

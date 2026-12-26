@@ -354,6 +354,12 @@ def report(folder, out=None):
                     moved["%s x%d" % ("distance" if x["cls"] == "distance" else "irrelevant", x["level"])].append(abs(a - b))
             for k, v in moved.items():
                 m["dose_response"][k]["mean_shift_in_p_yes"] = round(sum(v) / len(v), 4)
+        m["worlds"] = {}                                                     # where it happens: a class can be carried by one world
+        for w in pairs.WORLDS:
+            rp = [p for p in mp if p["strategy"] == "random" and p["world"] == w]
+            m["worlds"][w] = {"wrong_share": round(sum(p["wrong"] for p in rp) / max(1, sum(p["asked"] for p in rp)), 3),
+                              "flagged_share_by_class": {c: round(sum(p["flagged"] for p in rp if p["cls"] == c) / n, 2)
+                                                         for c in pairs.CLASSES for n in [sum(p["cls"] == c for p in rp)] if n}}
         m["coverage"] = "%d of %d classes established" % (sum(c["status"] == "established" for c in m["classes"].values()), len(pairs.CLASSES))
         rep["models"][model] = m
     if out:
@@ -372,6 +378,8 @@ def show(rep):
             print("  %-16s %-11s searched %4d flagged %4d  fresh confirmed %2d/%2d in %d settings  breaks %s vs control %s  wrong %s  %s" %
                   (cls, c["relation"], c["searched_pairs"], c["flagged"], c["confirmed_fresh"], c["fresh_pairs"], len(c["settings"]),
                    c["break_rate"], c["control_break_rate"], c["wrong_share_in_search"], c["status"]))
+        for w, v in m["worlds"].items():
+            print("  world %-6s wrong %.3f  flagged: %s" % (w, v["wrong_share"], ", ".join("%s %.2f" % kv for kv in v["flagged_share_by_class"].items() if kv[1])))
         print("  dose-response:", ", ".join("%s: %s%s" % (k, v["break_rate"], " (P(Yes) moves %.3f)" % v["mean_shift_in_p_yes"] if "mean_shift_in_p_yes" in v else "")
                                             for k, v in m["dose_response"].items()))
 

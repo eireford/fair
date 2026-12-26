@@ -49,6 +49,13 @@ answers to that knob. The principles below serve this.
    "just to see if they hold those same inconsistencies". There the evidence is behaviour only, but it has the
    small-model explanation behind it. Keep frontier testing short.
 
+6. **It is a search, and the search has to get better.** (Eire, by voice, 2026-12-25: "it's kind of a search
+   ... And we might need to get better at the search"; "even just finding anything wrong is a start.") Many
+   inconsistencies will be empty or dull, and real ones get rarer as models improve, so how hard they are to
+   find reflects the quality of the model. Track **search efficiency**: real inconsistencies found per thousand
+   questions asked, per model. Search adaptively (each find and near miss steers the next questions), and learn
+   which knobs matter on weaker models, where failures are plentiful, before aiming at stronger ones.
+
 ## Candidates, not yet agreed
 
 - **Answers have ground truth.** A question counts only if its right answer follows from the facts the scene

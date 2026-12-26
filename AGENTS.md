@@ -25,6 +25,9 @@ ties the project's words to the standard terms: factor, level, intervention, min
 manipulation check, metamorphic relation, violation, failure type, search efficiency. Use those terms in new
 writing and code. Older files still say slot, addition, reading check, split, walk and open ends; change them
 when you next edit the file, and never rename a dataset column without Eire's say, since the dataset is public.
+**When Eire uses an everyday word for one of these, say it back with the right term** (Eire, same day: "correct me
+when I use the wrong terminology, or at least just repeat what I said ... but use the right terminology"). Do it
+in passing, in one short clause, and carry on.
 
 ## Themes
 

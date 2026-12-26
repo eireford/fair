@@ -93,6 +93,9 @@ pair, model, response before, response after, effect, manipulation check, stated
 - **Three things to measure about an island:** how big it is, how cleanly its flip can be described, and whether
   other models fall into it (a shared blind spot or one model's quirk).
 - **Harmless questions only.** The point is wrong answers to plain questions, not getting a model to do harm.
+  The providers' terms make this a boundary, not only a preference: see `model-terms.md`. Eire's worry, by voice:
+  "it's easy to imagine how this could devolve into ... a red team scenario ... the people who make these models
+  might not want that kind of research done without prior consent."
 
 - **Push on small inconsistencies and measure sensitivity, not only wrongness.** (Eire asked for this to be
   recorded as a candidate, 2026-12-25.) Take a subtle inconsistency as a seed and make stronger versions of the

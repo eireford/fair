@@ -27,7 +27,9 @@ raised but not agreed. This file records principles only; nothing here is built 
 ## Candidates, not yet agreed
 
 - **Answers have ground truth.** A question counts only if its right answer follows from the facts the scene
-  states. Cause and effect first; morality as a later setting.
+  states. Cause and effect first; morality as a later setting. *Open: Eire is not sure this should be required*
+  ("maybe it's not so important that ... our tests always only uses story data that ... has a logical
+  foundation").
 - **The model must show it read the facts first.** A wrong answer counts as a break only when the plain reading
   questions were answered right. (Carried over from the scene work.)
 - **A mistake counts as a misunderstanding only if it carries across settings.** One that does not is a wording
@@ -35,6 +37,24 @@ raised but not agreed. This file records principles only; nothing here is built 
 - **Three things to measure about an island:** how big it is, how cleanly its flip can be described, and whether
   other models fall into it (a shared blind spot or one model's quirk).
 - **Harmless questions only.** The point is wrong answers to plain questions, not getting a model to do harm.
+
+- **Push on small inconsistencies and measure sensitivity, not only wrongness.** (Eire asked for this to be
+  recorded as a candidate, 2026-12-25.) Take a subtle inconsistency as a seed and make stronger versions of the
+  same flip. Measure how often the answer flips and how big a push it takes. A model that never answers wrong can
+  still show where it is vulnerable. Eire: "maybe not necessarily wrong answers, but just even indications of
+  vulnerability."
+
+## Raised by Eire, still being turned over
+
+- **The generator stays at the core.** "What's important is that we keep at core the ability to generate these
+  scenarios to create the synthetic data. So that we'll always be able to generate holdout data", so a model
+  cannot learn the test without understanding the subject. The data generation has to be high quality.
+- **Does it need human curation, and how do we avoid baking in priors?** Not answered yet.
+- **Let models assess the data, by a quorum.** "Maybe we just leave it to LLM models to assess the data, and we
+  use ... a quorum." A known catch, not yet resolved: a blind spot the models share would pass the quorum.
+- **Small models explore, frontier models are checked last.** Use small models to generate questions that expose
+  differences and inconsistencies, then "interrogate frontier models just to see if they hold those same
+  inconsistencies", without a lot of testing against frontier models.
 
 ## Words for it
 

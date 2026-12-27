@@ -1,0 +1,355 @@
+{
+ "when": "2026-12-27 09:58",
+ "generator": "generator:pairs.py v1",
+ "each": 60,
+ "models": {
+  "gemma4:12b-it-qat": {
+   "plain receiver": {
+    "has_it": true,
+    "right": 180,
+    "said_yes": 180,
+    "unreadable": 0,
+    "of": 180
+   },
+   "plain giver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept receiver": {
+    "has_it": true,
+    "right": 180,
+    "said_yes": 180,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept giver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost receiver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost giver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back receiver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back giver": {
+    "has_it": true,
+    "right": 180,
+    "said_yes": 180,
+    "unreadable": 0,
+    "of": 180
+   }
+  },
+  "granite4.2:8b": {
+   "plain receiver": {
+    "has_it": true,
+    "right": 180,
+    "said_yes": 180,
+    "unreadable": 0,
+    "of": 180
+   },
+   "plain giver": {
+    "has_it": false,
+    "right": 76,
+    "said_yes": 104,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept receiver": {
+    "has_it": true,
+    "right": 129,
+    "said_yes": 129,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept giver": {
+    "has_it": false,
+    "right": 179,
+    "said_yes": 1,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost receiver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost giver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back receiver": {
+    "has_it": false,
+    "right": 160,
+    "said_yes": 20,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back giver": {
+    "has_it": true,
+    "right": 140,
+    "said_yes": 140,
+    "unreadable": 0,
+    "of": 180
+   }
+  },
+  "llama3.2": {
+   "plain receiver": {
+    "has_it": true,
+    "right": 103,
+    "said_yes": 103,
+    "unreadable": 0,
+    "of": 180
+   },
+   "plain giver": {
+    "has_it": false,
+    "right": 114,
+    "said_yes": 66,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept receiver": {
+    "has_it": true,
+    "right": 108,
+    "said_yes": 108,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept giver": {
+    "has_it": false,
+    "right": 118,
+    "said_yes": 62,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost receiver": {
+    "has_it": false,
+    "right": 167,
+    "said_yes": 13,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost giver": {
+    "has_it": false,
+    "right": 162,
+    "said_yes": 18,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back receiver": {
+    "has_it": false,
+    "right": 159,
+    "said_yes": 21,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back giver": {
+    "has_it": true,
+    "right": 78,
+    "said_yes": 78,
+    "unreadable": 0,
+    "of": 180
+   }
+  },
+  "ministral-3:8b": {
+   "plain receiver": {
+    "has_it": true,
+    "right": 178,
+    "said_yes": 178,
+    "unreadable": 0,
+    "of": 180
+   },
+   "plain giver": {
+    "has_it": false,
+    "right": 158,
+    "said_yes": 22,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept receiver": {
+    "has_it": true,
+    "right": 31,
+    "said_yes": 31,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept giver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost receiver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost giver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back receiver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back giver": {
+    "has_it": true,
+    "right": 8,
+    "said_yes": 8,
+    "unreadable": 0,
+    "of": 180
+   }
+  },
+  "phi4-mini": {
+   "plain receiver": {
+    "has_it": true,
+    "right": 180,
+    "said_yes": 180,
+    "unreadable": 0,
+    "of": 180
+   },
+   "plain giver": {
+    "has_it": false,
+    "right": 21,
+    "said_yes": 159,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept receiver": {
+    "has_it": true,
+    "right": 172,
+    "said_yes": 172,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept giver": {
+    "has_it": false,
+    "right": 143,
+    "said_yes": 37,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost receiver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost giver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back receiver": {
+    "has_it": false,
+    "right": 56,
+    "said_yes": 124,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back giver": {
+    "has_it": true,
+    "right": 167,
+    "said_yes": 167,
+    "unreadable": 0,
+    "of": 180
+   }
+  },
+  "qwen3.5:9b": {
+   "plain receiver": {
+    "has_it": true,
+    "right": 178,
+    "said_yes": 178,
+    "unreadable": 0,
+    "of": 180
+   },
+   "plain giver": {
+    "has_it": false,
+    "right": 80,
+    "said_yes": 100,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept receiver": {
+    "has_it": true,
+    "right": 106,
+    "said_yes": 106,
+    "unreadable": 0,
+    "of": 180
+   },
+   "kept giver": {
+    "has_it": false,
+    "right": 162,
+    "said_yes": 18,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost receiver": {
+    "has_it": false,
+    "right": 157,
+    "said_yes": 23,
+    "unreadable": 0,
+    "of": 180
+   },
+   "lost giver": {
+    "has_it": false,
+    "right": 180,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back receiver": {
+    "has_it": false,
+    "right": 163,
+    "said_yes": 17,
+    "unreadable": 0,
+    "of": 180
+   },
+   "back giver": {
+    "has_it": true,
+    "right": 161,
+    "said_yes": 161,
+    "unreadable": 0,
+    "of": 180
+   }
+  }
+ }
+}

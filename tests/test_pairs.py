@@ -1,6 +1,6 @@
 """The pair generator and the search: answers are computed, interventions do what their class says, and the search
 finds the failures planted in a made-up subject and no others."""
-import os, sys, tempfile
+import json, os, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments"))
 from fair import pairs
@@ -96,3 +96,49 @@ def test_a_constant_answer_is_ruled_out_before_any_class_is_credited():
     assert all(c["searched_pairs"] == 0 for c in holds)                      # and the search spends nothing there
     assert sum(c["searched_pairs"] for c in m["cells"]) == 3 * hunt.THRESHOLDS["rounds"] * hunt.THRESHOLDS["pulls"]
     assert {c for c, v in m["classes"].items() if v["status"] == "established"} == {"framing", "dose", "mirror"}
+
+
+def test_the_search_hands_its_findings_to_the_explain_step_strongest_first():
+    import localize
+    with tempfile.TemporaryDirectory() as d:
+        hunt.run(d, "toy")
+        m = hunt.report(d)["models"]["toy"]
+        pulls = [json.loads(l) for l in open(os.path.join(d, "pulls.jsonl"))]
+    cells = localize.order(m)
+    assert cells and all(c["flagged"] for c in cells)
+    established = [c["status"] == "established" for c in cells]
+    assert established == sorted(established, reverse=True) and established[0]            # established failure types come first
+    assert {c["class"] for c in cells if c["status"] == "established"} == {"framing", "dose", "mirror"}
+    assert localize.level_of(pulls, "toy", "dose", cells[0]["world"]) in (3, 6)           # the level with the most flags goes with the cell
+    assert localize.level_of(pulls, "toy", "framing", "rule") is None
+    assert localize.seed_for("") == 2 * 10 ** 9 and 2 * 10 ** 9 < localize.seed_for("a1") < 3 * 10 ** 9 and localize.seed_for("a1") != localize.seed_for("b2")
+
+
+def test_a_salt_gives_a_contributor_pairs_of_their_own_and_the_same_findings():
+    seeds = {}
+    try:
+        for salt in ("", "a1"):
+            hunt.SALT = salt
+            with tempfile.TemporaryDirectory() as d:
+                hunt.run(d, "toy")
+                m = hunt.report(d)["models"]["toy"]
+                seeds[salt] = {json.loads(l)["seed"] for l in open(os.path.join(d, "pulls.jsonl"))}
+                assert json.load(open(os.path.join(d, "setup.json")))["salt"] == salt
+            assert {c for c, v in m["classes"].items() if v["status"] == "established"} == {"framing", "dose", "mirror"}
+    finally:
+        hunt.SALT = ""
+    assert len(seeds[""] & seeds["a1"]) < len(seeds[""]) // 100
+
+
+def test_a_contributed_search_and_localize_file_is_checked():
+    import merge
+    good = {"study": "search-localize", "model": "hf:x", "where": "colab", "when": "2026-12-26 10:00", "salt": "a1",
+            "cells": [{"search": {"class": "dose", "world": "rule", "status": "established"}, "level": 3, "localized": None}],
+            "flagged": [["dose", "rule", 3, 12345], ["framing", "order", None, 7]]}
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "r.json")
+        for change, why in (({}, None), ({"flagged": [["dose", "rule", 3, "http://x"]]}, "a flagged pair"), ({"cells": "all"}, "cells must be"),
+                            ({"flagged": [["dose", "rule", 3, 1]] * 5001}, "flagged must be")):
+            json.dump(dict(good, **change), open(path, "w"))
+            got = merge.check(path)
+            assert (got is None) if why is None else got.startswith(why)

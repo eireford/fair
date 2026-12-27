@@ -161,6 +161,9 @@ def contributions(runs):
     import hunt
     if not os.path.exists(os.path.join(runs, "hunt", "done.json")):  # once: the search for inconsistency (docs/design-principles.md)
         hunt.run(os.path.join(runs, "hunt"))
+    import depth
+    if not os.path.exists(os.path.join(runs, "depth", "done.json")):  # once: how many steps before a model breaks
+        depth.run(os.path.join(runs, "depth"))
 
 
 def keep(path):

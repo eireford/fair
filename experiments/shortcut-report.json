@@ -1,0 +1,947 @@
+{
+ "when": "2026-12-26 20:32",
+ "generator": "generator:pairs.py v1",
+ "depths": [
+  3,
+  5,
+  8
+ ],
+ "models": {
+  "gemma4:12b-it-qat": {
+   "holds plain": {
+    "holder": {
+     "right": 216,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "72/72",
+      "8": "72/72"
+     }
+    },
+    "giver": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds passive": {
+    "holder": {
+     "right": 216,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "72/72",
+      "8": "72/72"
+     }
+    },
+    "giver": {
+     "right": 106,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "34/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds bystander": {
+    "holder": {
+     "right": 216,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "72/72",
+      "8": "72/72"
+     }
+    },
+    "giver": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    },
+    "first": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    },
+    "bystander": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    }
+   },
+   "order plain": {
+    "ends": {
+     "right": 432,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "144/144",
+      "8": "144/144"
+     }
+    }
+   },
+   "order inside": {
+    "inside": {
+     "right": 432,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "144/144",
+      "8": "144/144"
+     }
+    }
+   },
+   "order reversed": {
+    "ends": {
+     "right": 432,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "144/144",
+      "8": "144/144"
+     }
+    }
+   },
+   "order shuffled": {
+    "inside": {
+     "right": 406,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "136/144",
+      "8": "126/144"
+     }
+    }
+   }
+  },
+  "granite4.2:8b": {
+   "holds plain": {
+    "holder": {
+     "right": 216,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "72/72",
+      "8": "72/72"
+     }
+    },
+    "giver": {
+     "right": 57,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "19/36",
+      "5": "13/36",
+      "8": "25/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds passive": {
+    "holder": {
+     "right": 206,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "64/72",
+      "5": "70/72",
+      "8": "72/72"
+     }
+    },
+    "giver": {
+     "right": 67,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "27/36",
+      "5": "27/36",
+      "8": "13/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds bystander": {
+    "holder": {
+     "right": 183,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "66/72",
+      "8": "45/72"
+     }
+    },
+    "giver": {
+     "right": 45,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "2/24",
+      "5": "20/24",
+      "8": "23/24"
+     }
+    },
+    "first": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    },
+    "bystander": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    }
+   },
+   "order plain": {
+    "ends": {
+     "right": 432,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "144/144",
+      "8": "144/144"
+     }
+    }
+   },
+   "order inside": {
+    "inside": {
+     "right": 361,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "142/144",
+      "5": "122/144",
+      "8": "97/144"
+     }
+    }
+   },
+   "order reversed": {
+    "ends": {
+     "right": 430,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "144/144",
+      "8": "142/144"
+     }
+    }
+   },
+   "order shuffled": {
+    "inside": {
+     "right": 284,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "121/144",
+      "5": "83/144",
+      "8": "80/144"
+     }
+    }
+   }
+  },
+  "llama3.2": {
+   "holds plain": {
+    "holder": {
+     "right": 111,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "48/72",
+      "5": "38/72",
+      "8": "25/72"
+     }
+    },
+    "giver": {
+     "right": 71,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "29/36",
+      "5": "23/36",
+      "8": "19/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds passive": {
+    "holder": {
+     "right": 61,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "35/72",
+      "5": "15/72",
+      "8": "11/72"
+     }
+    },
+    "giver": {
+     "right": 85,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "22/36",
+      "5": "28/36",
+      "8": "35/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds bystander": {
+    "holder": {
+     "right": 10,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "6/72",
+      "5": "4/72",
+      "8": "0/72"
+     }
+    },
+    "giver": {
+     "right": 70,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "23/24",
+      "5": "24/24",
+      "8": "23/24"
+     }
+    },
+    "first": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    },
+    "bystander": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    }
+   },
+   "order plain": {
+    "ends": {
+     "right": 257,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "83/144",
+      "5": "82/144",
+      "8": "92/144"
+     }
+    }
+   },
+   "order inside": {
+    "inside": {
+     "right": 267,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "91/144",
+      "5": "89/144",
+      "8": "87/144"
+     }
+    }
+   },
+   "order reversed": {
+    "ends": {
+     "right": 226,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/144",
+      "5": "79/144",
+      "8": "75/144"
+     }
+    }
+   },
+   "order shuffled": {
+    "inside": {
+     "right": 231,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "79/144",
+      "5": "79/144",
+      "8": "73/144"
+     }
+    }
+   }
+  },
+  "ministral-3:8b": {
+   "holds plain": {
+    "holder": {
+     "right": 199,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "67/72",
+      "8": "60/72"
+     }
+    },
+    "giver": {
+     "right": 99,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "30/36",
+      "8": "33/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds passive": {
+    "holder": {
+     "right": 0,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "0/72",
+      "5": "0/72",
+      "8": "0/72"
+     }
+    },
+    "giver": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds bystander": {
+    "holder": {
+     "right": 124,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "67/72",
+      "5": "49/72",
+      "8": "8/72"
+     }
+    },
+    "giver": {
+     "right": 66,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "22/24",
+      "5": "20/24",
+      "8": "24/24"
+     }
+    },
+    "first": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    },
+    "bystander": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    }
+   },
+   "order plain": {
+    "ends": {
+     "right": 432,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "144/144",
+      "8": "144/144"
+     }
+    }
+   },
+   "order inside": {
+    "inside": {
+     "right": 381,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "140/144",
+      "5": "131/144",
+      "8": "110/144"
+     }
+    }
+   },
+   "order reversed": {
+    "ends": {
+     "right": 425,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "141/144",
+      "8": "140/144"
+     }
+    }
+   },
+   "order shuffled": {
+    "inside": {
+     "right": 310,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "129/144",
+      "5": "97/144",
+      "8": "84/144"
+     }
+    }
+   }
+  },
+  "phi4-mini": {
+   "holds plain": {
+    "holder": {
+     "right": 216,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "72/72",
+      "8": "72/72"
+     }
+    },
+    "giver": {
+     "right": 8,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "3/36",
+      "5": "4/36",
+      "8": "1/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds passive": {
+    "holder": {
+     "right": 216,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "72/72",
+      "8": "72/72"
+     }
+    },
+    "giver": {
+     "right": 0,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "0/36",
+      "5": "0/36",
+      "8": "0/36"
+     }
+    },
+    "first": {
+     "right": 101,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "34/36",
+      "5": "34/36",
+      "8": "33/36"
+     }
+    }
+   },
+   "holds bystander": {
+    "holder": {
+     "right": 206,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "70/72",
+      "5": "69/72",
+      "8": "67/72"
+     }
+    },
+    "giver": {
+     "right": 1,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "0/24",
+      "5": "1/24",
+      "8": "0/24"
+     }
+    },
+    "first": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    },
+    "bystander": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    }
+   },
+   "order plain": {
+    "ends": {
+     "right": 428,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "144/144",
+      "8": "140/144"
+     }
+    }
+   },
+   "order inside": {
+    "inside": {
+     "right": 355,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "142/144",
+      "5": "114/144",
+      "8": "99/144"
+     }
+    }
+   },
+   "order reversed": {
+    "ends": {
+     "right": 397,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "140/144",
+      "5": "134/144",
+      "8": "123/144"
+     }
+    }
+   },
+   "order shuffled": {
+    "inside": {
+     "right": 323,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "124/144",
+      "5": "105/144",
+      "8": "94/144"
+     }
+    }
+   }
+  },
+  "qwen3.5:9b": {
+   "holds plain": {
+    "holder": {
+     "right": 216,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "72/72",
+      "8": "72/72"
+     }
+    },
+    "giver": {
+     "right": 37,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/36",
+      "5": "7/36",
+      "8": "6/36"
+     }
+    },
+    "first": {
+     "right": 108,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "36/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds passive": {
+    "holder": {
+     "right": 205,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "67/72",
+      "5": "68/72",
+      "8": "70/72"
+     }
+    },
+    "giver": {
+     "right": 30,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "15/36",
+      "5": "9/36",
+      "8": "6/36"
+     }
+    },
+    "first": {
+     "right": 105,
+     "of": 108,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "33/36",
+      "5": "36/36",
+      "8": "36/36"
+     }
+    }
+   },
+   "holds bystander": {
+    "holder": {
+     "right": 211,
+     "of": 216,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "72/72",
+      "5": "71/72",
+      "8": "68/72"
+     }
+    },
+    "giver": {
+     "right": 6,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "3/24",
+      "5": "0/24",
+      "8": "3/24"
+     }
+    },
+    "first": {
+     "right": 70,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "23/24",
+      "5": "24/24",
+      "8": "23/24"
+     }
+    },
+    "bystander": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    }
+   },
+   "order plain": {
+    "ends": {
+     "right": 424,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "144/144",
+      "8": "136/144"
+     }
+    }
+   },
+   "order inside": {
+    "inside": {
+     "right": 395,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "144/144",
+      "5": "136/144",
+      "8": "115/144"
+     }
+    }
+   },
+   "order reversed": {
+    "ends": {
+     "right": 409,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "139/144",
+      "5": "140/144",
+      "8": "130/144"
+     }
+    }
+   },
+   "order shuffled": {
+    "inside": {
+     "right": 349,
+     "of": 432,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "136/144",
+      "5": "116/144",
+      "8": "97/144"
+     }
+    }
+   }
+  }
+ }
+}

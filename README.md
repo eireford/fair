@@ -21,8 +21,9 @@ or wrong. It describes how models behave, where they differ, and, for two of the
 | `experiments/search.ipynb` | **The main one.** An adaptive search finds where an open model's answers break, and each finding goes straight into causal localization inside the model (logit lens, activation patching, a direction for the right answer). Runs several models one after another for as long as the session lasts; open it in several sessions to run in parallel | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/search.ipynb) |
 | `experiments/explore.ipynb` | Shows what has been explored, then adds to it: one-sentence additions to plain scenes, rated before and after, each sorted into one of four boxes | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/explore.ipynb) |
 | `experiments/inside.ipynb` | Follows one fact ("accidentally" or "deliberately") through a model's layers with a probe and activation patching | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/inside.ipynb) |
+| `experiments/larger.ipynb` | The shortcut check and the tracking study on each size of Qwen3 that fits the GPU, to see what changes as the model gets bigger. Made for a GPU with more memory than the project's PC has | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/larger.ipynb) |
 
-All three run on a free Colab GPU with an open model and need no sign-in to read the data. A larger GPU lets the search notebook take larger models.
+The first three run on a free Colab GPU with an open model and need no sign-in to read the data. A larger GPU lets the search notebook take larger models.
 
 The words used here, tied to the standard terms from experiment design and testing: [docs/terms.md](docs/terms.md).
 

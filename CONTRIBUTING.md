@@ -64,6 +64,10 @@ fact. Neither may say what is right or wrong.
   the adaptive search on an open model, with each finding taken straight into the model's layers. It runs model
   after model for as long as the session lasts and sends each finished run as its own pull request (one file of the
   study `search-localize`). Every run draws pairs of its own, so many people, or many sessions, can run it at once.
+- Run [the larger-models notebook](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/larger.ipynb)
+  on a GPU with more memory than the project's PC has: the shortcut check and the tracking study on each size of
+  Qwen3 that fits, to see what changes as the model gets bigger. It sends one file a model (the study
+  `shortcut-tracks`).
 - Run [the inside study](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/inside.ipynb)
   on a model nobody has tried; it sends its result the same way.
 - Open an issue on GitHub with a kind of fact the walk has missed.

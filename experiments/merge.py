@@ -31,7 +31,7 @@ def row(r):
             "answer position carries the fact from layer": first_at(last[:-1], 0.5) if last else None}
 
 
-REPO, STUDIES = "eireford/knows-or-cares", {"explore-add", "inside-intent", "search-localize"}
+REPO, STUDIES = "eireford/knows-or-cares", {"explore-add", "inside-intent", "search-localize", "shortcut-tracks"}
 PUNCT = set(" .,;:'\"?!()-\u2019\u2018\u201c\u201d\u2013\u2014")       # contributed sentences: letters, digits and these, so no links or markup
 
 
@@ -74,6 +74,16 @@ def check(path):
             if not (isinstance(f, list) and len(f) == 4 and isinstance(f[0], str) and isinstance(f[1], str) and len(f[0]) < 40 and len(f[1]) < 40
                     and (f[2] is None or isinstance(f[2], int)) and isinstance(f[3], int)):
                 return "a flagged pair is not [class, world, level, seed]"
+    if r["study"] == "shortcut-tracks":
+        sc, tr = r.get("shortcut"), r.get("tracks")
+        if not isinstance(sc, dict) or not sc or len(sc) > 20:
+            return "shortcut must hold at most 20 conditions"
+        for roles in sc.values():
+            if not (isinstance(roles, dict) and len(roles) <= 10 and all(
+                    isinstance(v, dict) and isinstance(v.get("right"), int) and isinstance(v.get("of"), int) for v in roles.values())):
+                return "a shortcut condition lacks right and of for a role"
+        if tr is not None and not (isinstance(tr, dict) and all(isinstance(tr.get(k), dict) for k in ("says_yes", "pairs", "facts", "steer"))):
+            return "tracks must be empty or hold says_yes, pairs, facts and steer"
     return None
 
 
@@ -131,6 +141,14 @@ def main(folders):
             w = (l.get("where", {}).get("answer_position") or {}).get("layers_that_bring_it_back")
             print("    %-16s %-6s %-12s apart from layer %s; brought back at %s" % (
                 s["class"], s["world"], s["status"][:12], l.get("when", {}).get("apart_from_layer"), "%d to %d" % (w[0], w[-1]) if w else "no layer"))
+    for r in sorted((r for r in runs if r.get("study") == "shortcut-tracks"), key=lambda r: (r["model"], r["when"])):
+        giver = ["%s %s/%s" % (c.split()[-1], v["giver"]["right"], v["giver"]["of"]) for c, v in r["shortcut"].items() if "giver" in v]
+        print("shortcut-tracks  %-14s %-8s %s  last giver answered right: %s" % (r["model"].split("/")[-1].replace("hf:", ""), r["where"], r["when"], ", ".join(giver)))
+        t = r.get("tracks")
+        if t:
+            p, s = t["pairs"].get("holder against giver", {}), t["steer"]
+            print("    inside: holder told from last giver %s at layer %s (shuffled %s); amplified, the response is right %s (as is %s, random push %s)" % (
+                p.get("test"), p.get("layer"), p.get("shuffled"), s.get("amplified"), s.get("response"), s.get("control")))
     runs = [r for r in runs if r.get("study") == "inside-intent"]
     if not runs:
         print("no inside-study result files found"); return

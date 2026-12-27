@@ -69,7 +69,29 @@ def lens(states):
     model = torch_ask._now["model"]
     w = model.get_output_embeddings().weight[[torch_ask._now["yes"], torch_ask._now["no"]]].float()
     x = stack(model).norm(states.to(model.dtype)).float()
-    return (x @ w[0] - x @ w[1]).tolist()
+    out = (x @ w[0] - x @ w[1]).tolist()
+    if last_is_normed():                                  # some models hand back their last state with the final norm already applied
+        out[-1] = (states[-1].float() @ w[0] - states[-1].float() @ w[1]).item()
+    return out
+
+
+_normed = {}
+
+
+@torch.no_grad()
+def last_is_normed():
+    """Whether the model's last hidden state already has the final norm in it (Gemma 3 does, Qwen3 does not): the one
+    that gives the model's own leaning when read straight through the output words."""
+    model = torch_ask._now["model"]
+    if id(model) not in _normed:
+        o = model(**encode("Is water wet? Answer with one word: Yes or No."), output_hidden_states=True)
+        w = model.get_output_embeddings().weight[[torch_ask._now["yes"], torch_ask._now["no"]]].float()
+        h = o.hidden_states[-1][0, -1]
+        true = lean(o.logits[0, -1].float())
+        raw = (h.float() @ w[0] - h.float() @ w[1]).item()
+        n = stack(model).norm(h).float()
+        _normed[id(model)] = abs(raw - true) < abs((n @ w[0] - n @ w[1]).item() - true)
+    return _normed[id(model)]
 
 
 def common_tail(a, b):

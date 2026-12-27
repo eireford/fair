@@ -164,6 +164,9 @@ def contributions(runs):
     import depth
     if not os.path.exists(os.path.join(runs, "depth", "done.json")):  # once: how many steps before a model breaks
         depth.run(os.path.join(runs, "depth"))
+    import shortcut
+    if not os.path.exists(os.path.join(runs, "shortcut", "done.json")):  # once: does a name's position, not its role, decide?
+        shortcut.run(os.path.join(runs, "shortcut"))
 
 
 def keep(path):

@@ -31,7 +31,7 @@ def row(r):
             "answer position carries the fact from layer": first_at(last[:-1], 0.5) if last else None}
 
 
-REPO, STUDIES = "eireford/knows-or-cares", {"explore-add", "inside-intent"}
+REPO, STUDIES = "eireford/knows-or-cares", {"explore-add", "inside-intent", "search-localize"}
 PUNCT = set(" .,;:'\"?!()-\u2019\u2018\u201c\u201d\u2013\u2014")       # contributed sentences: letters, digits and these, so no links or markup
 
 
@@ -64,6 +64,16 @@ def check(path):
                 return "an addition lacks scene, added, before, after or moved"
             if not (plain(a["scene"]) and plain(a["added"])):
                 return "a sentence has something other than plain words and punctuation"
+    if r["study"] == "search-localize":
+        cells, flagged = r.get("cells"), r.get("flagged")
+        if not isinstance(cells, list) or len(cells) > 60 or not all(isinstance(c, dict) and isinstance(c.get("search"), dict) for c in cells):
+            return "cells must be a list of at most 60 searched cells"
+        if not isinstance(flagged, list) or len(flagged) > 5000:
+            return "flagged must be a list of at most 5000 pairs"
+        for f in flagged:
+            if not (isinstance(f, list) and len(f) == 4 and isinstance(f[0], str) and isinstance(f[1], str) and len(f[0]) < 40 and len(f[1]) < 40
+                    and (f[2] is None or isinstance(f[2], int)) and isinstance(f[3], int)):
+                return "a flagged pair is not [class, world, level, seed]"
     return None
 
 
@@ -112,6 +122,15 @@ def main(folders):
             if boxes:
                 print("             " + "; ".join("%s: %d" % kv for kv in sorted(boxes.items())))
         print("explore-add total: %d different additions from %d files\n" % (fresh, len(adds)))
+    for r in sorted((r for r in runs if r.get("study") == "search-localize"), key=lambda r: r["when"]):
+        done = [c for c in r["cells"] if c.get("localized")]
+        print("search-localize  %-12s %-8s %s  salt %s: %d cells found by the search, %d localized, %d flagged pairs" % (
+            r["model"].split("/")[-1], r["where"], r["when"], r.get("salt") or "(none)", len(r["cells"]), len(done), len(r["flagged"])))
+        for c in done:
+            s, l = c["search"], c["localized"]
+            w = (l.get("where", {}).get("answer_position") or {}).get("layers_that_bring_it_back")
+            print("    %-16s %-6s %-12s apart from layer %s; brought back at %s" % (
+                s["class"], s["world"], s["status"][:12], l.get("when", {}).get("apart_from_layer"), "%d to %d" % (w[0], w[-1]) if w else "no layer"))
     runs = [r for r in runs if r.get("study") == "inside-intent"]
     if not runs:
         print("no inside-study result files found"); return

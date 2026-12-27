@@ -50,6 +50,20 @@ failure by layer and position; it does not name the parts that carry it. Not don
 instrument sample (`hunt.py sample`), the dataset and the project page carrying these results, and a test that
 the explain step's findings hold on fresh pairs.
 
+**Search feeding localization is the primary capability (Eire, 2026-12-26: "automated adaptive search feeding
+directly into causal localization" should be the primary capability).** `experiments/localize.py` joins the two:
+`hunt.run`, then the cells the search found something in, strongest first (established, then confirmed fresh
+violations, break rate, flags), go to `explain.explain` with nothing chosen by hand in between; one result file of
+the study `search-localize` (`merge.py` checks and lists it). A **salt** (`hunt.SALT`, or `FAIR_SALT`) gives a run
+pairs of its own in the search, the confirmation and the explain step; with no salt the project's own runs are
+unchanged. `experiments/search.ipynb` (built by `make_search_notebook.py`) is that work for Colab (Eire, same day:
+"do the same work that i am doing locally, but use the collab servers", "maximize the work", "parralize if
+possible"): it tries every model in `MODELS` that fits the GPU, one run after another with fresh salts for
+`HOURS`, sends each finished run as a pull request under `contributions/`, and shuffles its model order so several
+sessions run in parallel without settings. `make_search_notebook.py run` is a short trial on the PC (`TRIAL`, tiny
+budget, never sent). Not checked: the explain step on models other than Qwen3 and Gemma 3 (a model that will not
+open is skipped and the reason printed), and a full run in Colab itself.
+
 **The cell rule (Eire, 2026-12-26):** a failure type is an intervention class together with a world, and a
 constant answer is ruled out before any class is credited: a world counts for a model only if it passes the base
 task there (`THRESHOLDS["base_task"]`, 0.8, scored evenly over Yes and No scenes). `hunt.py report` prints the

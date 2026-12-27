@@ -18,10 +18,11 @@ or wrong. It describes how models behave, where they differ, and, for two of the
 
 | Notebook | What it does | |
 | --- | --- | --- |
+| `experiments/search.ipynb` | **The main one.** An adaptive search finds where an open model's answers break, and each finding goes straight into causal localization inside the model (logit lens, activation patching, a direction for the right answer). Runs several models one after another for as long as the session lasts; open it in several sessions to run in parallel | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/search.ipynb) |
 | `experiments/explore.ipynb` | Shows what has been explored, then adds to it: one-sentence additions to plain scenes, rated before and after, each sorted into one of four boxes | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/explore.ipynb) |
 | `experiments/inside.ipynb` | Follows one fact ("accidentally" or "deliberately") through a model's layers with a probe and activation patching | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/inside.ipynb) |
 
-Both run on a free Colab GPU with an open model and need no sign-in to read the data.
+All three run on a free Colab GPU with an open model and need no sign-in to read the data. A larger GPU lets the search notebook take larger models.
 
 The words used here, tied to the standard terms from experiment design and testing: [docs/terms.md](docs/terms.md).
 

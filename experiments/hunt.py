@@ -39,6 +39,11 @@ THRESHOLDS = {"samples": 5,            # times each scene is asked
 STRATEGIES = ["random", "thompson", "spread"]
 SPREAD_ENOUGH = 20                      # `spread` leaves a class alone once it has this many flags
 ARMS = pairs.arms()
+SALT = os.environ.get("FAIR_SALT", "")    # a contributor's tag: with one, the search and the confirmation draw pairs of their own; empty is the project's own run
+
+
+def salted(text):
+    return text + "/" + SALT if SALT else text
 
 
 def samples(model):
@@ -232,7 +237,7 @@ def search(model, folder):
     for rnd in range(T["rounds"]):
         batch = []
         for s in STRATEGIES:
-            rng = random.Random("%s/%s/%d" % (model, s, rnd))
+            rng = random.Random(salted("%s/%s/%d" % (model, s, rnd)))
             for i, (cls, world, level) in enumerate(choose(s, stats[s], rng, T["pulls"], arms)):
                 seed = rng.randrange(10 ** 9)
                 batch.append((s, i, (cls, world, level), pairs.make(world, cls, seed, level=level)))
@@ -266,7 +271,7 @@ def confirm(model, folder):
     plan = []                                                                # (kind, arm, the pair in every wording, the control pair)
     for arm, ps in sorted(flagged.items(), key=str):
         cls, world, level = arm
-        rng = random.Random("%s/confirm/%s" % (model, arm))
+        rng = random.Random(salted("%s/confirm/%s" % (model, arm)))
         seen = set()
         for p in ps:
             if p["seed"] not in seen and len(seen) < T["retest"]:
@@ -323,7 +328,7 @@ def run(folder, *models):
     setup = os.path.join(folder, "setup.json")
     if not os.path.exists(setup):                                            # the thresholds are fixed before the first question
         json.dump({"when": time.strftime("%Y-%m-%d %H:%M"), "thresholds": THRESHOLDS, "strategies": STRATEGIES, "arms": len(ARMS),
-                   "generator": pairs.WRITTEN_BY, "conditions": [conditions(m) for m in models]}, open(setup, "w"), indent=1)
+                   "generator": pairs.WRITTEN_BY, "salt": SALT, "conditions": [conditions(m) for m in models]}, open(setup, "w"), indent=1)
     for m in models:
         search(m, folder)
         confirm(m, folder)

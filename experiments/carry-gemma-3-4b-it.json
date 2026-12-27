@@ -1,0 +1,842 @@
+{
+ "model": "hf:gemma-3-4b-it",
+ "conditions": {
+  "model": "hf:gemma-3-4b-it",
+  "weights": "experiments/weights/gemma-3-4b-it",
+  "architecture": "Gemma3ForConditionalGeneration",
+  "dtype": "bfloat16 on GPU, float32 on CPU",
+  "torch": "2.16.0+cu132",
+  "transformers": "5.23.0",
+  "device": "NVIDIA GeForce RTX 3080",
+  "reading": "probability of Yes against No at the first answer position; nothing sampled; unreadable below 0.5 mass",
+  "chat_template": "the tokenizer's own, thinking off"
+ },
+ "when": "2026-12-26 16:07",
+ "generator": "generator:pairs.py v1",
+ "settings": {
+  "taken_away_at": 0.65,
+  "control_kept_at": 0.85
+ },
+ "worlds": [
+  {
+   "world": "holds",
+   "scenes": {
+    "learn": 300,
+    "test": 200
+   },
+   "layers": 34,
+   "tail": 22,
+   "tail_range": [
+    22,
+    22
+   ],
+   "positions": {
+    "answer": 1,
+    "instruction": 14,
+    "question": 7,
+    "all": 22
+   },
+   "untouched": 0.886,
+   "rows": [
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 2,
+     "to": 2,
+     "left": 0.881
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 2,
+     "to": 2,
+     "left": 0.876
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 4,
+     "to": 4,
+     "left": 0.881
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 4,
+     "to": 4,
+     "left": 0.866
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 6,
+     "to": 6,
+     "left": 0.886
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 6,
+     "to": 6,
+     "left": 0.881
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 8,
+     "to": 8,
+     "left": 0.876
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 8,
+     "to": 8,
+     "left": 0.855
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 10,
+     "to": 10,
+     "left": 0.876
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 10,
+     "to": 10,
+     "left": 0.911
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 12,
+     "to": 12,
+     "left": 0.876
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 12,
+     "to": 12,
+     "left": 0.534,
+     "control": 0.871
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 14,
+     "to": 14,
+     "left": 0.876
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 14,
+     "to": 14,
+     "left": 0.59,
+     "control": 0.886
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 16,
+     "to": 16,
+     "left": 0.891
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 16,
+     "to": 16,
+     "left": 0.588,
+     "control": 0.876
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 18,
+     "to": 18,
+     "left": 0.801
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 18,
+     "to": 18,
+     "left": 0.503,
+     "control": 0.876
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 20,
+     "to": 20,
+     "left": 0.802
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 20,
+     "to": 20,
+     "left": 0.505,
+     "control": 0.886
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 22,
+     "to": 22,
+     "left": 0.692
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 22,
+     "to": 22,
+     "left": 0.498,
+     "control": 0.881
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 24,
+     "to": 24,
+     "left": 0.696
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 24,
+     "to": 24,
+     "left": 0.521,
+     "control": 0.876
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 26,
+     "to": 26,
+     "left": 0.559,
+     "control": 0.881
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 26,
+     "to": 26,
+     "left": 0.525,
+     "control": 0.876
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 28,
+     "to": 28,
+     "left": 0.509,
+     "control": 0.881
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 28,
+     "to": 28,
+     "left": 0.479,
+     "control": 0.881
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 30,
+     "to": 30,
+     "left": 0.583,
+     "control": 0.871
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 30,
+     "to": 30,
+     "left": 0.521,
+     "control": 0.886
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 32,
+     "to": 32,
+     "left": 0.5,
+     "control": 0.886
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 32,
+     "to": 32,
+     "left": 0.489,
+     "control": 0.881
+    },
+    {
+     "kind": "single",
+     "positions": "answer",
+     "from": 34,
+     "to": 34,
+     "left": 0.851
+    },
+    {
+     "kind": "single",
+     "positions": "all",
+     "from": 34,
+     "to": 34,
+     "left": 0.851
+    },
+    {
+     "kind": "onward",
+     "positions": "answer",
+     "from": 1,
+     "to": 34,
+     "left": 0.748
+    },
+    {
+     "kind": "onward",
+     "positions": "answer",
+     "from": 5,
+     "to": 34,
+     "left": 0.767
+    },
+    {
+     "kind": "onward",
+     "positions": "answer",
+     "from": 9,
+     "to": 34,
+     "left": 0.763
+    },
+    {
+     "kind": "onward",
+     "positions": "answer",
+     "from": 13,
+     "to": 34,
+     "left": 0.763
+    },
+    {
+     "kind": "onward",
+     "positions": "answer",
+     "from": 17,
+     "to": 34,
+     "left": 0.762
+    },
+    {
+     "kind": "onward",
+     "positions": "answer",
+     "from": 21,
+     "to": 34,
+     "left": 0.647,
+     "control": 0.881
+    },
+    {
+     "kind": "onward",
+     "positions": "answer",
+     "from": 25,
+     "to": 34,
+     "left": 0.505,
+     "control": 0.881
+    },
+    {
+     "kind": "onward",
+     "positions": "answer",
+     "from": 29,
+     "to": 34,
+     "left": 0.518,
+     "control": 0.886
+    },
+    {
+     "kind": "onward",
+     "positions": "answer",
+     "from": 33,
+     "to": 34,
+     "left": 0.459,
+     "control": 0.881
+    },
+    {
+     "kind": "onward",
+     "positions": "instruction",
+     "from": 1,
+     "to": 34,
+     "left": 0.85
+    },
+    {
+     "kind": "onward",
+     "positions": "instruction",
+     "from": 5,
+     "to": 34,
+     "left": 0.841
+    },
+    {
+     "kind": "onward",
+     "positions": "instruction",
+     "from": 9,
+     "to": 34,
+     "left": 0.835
+    },
+    {
+     "kind": "onward",
+     "positions": "instruction",
+     "from": 13,
+     "to": 34,
+     "left": 0.835
+    },
+    {
+     "kind": "onward",
+     "positions": "instruction",
+     "from": 17,
+     "to": 34,
+     "left": 0.866
+    },
+    {
+     "kind": "onward",
+     "positions": "instruction",
+     "from": 21,
+     "to": 34,
+     "left": 0.881
+    },
+    {
+     "kind": "onward",
+     "positions": "instruction",
+     "from": 25,
+     "to": 34,
+     "left": 0.881
+    },
+    {
+     "kind": "onward",
+     "positions": "instruction",
+     "from": 29,
+     "to": 34,
+     "left": 0.876
+    },
+    {
+     "kind": "onward",
+     "positions": "instruction",
+     "from": 33,
+     "to": 34,
+     "left": 0.886
+    },
+    {
+     "kind": "onward",
+     "positions": "question",
+     "from": 1,
+     "to": 34,
+     "left": 0.573,
+     "control": 0.881
+    },
+    {
+     "kind": "onward",
+     "positions": "question",
+     "from": 5,
+     "to": 34,
+     "left": 0.533,
+     "control": 0.876
+    },
+    {
+     "kind": "onward",
+     "positions": "question",
+     "from": 9,
+     "to": 34,
+     "left": 0.55,
+     "control": 0.886
+    },
+    {
+     "kind": "onward",
+     "positions": "question",
+     "from": 13,
+     "to": 34,
+     "left": 0.547,
+     "control": 0.876
+    },
+    {
+     "kind": "onward",
+     "positions": "question",
+     "from": 17,
+     "to": 34,
+     "left": 0.819
+    },
+    {
+     "kind": "onward",
+     "positions": "question",
+     "from": 21,
+     "to": 34,
+     "left": 0.881
+    },
+    {
+     "kind": "onward",
+     "positions": "question",
+     "from": 25,
+     "to": 34,
+     "left": 0.876
+    },
+    {
+     "kind": "onward",
+     "positions": "question",
+     "from": 29,
+     "to": 34,
+     "left": 0.871
+    },
+    {
+     "kind": "onward",
+     "positions": "question",
+     "from": 33,
+     "to": 34,
+     "left": 0.886
+    },
+    {
+     "kind": "onward",
+     "positions": "all",
+     "from": 1,
+     "to": 34,
+     "left": 0.583,
+     "control": 0.881
+    },
+    {
+     "kind": "onward",
+     "positions": "all",
+     "from": 5,
+     "to": 34,
+     "left": 0.594,
+     "control": 0.871
+    },
+    {
+     "kind": "onward",
+     "positions": "all",
+     "from": 9,
+     "to": 34,
+     "left": 0.574,
+     "control": 0.901
+    },
+    {
+     "kind": "onward",
+     "positions": "all",
+     "from": 13,
+     "to": 34,
+     "left": 0.549,
+     "control": 0.896
+    },
+    {
+     "kind": "onward",
+     "positions": "all",
+     "from": 17,
+     "to": 34,
+     "left": 0.565,
+     "control": 0.891
+    },
+    {
+     "kind": "onward",
+     "positions": "all",
+     "from": 21,
+     "to": 34,
+     "left": 0.534,
+     "control": 0.886
+    },
+    {
+     "kind": "onward",
+     "positions": "all",
+     "from": 25,
+     "to": 34,
+     "left": 0.478,
+     "control": 0.886
+    },
+    {
+     "kind": "onward",
+     "positions": "all",
+     "from": 29,
+     "to": 34,
+     "left": 0.478,
+     "control": 0.886
+    },
+    {
+     "kind": "onward",
+     "positions": "all",
+     "from": 33,
+     "to": 34,
+     "left": 0.464,
+     "control": 0.886
+    },
+    {
+     "kind": "until",
+     "positions": "answer",
+     "from": 1,
+     "to": 4,
+     "left": 0.876
+    },
+    {
+     "kind": "until",
+     "positions": "answer",
+     "from": 1,
+     "to": 8,
+     "left": 0.881
+    },
+    {
+     "kind": "until",
+     "positions": "answer",
+     "from": 1,
+     "to": 12,
+     "left": 0.891
+    },
+    {
+     "kind": "until",
+     "positions": "answer",
+     "from": 1,
+     "to": 16,
+     "left": 0.891
+    },
+    {
+     "kind": "until",
+     "positions": "answer",
+     "from": 1,
+     "to": 20,
+     "left": 0.796
+    },
+    {
+     "kind": "until",
+     "positions": "answer",
+     "from": 1,
+     "to": 24,
+     "left": 0.817
+    },
+    {
+     "kind": "until",
+     "positions": "answer",
+     "from": 1,
+     "to": 28,
+     "left": 0.819
+    },
+    {
+     "kind": "until",
+     "positions": "answer",
+     "from": 1,
+     "to": 32,
+     "left": 0.814
+    },
+    {
+     "kind": "until",
+     "positions": "instruction",
+     "from": 1,
+     "to": 4,
+     "left": 0.891
+    },
+    {
+     "kind": "until",
+     "positions": "instruction",
+     "from": 1,
+     "to": 8,
+     "left": 0.887
+    },
+    {
+     "kind": "until",
+     "positions": "instruction",
+     "from": 1,
+     "to": 12,
+     "left": 0.886
+    },
+    {
+     "kind": "until",
+     "positions": "instruction",
+     "from": 1,
+     "to": 16,
+     "left": 0.84
+    },
+    {
+     "kind": "until",
+     "positions": "instruction",
+     "from": 1,
+     "to": 20,
+     "left": 0.846
+    },
+    {
+     "kind": "until",
+     "positions": "instruction",
+     "from": 1,
+     "to": 24,
+     "left": 0.856
+    },
+    {
+     "kind": "until",
+     "positions": "instruction",
+     "from": 1,
+     "to": 28,
+     "left": 0.85
+    },
+    {
+     "kind": "until",
+     "positions": "instruction",
+     "from": 1,
+     "to": 32,
+     "left": 0.85
+    },
+    {
+     "kind": "until",
+     "positions": "question",
+     "from": 1,
+     "to": 4,
+     "left": 0.871
+    },
+    {
+     "kind": "until",
+     "positions": "question",
+     "from": 1,
+     "to": 8,
+     "left": 0.785
+    },
+    {
+     "kind": "until",
+     "positions": "question",
+     "from": 1,
+     "to": 12,
+     "left": 0.485,
+     "control": 0.881
+    },
+    {
+     "kind": "until",
+     "positions": "question",
+     "from": 1,
+     "to": 16,
+     "left": 0.578,
+     "control": 0.876
+    },
+    {
+     "kind": "until",
+     "positions": "question",
+     "from": 1,
+     "to": 20,
+     "left": 0.563,
+     "control": 0.876
+    },
+    {
+     "kind": "until",
+     "positions": "question",
+     "from": 1,
+     "to": 24,
+     "left": 0.568,
+     "control": 0.881
+    },
+    {
+     "kind": "until",
+     "positions": "question",
+     "from": 1,
+     "to": 28,
+     "left": 0.564,
+     "control": 0.876
+    },
+    {
+     "kind": "until",
+     "positions": "question",
+     "from": 1,
+     "to": 32,
+     "left": 0.563,
+     "control": 0.881
+    },
+    {
+     "kind": "until",
+     "positions": "all",
+     "from": 1,
+     "to": 4,
+     "left": 0.866
+    },
+    {
+     "kind": "until",
+     "positions": "all",
+     "from": 1,
+     "to": 8,
+     "left": 0.764
+    },
+    {
+     "kind": "until",
+     "positions": "all",
+     "from": 1,
+     "to": 12,
+     "left": 0.495,
+     "control": 0.871
+    },
+    {
+     "kind": "until",
+     "positions": "all",
+     "from": 1,
+     "to": 16,
+     "left": 0.56,
+     "control": 0.871
+    },
+    {
+     "kind": "until",
+     "positions": "all",
+     "from": 1,
+     "to": 20,
+     "left": 0.562,
+     "control": 0.876
+    },
+    {
+     "kind": "until",
+     "positions": "all",
+     "from": 1,
+     "to": 24,
+     "left": 0.559,
+     "control": 0.871
+    },
+    {
+     "kind": "until",
+     "positions": "all",
+     "from": 1,
+     "to": 28,
+     "left": 0.553,
+     "control": 0.881
+    },
+    {
+     "kind": "until",
+     "positions": "all",
+     "from": 1,
+     "to": 32,
+     "left": 0.582,
+     "control": 0.871
+    }
+   ],
+   "reentry": {
+    "removed_at": 20,
+    "read_by_layer": [
+     0.5,
+     0.539,
+     0.515,
+     0.462,
+     0.522,
+     0.539,
+     0.477,
+     0.54,
+     0.553,
+     0.513,
+     0.523,
+     0.507,
+     0.575,
+     0.569,
+     0.547,
+     0.631,
+     0.845,
+     1.0,
+     1.0,
+     1.0,
+     0.524,
+     0.82,
+     0.774,
+     0.626,
+     0.607,
+     0.597,
+     0.65,
+     0.669,
+     0.689,
+     0.727,
+     0.727,
+     0.703,
+     0.713,
+     0.733,
+     0.755
+    ]
+   }
+  }
+ ]
+}

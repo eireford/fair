@@ -167,6 +167,9 @@ def contributions(runs):
     import shortcut
     if not os.path.exists(os.path.join(runs, "shortcut", "done.json")):  # once: does a name's position, not its role, decide?
         shortcut.run(os.path.join(runs, "shortcut"))
+    import having
+    if not os.path.exists(os.path.join(runs, "having", "done.json")):  # once: having or receiving?
+        having.run(os.path.join(runs, "having"))
 
 
 def keep(path):

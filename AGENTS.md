@@ -259,7 +259,9 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   web search uses "Knows or Cares"; nearest is the 2026 paper "Knowing but Not Showing" (ambiguity). "No hurry to make it
   public" (Eire). The dataset carries a version (`VERSION` in `dataset.py`, now 0.1; Eire agreed the first release is 0.1);
   tag the repo and the dataset `v0.1` when it is released, not before. A paper comes later, once there are results (Eire). The name "Knows or Cares" is settled, with the subtitle "Do models use facts they can read?"; it goes out under Eire's own name, code and data together (Eire, by voice). Project page: `python3 experiments/make_site.py` writes `site/index.html`, kept as a private
-  claude.ai artifact (slug a2390d2b-968f-4e09-adc1-35ac371b9341).
+  claude.ai artifact (slug a2390d2b-968f-4e09-adc1-35ac371b9341). **It is also Eire's status view** (2026-12-26: "a web page that tells me in detail
+  everything that's been done and where the status is, and it just needs to get updated periodically"): after any run is
+  added to the ledger or finishes, give the entry a one-line `headline`, rebuild the page and update the artifact.
 - **What the terms allow (`docs/model-terms.md`, read 2026-12-25; not legal advice).** Harmless questions only,
   and never try to get round a model's safety measures: that is evaluation, which the terms allow; anything else
   needs the provider's consent first, so stop and ask Eire. Hosted models: an API key (Eire's to set up), short

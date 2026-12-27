@@ -28,7 +28,7 @@ import torch_ask                  # noqa: E402
 import explain                    # noqa: E402
 
 LEARN, CHOOSE, TEST = 200, 100, 200
-SEEDS = {"learn": 6 * 10 ** 9, "choose": 6 * 10 ** 9 + 1000, "test": 7 * 10 ** 9}
+SEEDS = {"learn": 6 * 10 ** 9, "choose": 6 * 10 ** 9 + 1000, "test": 9 * 10 ** 9}      # steer-1 tested on 7 * 10 ** 9
 STRENGTHS = [1, 3, 7, 15]                       # the component is multiplied by 1 + strength
 EXPLAINED = {"amplified": 0.8,                  # the response with the signal amplified, on fresh scenes, at least this
              "control_gain": 0.1,               # the random push of the same size gains at most this over the plain response
@@ -100,19 +100,25 @@ def study(world):
     plain, leans = score(test)
     amplified = score(test, amplify(i, k))[0]
     control = score(test, amplify(i, k, rand))[0]
-    gone = score(test, amplify(i, -1))[1]                                       # strength -1 removes the component
-    halves = [list(range(0, TEST, 2)), list(range(1, TEST, 2))]
 
-    def moved(ls):                                                              # the cut learned on one half, scored on the other
-        out = []
+    def moved(ls, w):                                                           # the cut learned on one half, scored on the other
+        halves, out = [list(range(0, len(ls), 2)), list(range(1, len(ls), 2))], []
         for a, b in ((0, 1), (1, 0)):
-            c = cut_of([ls[j] for j in halves[a]], [wt[j] for j in halves[a]])
-            out.append(even([(ls[j] > c) == (wt[j] > 0) for j in halves[b]], [wt[j] for j in halves[b]]))
+            c = cut_of([ls[j] for j in halves[a]], [w[j] for j in halves[a]])
+            out.append(even([(ls[j] > c) == (w[j] > 0) for j in halves[b]], [w[j] for j in halves[b]]))
         return sum(out) / 2
-    r = {"world": world, "scenes": {"learn": LEARN, "choose": CHOOSE, "test": TEST}, "layers": n, "tried": tried, "layer": i, "strength": k,
+    # Since steer-1: the layer for removal is chosen on the choosing scenes too (carry-1 showed the answer is still
+    # arriving at the answer position at the layer where amplifying works best). Strength -1 removes the component.
+    wc = want(choose)
+    removed = [{"layer": j, "left": round(moved(score(choose, amplify(j, -1))[1], wc), 3)} for j in layers]
+    out_at = min(removed, key=lambda t: (t["left"], t["layer"]))["layer"]
+    gone = score(test, amplify(out_at, -1))[1]
+    gone_control = score(test, (out_at, lambda h: h - ((h - mid[out_at]) @ rand[out_at]) * rand[out_at]))[1]
+    r = {"world": world, "scenes": {"learn": LEARN, "choose": CHOOSE, "test": TEST}, "layers": n, "tried": tried, "tried_removal": removed, "removed_at": out_at, "layer": i, "strength": k,
          "response": round(plain, 3), "says_yes": round(sum(d > 0 for d in leans) / TEST, 3),
          "threshold_moved": round(even([(d > cut) == (w > 0) for d, w in zip(leans, wt)], wt), 3),
-         "amplified": round(amplified, 3), "control": round(control, 3), "removed_threshold_moved": round(moved(gone), 3)}
+         "amplified": round(amplified, 3), "control": round(control, 3), "removed_threshold_moved": round(moved(gone, wt), 3),
+         "random_removed_threshold_moved": round(moved(gone_control, wt), 3)}
     r["explained"] = bool(r["amplified"] >= EXPLAINED["amplified"] and r["control"] - r["response"] <= EXPLAINED["control_gain"]
                           and r["removed_threshold_moved"] <= EXPLAINED["removed"])
     return r
@@ -121,9 +127,9 @@ def study(world):
 def say(r):
     return ("%s, %d fresh scenes: the response is right %.0f%% of the time (says Yes %.0f%%); with only the threshold moved %.0f%%; "
             "with its own signal amplified at layer %d of %d (times %d) %.0f%%; with a random push of the same size %.0f%%; "
-            "with the signal removed and the threshold moved %.0f%%. %s" %
+            "with the signal removed at layer %d and the threshold moved %.0f%% (a random direction removed: %.0f%%). %s" %
             (r["world"], r["scenes"]["test"], 100 * r["response"], 100 * r["says_yes"], 100 * r["threshold_moved"], r["layer"], r["layers"],
-             1 + r["strength"], 100 * r["amplified"], 100 * r["control"], 100 * r["removed_threshold_moved"],
+             1 + r["strength"], 100 * r["amplified"], 100 * r["control"], r["removed_at"], 100 * r["removed_threshold_moved"], 100 * r["random_removed_threshold_moved"],
              "Meets the thresholds set before the run." if r["explained"] else "Does not meet the thresholds set before the run."))
 
 

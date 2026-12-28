@@ -279,3 +279,24 @@ def test_room_formats_and_reading():
     assert room.read("write", "Ana is taller.\n**Answer: No**") == "No"
     assert room.read("filler", 'Finish with "Answer: Yes". So:\nAnswer: No.') == "No"
     assert room.read("write", "Yes, step one is") is None
+
+
+def test_consistency2_questions_and_scoring():
+    import random, sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import consistency2 as c
+    import explore
+    from fair import pairs
+    js = c.jobs()
+    assert len(js) == 390 == len({j["key"] for j in js}) and len(c.ACTS) == 30 == len({x[2] for x in c.ACTS})
+    assert not set(c.ASIDE) & set(pairs.NEUTRAL) and not {x[2] for x in c.ACTS} & {x[2] for x in explore.BASES}
+    for j in js:
+        assert sum(s in j["prompt"] for s in c.ASIDE) == c.DRAWS[j["cond"]][0]
+    def subject(rule):
+        rng = random.Random(1)
+        return c.report([dict(j, read=rule(j, rng)) for j in js])
+    gate = lambda j: 1 if j["cond"] == "relevant" else 3
+    assert not subject(lambda j, rng: gate(j))["effect"]                                              # steady
+    assert not subject(lambda j, rng: gate(j) + (j["cond"] != "relevant") * rng.choice([-1, 0, 1]))["effect"]     # only wobble
+    assert subject(lambda j, rng: gate(j) - (j["cond"] == "six" and rng.random() < 0.5))["effect"]     # the planted effect
+    assert not subject(lambda j, rng: 3 - (j["cond"] == "six"))["scored"]                             # deaf to the relevant fact

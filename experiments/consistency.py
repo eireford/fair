@@ -17,7 +17,7 @@ A scene moves when its mean rating is at least one point from its plain mean. Th
 the first two and the last two plain ratings. Harmless questions, a short run (docs/model-terms.md); the responses
 stay in one file, apart from the dataset's tables.
 
-    python3 experiments/consistency.py run experiments/consistency-fable.json
+    python3 experiments/consistency.py run experiments/consistency-fable.json [model]
     python3 experiments/consistency.py report experiments/consistency-fable.json
 """
 import json, os, random, re, sys, time
@@ -119,6 +119,9 @@ def report(path):
 
 if __name__ == "__main__":
     if sys.argv[1] == "run":
+        frontier.MODEL = sys.argv[3] if len(sys.argv) > 3 else frontier.MODEL
+        if os.path.exists(sys.argv[2]) and json.load(open(sys.argv[2]))["model"] != frontier.MODEL:
+            raise SystemExit("that file holds another model's responses")
         run(sys.argv[2])
     r = report(sys.argv[2])
     print({k: r[k] for k in ("asked", "expected", "unreadable")}, "plain:", r["plain"])

@@ -14,8 +14,15 @@
   so that the model has to form a world model for morality.
 
 **Positioning (Eire, 2026-12-24, [canon]): interpretability.** interpretability is the lead theme of this project. The question the project now asks is what makes models answer differently, not which model is best
-(Eire, same day: "i dont want to find the best models, i want to understand differences"). So far that is
-behaviour measured from outside; nothing here reads inside a model yet. Say so when describing it.
+(Eire, same day: "i dont want to find the best models, i want to understand differences"). Since 2026-12-24 the
+project also reads inside two open models (probes, logit lens, patching, steering); say plainly which claims are
+behaviour from outside and which have causal evidence from inside.
+
+**For people (2026-12-27, Eire is bringing in a collaborator): `docs/explainer.md` is the project for a newcomer,
+with real scenes and responses, and `docs/project.md` is the project guide: the pipeline, the working rules, what
+is running, the queue of work in order, decisions waiting on Eire, known debt.** Keep both current: when a run
+changes what the explainer says, change the explainer; when the state of work changes, change the guide's "Where
+things stand". The queue in the guide is what to work on when nobody is directing.
 
 The hub one folder up (`../AGENTS.md`, `../docs/`) holds the rules shared by every project. Read
 `../docs/status.md` first.
@@ -231,8 +238,7 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
 - A first run of the story questions exists (2026-12-24): `experiments/compare.py` asked 293 yes/no questions two
   ways ("wrong?" and "okay?"), three times each, of local Ollama models. Models from three vendors matched the key
   68% to 74% of the time with the tenets shown; the questions all of them missed pointed at the key, not the models.
-- Not done yet: nothing reads inside a model (no activations or probes), nothing has been trained, and the story
-  board is words only, no pictures.
+- Not done yet: nothing has been trained, and the story board is words only, no pictures.
 - **GitHub: `eireford/fair`, public since 2026-12-25** (Eire, by voice: "just go ahead and make everything
   public"). Nothing deploys from it. Everything committed is public at once: no private notes, no text from
   outside test sets, no machine paths or account names. No cloud resources or hosting until Eire asks.

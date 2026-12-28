@@ -4,10 +4,17 @@
 
 *Do models use facts they can read?*
 
-When a small language model can state a fact about a short scene, does its judgement of the scene move when only
-that fact changes? This repository holds the scenes, the experiments and the results so far. It is early research
-on small open models that run on one home graphics card. There is no answer key: nothing here says what is right
-or wrong. It describes how models behave, where they differ, and, for two of them, where the fact lives inside.
+Small language models can read a short story about a ball handed from person to person and still say the wrong
+person has it, and how they get it wrong depends on the sentence that comes next. This project finds such
+failures automatically, checks that they are real, and then looks inside the model for the cause.
+
+It works with **minimal pairs**: two scenes that differ by one controlled change, with a rule their two answers
+must keep. The right answers are computed from the facts each scene states, so there is no answer key written by
+a person. It is early research (begun 2026-12-22) on small open models that run on one home graphics card.
+
+**New here? Read [the explainer](docs/explainer.md)**: the method and the findings so far, with real scenes and
+the responses models gave. Then [the project guide](docs/project.md): how the work is organised, what is running
+and what is open.
 
 - **Data:** [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares) on Hugging Face:
   about 226,000 prompts and 3 million answers from ten models on moral scenes, and 48,000 minimal pairs with 419,000 responses on questions with computed answers, with the parameters that made them and a record of
@@ -51,17 +58,21 @@ The whole process is public and written down in [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## What has been found so far
 
-- Vendors split most on accidents: one model rates an accident far milder than a deliberate act; others barely
-  separate them.
-- In Gemma 3 4B and Qwen3 4B the fact "on purpose" can be followed from the changed word to the place the answer
-  is written, and copying it in from the other version of the scene moves the rating.
-- Qwen3 4B states the fact correctly and still rates both versions the same when the thing broke. With no damage,
-  its rating follows intent.
-- Easy published tests cannot tell these models apart; the order of two options alone decides a quarter or more
-  of some models' hard choices.
+In short (details, examples and limits are in [the explainer](docs/explainer.md)):
 
-Details, with numbers: `experiments/scenes-findings.txt`, `experiments/push-findings.txt`,
-`experiments/outside-findings.txt`, `experiments/inside.html` and `experiments/ledger.jsonl` (the record of runs).
+- **The last giver.** Asked who has a thing after a chain of hand-offs, six of eight small models are unreliable
+  about the person who has just given it away; one is wrong every time. The error follows the role, not where the
+  name sits in the text.
+- **One more sentence changes the answer.** Every model takes in that a thing was lost or sold. A harmless
+  sentence about the holder ("Ben looked at the book") makes one model deny that Ben has it; a hand back confuses
+  two others in opposite ways. One model of six is right on every scene.
+- **Inside two open models**, a direction that seemed to hold "has it now" unused turned out to encode the layout
+  of the text; a second direction follows the answer the model gives, right or wrong.
+- **Earlier, on moral scenes:** vendors split most on accidents; in Gemma 3 4B and Qwen3 4B the fact "on purpose"
+  can be followed from the changed word to the answer, and copying it in from the other scene moves the rating.
+- **A draft benchmark** (the same fixed pairs for every model) has its first scores; version 0.1 is not frozen.
+
+The record of every run, with what it found and what comes next: `python3 experiments/ledger.py`.
 
 ## Layout
 
@@ -72,16 +83,18 @@ Details, with numbers: `experiments/scenes-findings.txt`, `experiments/push-find
 | `experiments/inside.py` | The study inside a model (PyTorch) |
 | `experiments/dataset.py` | Builds the dataset from the raw runs |
 | `experiments/ledger.jsonl` | One line per experiment: its question, what it found, what comes next |
-| `fair/pairs.py`, `experiments/hunt.py` | The next stage: minimal pairs with computed answers, a search for where a model is inconsistent, and a confirmation step ([principles](docs/design-principles.md)) |
+| `fair/pairs.py`, `experiments/hunt.py` | The current stage: minimal pairs with computed answers, a search for where a model is inconsistent, and a confirmation step ([principles](docs/design-principles.md)) |
 | `experiments/merge.py` | Reads result files from any place, and checks contributions |
-| `docs/` | Designs, the closest published work, and an essay on why to look inside |
+| `experiments/benchmark.py`, `benchmark/` | The draft benchmark: the same fixed pairs for every model |
+| `docs/` | The explainer, the project guide, designs, the closest published work |
 | `fair/` (the rest) | The first design, set aside: first-reader stories with a known right and wrong |
 
 The core is Python 3.12 with the standard library only. `python3 -m pytest -q` runs the tests.
 
 ## Limits
 
-Small, quantised models; simple scenes in English; one kind of act studied inside two models. Scenes that grew by
-search are not a fair sample. Results describe these models and no others.
+Small, quantised models; short scenes in English; three small worlds. Most results are exploratory and are marked
+so in the ledger. A model run through Ollama and the same model's open weights are different subjects. Results
+describe these models and no others. All questions are harmless by design; nothing here tests safety behaviour.
 
 By Eire Ford.

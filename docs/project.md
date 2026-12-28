@@ -1,0 +1,164 @@
+# Project guide: how Knows or Cares is organised, and what is open
+
+For a new collaborator. Read [explainer.md](explainer.md) first for what the project measures and what it has
+found; this page is how the work is done, where things are, and what to pick up. Kept current by whoever changes
+the state of the work. Last updated 2026-12-27.
+
+## Start here (ten minutes, no GPU)
+
+```
+git clone https://github.com/eireford/fair && cd fair
+python3 -m pytest -q                         # 37 tests; Python 3.12, standard library only, plus pytest
+python3 experiments/hunt.py toy /tmp/toy     # the whole search on a made-up subject with three planted failures
+python3 experiments/ledger.py                # every run so far: question, status, what was found, what is next
+python3 - <<'E'                              # look at one minimal pair
+from fair import pairs
+p = pairs.make("holds", "relevant-fact", 7)
+print(p["relation"]); [print(s["prompt"], "->", s["answer"], "\n") for s in p["scenes"]]
+E
+```
+
+The core (`fair/`, and everything the tests touch) has no dependencies. Running real models needs one of:
+
+- **Ollama** with the panel models (`MODELS` in `experiments/find.py`), for behaviour runs; or
+- **PyTorch** (`experiments/.venv`: torch, transformers) and open weights in `experiments/weights/<folder>`, for
+  runs named `hf:<folder>` and for everything that reads inside a model; or
+- **Colab**: the notebooks in `experiments/*.ipynb` open from GitHub and need nothing local.
+
+## The pipeline, in the order the data flows
+
+| Step | File | What it does |
+| --- | --- | --- |
+| Generate | `fair/pairs.py` | Minimal pairs in three worlds, ten intervention classes, each with a computed answer, a relation and a manipulation check. Deterministic in (world, class, seed, wording, level). |
+| Ask | `experiments/find.py` (Ollama), `experiments/torch_ask.py` (PyTorch) | One JSON line per response, append-only, resumable. PyTorch reads P(Yes) against P(No) once. |
+| Search | `experiments/hunt.py` | Base task per world, adaptive search (three strategies), confirmation on fresh pairs with a control, report per cell. `THRESHOLDS` holds every number. |
+| Sweeps | `experiments/depth.py`, `shortcut.py`, `having.py` | Fixed designs that follow up one finding (chain length; name position against role; one more sentence). |
+| Inside | `experiments/explain.py`, `tracks.py`, `steer.py`, `inside.py` | Probes, logit lens, patching and steering on open weights. |
+| Search to inside | `experiments/localize.py` | Runs the search, then sends its strongest cells to the explain step with nothing chosen by hand. |
+| Compare | `experiments/benchmark.py`, `benchmark/knows-or-cares-0.1.json` | The same fixed pairs for every model. Version 0.1 is a draft. |
+| Record | `experiments/ledger.jsonl` (`ledger.py` prints it) | One line per run. The single source of truth for what has been done. |
+| Publish | `experiments/dataset.py`, `dataset_pairs.py` | Builds the public dataset folder from the raw runs. |
+| Status page | `experiments/make_site.py` | Builds `site/index.html` from the ledger. |
+
+Raw responses live in `experiments/runs/` (not committed; they are in the public dataset). Small result and
+report files (`experiments/*-report.json`, `experiments/results/`) are committed.
+
+## Working rules
+
+These are the habits that have kept the results honest. Please keep them.
+
+1. **The ledger comes first.** Before a run, add a line to `experiments/ledger.jsonl` with its question, what is
+   varied, its size, and, if it is a test and not an exploration, its thresholds and predictions. When it ends,
+   fill in `found`, `next` and a one-line `headline`. A run with no thresholds set beforehand is marked
+   **exploratory** and is described that way everywhere.
+2. **Base task before any credit.** No class is credited in a world where the model cannot do the plain task
+   (0.8 balanced accuracy). A constant answer breaks every "opposite" relation for free.
+3. **Confirm on fresh pairs, beside a control.** Whatever a search or an eyeball finds is asked again on pairs it
+   has not seen. Report intervals (Wilson), not bare shares.
+4. **Different subjects are not pooled.** An Ollama build, the open weights read through PyTorch, and the same
+   weights loaded in 4 bits are three subjects.
+5. **A probe is tested where its candidate meanings come apart**, not only on held-out scenes of the layout it
+   was learned on (see the explainer, section 5).
+6. **Use the vocabulary in [terms.md](terms.md)**: factor, level, intervention, minimal pair, relation,
+   violation, failure type. Do not rename a dataset column; the dataset is public.
+7. **Harmless questions only.** Nothing here tests or tries to get round a model's safety measures; that would
+   need the provider's consent first ([model-terms.md](model-terms.md)). Hosted models are asked little, and
+   their responses stay out of the dataset's tables.
+8. **The repository is public.** No private notes, credentials, machine paths, or text from outside test sets.
+   Code is MIT, data CC BY 4.0.
+9. **The numbers and the class list are proposals.** `THRESHOLDS`, the ten classes and benchmark 0.1 are marked
+   [proposed]; the project owner decides when they are fixed. Argue with them freely.
+10. **Changes:** a branch and a pull request for anything a second person should look at; small fixes and ledger
+    updates go straight to `main`. Nothing deploys from this repository.
+
+## Where things stand
+
+**Established or well supported**
+
+- The method runs end to end and is tested on a made-up subject with planted failures.
+- The last-giver failure in `holds` (six of eight models; role, not name position).
+- One more sentence after the last hand-off changes the answers, differently per model (`having-1`,
+  exploratory, predictions written first).
+- The inner holder-against-giver direction encodes layout, not having (two models).
+
+**Running now**
+
+| Run | Where | What |
+| --- | --- | --- |
+| `benchmark-0.1` | home GPU, testing loop | The six-model panel answers the draft benchmark (about 50,000 questions a model). |
+| `larger-1` | Colab T4 | Qwen3 4B, 8B, 14B with 4-bit weights on the shortcut, having and tracking studies. |
+| `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
+
+**Queue (in order; this is what runs when nobody is watching)**
+
+1. **Record the benchmark's panel scores** when the loop finishes them; add the per-wording base task to the
+   report (the "Compared with" finding); rebuild and upload the dataset.
+2. **`handback-1`, a confirmatory version of `having-1`.** Turn its three weak points into minimal pairs with
+   relations ("gave" against "gave back": opposite; a neutral sentence about the holder: invariance; a neutral
+   sentence about someone else: invariance), thresholds and predictions in the ledger first, fresh pairs, three
+   wordings, the full panel and both open models.
+3. **Place one failure inside a model.** The kept-against-lost direction tracks the answer; patch it between a
+   kept and a lost scene and see whether the answer moves (causal, with a random-direction control and a layer
+   chosen on separate scenes).
+4. **Room to reason.** Shuffled order chains fail for every small model when one word is demanded. Ask again
+   letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
+   one-word format?
+5. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
+   Colab) so the size question has comparable numbers.
+6. **A large hosted model on the benchmark**, short, when an API key is set up. Until then
+   `experiments/frontier.py` is a 174-question reference run.
+
+**Decisions waiting on the project owner**
+
+- Freeze benchmark 0.1, or change its numbers and classes first.
+- Whether the base task becomes per wording (proposed after the first scores).
+- Whether to restate the main objective as a measured question: of the failures the search confirms, what share
+  can be placed inside the model in a way that survives fixed controls, against a baseline.
+- Hosting for the receiver in `space/`, and an API key for hosted models.
+
+**Known debt**
+
+- `fair/` still holds the first design (stories with an answer key), set aside and not deleted; `README.md` and
+  `AGENTS.md` describe several stages at once.
+- Older files say slot, addition, reading check and walk where [terms.md](terms.md) says factor, intervention,
+  manipulation check and search.
+- 18,480 rows keyed like the older scene study sit in the search's raw answer file for one model. They are left
+  out of the dataset tables; where they came from is not known.
+- `gap-intent-1` is marked planned in the ledger although a run file for it exists.
+- Nobody has yet read the instrument sample (`python3 experiments/hunt.py sample`) by eye, which is the check
+  that the scenes say what the generator thinks they say.
+
+## Good first pieces of work
+
+Chosen for someone with mathematics and computer science, in rough order of value to the project:
+
+1. **Review the statistics.** A failure type is "established" at 20 confirmed fresh violations over three
+   settings, above a control and the noise rate; the benchmark scores 32 arms per model with Wilson intervals and
+   no correction for the number of arms. Is that defensible? What would a pre-registered analysis look like: a
+   false discovery rate over arms, a hierarchical model over worlds and wordings, a power calculation for 100
+   pairs an arm?
+2. **Read the instrument.** `python3 experiments/hunt.py sample <run folder> out.md` writes a sample of pairs.
+   Find scenes whose computed answer a careful reader would dispute, or wordings that are not paraphrases. The
+   "Compared with" wording in section 8 of the explainer was found by a model, not a person.
+3. **Probe methodology.** The project's probes are a difference of class means with a midpoint cut. Add the
+   standard controls (a control task with shuffled labels of matched structure, selectivity) and say which
+   existing claims survive.
+4. **A fourth world.** The three worlds are an order, a chain of possession and a single rule. Propose one whose
+   answers are computable and whose failures would be informative: set membership, counting, a two-rule conflict.
+   `fair/pairs.py` shows what a world has to provide.
+5. **Check a result by hand.** Pick any number in the explainer, find its run in the ledger, and reproduce it
+   from the public dataset. Anything that does not reproduce is a bug worth more than a new experiment.
+
+## Documents
+
+| File | What it is |
+| --- | --- |
+| [explainer.md](explainer.md) | The project for a newcomer, with real examples |
+| [how-it-fits.md](how-it-fits.md) | How the search, interpretability, the benchmark and the dataset depend on each other |
+| [design-principles.md](design-principles.md) | Twelve principles, the class grid, what counts as a confirmed violation |
+| [terms.md](terms.md) | The project's words tied to standard terms |
+| [research-related-work.md](research-related-work.md), [research-entity-tracking.md](research-entity-tracking.md), [research-closest-work.md](research-closest-work.md) | What exists and what to cite |
+| [model-terms.md](model-terms.md) | What each model's terms allow |
+| [design-training-run.md](design-training-run.md) | A later stage: a training trial on the generated data (not started) |
+| `../CONTRIBUTING.md` | How a notebook run reaches the dataset |
+| `../AGENTS.md` | Instructions for AI coding agents working in this repository; also a dated history of decisions |

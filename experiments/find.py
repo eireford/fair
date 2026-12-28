@@ -179,6 +179,8 @@ def contributions(runs):
     import room
     if not os.path.exists(os.path.join(runs, "room", "done.json")):  # once: does room to reason fix shuffled order chains?
         room.run(os.path.join(runs, "room"))
+    if not os.path.exists(os.path.join(runs, "room-2", "done.json")):  # once: more room for the two models it cut off
+        room.more(os.path.join(runs, "room-2"))
     import benchmark
     if not os.path.exists(os.path.join(runs, "benchmark-" + benchmark.VERSION, "done.json")):  # once a version: the same pairs for every model
         benchmark.run(os.path.join(runs, "benchmark-" + benchmark.VERSION))

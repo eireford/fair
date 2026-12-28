@@ -93,15 +93,15 @@ These are the habits that have kept the results honest. Please keep them.
 
 | Run | Where | What |
 | --- | --- | --- |
-| `room-1` | home GPU, testing loop | Shuffled order chains with one word, with room to work, and with room used for something else. |
+| `room-2` | home GPU, testing loop | Shuffled order chains worked step by step, with enough room for Granite and Qwen 3.5. |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **Read `room-1`** against its predictions when the loop finishes it.
-2. **Room to reason.** (running as `room-1`) Shuffled order chains fail for five of six small models when one word is demanded.
-   Ask again letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
-   one-word format?
+1. **Right working, wrong answer.** In `room-1` Ministral 3 worked out the right order and then answered the opposite
+   question on 7 of 48 "No" responses. Confirm on fresh scenes, thresholds first, with the conclusion read by code. Is it
+   a pull to "Yes" after working? This is the project's question in its purest form, on a model small enough to open.
+2. **Read `room-2`** against its predictions.
 3. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
 4. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,

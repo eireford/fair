@@ -35,6 +35,14 @@ def jobs():
     return out
 
 
+def more(folder):
+    """room-2: the step-by-step format again with room for 2,500 tokens, for the two models room-1 cut off most."""
+    os.makedirs(folder, exist_ok=True)
+    for m in ("granite4.2:8b", "qwen3.5:9b"):
+        find.run(os.path.join(folder, "answers.jsonl"), m, alljobs=[dict(j, room=2500) for j in jobs() if j["how"] == "write"])
+    json.dump({"when": time.strftime("%Y-%m-%d %H:%M")}, open(os.path.join(folder, "done.json"), "w"))
+
+
 def read(how, text):
     if how == "word":
         return hunt.parse(text)

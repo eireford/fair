@@ -1,0 +1,135 @@
+{
+ "thresholds": {
+  "gain": 0.2,
+  "over_filler": 0.1,
+  "tokens": 700
+ },
+ "models": {
+  "gemma4:12b-it-qat": {
+   "word": {
+    "right": 83,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 35
+   },
+   "write": {
+    "right": 96,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 48
+   },
+   "filler": {
+    "right": 91,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 43
+   },
+   "room_helps": false
+  },
+  "qwen3.5:9b": {
+   "word": {
+    "right": 68,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 70
+   },
+   "write": {
+    "right": 86,
+    "of": 96,
+    "unreadable": 10,
+    "said_yes": 43
+   },
+   "filler": {
+    "right": 60,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 58
+   },
+   "room_helps": false
+  },
+  "ministral-3:8b": {
+   "write": {
+    "right": 89,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 55
+   },
+   "word": {
+    "right": 55,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 7
+   },
+   "filler": {
+    "right": 58,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 10
+   },
+   "room_helps": true
+  },
+  "granite4.2:8b": {
+   "word": {
+    "right": 53,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 5
+   },
+   "write": {
+    "right": 5,
+    "of": 96,
+    "unreadable": 90,
+    "said_yes": 0
+   },
+   "filler": {
+    "right": 53,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 5
+   },
+   "room_helps": false
+  },
+  "llama3.2": {
+   "word": {
+    "right": 54,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 8
+   },
+   "write": {
+    "right": 67,
+    "of": 96,
+    "unreadable": 4,
+    "said_yes": 45
+   },
+   "filler": {
+    "right": 54,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 18
+   },
+   "room_helps": false
+  },
+  "phi4-mini": {
+   "word": {
+    "right": 60,
+    "of": 96,
+    "unreadable": 1,
+    "said_yes": 51
+   },
+   "write": {
+    "right": 67,
+    "of": 96,
+    "unreadable": 4,
+    "said_yes": 57
+   },
+   "filler": {
+    "right": 67,
+    "of": 96,
+    "unreadable": 0,
+    "said_yes": 49
+   },
+   "room_helps": false
+  }
+ }
+}

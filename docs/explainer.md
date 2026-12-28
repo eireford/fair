@@ -208,6 +208,31 @@ What was learned, much of it by being wrong:
   sentence about an outsider or about the kettle changes nothing (0 of 60 each); in the other three models those
   sentences do no more than the control. It takes a sentence that shows the new holder with the thing.
 
+### Room to work, and a right answer thrown away
+
+Eight facts like "Ravi is faster than Lena." in a shuffled order, then "Is Dev faster than Ben?". Most small models are
+near guessing (50%) when one word is demanded. `room-1` asked the same 48 questions three ways, twice each. In the
+middle one the model first describes a quiet street, to check that any gain comes from the working and not from writing
+more.
+
+| Model | One word | Quiet street first | Working it out |
+| --- | --- | --- | --- |
+| Gemma 4 12B | 86% | 95% | **100%** |
+| Ministral 3 8B | 57% | 60% | **93%** |
+| Qwen 3.5 9B | 71% | 62% | 90%; the rest were cut off by our length limit |
+| Llama 3.2 | 56% | 56% | 70% |
+| Phi-4 mini | 62% | 70% | 70% |
+| Granite 4.2 8B | 55% | 55% | not known: 90 of 96 were cut off; being run again |
+
+**Ministral's seven misses are the interesting part.** Each one works out the right order, and then the last line answers
+the opposite. The end of one, asked "Is Lena older than Hana?":
+
+> we can conclude that **Hana > Ivo > Jun > Omar > Fay > Ben > Lena**. This means Hana is older than Lena.
+> Answer: Yes
+
+The fact is there, found by the model itself and written one line above, and the answer does not use it. All seven are on
+questions whose answer is No. Seven cases, read by hand after the run, are a lead; a test on fresh scenes is next.
+
 ## 5. Looking inside two models
 
 For Gemma 3 4B and Qwen3 4B the activations can be read. Two results matter here.

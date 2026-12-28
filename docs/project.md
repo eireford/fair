@@ -90,17 +90,16 @@ These are the habits that have kept the results honest. Please keep them.
 | Run | Where | What |
 | --- | --- | --- |
 | `benchmark-0.1` | home GPU, testing loop | The six-model panel answers the draft benchmark (about 50,000 questions a model). |
-| `repair-1` | home GPU | Where in Gemma 3 4B a sentence about the holder repairs the last-giver answer (activation patching by layer). |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
 1. **Record the benchmark's panel scores** when the loop finishes them; add the per-wording base task to the
    report (the "Compared with" finding); rebuild and upload the dataset.
-2. **Place the repair inside a model.** In Gemma 3 4B a sentence about the holder turns the last giver's wrong
-   Yes into a right No. Copy the activation at the answer position from the repaired scene into the plain one
-   (and back), layer by layer, and see where the answer moves (causal, with a control that copies from an
-   unrelated plain scene, and a layer chosen on separate pairs).
+2. **Finish placing the repair** (`repair-1` placed it at the answer position from layer 20 in Gemma 3 4B; the
+   question-position result is exploratory because its control was invalid). Needed: a control that keeps the
+   question fixed, single-position patches in the question (the name, "have", "now"), and the reverse question:
+   what is missing at layers 10 to 14 in the plain scene?
 3. **Room to reason.** Shuffled order chains fail for every small model when one word is demanded. Ask again
    letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
    one-word format?

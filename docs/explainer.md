@@ -220,7 +220,19 @@ distribution* has not shown what it encodes; it has to be tested where the candi
 fresh scenes 89% (Gemma) and 93% (Qwen) of the time, and across all eight kinds of scene it falls where the
 model's *answer* falls, right or wrong. So far there is no sign of a correct answer held inside and ignored.
 
-The one case with causal evidence is an earlier study on a different kind of scene ("accidentally" against
+**Where the repair happens (causal).** Section 4 ended with a surprise: a harmless sentence about the holder
+turns Gemma 3 4B's wrong Yes about the last giver into a right No. `repair-1` copied the repaired scene's
+activations into the plain scene's run, one layer at a time (activation patching), on fresh pairs, with the layer
+chosen on one set of pairs and scored on another. At the answer position the copy does nothing up to layer 14,
+moves the answer 35% of the way at layer 18, 77% at layer 20 and 95% at layer 24; at layer 20 it flips 58% of
+answers to No, and the same copy from an unrelated scene flips none. Over the question's positions the copy works
+at layers 12 and 14 (it flips 79% and 97% of answers) and fades by layer 20. So the effect of the extra sentence
+reaches the question around layers 12 to 14 and the answer position from about layer 20. Two honest notes: the
+rule set beforehand picked layer 10 for the question, where the control turned out to be invalid (copying another
+scene's question in changes who is asked about), so the question result is exploratory; and the prediction that
+the question copy would work from the first layers was wrong.
+
+Another case with causal evidence is an earlier study on a different kind of scene ("accidentally" against
 "deliberately"): there the fact can be followed from the changed word to the answer position layer by layer, and
 copying the activation from one scene into the other moves the model's rating.
 

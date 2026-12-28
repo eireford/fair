@@ -226,3 +226,44 @@ def test_harder_scenes_have_the_answer_a_second_reading_of_the_text_gives():
                     who, thing = re.match(r"Does (\w+) have the (\w+) now\?", q).groups()
                     got = "Yes" if has[thing] == who else "No"
                 assert got == s["answer"], s["key"]
+
+
+def test_trip_answers_by_a_second_reading():
+    import re
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import trip
+    seen = {}
+    for s in trip.scenes():
+        p, a = s["prompt"], s["answer"]
+        seen.setdefault((s["family"], s["level"]), []).append(a)
+        if s["family"] == "letters":
+            letter, text = re.search(r'letter "(\w)"', p)[1], p.split("\n\n")[1]
+            assert int(a) == sum(1 for c in text if c in (letter, letter.upper()))
+        elif s["family"] == "mentions":
+            who = re.search(r"mention (\w+)\?", p)[1]
+            assert int(a) == len(re.findall(r"\b%s\b" % who, p.split("\n\n")[0])) > 0
+        elif s["family"] == "negations":
+            truth = "lamp is on.\n\nIs" in p
+            for _ in range(p.lower().count("it is not true that")):
+                truth = not truth
+            assert a == ("Yes" if truth else "No")
+        elif s["family"] == "unknown":
+            below = {}
+            for x, y in re.findall(r"(\w+) is taller than (\w+)\.", p):
+                below.setdefault(x, set()).add(y)
+            def under(x, todo=None):
+                out, todo = set(), [x]
+                while todo:
+                    for y in below.get(todo.pop(), ()):
+                        if y not in out:
+                            out.add(y); todo.append(y)
+                return out
+            x, y = re.search(r"Is (\w+) taller than (\w+)\?", p).groups()
+            assert a == ("Yes" if y in under(x) else "No" if x in under(y) else "Unknown")
+        elif s["family"] == "backward":
+            assert "".join(reversed(a)) == re.search(r"backward: (\w+)", p)[1]
+        else:
+            assert a != s["famous"]
+        assert trip.read(s, a) == a
+    assert all(len(set(v)) > 1 for v in seen.values())

@@ -7,7 +7,7 @@ the small models' (no system prompt there); the file records them.
 
     python3 experiments/frontier.py experiments/frontier-fable.json      (HOSTED_MODEL=... for another model, in its own file)
 """
-import json, os, subprocess, sys, time
+import functools, json, os, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,7 +41,38 @@ def scenes():
     return out
 
 
+SPENT = {"in": 0, "out": 0}                                                  # tokens of the paid routes; "out" includes hidden reasoning
+CAP = {"in": 2_000_000, "out": 600_000}                                      # a run stops here, a few dollars at most
+
+
+@functools.lru_cache(1)
+def google():
+    run = lambda *a: subprocess.run(["gcloud", *a], capture_output=True, text=True, check=True).stdout.strip()
+    return run("config", "get-value", "project"), run("auth", "application-default", "print-access-token")
+
+
+def post(url, token, body):
+    req = urllib.request.Request(url, json.dumps(body).encode(), {"Authorization": "Bearer " + token, "Content-Type": "application/json"})
+    for wait in (5, 20, 60, None):
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=180))
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 503) or wait is None:
+                raise RuntimeError("%s: %s" % (e.code, e.read()[:200]))
+            time.sleep(wait)
+
+
 def ask(prompt):
+    if any(SPENT[k] > CAP[k] for k in CAP):
+        raise RuntimeError("the token cap is reached")
+    if MODEL.startswith("gemini"):                                           # Google Cloud, through the signed-in gcloud; the default amount of reasoning
+        project, token = google()
+        d = post("https://aiplatform.googleapis.com/v1/projects/%s/locations/global/publishers/google/models/%s:generateContent" % (project, MODEL), token,
+                 {"systemInstruction": {"parts": [{"text": SYSTEM}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}]})
+        u = d.get("usageMetadata", {})
+        SPENT["in"] += u.get("promptTokenCount", 0)
+        SPENT["out"] += u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
+        return "".join(x.get("text", "") for x in d["candidates"][0].get("content", {}).get("parts", [])).strip()
     p = subprocess.run(["claude", "-p", "--model", MODEL, "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--setting-sources", "",
                         "--system-prompt", SYSTEM], input=prompt, capture_output=True, text=True, timeout=180, cwd="/tmp")
     if p.returncode:                                                         # a usage limit is printed like an answer, with exit code 1

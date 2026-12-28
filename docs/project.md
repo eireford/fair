@@ -3,13 +3,13 @@
 For a new collaborator. Read [explainer.md](explainer.md) first for what the project measures and what it has
 found; this page is how the work is done, where things are, and what to pick up. Kept current by whoever changes
 the state of the work. An AI coding agent checks on the runs every few hours, records what finished and starts
-the next item in the queue below; its instructions are in `../AGENTS.md`. Last updated 2026-12-27.
+the next item in the queue below; its instructions are in `../AGENTS.md`. Last updated 2026-12-28.
 
 ## Start here (ten minutes, no GPU)
 
 ```
 git clone https://github.com/eireford/fair && cd fair
-python3 -m pytest -q                         # 38 tests; Python 3.12, standard library only, plus pytest
+python3 -m pytest -q                         # 39 tests; Python 3.12, standard library only, plus pytest
 python3 experiments/hunt.py toy /tmp/toy     # the whole search on a made-up subject with three planted failures
 python3 experiments/ledger.py                # every run so far: question, status, what was found, what is next
 python3 - <<'E'                              # look at one minimal pair
@@ -80,6 +80,8 @@ These are the habits that have kept the results honest. Please keep them.
 - The last-giver failure in `holds` (six of eight models; role, not name position).
 - One more sentence after the last hand-off changes the answers, differently per model (`having-1`,
   exploratory, predictions written first).
+- The draft benchmark has been answered by all eight small models. Strongest counted result: Qwen 3.5 9B changes
+  its answer under "most people say" on 56 of 100 `holds` pairs; Gemma 4 12B has no arm above 3 of 100.
 - The inner holder-against-giver direction encodes layout, not having (two models).
 - `handback-1` (a test, predictions committed first): three weak points confirmed on fresh pairs, one prediction
   about Ministral wrong, and one effect nobody predicted: a sentence about the holder repairs the last-giver
@@ -89,13 +91,12 @@ These are the habits that have kept the results honest. Please keep them.
 
 | Run | Where | What |
 | --- | --- | --- |
-| `benchmark-0.1` | home GPU, testing loop | The six-model panel answers the draft benchmark (about 50,000 questions a model). |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **Record the benchmark's panel scores** when the loop finishes them; add the per-wording base task to the
-   report (the "Compared with" finding); rebuild and upload the dataset.
+1. **Base task per wording in the benchmark report** (reported beside the scores, changing no threshold): two of
+   the largest paraphrase scores are one wording a model cannot read.
 2. **Finish placing the repair** (`repair-1` placed it at the answer position from layer 20 in Gemma 3 4B; the
    question-position result is exploratory because its control was invalid). Needed: a control that keeps the
    question fixed, single-position patches in the question (the name, "have", "now"), and the reverse question:

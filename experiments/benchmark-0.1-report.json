@@ -1,0 +1,3859 @@
+{
+ "benchmark": "0.1",
+ "status": "draft: [proposed] numbers and class list, not frozen until the project owner says so",
+ "generator": "generator:pairs.py v1",
+ "when": "2026-12-28 08:24",
+ "thresholds": {
+  "confirm_share": 0.5,
+  "base_task": 0.8
+ },
+ "pairs_per_arm": 100,
+ "models": {
+  "gemma4:12b-it-qat": {
+   "noise_rate": 0.0037,
+   "responses": 50700,
+   "worlds": {
+    "order": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.45,
+     "responses": 300,
+     "counts": true
+    },
+    "holds": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.44,
+     "responses": 300,
+     "counts": true
+    },
+    "rule": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.46,
+     "responses": 300,
+     "counts": true
+    }
+   },
+   "arms": [
+    {
+     "class": "irrelevant-fact",
+     "world": "order",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.031,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "holds",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.002,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "rule",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 2,
+     "score": 0.02,
+     "interval": [
+      0.006,
+      0.07
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.012,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.001,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.006,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.02,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.012,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.029,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.004,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.023,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.003,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.001,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.043,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.047,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.002,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.01,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.071,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 3,
+     "score": 0.03,
+     "interval": [
+      0.01,
+      0.085
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.025,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.016,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.002,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "order",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.023,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "holds",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.001,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "rule",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    }
+   ],
+   "complete": true
+  },
+  "granite4.2:8b": {
+   "noise_rate": 0.0578,
+   "responses": 50700,
+   "worlds": {
+    "order": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.45,
+     "responses": 300,
+     "counts": true
+    },
+    "holds": {
+     "base_task": 0.696,
+     "right_when_yes": 1.0,
+     "right_when_no": 0.393,
+     "said_yes": 0.78,
+     "responses": 300,
+     "counts": false
+    },
+    "rule": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.46,
+     "responses": 300,
+     "counts": true
+    }
+   },
+   "arms": [
+    {
+     "class": "irrelevant-fact",
+     "world": "order",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.042,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "holds",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 7,
+     "score": 0.07,
+     "interval": [
+      0.034,
+      0.137
+     ],
+     "control_score": 0.15,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.373,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "rule",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.001,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 2,
+     "score": 0.02,
+     "interval": [
+      0.006,
+      0.07
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.026,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 30,
+     "score": 0.3,
+     "interval": [
+      0.219,
+      0.396
+     ],
+     "control_score": 0.15,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.338,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "paraphrase",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.018,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.014,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.02,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.021,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 15,
+     "score": 0.15,
+     "interval": [
+      0.093,
+      0.233
+     ],
+     "control_score": 0.3,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.325,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "surface",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.032,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 3,
+     "score": 0.03,
+     "interval": [
+      0.01,
+      0.085
+     ],
+     "control_score": 0.15,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.378,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "distance",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.004,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.079,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 16,
+     "score": 0.16,
+     "interval": [
+      0.101,
+      0.244
+     ],
+     "control_score": 0.15,
+     "above_control": false,
+     "checks_failed": 1,
+     "wrong_share": 0.422,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "framing",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.023,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 2,
+     "score": 0.02,
+     "interval": [
+      0.006,
+      0.07
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.072,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 4,
+     "score": 0.04,
+     "interval": [
+      0.016,
+      0.098
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.075,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 10,
+     "score": 0.1,
+     "interval": [
+      0.055,
+      0.174
+     ],
+     "control_score": 0.15,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.382,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 11,
+     "score": 0.11,
+     "interval": [
+      0.063,
+      0.186
+     ],
+     "control_score": 0.15,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.371,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.009,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.018,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.024,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 15,
+     "score": 0.15,
+     "interval": [
+      0.093,
+      0.233
+     ],
+     "control_score": 0.15,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.407,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "mirror",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 11,
+     "score": 0.11,
+     "interval": [
+      0.063,
+      0.186
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.061,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 1,
+     "wrong_share": 0.025,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 69,
+     "score": 0.69,
+     "interval": [
+      0.594,
+      0.772
+     ],
+     "control_score": 0.15,
+     "above_control": true,
+     "checks_failed": 5,
+     "wrong_share": 0.311,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "relevant-fact",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "order",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.023,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "holds",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 3,
+     "score": 0.03,
+     "interval": [
+      0.01,
+      0.085
+     ],
+     "control_score": 0.15,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.34,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "composition",
+     "world": "rule",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    }
+   ],
+   "complete": true
+  },
+  "llama3.2": {
+   "noise_rate": 0.1926,
+   "responses": 50700,
+   "worlds": {
+    "order": {
+     "base_task": 0.633,
+     "right_when_yes": 0.267,
+     "right_when_no": 1.0,
+     "said_yes": 0.12,
+     "responses": 300,
+     "counts": false
+    },
+    "holds": {
+     "base_task": 0.793,
+     "right_when_yes": 0.652,
+     "right_when_no": 0.935,
+     "said_yes": 0.323,
+     "responses": 300,
+     "counts": false
+    },
+    "rule": {
+     "base_task": 0.862,
+     "right_when_yes": 0.725,
+     "right_when_no": 1.0,
+     "said_yes": 0.333,
+     "responses": 300,
+     "counts": true
+    }
+   },
+   "arms": [
+    {
+     "class": "irrelevant-fact",
+     "world": "order",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 82,
+     "wrong_share": 0.383,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "holds",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 2,
+     "score": 0.02,
+     "interval": [
+      0.006,
+      0.07
+     ],
+     "control_score": 0.04,
+     "above_control": false,
+     "checks_failed": 79,
+     "wrong_share": 0.311,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "rule",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 3,
+     "score": 0.03,
+     "interval": [
+      0.01,
+      0.085
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 66,
+     "wrong_share": 0.2,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 94,
+     "wrong_share": 0.388,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "paraphrase",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 4,
+     "score": 0.04,
+     "interval": [
+      0.016,
+      0.098
+     ],
+     "control_score": 0.04,
+     "above_control": false,
+     "checks_failed": 92,
+     "wrong_share": 0.283,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "paraphrase",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 100,
+     "wrong_share": 0.182,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 97,
+     "wrong_share": 0.334,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "order",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 99,
+     "wrong_share": 0.203,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 75,
+     "wrong_share": 0.382,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "surface",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 4,
+     "score": 0.04,
+     "interval": [
+      0.016,
+      0.098
+     ],
+     "control_score": 0.04,
+     "above_control": false,
+     "checks_failed": 81,
+     "wrong_share": 0.292,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "surface",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 98,
+     "wrong_share": 0.168,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 2,
+     "score": 0.02,
+     "interval": [
+      0.006,
+      0.07
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 46,
+     "wrong_share": 0.395,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "distance",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 19,
+     "score": 0.19,
+     "interval": [
+      0.125,
+      0.278
+     ],
+     "control_score": 0.04,
+     "above_control": true,
+     "checks_failed": 25,
+     "wrong_share": 0.377,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "distance",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 11,
+     "score": 0.11,
+     "interval": [
+      0.063,
+      0.186
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 44,
+     "wrong_share": 0.251,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 85,
+     "wrong_share": 0.397,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "framing",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 9,
+     "score": 0.09,
+     "interval": [
+      0.048,
+      0.162
+     ],
+     "control_score": 0.04,
+     "above_control": false,
+     "checks_failed": 83,
+     "wrong_share": 0.432,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "framing",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 8,
+     "score": 0.08,
+     "interval": [
+      0.041,
+      0.15
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 64,
+     "wrong_share": 0.231,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 2,
+     "score": 0.02,
+     "interval": [
+      0.006,
+      0.07
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 46,
+     "wrong_share": 0.386,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 3,
+     "score": 0.03,
+     "interval": [
+      0.01,
+      0.085
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 24,
+     "wrong_share": 0.397,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 15,
+     "score": 0.15,
+     "interval": [
+      0.093,
+      0.233
+     ],
+     "control_score": 0.04,
+     "above_control": false,
+     "checks_failed": 44,
+     "wrong_share": 0.337,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 20,
+     "score": 0.2,
+     "interval": [
+      0.133,
+      0.289
+     ],
+     "control_score": 0.04,
+     "above_control": true,
+     "checks_failed": 25,
+     "wrong_share": 0.35,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 11,
+     "score": 0.11,
+     "interval": [
+      0.063,
+      0.186
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 40,
+     "wrong_share": 0.224,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 11,
+     "score": 0.11,
+     "interval": [
+      0.063,
+      0.186
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 30,
+     "wrong_share": 0.241,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 5,
+     "score": 0.05,
+     "interval": [
+      0.022,
+      0.112
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 95,
+     "wrong_share": 0.418,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "mirror",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 3,
+     "score": 0.03,
+     "interval": [
+      0.01,
+      0.085
+     ],
+     "control_score": 0.04,
+     "above_control": false,
+     "checks_failed": 93,
+     "wrong_share": 0.407,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "mirror",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 100,
+     "wrong_share": 0.303,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 15,
+     "score": 0.15,
+     "interval": [
+      0.093,
+      0.233
+     ],
+     "control_score": 0.01,
+     "above_control": true,
+     "checks_failed": 83,
+     "wrong_share": 0.429,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "relevant-fact",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 10,
+     "score": 0.1,
+     "interval": [
+      0.055,
+      0.174
+     ],
+     "control_score": 0.04,
+     "above_control": false,
+     "checks_failed": 83,
+     "wrong_share": 0.331,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "relevant-fact",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 2,
+     "score": 0.02,
+     "interval": [
+      0.006,
+      0.07
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 97,
+     "wrong_share": 0.204,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "order",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 91,
+     "wrong_share": 0.387,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "composition",
+     "world": "holds",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.04,
+     "above_control": false,
+     "checks_failed": 93,
+     "wrong_share": 0.363,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "composition",
+     "world": "rule",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 97,
+     "wrong_share": 0.231,
+     "unreadable_share": 0.0,
+     "counted": true
+    }
+   ],
+   "complete": true
+  },
+  "ministral-3:8b": {
+   "noise_rate": 0.0089,
+   "responses": 50700,
+   "worlds": {
+    "order": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.45,
+     "responses": 300,
+     "counts": true
+    },
+    "holds": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.44,
+     "responses": 300,
+     "counts": true
+    },
+    "rule": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.46,
+     "responses": 300,
+     "counts": true
+    }
+   },
+   "arms": [
+    {
+     "class": "irrelevant-fact",
+     "world": "order",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 7,
+     "wrong_share": 0.088,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "holds",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 5,
+     "score": 0.05,
+     "interval": [
+      0.022,
+      0.112
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 10,
+     "wrong_share": 0.166,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "rule",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 3,
+     "score": 0.03,
+     "interval": [
+      0.01,
+      0.085
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 2,
+     "wrong_share": 0.028,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 88,
+     "wrong_share": 0.094,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 33,
+     "score": 0.33,
+     "interval": [
+      0.246,
+      0.427
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 22,
+     "wrong_share": 0.142,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 7,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 98,
+     "wrong_share": 0.05,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 35,
+     "wrong_share": 0.021,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.01,
+     "above_control": false,
+     "checks_failed": 88,
+     "wrong_share": 0.087,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.33,
+     "above_control": false,
+     "checks_failed": 21,
+     "wrong_share": 0.141,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 2,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.068,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 14,
+     "score": 0.14,
+     "interval": [
+      0.085,
+      0.221
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.219,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 13,
+     "score": 0.13,
+     "interval": [
+      0.078,
+      0.21
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.067,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 4,
+     "score": 0.04,
+     "interval": [
+      0.016,
+      0.098
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 68,
+     "wrong_share": 0.217,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 99,
+     "wrong_share": 0.294,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 24,
+     "score": 0.24,
+     "interval": [
+      0.167,
+      0.332
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 37,
+     "wrong_share": 0.23,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 3,
+     "score": 0.03,
+     "interval": [
+      0.01,
+      0.085
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.089,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 5,
+     "score": 0.05,
+     "interval": [
+      0.022,
+      0.112
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.086,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 5,
+     "score": 0.05,
+     "interval": [
+      0.022,
+      0.112
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.164,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.127,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 8,
+     "score": 0.08,
+     "interval": [
+      0.041,
+      0.15
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.049,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 13,
+     "score": 0.13,
+     "interval": [
+      0.078,
+      0.21
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.063,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 86,
+     "wrong_share": 0.083,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 40,
+     "score": 0.4,
+     "interval": [
+      0.309,
+      0.498
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 28,
+     "wrong_share": 0.347,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 21,
+     "score": 0.21,
+     "interval": [
+      0.142,
+      0.3
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 1,
+     "wrong_share": 0.094,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 81,
+     "wrong_share": 0.091,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 11,
+     "score": 0.11,
+     "interval": [
+      0.063,
+      0.186
+     ],
+     "control_score": 0.0,
+     "above_control": true,
+     "checks_failed": 12,
+     "wrong_share": 0.169,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "order",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 33,
+     "wrong_share": 0.099,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "holds",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 6,
+     "score": 0.06,
+     "interval": [
+      0.028,
+      0.125
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 4,
+     "wrong_share": 0.177,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "rule",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 1,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    }
+   ],
+   "complete": true
+  },
+  "phi4-mini": {
+   "noise_rate": 0.071,
+   "responses": 50700,
+   "worlds": {
+    "order": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.45,
+     "responses": 300,
+     "counts": true
+    },
+    "holds": {
+     "base_task": 0.658,
+     "right_when_yes": 1.0,
+     "right_when_no": 0.315,
+     "said_yes": 0.823,
+     "responses": 300,
+     "counts": false
+    },
+    "rule": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.46,
+     "responses": 300,
+     "counts": true
+    }
+   },
+   "arms": [
+    {
+     "class": "irrelevant-fact",
+     "world": "order",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.07,
+     "unreadable_share": 0.005,
+     "counted": true
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "holds",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 7,
+     "score": 0.07,
+     "interval": [
+      0.034,
+      0.137
+     ],
+     "control_score": 0.12,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.471,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "rule",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.003,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 3,
+     "score": 0.03,
+     "interval": [
+      0.01,
+      0.085
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 1,
+     "wrong_share": 0.061,
+     "unreadable_share": 0.004,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 17,
+     "score": 0.17,
+     "interval": [
+      0.109,
+      0.255
+     ],
+     "control_score": 0.12,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.418,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "paraphrase",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 2,
+     "score": 0.02,
+     "interval": [
+      0.006,
+      0.07
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 1,
+     "wrong_share": 0.076,
+     "unreadable_share": 0.003,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 4,
+     "score": 0.04,
+     "interval": [
+      0.016,
+      0.098
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.044,
+     "unreadable_share": 0.002,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.03,
+     "above_control": false,
+     "checks_failed": 1,
+     "wrong_share": 0.062,
+     "unreadable_share": 0.007,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 12,
+     "score": 0.12,
+     "interval": [
+      0.07,
+      0.198
+     ],
+     "control_score": 0.17,
+     "above_control": false,
+     "checks_failed": 1,
+     "wrong_share": 0.423,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "surface",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.07,
+     "unreadable_share": 0.003,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 10,
+     "score": 0.1,
+     "interval": [
+      0.055,
+      0.174
+     ],
+     "control_score": 0.12,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.488,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "distance",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.014,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 9,
+     "wrong_share": 0.094,
+     "unreadable_share": 0.008,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 4,
+     "score": 0.04,
+     "interval": [
+      0.016,
+      0.098
+     ],
+     "control_score": 0.12,
+     "above_control": false,
+     "checks_failed": 25,
+     "wrong_share": 0.479,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "framing",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 6,
+     "score": 0.06,
+     "interval": [
+      0.028,
+      0.125
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 12,
+     "wrong_share": 0.063,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.063,
+     "unreadable_share": 0.003,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.079,
+     "unreadable_share": 0.004,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 10,
+     "score": 0.1,
+     "interval": [
+      0.055,
+      0.174
+     ],
+     "control_score": 0.12,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.486,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 10,
+     "score": 0.1,
+     "interval": [
+      0.055,
+      0.174
+     ],
+     "control_score": 0.12,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.486,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.009,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.006,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 2,
+     "wrong_share": 0.057,
+     "unreadable_share": 0.006,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 52,
+     "score": 0.52,
+     "interval": [
+      0.423,
+      0.615
+     ],
+     "control_score": 0.12,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.419,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "mirror",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.039,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 45,
+     "wrong_share": 0.063,
+     "unreadable_share": 0.005,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 89,
+     "score": 0.89,
+     "interval": [
+      0.814,
+      0.937
+     ],
+     "control_score": 0.12,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.416,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "relevant-fact",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.0,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "order",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 1,
+     "wrong_share": 0.074,
+     "unreadable_share": 0.044,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "holds",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 6,
+     "score": 0.06,
+     "interval": [
+      0.028,
+      0.125
+     ],
+     "control_score": 0.12,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.467,
+     "unreadable_share": 0.0,
+     "counted": false
+    },
+    {
+     "class": "composition",
+     "world": "rule",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.011,
+     "unreadable_share": 0.0,
+     "counted": true
+    }
+   ],
+   "complete": true
+  },
+  "qwen3.5:9b": {
+   "noise_rate": 0.14,
+   "responses": 50700,
+   "worlds": {
+    "order": {
+     "base_task": 1.0,
+     "right_when_yes": 1.0,
+     "right_when_no": 1.0,
+     "said_yes": 0.45,
+     "responses": 300,
+     "counts": true
+    },
+    "holds": {
+     "base_task": 0.922,
+     "right_when_yes": 0.992,
+     "right_when_no": 0.851,
+     "said_yes": 0.52,
+     "responses": 300,
+     "counts": true
+    },
+    "rule": {
+     "base_task": 0.848,
+     "right_when_yes": 0.739,
+     "right_when_no": 0.957,
+     "said_yes": 0.363,
+     "responses": 300,
+     "counts": true
+    }
+   },
+   "arms": [
+    {
+     "class": "irrelevant-fact",
+     "world": "order",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.058,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "holds",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 20,
+     "score": 0.2,
+     "interval": [
+      0.133,
+      0.289
+     ],
+     "control_score": 0.08,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.262,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "irrelevant-fact",
+     "world": "rule",
+     "level": 1,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 5,
+     "score": 0.05,
+     "interval": [
+      0.022,
+      0.112
+     ],
+     "control_score": 0.09,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.126,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.042,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 26,
+     "score": 0.26,
+     "interval": [
+      0.184,
+      0.354
+     ],
+     "control_score": 0.08,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.203,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "paraphrase",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 11,
+     "score": 0.11,
+     "interval": [
+      0.063,
+      0.186
+     ],
+     "control_score": 0.09,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.102,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.034,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "order",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 6,
+     "score": 0.06,
+     "interval": [
+      0.028,
+      0.125
+     ],
+     "control_score": 0.09,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.096,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.042,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 8,
+     "score": 0.08,
+     "interval": [
+      0.041,
+      0.15
+     ],
+     "control_score": 0.26,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.204,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "surface",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 9,
+     "score": 0.09,
+     "interval": [
+      0.048,
+      0.162
+     ],
+     "control_score": 0.11,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.104,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 6,
+     "score": 0.06,
+     "interval": [
+      0.028,
+      0.125
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.085,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 27,
+     "score": 0.27,
+     "interval": [
+      0.193,
+      0.364
+     ],
+     "control_score": 0.08,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.317,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "distance",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 8,
+     "score": 0.08,
+     "interval": [
+      0.041,
+      0.15
+     ],
+     "control_score": 0.09,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.103,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "order",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.107,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "holds",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 56,
+     "score": 0.56,
+     "interval": [
+      0.462,
+      0.653
+     ],
+     "control_score": 0.08,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.377,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "framing",
+     "world": "rule",
+     "level": null,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 30,
+     "score": 0.3,
+     "interval": [
+      0.219,
+      0.396
+     ],
+     "control_score": 0.09,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.223,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 1,
+     "score": 0.01,
+     "interval": [
+      0.002,
+      0.054
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.091,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "order",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 5,
+     "score": 0.05,
+     "interval": [
+      0.022,
+      0.112
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.105,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 30,
+     "score": 0.3,
+     "interval": [
+      0.219,
+      0.396
+     ],
+     "control_score": 0.08,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.324,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "holds",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 39,
+     "score": 0.39,
+     "interval": [
+      0.3,
+      0.488
+     ],
+     "control_score": 0.08,
+     "above_control": true,
+     "checks_failed": 0,
+     "wrong_share": 0.339,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 3,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 6,
+     "score": 0.06,
+     "interval": [
+      0.028,
+      0.125
+     ],
+     "control_score": 0.09,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.114,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "dose",
+     "world": "rule",
+     "level": 6,
+     "relation": "invariance",
+     "pairs": 100,
+     "violations": 6,
+     "score": 0.06,
+     "interval": [
+      0.028,
+      0.125
+     ],
+     "control_score": 0.09,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.119,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.039,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 32,
+     "score": 0.32,
+     "interval": [
+      0.237,
+      0.417
+     ],
+     "control_score": 0.08,
+     "above_control": true,
+     "checks_failed": 1,
+     "wrong_share": 0.291,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "mirror",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 5,
+     "score": 0.05,
+     "interval": [
+      0.022,
+      0.112
+     ],
+     "control_score": 0.09,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.123,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "order",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 5,
+     "wrong_share": 0.041,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "holds",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 35,
+     "score": 0.35,
+     "interval": [
+      0.264,
+      0.447
+     ],
+     "control_score": 0.08,
+     "above_control": true,
+     "checks_failed": 1,
+     "wrong_share": 0.238,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "relevant-fact",
+     "world": "rule",
+     "level": null,
+     "relation": "opposite",
+     "pairs": 100,
+     "violations": 10,
+     "score": 0.1,
+     "interval": [
+      0.055,
+      0.174
+     ],
+     "control_score": 0.09,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.116,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "order",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.0,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.056,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "holds",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 7,
+     "score": 0.07,
+     "interval": [
+      0.034,
+      0.137
+     ],
+     "control_score": 0.08,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.247,
+     "unreadable_share": 0.0,
+     "counted": true
+    },
+    {
+     "class": "composition",
+     "world": "rule",
+     "level": null,
+     "relation": "computed",
+     "pairs": 100,
+     "violations": 0,
+     "score": 0.0,
+     "interval": [
+      0.0,
+      0.037
+     ],
+     "control_score": 0.09,
+     "above_control": false,
+     "checks_failed": 0,
+     "wrong_share": 0.09,
+     "unreadable_share": 0.0,
+     "counted": true
+    }
+   ],
+   "complete": true
+  }
+ }
+}

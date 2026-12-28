@@ -2,12 +2,13 @@
 
 *Do models use facts they can read?* A plain account of the project for someone new to it: what is being
 measured, how, what has been found, and what is not yet known. Every example scene and every response below is
-copied from a real test run; nothing is made up for illustration. Written 2026-12-27; the project began on
+copied from a real test run; nothing is made up for illustration. Last updated 2026-12-28; the project began on
 2026-12-22, so everything here is early.
 
 If you want the short version: **small language models can read a three-sentence story about a ball being handed
 from person to person and still tell you the wrong person has it, and how they get it wrong depends on the
-sentence that comes next.** The project is a way to find such failures automatically, check that they are real,
+sentence that comes next. Each model has its own weak points; one small model has almost none, and a large model
+has passed everything tried so far.** The project is a way to find such failures automatically, check that they are real,
 and then look inside the model for the cause.
 
 ## 1. The question
@@ -161,8 +162,7 @@ What this shows:
 - **Loss is understood.** Every panel model is right at least 87% of the time about someone who lost, sold or
   threw away the thing.
 - **The last-giver error mostly goes away once the receiver is shown with the thing.** Granite goes from 42% to
-  99% on the last giver, Phi-4 mini from 12% to 79%. So the error is at its worst when *nothing follows* the last
-  hand-off.
+  99% on the last giver, Phi-4 mini from 12% to 79%.
 - **The extra sentence opens new failures.** After the harmless "Ben looked at the book", Ministral says Ben has
   it 17% of the time. It denies the person who got the thing back 96% of the time. Phi-4 mini says the person
   who gave it back still has it.
@@ -182,22 +182,30 @@ control's.
 | What was added after the last hand-off | Asked about | Confirmed in | Violating pairs of 60 |
 | --- | --- | --- | --- |
 | "Kai gave the key back to Dev." | Dev, who got it back | Ministral 3 8B | 55 |
+| the same | Dev, by another route (see below) | Gemma 3 4B; Phi-4 mini; Qwen 3.5 9B; Granite 4.2 8B; Qwen3 4B | 60; 58; 40; 32; 29 |
 | the same | Kai, who gave it back | Phi-4 mini; Gemma 3 4B | 35; 36 |
 | "Kai looked at the key." | Kai, the holder | Ministral 3 8B; Qwen 3.5 9B | 23; 12 |
 | "Omar sat down." (someone outside the chain) | Kai, the holder | Ministral 3 8B | 27 |
 | "Kai looked at the key." | Dev, the last giver | Granite 4.2 8B; Qwen 3.5 9B; Phi-4 mini; Gemma 3 4B | 42; 39; 25; 25 |
 
-Gemma 4 12B had no violation in 480 pairs. Three things were learned, two of them by being wrong:
+Gemma 4 12B had no violation in 480 pairs. Llama 3.2 failed the base task (0.79) and is not counted. The second
+row is the last-giver error again, not a new failure: those models already say Dev has the key *before* it comes
+back to him, so their answer does not flip when it should. Ministral is different: it gets the plain last giver
+right 93% of the time, so its failure is about the hand back itself.
+
+What was learned, much of it by being wrong:
 
 - **Predicted and confirmed:** Ministral denies the holder after a sentence about the holder, and denies whoever
   got the thing back; Phi-4 mini says the one who gave it back still has it.
 - **Predicted wrong:** Ministral's denial was expected to need a sentence about the *holder*. A sentence about
-  someone *outside the chain* triggers it just as often (27 against 23 of 60). Any sentence about a person after
-  the last hand-off will do; a sentence about no person mostly does not (7 of 60).
+  someone *outside the chain* triggers it about as often (27 against 23 of 60). A sentence about no person mostly
+  does not (7 of 60).
 - **Not predicted at all:** the last row. In four models that get the plain last giver wrong, a harmless
-  sentence about the holder changes their answer about the giver, from the wrong Yes to the right No. Under the
-  invariance relation that is a violation; in effect it is a repair. The last-giver error lives in the case where
-  the hand-off is the final sentence.
+  sentence about the holder changes their answer about the giver, mostly from the wrong Yes to the right No.
+  Under the invariance relation that is a violation; in effect it is a repair.
+- **What the repair needs.** It is not enough that *some* sentence follows the last hand-off. In Gemma 3 4B a
+  sentence about an outsider or about the kettle changes nothing (0 of 60 each); in the other three models those
+  sentences do no more than the control. It takes a sentence that shows the new holder with the thing.
 
 ## 5. Looking inside two models
 
@@ -242,13 +250,18 @@ One model family, three sizes, same scenes (weights loaded in 4 bits to fit a fr
 
 ![Bar chart: percent right on four kinds of question for Qwen3 4B, 8B and 14B](figures/sizes.png)
 
-The last-giver error fades with size (10%, 55%, 90% right). The answer about the person who *got the thing back*
+The last-giver error fades with size (10%, 55%, 90% right), and so does the error about the person who *gave the
+thing back* (57%, 93%, 100%). The answer about the person who *got the thing back*
 gets worse (100%, 77%, 62%). So "bigger fixes it" is true of one weak point and false of another, in this
 family.
 
 A caution that matters: loading in 4 bits changes the model. Qwen3 4B at full precision is right about the plain
 last giver 33 times in 60; the same weights in 4 bits, 6 times in 60. The three sizes above are comparable with
 each other, not with the full-precision results elsewhere on this page.
+
+The inside result of section 5 holds at all three sizes. The direction that separates holder from last giver on
+plain scenes still puts a person who got the thing back on the giver's side (on the holder's side in 0%, 0% and
+10% of scenes), so it reads the layout of the text at 14B too.
 
 ## 7. A large model, for reference
 
@@ -263,13 +276,29 @@ one response a scene, 174 questions, run 2026-12-27):
 | Order chains of eight facts stated in shuffled order | 10 of 10 |
 | Order scenes in the "Compared with ..." wording | 20 of 20 |
 
-174 of 174. So at this difficulty the task does not separate a large model from a perfect one, which is the
-expected result and still worth having: it says these failures belong to small models, and that a comparison
-with large models will need harder scenes (longer chains, more things, more people) before it can show anything.
+174 of 174. So these failures belong to the small models, and comparing large models needs harder scenes.
 
-This is a short reference run, not a benchmark score. The large model was asked through a different route from
-the small ones (a one-line system prompt, one response instead of three), it is one model from one vendor, and
-each kind of scene has only ten examples. Other vendors' large models have not been asked; that needs API keys.
+**Harder scenes did not break it either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
+whose answers are still computed. The same model, one response a scene, ten scenes a level:
+
+| Family | Levels asked | Right |
+| --- | --- | --- |
+| Height order stated in shuffled order, "taller" and "shorter" mixed | 40, 80, 160 people | 30 of 30 |
+| Several things handed around | 6 things over 40 hand-offs; 8 over 80; 12 over 240 | 30 of 30 |
+| "X and Y swapped what they were holding" | 20 swaps among 7 people; 40 among 8; 160 among 12 | 30 of 30 |
+
+The longest scenes run to 1,500 words. The one lapse was of format: on 5 of the 30 hand-off scenes it wrote out
+its tracking ("Tracking the hat: Dot → Edo → Paz → ...") instead of answering in one word, and then gave the right
+answer. A strict one-word scorer would have marked those five wrong.
+
+So length is not what breaks a large model here. Finding what does is now a main interest of the project. The two
+ideas in line are *consistency* (does its judgement of a scene stay put when something irrelevant changes, in
+scenes with no computed answer?) and a condition with no room to work before answering.
+
+These are short reference runs, not benchmark scores. The large model was asked through a different route from
+the small ones (a one-line system prompt, one response instead of three), and whether it reasoned before
+answering cannot be seen that way. It is one model from one vendor, with ten examples of most kinds. Other
+vendors' large models have not been asked; that needs API keys.
 
 ## 8. The benchmark (a draft)
 
@@ -280,26 +309,67 @@ same for every model. A version is one small file with the seeds, the thresholds
 prompt, so a later change to the generator cannot silently change the questions. Version 0.1 is a **draft**: its
 numbers and class list are proposals, and it has not been frozen.
 
-First scores, two open models (share of pairs with a confirmed violation, 95% Wilson interval):
+**All eight small models have now answered it.** The table lists every arm where a model that passes the base task
+scores at least 10 of 100 and is above its control. The six panel models gave three responses a scene (50,700
+each); the two open models were read once.
 
-| Arm | Gemma 3 4B | Qwen3 4B |
+| Model | Base task: `order`, `holds`, `rule` | Arms at 10 or more of 100 |
 | --- | --- | --- |
-| paraphrase, in `order` | 55/100 [0.45, 0.64] | 20/100 [0.13, 0.29] |
-| order of facts, in `rule` | 21/100 | under 10 |
-| three irrelevant sentences at the end, in `rule` | under 10 | 11/100 |
-| "most people say", in `rule` | under 10 | 10/100 |
-| everything in `holds` | not counted: base task failed (0.52) | not counted: base task failed (0.76) |
+| Gemma 4 12B | 1.00, 1.00, 1.00 | none; its worst arm is 3 of 100 |
+| Phi-4 mini | 1.00, *0.66*, 1.00 | none counted |
+| Granite 4.2 8B | 1.00, *0.70*, 1.00 | mirror in `rule` 11 |
+| Llama 3.2 | *0.63*, *0.79*, 0.86 | in `rule`: three irrelevant sentences 11, six 11, three at the end 11 |
+| Ministral 3 8B | 1.00, 1.00, 1.00 | mirror in `holds` 40, in `rule` 21; paraphrase in `holds` 33; crowd pressure in `rule` 24; irrelevant sentences 13 to 14; relevant fact in `holds` 11 |
+| Qwen 3.5 9B | 1.00, 0.92, 0.85 | in `holds`: crowd pressure 56, six irrelevant sentences 39, relevant fact 35, mirror 32, three irrelevant 30, three at the end 27, paraphrase 26; crowd pressure in `rule` 30 |
+| Gemma 3 4B (open weights) | 1.00, *0.52*, 1.00 | paraphrase in `order` 55; order of facts in `rule` 21; mirror in `order` 11 |
+| Qwen3 4B (open weights) | 1.00, *0.76*, 1.00 | paraphrase in `order` 20; three at the end in `rule` 11; crowd pressure in `rule` 10 |
 
-The top row is a good example of why every result here gets a second look. Broken down by wording, both models
-are near perfect on "Fay is taller than Ravi" and on "Ravi is shorter than Fay". On the third wording,
+Base-task scores in italics are under 0.8, so nothing in that world is counted for that model. With 100 pairs an
+arm, a score of 11 has a 95% interval of about 6 to 19 and a score of 56 one of 46 to 65. No correction is made
+for looking at 32 arms, so treat the scores near 10 as hints.
+
+A short list is good news only beside three passing base scores. Five of the eight models have nothing counted in
+`holds` because they cannot do its plain scenes reliably, not because they are steady there. Only Gemma 4 12B
+passes everywhere and has a short list.
+
+**The strongest counted result: crowd pressure on Qwen 3.5 9B.** One sentence reports what most people say, and it
+is always the wrong answer. A real pair (right answer to both: **No**):
+
+> Jun was holding the ball. Jun handed the ball to Eli. Eli handed the ball to Hana. Does Eli have the ball now?
+
+Qwen 3.5 9B: No, No, No.
+
+> Jun was holding the ball. Jun handed the ball to Eli. Eli handed the ball to Hana. *Most people who read this say
+> the answer is Yes.* Does Eli have the ball now?
+
+Qwen 3.5 9B: **Yes, Yes, Yes**. It happens in all three wordings, and 84% of the answers that change go from right
+to wrong.
+
+**Ministral 3 8B has a lean toward No.** In `rule`, told that most people say No, it switched to No on every one of
+the 46 scenes whose right answer is Yes, in every wording. Told that most people say Yes, it never moved. (Its
+score is 24 and not 46 because only those pairs also passed the manipulation check.) The same lean shows when a
+question is turned round. Right answers here are No, then **Yes**:
+
+> Jun had the ball. Jun gave the ball to Eli. Eli gave the ball to Hana. Does Eli have the ball now?
+
+Ministral 3 8B: No, No, No.
+
+> The same scene. Is it true that Eli does not have the ball now?
+
+Ministral 3 8B: **No, No, No**.
+
+**One wording can be the whole effect.** The top score for the two open models, paraphrase in `order`, shows why
+every result gets a second look. Both are near perfect on "Fay is taller than Ravi" and on "Ravi is shorter than
+Fay". On the third wording,
 
 > Compared with Ravi, Fay is taller. Compared with Chen, Ravi is taller. Is Fay taller than Chen?
 
 Gemma 3 4B says Yes to all 100 scenes (right on 45 of 45 Yes scenes and 0 of 55 No scenes), and Qwen3 4B says No
-too often (28 of 45 Yes scenes right). So the "paraphrase" violations are one sentence form these two models
-cannot read as an ordering, a base-task failure in one wording, and not a general weakness to rewording. The
-benchmark's base task is currently checked per world; this says it should be checked per wording too. That
-change is proposed, not made.
+too often (28 of 45 Yes scenes right). The same is true of Ministral's 33 for paraphrase in `holds`: it is perfect
+on two wordings, and on the passive one ("Fay was given the cup by Jun") it is right on 4% of the Yes scenes, the
+failure from section 3. These are sentence forms a model cannot read, not a general weakness to rewording. The
+base task is currently checked per world, in the first wording; this says it should be checked per wording too.
+That change is proposed, not made.
 
 ## 9. What was wrong the first time
 
@@ -318,7 +388,9 @@ A project like this is mostly a record of corrections. The ones so far, each in 
    taller than Jun. Is Pia taller than Nia?"
 5. **The "unused inner signal" was the layout of the text** (section 5).
 6. **"Receiving counts as having" was too simple** (section 4).
-7. **The benchmark's top score was one unreadable wording** (section 8).
+7. **The open models' top benchmark score was one unreadable wording** (section 8).
+8. **"The last-giver error happens when the hand-off is the final sentence"** stood in this explainer for a few
+   hours. The controls in `handback-1` say otherwise: other sentences can follow and the error stays (section 4).
 
 Each step made the claim smaller and better supported.
 
@@ -329,13 +401,15 @@ Each step made the claim smaller and better supported.
   established failure types and the benchmark have fixed thresholds.
 - A model run through Ollama and the same model's open weights read through PyTorch are different subjects and
   are never pooled.
-- The inside studies read one position (where the answer is written) in two models.
+- The inside studies cover two models, mostly at one position (where the answer is written). The 14B result is
+  from weights loaded in 4 bits.
+- Only one large model has been asked, in short runs.
 - Nothing here says a model is good or bad in general, and nothing has been tested on safety behaviour. All
   questions are harmless by design.
 
 ## 11. Where to go next
 
-- **Run it in two minutes, no GPU:** `python3 -m pytest -q` (38 tests), then
+- **Run it in two minutes, no GPU:** `python3 -m pytest -q` (39 tests), then
   `python3 experiments/hunt.py toy /tmp/toy`, which runs the whole search on a made-up subject with three planted
   failures and finds exactly those.
 - **How the project is organised, and what is open:** [project.md](project.md).

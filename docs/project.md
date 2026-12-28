@@ -99,7 +99,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 1. **Consistency, confirmed on fresh scenes.** `consistency-local-1` showed two things to settle before the run: a rule
    for unreadable responses, and the relevant fact as a gate (small models' ratings hardly follow it). Then fresh
-   scenes, with several draws of one, three and six irrelevant sentences.
+   scenes, with several draws of one, three and six irrelevant sentences, and "toward less wrong" predicted beforehand.
 2. **Room to reason.** Shuffled order chains fail for every small model when one word is demanded. Ask again
    letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
    one-word format?
@@ -107,8 +107,8 @@ These are the habits that have kept the results honest. Please keep them.
    Colab) so the size question has comparable numbers.
 4. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
    `harder-opus-1`: two large models, 90 of 90 each);
-   consistency is. `consistency-opus-1`: Claude Opus 5.6 moves its rating on 7 of 20 scenes when six irrelevant
-   sentences are added, with no wobble of its own. The same test on Claude Fable 5.2 is set for 2026-12-29, when a
+   trick questions hardly are (`trip-1`: 318 of 324 right across three models); consistency is. Six irrelevant sentences
+   move the rating on 7, 6 and 5 of 20 scenes (Opus 5.6, Sonnet 5.6, Gemini 3.8 Flash), 16 of 18 moves toward "less wrong". The same test on Claude Fable 5.2 is set for 2026-12-29, when a
    usage limit resets. Then the confirmation in item 1. A condition with no room to work needs an API key.
 
 **Decisions waiting on the project owner**

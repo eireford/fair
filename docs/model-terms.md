@@ -26,7 +26,7 @@ questions, (b) publish the answers under CC BY 4.0, and (c) later train small op
 | Llama 3.2 (Meta) | local | community licence + use policy: no getting round safety measures | fine; do not pass answers off as human-written | a distributed model trained on its outputs must have a name starting "Llama" |
 | Claude (Anthropic) | one short test through the signed-in command line | Usage Policy: no bypassing guardrails (jailbreaks, prompt injection) without Anthropic's prior authorisation. Consumer terms bar scripts and bots "unless through an API key or where otherwise permitted" | outputs are assigned to the user | **not without prior authorisation** (Usage Policy); no competing models |
 | GPT (OpenAI) | not used yet | Usage Policies allow "model evaluation and benchmarking"; "unsolicited safety testing" and getting round safeguards are barred | not addressed | **no**: outputs, including from evaluation, may not become training material for substitute models |
-| Gemini API (Google) | not used yet | no bypassing protective measures | Google claims no ownership | no competing models; on the free tier Google reads and uses what is sent |
+| Gemini API (Google) | short runs through Google Cloud (Gemini 3.8 Flash, 2026-12-28) | no bypassing protective measures | Google claims no ownership | no competing models; on the free tier Google reads and uses what is sent |
 
 Apache 2.0 and MIT for the local models were read from the licence text Ollama holds for each (see `AGENTS.md`).
 Alibaba's hosted service has its own terms, not read, because we only use the open weights.

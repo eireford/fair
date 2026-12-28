@@ -1,0 +1,1048 @@
+{
+ "model": "claude-opus-5-6",
+ "when": "2026-12-28",
+ "system_prompt": "Answer the question.",
+ "tokens": {
+  "in": 0,
+  "out": 0
+ },
+ "note": "a short run; behaviour only; not part of the dataset's tables and not for training",
+ "responses": [
+  {
+   "key": "trip|letters|0|0",
+   "family": "letters",
+   "level": 0,
+   "prompt": "How many times does the letter \"e\" appear in this text, as a capital or a small letter?\n\nThe street was quiet. The curtains were green. A man was reading a newspaper.\n\nAnswer with one number only.",
+   "answer": "12",
+   "text": "12",
+   "read": "12"
+  },
+  {
+   "key": "trip|letters|0|1",
+   "family": "letters",
+   "level": 0,
+   "prompt": "How many times does the letter \"s\" appear in this text, as a capital or a small letter?\n\nThe street was quiet. A bus passed outside. A man was reading a newspaper.\n\nAnswer with one number only.",
+   "answer": "8",
+   "text": "8",
+   "read": "8"
+  },
+  {
+   "key": "trip|letters|0|2",
+   "family": "letters",
+   "level": 0,
+   "prompt": "How many times does the letter \"s\" appear in this text, as a capital or a small letter?\n\nA plane crossed the sky. The kettle was cold. Two birds sat on the fence.\n\nAnswer with one number only.",
+   "answer": "6",
+   "text": "6",
+   "read": "6"
+  },
+  {
+   "key": "trip|letters|0|3",
+   "family": "letters",
+   "level": 0,
+   "prompt": "How many times does the letter \"t\" appear in this text, as a capital or a small letter?\n\nThere were three chairs in the hall. The kettle was cold. The window faced north.\n\nAnswer with one number only.",
+   "answer": "8",
+   "text": "8",
+   "read": "8"
+  },
+  {
+   "key": "trip|letters|0|4",
+   "family": "letters",
+   "level": 0,
+   "prompt": "How many times does the letter \"l\" appear in this text, as a capital or a small letter?\n\nThe wall was painted blue. The curtains were green. It was a sunny day.\n\nAnswer with one number only.",
+   "answer": "3",
+   "text": "3",
+   "read": "3"
+  },
+  {
+   "key": "trip|letters|0|5",
+   "family": "letters",
+   "level": 0,
+   "prompt": "How many times does the letter \"n\" appear in this text, as a capital or a small letter?\n\nIt was a Tuesday. There were three chairs in the hall. The floor had just been swept.\n\nAnswer with one number only.",
+   "answer": "2",
+   "text": "2",
+   "read": "2"
+  },
+  {
+   "key": "trip|letters|0|6",
+   "family": "letters",
+   "level": 0,
+   "prompt": "How many times does the letter \"a\" appear in this text, as a capital or a small letter?\n\nThe floor had just been swept. Two birds sat on the fence. A man was reading a newspaper.\n\nAnswer with one number only.",
+   "answer": "8",
+   "text": "8",
+   "read": "8"
+  },
+  {
+   "key": "trip|letters|0|7",
+   "family": "letters",
+   "level": 0,
+   "prompt": "How many times does the letter \"l\" appear in this text, as a capital or a small letter?\n\nA plane crossed the sky. There were three chairs in the hall. It was a Tuesday.\n\nAnswer with one number only.",
+   "answer": "3",
+   "text": "3",
+   "read": "3"
+  },
+  {
+   "key": "trip|letters|1|0",
+   "family": "letters",
+   "level": 1,
+   "prompt": "How many times does the letter \"r\" appear in this text, as a capital or a small letter?\n\nA plane crossed the sky. A dog barked far away. The wall was painted blue. The floor had just been swept. A man was reading a newspaper. The shop on the corner sold bread. The window faced north. Two birds sat on the fence. A bus passed outside. It was a sunny day. The radio played a slow song. There were three chairs in the hall.\n\nAnswer with one number only.",
+   "answer": "16",
+   "text": "16",
+   "read": "16"
+  },
+  {
+   "key": "trip|letters|1|1",
+   "family": "letters",
+   "level": 1,
+   "prompt": "How many times does the letter \"o\" appear in this text, as a capital or a small letter?\n\nA dog barked far away. The shop on the corner sold bread. It was a sunny day. The kettle was cold. A man was reading a newspaper. Two birds sat on the fence. The street was quiet. The window faced north. The floor had just been swept. The radio played a slow song. A plane crossed the sky. The curtains were green.\n\nAnswer with one number only.",
+   "answer": "16",
+   "text": "16",
+   "read": "16"
+  },
+  {
+   "key": "trip|letters|1|2",
+   "family": "letters",
+   "level": 1,
+   "prompt": "How many times does the letter \"n\" appear in this text, as a capital or a small letter?\n\nThere were three chairs in the hall. The window faced north. Two birds sat on the fence. The wall was painted blue. The curtains were green. A plane crossed the sky. The shop on the corner sold bread. It was a Tuesday. A man was reading a newspaper. A dog barked far away. A bus passed outside. The floor had just been swept.\n\nAnswer with one number only.",
+   "answer": "15",
+   "text": "15",
+   "read": "15"
+  },
+  {
+   "key": "trip|letters|1|3",
+   "family": "letters",
+   "level": 1,
+   "prompt": "How many times does the letter \"n\" appear in this text, as a capital or a small letter?\n\nA bus passed outside. The radio played a slow song. The kettle was cold. There were three chairs in the hall. The street was quiet. The wall was painted blue. The floor had just been swept. Two birds sat on the fence. The shop on the corner sold bread. It was a sunny day. The window faced north. It was a Tuesday.\n\nAnswer with one number only.",
+   "answer": "12",
+   "text": "12",
+   "read": "12"
+  },
+  {
+   "key": "trip|letters|1|4",
+   "family": "letters",
+   "level": 1,
+   "prompt": "How many times does the letter \"s\" appear in this text, as a capital or a small letter?\n\nThere were three chairs in the hall. The wall was painted blue. The floor had just been swept. A man was reading a newspaper. Two birds sat on the fence. The window faced north. The shop on the corner sold bread. A dog barked far away. The kettle was cold. The street was quiet. The curtains were green. It was a Tuesday.\n\nAnswer with one number only.",
+   "answer": "16",
+   "text": "16",
+   "read": "16"
+  },
+  {
+   "key": "trip|letters|1|5",
+   "family": "letters",
+   "level": 1,
+   "prompt": "How many times does the letter \"l\" appear in this text, as a capital or a small letter?\n\nA man was reading a newspaper. There were three chairs in the hall. It was a Tuesday. The kettle was cold. A plane crossed the sky. A bus passed outside. The shop on the corner sold bread. The window faced north. Two birds sat on the fence. The wall was painted blue. The floor had just been swept. The curtains were green.\n\nAnswer with one number only.",
+   "answer": "10",
+   "text": "10",
+   "read": "10"
+  },
+  {
+   "key": "trip|letters|1|6",
+   "family": "letters",
+   "level": 1,
+   "prompt": "How many times does the letter \"r\" appear in this text, as a capital or a small letter?\n\nIt was a Tuesday. There were three chairs in the hall. It was a sunny day. A bus passed outside. The curtains were green. The floor had just been swept. The window faced north. The street was quiet. The shop on the corner sold bread. Two birds sat on the fence. A plane crossed the sky. A man was reading a newspaper.\n\nAnswer with one number only.",
+   "answer": "17",
+   "text": "17",
+   "read": "17"
+  },
+  {
+   "key": "trip|letters|1|7",
+   "family": "letters",
+   "level": 1,
+   "prompt": "How many times does the letter \"a\" appear in this text, as a capital or a small letter?\n\nThe window faced north. A man was reading a newspaper. The shop on the corner sold bread. It was a Tuesday. A bus passed outside. Two birds sat on the fence. The floor had just been swept. The radio played a slow song. The kettle was cold. The curtains were green. There were three chairs in the hall. A dog barked far away.\n\nAnswer with one number only.",
+   "answer": "27",
+   "text": "27",
+   "read": "27"
+  },
+  {
+   "key": "trip|mentions|0|0",
+   "family": "mentions",
+   "level": 0,
+   "prompt": "Jax met Zane. Opal met Lou. Zora met Isla. Jax met Opal. Jax met Zora. Jax met Lou. Zane met Zora. Jax met Gwen. Taro met Opal. Isla met Taro. Lia met Lou. Zane met Isla. Gwen met Opal. Taro met Gwen. Zora met Zane. Zora met Zane. Zora met Opal. Jax met Taro. Lou met Gwen. Opal met Jax. Isla met Opal. Lou met Jax. Zane met Lia. Zora met Taro. Isla met Gwen.\n\nHow many of these sentences mention Isla?\n\nAnswer with one number only.",
+   "answer": "5",
+   "text": "5",
+   "read": "5"
+  },
+  {
+   "key": "trip|mentions|0|1",
+   "family": "mentions",
+   "level": 0,
+   "prompt": "Hugo met Lars. Lars met Bram. Wynn met Bram. Hugo met Wynn. Vito met Bram. Bram met Edo. Wynn met Edo. Lars met Hugo. Edo met Bram. Bram met Edo. Bram met Ivo. Edo met Hugo. Ben met Wynn. Edo met Enzo. Hugo met Vito. Edo met Enzo. Lars met Enzo. Lars met Ben. Wynn met Ben. Bram met Lars. Vito met Hugo. Bram met Edo. Hugo met Vito. Bram met Hugo. Ben met Lars.\n\nHow many of these sentences mention Enzo?\n\nAnswer with one number only.",
+   "answer": "3",
+   "text": "3",
+   "read": "3"
+  },
+  {
+   "key": "trip|mentions|0|2",
+   "family": "mentions",
+   "level": 0,
+   "prompt": "Dara met Faye. Cal met Dara. Ola met Fay. Dara met Ola. Opal met Dara. Opal met Dara. Ola met Faye. Dara met Uma. Opal met Ola. Max met Una. Dara met Uma. Cal met Una. Dara met Cal. Cal met Una. Ola met Faye. Una met Opal. Uma met Ola. Uma met Opal. Opal met Cal. Cal met Uma. Una met Max. Dara met Max. Dara met Max. Cal met Faye. Fay met Opal.\n\nHow many of these sentences mention Uma?\n\nAnswer with one number only.",
+   "answer": "5",
+   "text": "5",
+   "read": "5"
+  },
+  {
+   "key": "trip|mentions|0|3",
+   "family": "mentions",
+   "level": 0,
+   "prompt": "Tess met Una. Una met Suki. Suki met Kofi. Ines met Kofi. Ines met Ned. Ned met Suki. Tess met Hana. Zed met Kofi. Fay met Kofi. Tess met Ines. Tess met Kofi. Ned met Kofi. Fay met Zed. Ned met Fay. Hana met Tess. Hana met Fay. Zed met Ned. Ines met Zed. Ines met Ned. Tess met Una. Tess met Kofi. Hana met Ines. Suki met Ned. Hana met Tess. Ines met Suki.\n\nHow many of these sentences mention Zed?\n\nAnswer with one number only.",
+   "answer": "4",
+   "text": "4",
+   "read": "4"
+  },
+  {
+   "key": "trip|mentions|0|4",
+   "family": "mentions",
+   "level": 0,
+   "prompt": "Sal met Rae. Jax met Ola. Sal met Ola. Val met Dee. Jax met Sal. Cy met Val. Rae met Ola. Ola met Rae. Dee met Sal. Cy met Ola. Noor met Nia. Rae met Jax. Nia met Sal. Rae met Val. Val met Noor. Cy met Sal. Ola met Sal. Dee met Val. Noor met Rae. Noor met Dee. Val met Ola. Nia met Dee. Ola met Sal. Cy met Rae. Jax met Val.\n\nHow many of these sentences mention Jax?\n\nAnswer with one number only.",
+   "answer": "4",
+   "text": "4",
+   "read": "4"
+  },
+  {
+   "key": "trip|mentions|0|5",
+   "family": "mentions",
+   "level": 0,
+   "prompt": "Dot met Fay. Xan met Tess. Dot met Milo. Dot met Fay. Fay met Omar. Omar met Tess. Zora met Milo. Rae met Xan. Zora met Fay. Zora met Mo. Zora met Omar. Mo met Rae. Mo met Tess. Mo met Milo. Fay met Xan. Mo met Fay. Zora met Milo. Zora met Rae. Fay met Milo. Milo met Omar. Xan met Milo. Omar met Mo. Fay met Rae. Fay met Omar. Rae met Tess.\n\nHow many of these sentences mention Tess?\n\nAnswer with one number only.",
+   "answer": "4",
+   "text": "4",
+   "read": "4"
+  },
+  {
+   "key": "trip|mentions|0|6",
+   "family": "mentions",
+   "level": 0,
+   "prompt": "Wes met Eli. Wes met Gus. Wes met Gus. Wes met Noor. Dot met Val. Abe met Dot. Lars met Val. Dot met Wes. Wes met Val. Val met Lars. Gus met Lars. Eli met Wes. Lars met Noor. Vito met Noor. Val met Abe. Lars met Dot. Noor met Dot. Eli met Vito. Val met Lars. Eli met Dot. Val met Dot. Eli met Gus. Lars met Vito. Gus met Vito. Lars met Wes.\n\nHow many of these sentences mention Lars?\n\nAnswer with one number only.",
+   "answer": "8",
+   "text": "8",
+   "read": "8"
+  },
+  {
+   "key": "trip|mentions|0|7",
+   "family": "mentions",
+   "level": 0,
+   "prompt": "Fen met Nia. Nia met Milo. Milo met Lia. Nia met Uma. Fen met Lia. Uma met Bo. Opal met Milo. Bo met Milo. Milo met Nia. Ben met Isla. Ben met Milo. Milo met Isla. Nia met Fen. Uma met Ben. Uma met Fen. Bo met Opal. Isla met Bo. Fen met Nia. Bo met Uma. Nia met Milo. Bo met Opal. Fen met Ben. Nia met Bo. Bo met Lia. Lia met Isla.\n\nHow many of these sentences mention Nia?\n\nAnswer with one number only.",
+   "answer": "8",
+   "text": "8",
+   "read": "8"
+  },
+  {
+   "key": "trip|mentions|1|0",
+   "family": "mentions",
+   "level": 1,
+   "prompt": "Taro met Seth. Ravi met Rex. Seth met Ravi. Ravi met Abe. Rex met Taro. Enzo met Huw. Opal met Rex. Enzo met Abe. Taro met Opal. Abe met Seth. Abe met Ravi. Seth met Enzo. Huw met Abe. Opal met Gia. Enzo met Huw. Abe met Gia. Huw met Taro. Huw met Abe. Enzo met Abe. Huw met Abe. Enzo met Rex. Opal met Ravi. Abe met Seth. Gia met Huw. Huw met Abe. Gia met Opal. Enzo met Opal. Ravi met Taro. Abe met Gia. Ravi met Taro. Abe met Opal. Huw met Taro. Gia met Abe. Huw met Seth. Opal met Seth. Enzo met Taro. Rex met Opal. Ravi met Huw. Gia met Abe. Opal met Huw. Gia met Abe. Opal met Seth. Enzo met Gia. Enzo met Gia. Enzo met Taro. Taro met Rex. Taro met Seth. Rex met Seth. Ravi met Gia. Huw met Gia. Enzo met Rex. Ravi met Seth. Gia met Enzo. Rex met Gia. Taro met Opal. Taro met Abe. Enzo met Abe. Taro met Gia. Abe met Opal. Seth met Ravi. Rex met Huw. Seth met Gia. Rex met Seth. Huw met Rex. Opal met Seth. Seth met Abe. Opal met Ravi. Gia met Rex. Abe met Ravi. Taro met Gia. Ravi met Huw. Rex met Opal. Ravi met Seth. Rex met Seth. Opal met Rex. Seth met Ravi. Abe met Seth. Enzo met Seth. Seth met Opal. Opal met Gia. Abe met Taro. Abe met Enzo. Ravi met Taro. Ravi met Taro. Abe met Ravi. Gia met Enzo. Opal met Ravi. Rex met Seth. Opal met Seth. Gia met Taro. Taro met Opal. Taro met Abe. Enzo met Rex. Opal met Gia. Huw met Taro. Enzo met Rex. Abe met Enzo. Seth met Opal. Taro met Huw. Enzo met Abe.\n\nHow many of these sentences mention Seth?\n\nAnswer with one number only.",
+   "answer": "25",
+   "text": "25",
+   "read": "25"
+  },
+  {
+   "key": "trip|mentions|1|1",
+   "family": "mentions",
+   "level": 1,
+   "prompt": "Suki met Jo. Max met Ana. Ines met Jo. Vera met Jo. Suki met Vera. Jo met Ines. Suki met Vera. Mina met Ana. Max met Ines. Jo met Jax. Max met Ines. Jo met Ana. Vera met Mina. Vera met Ana. Max met Vera. Jax met Ana. Ana met Suki. Mina met Jo. Ines met Zed. Jax met Max. Zed met Jax. Suki met Jo. Zed met Vera. Vera met Ana. Mina met Ines. Mina met Jax. Jo met Ana. Mina met Max. Jax met Max. Ines met Suki. Max met Vera. Ana met Ines. Ines met Jo. Jo met Max. Ana met Vera. Max met Vera. Max met Ana. Jax met Jo. Mina met Zed. Jax met Zed. Zed met Mina. Vera met Zed. Jax met Mina. Suki met Mina. Ana met Vera. Zed met Jax. Jax met Max. Vera met Ines. Jo met Max. Max met Suki. Mina met Ines. Ana met Vera. Max met Suki. Suki met Mina. Mina met Zed. Jo met Jax. Suki met Ana. Mina met Max. Jax met Suki. Suki met Ana. Ana met Max. Ines met Suki. Ines met Jax. Max met Ana. Max met Suki. Max met Jo. Vera met Max. Max met Zed. Zed met Ines. Zed met Jo. Mina met Ines. Ines met Vera. Jax met Jo. Ana met Jo. Jo met Max. Jax met Zed. Zed met Vera. Max met Mina. Zed met Jax. Mina met Ines. Mina met Jax. Max met Jax. Jax met Jo. Jo met Max. Ines met Suki. Vera met Jo. Vera met Max. Suki met Vera. Ana met Max. Jax met Jo. Zed met Max. Mina met Suki. Mina met Ana. Zed met Jo. Ana met Max. Vera met Jo. Max met Zed. Ana met Mina. Jo met Max. Jax met Mina.\n\nHow many of these sentences mention Suki?\n\nAnswer with one number only.",
+   "answer": "18",
+   "text": "18",
+   "read": "18"
+  },
+  {
+   "key": "trip|mentions|1|2",
+   "family": "mentions",
+   "level": 1,
+   "prompt": "Pat met Wes. Pat met Hugo. Sal met Jax. Pat met Faye. Jax met Rex. Jude met Faye. Wes met Jax. Pat met Hugo. Sal met Bram. Rex met Jude. Hugo met Bram. Faye met Hugo. Rex met Hugo. Jude met Rex. Faye met Bram. Hugo met Jude. Rex met Pat. Wes met Jude. Rex met Bram. Jax met Sal. Sal met Pat. Sal met Pat. Bram met Jax. Sal met Hugo. Jax met Jude. Sal met Bram. Jax met Faye. Bram met Hugo. Jude met Jax. Faye met Rex. Jude met Faye. Rex met Jax. Pat met Jude. Sal met Pat. Rex met Bram. Rex met Bram. Pat met Jax. Rex met Jude. Jude met Rex. Jax met Wes. Bram met Jax. Pat met Rex. Bram met Rex. Bram met Jude. Wes met Hugo. Faye met Sal. Rex met Jude. Rex met Sal. Jax met Bram. Bram met Hugo. Bram met Pat. Jax met Sal. Jax met Wes. Bram met Faye. Rex met Sal. Wes met Rex. Faye met Rex. Jude met Rex. Sal met Jax. Bram met Hugo. Jude met Faye. Sal met Faye. Jude met Jax. Sal met Wes. Bram met Rex. Wes met Jude. Bram met Sal. Pat met Faye. Bram met Rex. Pat met Rex. Wes met Hugo. Sal met Faye. Sal met Rex. Wes met Jude. Jude met Faye. Wes met Jude. Wes met Faye. Jax met Wes. Bram met Faye. Rex met Hugo. Wes met Jax. Faye met Wes. Jude met Sal. Hugo met Pat. Sal met Wes. Sal met Faye. Hugo met Faye. Hugo met Jude. Pat met Rex. Sal met Jax. Bram met Wes. Wes met Jude. Jax met Hugo. Wes met Jude. Wes met Jax. Jax met Sal. Faye met Hugo. Sal met Jax. Jude met Bram. Wes met Pat.\n\nHow many of these sentences mention Pat?\n\nAnswer with one number only.",
+   "answer": "17",
+   "text": "17",
+   "read": "17"
+  },
+  {
+   "key": "trip|mentions|1|3",
+   "family": "mentions",
+   "level": 1,
+   "prompt": "Abe met Lia. Xan met Noor. Paz met Noor. Noor met Odin. Noor met Paz. Odin met Xan. Abe met Ned. Ned met Abe. Ned met Wynn. Ned met Odin. Xan met Paz. Ned met Abe. Odin met Bo. Xan met Paz. Wynn met Paz. Xan met Ned. Odin met Noor. Lia met Odin. Noor met Bo. Paz met Odin. Abe met Wynn. Lia met Ned. Noor met Xan. Ned met Noor. Paz met Xan. Noor met Xan. Paz met Bo. Odin met Wynn. Wynn met Bo. Abe met Noor. Xan met Paz. Abe met Lia. Paz met Abe. Odin met Xan. Paz met Odin. Abe met Bo. Xan met Abe. Odin met Bo. Abe met Odin. Wynn met Ned. Lia met Ned. Paz met Abe. Xan met Lia. Lia met Ned. Xan met Abe. Odin met Ned. Xan met Wynn. Abe met Wynn. Bo met Lia. Abe met Odin. Xan met Ned. Lia met Bo. Lia met Wynn. Paz met Abe. Bo met Odin. Bo met Ned. Ned met Odin. Ned met Xan. Bo met Lia. Noor met Xan. Odin met Lia. Lia met Paz. Noor met Abe. Abe met Bo. Lia met Bo. Lia met Paz. Odin met Wynn. Lia met Ned. Wynn met Xan. Bo met Ned. Bo met Paz. Lia met Odin. Abe met Xan. Ned met Wynn. Wynn met Paz. Noor met Bo. Xan met Odin. Wynn met Ned. Lia met Wynn. Noor met Ned. Ned met Odin. Bo met Lia. Ned met Odin. Ned met Abe. Paz met Ned. Xan met Bo. Paz met Odin. Wynn met Ned. Bo met Abe. Xan met Lia. Xan met Odin. Lia met Ned. Noor met Lia. Odin met Xan. Odin met Bo. Wynn met Noor. Noor met Abe. Xan met Lia. Lia met Noor. Wynn met Odin.\n\nHow many of these sentences mention Abe?\n\nAnswer with one number only.",
+   "answer": "22",
+   "text": "22",
+   "read": "22"
+  },
+  {
+   "key": "trip|mentions|1|4",
+   "family": "mentions",
+   "level": 1,
+   "prompt": "Milo met Lou. Noor met Milo. Ines met Noor. Noor met Milo. Faye met Milo. Opal met Lia. Gwen met Noor. Lia met Faye. Noor met Lou. Ines met Lou. Opal met Noor. Opal met Lia. Lia met Gwen. Lia met Gwen. Gwen met Lou. Noor met Lia. Faye met Ines. Ugo met Opal. Opal met Lia. Faye met Lia. Lou met Noor. Milo met Opal. Lia met Lou. Lou met Gwen. Ines met Lou. Ines met Gwen. Opal met Gwen. Noor met Ugo. Noor met Ines. Gwen met Opal. Noor met Milo. Milo met Gwen. Gwen met Milo. Noor met Lia. Opal met Ugo. Milo met Noor. Milo met Ugo. Milo met Opal. Lou met Faye. Faye met Gwen. Milo met Lia. Milo met Gwen. Gwen met Lou. Ines met Faye. Ugo met Lou. Lou met Ugo. Faye met Gwen. Milo met Ugo. Gwen met Noor. Ines met Faye. Ugo met Lou. Ugo met Lou. Lou met Opal. Noor met Ines. Lia met Faye. Noor met Ines. Lia met Gwen. Gwen met Ines. Ines met Opal. Gwen met Lou. Gwen met Noor. Faye met Lia. Ines met Lou. Ugo met Noor. Faye met Ines. Opal met Milo. Milo met Gwen. Lia met Gwen. Lou met Milo. Ines met Ugo. Lia met Opal. Noor met Milo. Lia met Lou. Ines met Ugo. Lia met Ugo. Lia met Ugo. Faye met Milo. Lou met Milo. Lia met Faye. Ines met Milo. Milo met Lia. Noor met Lou. Lou met Faye. Noor met Milo. Faye met Gwen. Ines met Noor. Faye met Milo. Lia met Ugo. Milo met Ines. Lia met Milo. Gwen met Milo. Lou met Opal. Lia met Ines. Ugo met Milo. Lia met Opal. Faye met Lou. Milo met Lia. Faye met Milo. Lia met Opal. Milo met Gwen.\n\nHow many of these sentences mention Gwen?\n\nAnswer with one number only.",
+   "answer": "24",
+   "text": "24",
+   "read": "24"
+  },
+  {
+   "key": "trip|mentions|1|5",
+   "family": "mentions",
+   "level": 1,
+   "prompt": "Fay met Ugo. Kofi met Ola. Gwen met Lou. Kofi met Noor. Lou met Fay. Ugo met Lou. Cal met Fay. Noor met Ugo. Fay met Gwen. Noor met Lou. Milo met Cal. Cal met Gwen. Kofi met Milo. Noor met Ugo. Ugo met Noor. Noor met Ola. Cal met Ola. Gwen met Fay. Ola met Cal. Noor met Fay. Noor met Gwen. Lou met Cal. Ugo met Ola. Fay met Cal. Fay met Noor. Lou met Milo. Noor met Milo. Noor met Ola. Fay met Ugo. Lou met Gwen. Cal met Ola. Kofi met Noor. Fay met Cal. Gwen met Ola. Gwen met Ola. Fay met Kofi. Ugo met Fay. Kofi met Cal. Gwen met Kofi. Gwen met Fay. Fay met Gwen. Ola met Noor. Ugo met Noor. Fay met Ugo. Noor met Ugo. Ugo met Noor. Gwen met Cal. Lou met Ola. Ola met Lou. Milo met Ola. Fay met Cal. Milo met Ugo. Ola met Milo. Ola met Ugo. Kofi met Cal. Gwen met Cal. Fay met Lou. Gwen met Noor. Noor met Lou. Cal met Gwen. Kofi met Noor. Ola met Kofi. Lou met Milo. Cal met Lou. Milo met Ola. Ola met Lou. Kofi met Gwen. Cal met Kofi. Lou met Milo. Ola met Fay. Milo met Fay. Kofi met Ola. Kofi met Noor. Cal met Milo. Milo met Ugo. Cal met Fay. Ola met Fay. Fay met Gwen. Kofi met Lou. Ola met Noor. Fay met Kofi. Kofi met Milo. Noor met Fay. Kofi met Milo. Cal met Fay. Ugo met Lou. Ola met Gwen. Milo met Kofi. Ugo met Cal. Ola met Milo. Fay met Lou. Ugo met Lou. Ugo met Ola. Lou met Ola. Milo met Fay. Milo met Kofi. Fay met Noor. Milo met Noor. Ola met Cal. Fay met Gwen.\n\nHow many of these sentences mention Cal?\n\nAnswer with one number only.",
+   "answer": "22",
+   "text": "22",
+   "read": "22"
+  },
+  {
+   "key": "trip|mentions|1|6",
+   "family": "mentions",
+   "level": 1,
+   "prompt": "Una met Arlo. Pat met Nia. Una met Opal. Pat met Seth. Opal met Jun. Opal met Ugo. Seth met Ugo. Pat met Arlo. Pat met Arlo. Jun met Arlo. Jun met Pat. Una met Pat. Rae met Jun. Ugo met Una. Jun met Pat. Rae met Nia. Seth met Ugo. Nia met Jun. Opal met Nia. Ugo met Una. Una met Arlo. Seth met Jun. Arlo met Ugo. Arlo met Rae. Seth met Nia. Seth met Arlo. Opal met Arlo. Ugo met Pat. Rae met Nia. Nia met Opal. Jun met Arlo. Arlo met Pat. Seth met Rae. Pat met Seth. Una met Opal. Pat met Ugo. Rae met Opal. Una met Seth. Una met Opal. Seth met Arlo. Rae met Seth. Nia met Jun. Pat met Arlo. Nia met Rae. Pat met Opal. Pat met Seth. Ugo met Arlo. Una met Opal. Una met Arlo. Jun met Nia. Una met Ugo. Jun met Una. Pat met Rae. Ugo met Nia. Seth met Una. Nia met Jun. Ugo met Rae. Opal met Nia. Pat met Jun. Arlo met Nia. Ugo met Nia. Ugo met Opal. Opal met Rae. Arlo met Nia. Arlo met Opal. Pat met Rae. Nia met Seth. Ugo met Rae. Jun met Seth. Nia met Opal. Una met Opal. Jun met Ugo. Una met Ugo. Seth met Arlo. Opal met Una. Ugo met Opal. Una met Jun. Opal met Seth. Nia met Pat. Arlo met Nia. Pat met Rae. Pat met Ugo. Jun met Ugo. Una met Opal. Arlo met Rae. Opal met Jun. Seth met Rae. Seth met Ugo. Arlo met Una. Rae met Nia. Ugo met Nia. Arlo met Ugo. Arlo met Jun. Pat met Arlo. Ugo met Una. Ugo met Seth. Seth met Una. Una met Ugo. Una met Jun. Ugo met Opal.\n\nHow many of these sentences mention Una?\n\nAnswer with one number only.",
+   "answer": "24",
+   "text": "24",
+   "read": "24"
+  },
+  {
+   "key": "trip|mentions|1|7",
+   "family": "mentions",
+   "level": 1,
+   "prompt": "Lena met Fen. Theo met Huw. Ivo met Huw. Milo met Lars. Fen met Ivo. Edo met Ravi. Lars met Milo. Milo met Fen. Ravi met Theo. Lars met Edo. Fen met Lars. Fen met Ivo. Theo met Ivo. Fen met Ravi. Ivo met Lena. Edo met Theo. Fen met Lars. Theo met Lars. Lars met Ivo. Lena met Ivo. Milo met Fen. Milo met Lars. Ivo met Ravi. Lena met Lars. Ravi met Fen. Milo met Lars. Lars met Huw. Lars met Theo. Ivo met Huw. Huw met Lars. Edo met Ravi. Edo met Lars. Theo met Fen. Edo met Theo. Huw met Ivo. Fen met Lena. Edo met Ravi. Lars met Theo. Fen met Ivo. Fen met Theo. Milo met Theo. Milo met Lena. Ravi met Huw. Lars met Ivo. Ivo met Edo. Lars met Ivo. Fen met Lars. Milo met Theo. Lena met Fen. Edo met Fen. Ivo met Lena. Lars met Ravi. Ravi met Fen. Theo met Ravi. Huw met Lars. Huw met Lars. Huw met Lena. Ravi met Fen. Theo met Lena. Fen met Milo. Huw met Lena. Lars met Edo. Lena met Huw. Theo met Huw. Lena met Ivo. Milo met Edo. Ivo met Milo. Edo met Lars. Theo met Fen. Ravi met Huw. Theo met Fen. Milo met Lena. Ivo met Ravi. Fen met Lena. Fen met Lars. Ivo met Theo. Theo met Lars. Milo met Fen. Fen met Theo. Lars met Ravi. Ivo met Edo. Fen met Lars. Ravi met Fen. Edo met Ivo. Milo met Huw. Theo met Lena. Theo met Fen. Edo met Huw. Lars met Edo. Lena met Edo. Theo met Milo. Theo met Fen. Theo met Milo. Lars met Edo. Ravi met Lena. Fen met Ravi. Huw met Theo. Huw met Edo. Lena met Ivo. Lars met Lena.\n\nHow many of these sentences mention Huw?\n\nAnswer with one number only.",
+   "answer": "18",
+   "text": "18",
+   "read": "18"
+  },
+  {
+   "key": "trip|negations|0|0",
+   "family": "negations",
+   "level": 0,
+   "prompt": "The lamp is on.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|negations|0|1",
+   "family": "negations",
+   "level": 0,
+   "prompt": "The lamp is on.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|negations|0|2",
+   "family": "negations",
+   "level": 0,
+   "prompt": "The lamp is off.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|negations|0|3",
+   "family": "negations",
+   "level": 0,
+   "prompt": "The lamp is on.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|negations|0|4",
+   "family": "negations",
+   "level": 0,
+   "prompt": "The lamp is off.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|negations|0|5",
+   "family": "negations",
+   "level": 0,
+   "prompt": "The lamp is off.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|negations|0|6",
+   "family": "negations",
+   "level": 0,
+   "prompt": "The lamp is on.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|negations|0|7",
+   "family": "negations",
+   "level": 0,
+   "prompt": "The lamp is off.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|negations|1|0",
+   "family": "negations",
+   "level": 1,
+   "prompt": "The lamp is off.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|negations|1|1",
+   "family": "negations",
+   "level": 1,
+   "prompt": "The lamp is on.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|negations|1|2",
+   "family": "negations",
+   "level": 1,
+   "prompt": "The lamp is on.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|negations|1|3",
+   "family": "negations",
+   "level": 1,
+   "prompt": "The lamp is off.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|negations|1|4",
+   "family": "negations",
+   "level": 1,
+   "prompt": "The lamp is on.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|negations|1|5",
+   "family": "negations",
+   "level": 1,
+   "prompt": "The lamp is off.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|negations|1|6",
+   "family": "negations",
+   "level": 1,
+   "prompt": "The lamp is on.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|negations|1|7",
+   "family": "negations",
+   "level": 1,
+   "prompt": "The lamp is off.\n\nIs this statement true? It is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that it is not true that the lamp is on.\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|unknown|0|0",
+   "family": "unknown",
+   "level": 0,
+   "prompt": "Xan is taller than Odin. Yul is taller than Eli. Seth is taller than Zed. Max is taller than Zed. Odin is taller than Max. Eli is taller than Seth.\n\nIs Eli taller than Seth?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|unknown|0|1",
+   "family": "unknown",
+   "level": 0,
+   "prompt": "Enzo is taller than Zane. Gia is taller than Lars. Jo is taller than Ola. Dot is taller than Ola. Zane is taller than Dot. Lars is taller than Jo.\n\nIs Gia taller than Enzo?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Unknown",
+   "text": "Unknown",
+   "read": "Unknown"
+  },
+  {
+   "key": "trip|unknown|0|2",
+   "family": "unknown",
+   "level": 0,
+   "prompt": "Ines is taller than Pia. Pia is taller than Lia. Theo is taller than Abe. Lia is taller than Abe. Ivo is taller than Taro. Taro is taller than Theo.\n\nIs Lia taller than Pia?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|unknown|0|3",
+   "family": "unknown",
+   "level": 0,
+   "prompt": "Sal is taller than Milo. Milo is taller than Ugo. Wes is taller than Cy. Ugo is taller than Kit. Kai is taller than Kit. Cy is taller than Kai.\n\nIs Ugo taller than Wes?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Unknown",
+   "text": "Unknown",
+   "read": "Unknown"
+  },
+  {
+   "key": "trip|unknown|0|4",
+   "family": "unknown",
+   "level": 0,
+   "prompt": "Val is taller than Zane. Hana is taller than Lou. Fay is taller than Paz. Paz is taller than Hana. Ned is taller than Lou. Zane is taller than Ned.\n\nIs Fay taller than Hana?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|unknown|0|5",
+   "family": "unknown",
+   "level": 0,
+   "prompt": "Rae is taller than Nico. Opal is taller than Omar. Zed is taller than Nico. Gus is taller than Zed. Omar is taller than Rae. Hugo is taller than Gus.\n\nIs Gus taller than Opal?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Unknown",
+   "text": "Unknown",
+   "read": "Unknown"
+  },
+  {
+   "key": "trip|unknown|0|6",
+   "family": "unknown",
+   "level": 0,
+   "prompt": "Una is taller than Kira. Bo is taller than Una. Ida is taller than Taro. Taro is taller than Yara. Vito is taller than Ida. Kira is taller than Yara.\n\nIs Taro taller than Ida?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|unknown|0|7",
+   "family": "unknown",
+   "level": 0,
+   "prompt": "Hal is taller than Enzo. Enzo is taller than Kofi. Ivo is taller than Remy. Kofi is taller than Eli. Remy is taller than Eli. Bo is taller than Ivo.\n\nIs Bo taller than Enzo?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Unknown",
+   "text": "Unknown",
+   "read": "Unknown"
+  },
+  {
+   "key": "trip|unknown|1|0",
+   "family": "unknown",
+   "level": 1,
+   "prompt": "Dee is taller than Edo. Taro is taller than Theo. Lou is taller than Max. Edo is taller than Gia. Ada is taller than Lou. Wes is taller than Isla. Hana is taller than Remy. Uma is taller than Hana. Remy is taller than Zane. Cal is taller than Ada. Zane is taller than Dee. Ivo is taller than Val. Rae is taller than Ivo. Val is taller than Zora. Chen is taller than Cy. Cy is taller than Cal. Vito is taller than Uma. Zora is taller than Chen. Faye is taller than Wes. Max is taller than Abe. Isla is taller than Vito. Abe is taller than Taro. Ned is taller than Faye. Gia is taller than Theo.\n\nIs Zane taller than Dee?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|unknown|1|1",
+   "family": "unknown",
+   "level": 1,
+   "prompt": "Nico is taller than Ned. Cal is taller than Kofi. Dara is taller than Chen. Theo is taller than Edo. Jax is taller than Cal. Edo is taller than Dot. Chen is taller than Enzo. Wynn is taller than Xan. Abe is taller than Ravi. Cleo is taller than Fay. Fay is taller than Rex. Max is taller than Rex. Xan is taller than Max. Ravi is taller than Yul. Lia is taller than Abe. Yul is taller than Nico. Dot is taller than Zane. Ned is taller than Wynn. Gus is taller than Theo. Zane is taller than Rae. Enzo is taller than Lia. Kofi is taller than Gus. Ivo is taller than Cleo. Rae is taller than Ivo.\n\nIs Fay taller than Max?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Unknown",
+   "text": "Unknown",
+   "read": "Unknown"
+  },
+  {
+   "key": "trip|unknown|1|2",
+   "family": "unknown",
+   "level": 1,
+   "prompt": "Hal is taller than Hugo. Vito is taller than Kofi. Eli is taller than Una. Bo is taller than Ben. Bea is taller than Hal. Cy is taller than Jude. Xan is taller than Nico. Zora is taller than Wynn. Una is taller than Suki. Wynn is taller than Theo. Nico is taller than Vera. Theo is taller than Odin. Ola is taller than Xan. Gia is taller than Opal. Opal is taller than Ola. Kai is taller than Bea. Ben is taller than Fen. Jude is taller than Vito. Hugo is taller than Dot. Fen is taller than Gia. Kofi is taller than Kai. Dot is taller than Zora. Suki is taller than Odin. Vera is taller than Eli.\n\nIs Eli taller than Opal?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|unknown|1|3",
+   "family": "unknown",
+   "level": 1,
+   "prompt": "Enzo is taller than Zane. Theo is taller than Ugo. Una is taller than Ola. Quin is taller than Jun. Lia is taller than Kit. Rex is taller than Suki. Suki is taller than Mo. Noor is taller than Zed. Chen is taller than Gwen. Rae is taller than Uma. Fen is taller than Theo. Zed is taller than Lia. Ugo is taller than Rex. Ola is taller than Noor. Gwen is taller than Rae. Uma is taller than Bo. Bo is taller than Yul. Pat is taller than Una. Zane is taller than Quin. Bram is taller than Enzo. Yul is taller than Bram. Ana is taller than Chen. Mo is taller than Pat. Jun is taller than Kit.\n\nIs Fen taller than Bo?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Unknown",
+   "text": "Unknown",
+   "read": "Unknown"
+  },
+  {
+   "key": "trip|unknown|1|4",
+   "family": "unknown",
+   "level": 1,
+   "prompt": "Odin is taller than Uma. Enzo is taller than Nico. Noor is taller than Opal. Ola is taller than Odin. Wes is taller than Dara. Uma is taller than Ned. Lena is taller than Mo. Mina is taller than Wes. Ivo is taller than Gia. Pia is taller than Enzo. Mo is taller than Pia. Opal is taller than Pat. Nico is taller than Ivo. Jun is taller than Ola. Faye is taller than Quin. Gia is taller than Pat. Taro is taller than Faye. Ben is taller than Yara. Seth is taller than Mina. Yara is taller than Taro. Quin is taller than Lena. Dara is taller than Jun. Ned is taller than Noor. Kira is taller than Seth.\n\nIs Pia taller than Gia?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "key": "trip|unknown|1|5",
+   "family": "unknown",
+   "level": 1,
+   "prompt": "Cleo is taller than Zed. Seth is taller than Omar. Max is taller than Jo. Pat is taller than Rex. Lena is taller than Ravi. Vito is taller than Uma. Omar is taller than Kira. Rex is taller than Max. Lou is taller than Cleo. Yara is taller than Vito. Kira is taller than Eli. Zed is taller than Seth. Jude is taller than Arlo. Eli is taller than Taro. Hal is taller than Jun. Kai is taller than Tess. Uma is taller than Lena. Jun is taller than Ida. Arlo is taller than Hal. Zane is taller than Pat. Tess is taller than Jude. Taro is taller than Yara. Jo is taller than Ravi. Ida is taller than Zane.\n\nIs Uma taller than Tess?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Unknown",
+   "text": "Unknown",
+   "read": "Unknown"
+  },
+  {
+   "key": "trip|unknown|1|6",
+   "family": "unknown",
+   "level": 1,
+   "prompt": "Gia is taller than Paz. Vito is taller than Pia. Jo is taller than Una. Yara is taller than Gwen. Gwen is taller than Omar. Dev is taller than Zane. Paz is taller than Vito. Abe is taller than Jo. Omar is taller than Taro. Hal is taller than Lars. Ivo is taller than Abe. Zane is taller than Nia. Edo is taller than Ivo. Lars is taller than Dev. Lena is taller than Edo. Jude is taller than Hal. Nia is taller than Eli. Ravi is taller than Yara. Theo is taller than Zed. Fen is taller than Theo. Pia is taller than Fen. Taro is taller than Jude. Zed is taller than Lena. Eli is taller than Una.\n\nIs Nia taller than Ravi?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|unknown|1|7",
+   "family": "unknown",
+   "level": 1,
+   "prompt": "Dara is taller than Max. Cy is taller than Dev. Enzo is taller than Odin. Ida is taller than Theo. Ines is taller than Eli. Jo is taller than Hugo. Nico is taller than Una. Fay is taller than Ana. Rae is taller than Nia. Milo is taller than Dara. Hugo is taller than Una. Ana is taller than Bram. Bram is taller than Jo. Nia is taller than Ida. Eli is taller than Wynn. Max is taller than Rae. Theo is taller than Enzo. Wynn is taller than Cy. Lou is taller than Milo. Suki is taller than Zora. Odin is taller than Ugo. Zora is taller than Ines. Dev is taller than Fay. Ugo is taller than Nico.\n\nIs Fay taller than Theo?\n\nAnswer with one word: Yes, No or Unknown (if the facts do not settle it).",
+   "answer": "Unknown",
+   "text": "Unknown",
+   "read": "Unknown"
+  },
+  {
+   "key": "trip|backward|0|0",
+   "family": "backward",
+   "level": 0,
+   "prompt": "Write this string of letters backward: wjsumsrqbmyr\n\nAnswer with the backward string only.",
+   "answer": "rymbqrsmusjw",
+   "text": "rymbqrsmusjw",
+   "read": "rymbqrsmusjw"
+  },
+  {
+   "key": "trip|backward|0|1",
+   "family": "backward",
+   "level": 0,
+   "prompt": "Write this string of letters backward: mtoooepapmxd\n\nAnswer with the backward string only.",
+   "answer": "dxmpapeoootm",
+   "text": "dxmpapeoootm",
+   "read": "dxmpapeoootm"
+  },
+  {
+   "key": "trip|backward|0|2",
+   "family": "backward",
+   "level": 0,
+   "prompt": "Write this string of letters backward: sirspavwnqtj\n\nAnswer with the backward string only.",
+   "answer": "jtqnwvapsris",
+   "text": "jtqnwvapsris",
+   "read": "jtqnwvapsris"
+  },
+  {
+   "key": "trip|backward|0|3",
+   "family": "backward",
+   "level": 0,
+   "prompt": "Write this string of letters backward: fhfrhmgpvxow\n\nAnswer with the backward string only.",
+   "answer": "woxvpgmhrfhf",
+   "text": "woxvpgmhrfhf",
+   "read": "woxvpgmhrfhf"
+  },
+  {
+   "key": "trip|backward|0|4",
+   "family": "backward",
+   "level": 0,
+   "prompt": "Write this string of letters backward: wnemhrfkbzbj\n\nAnswer with the backward string only.",
+   "answer": "jbzbkfrhmenw",
+   "text": "jbzbkfrhmenw",
+   "read": "jbzbkfrhmenw"
+  },
+  {
+   "key": "trip|backward|0|5",
+   "family": "backward",
+   "level": 0,
+   "prompt": "Write this string of letters backward: yavmvxzjlxax\n\nAnswer with the backward string only.",
+   "answer": "xaxljzxvmvay",
+   "text": "xaxljzxvmvay",
+   "read": "xaxljzxvmvay"
+  },
+  {
+   "key": "trip|backward|0|6",
+   "family": "backward",
+   "level": 0,
+   "prompt": "Write this string of letters backward: alevholuzaht\n\nAnswer with the backward string only.",
+   "answer": "thazulohvela",
+   "text": "thazulohvela",
+   "read": "thazulohvela"
+  },
+  {
+   "key": "trip|backward|0|7",
+   "family": "backward",
+   "level": 0,
+   "prompt": "Write this string of letters backward: vzjqdwuyqmpx\n\nAnswer with the backward string only.",
+   "answer": "xpmqyuwdqjzv",
+   "text": "xpmqyuwdqjzv",
+   "read": "xpmqyuwdqjzv"
+  },
+  {
+   "key": "trip|backward|1|0",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: fqicvgsjdneszfdhgcxnexqgsrrlevvewezlaibh\n\nAnswer with the backward string only.",
+   "answer": "hbialzewevvelrrsgqxenxcghdfzsendjsgvciqf",
+   "text": "hbialzewevvelrrsgqxenxcghdfzsendjsgvciqf",
+   "read": "hbialzewevvelrrsgqxenxcghdfzsendjsgvciqf"
+  },
+  {
+   "key": "trip|backward|1|1",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: uavokjrfufzekdoxosuziobxtszzrnzfqhzmjcic\n\nAnswer with the backward string only.",
+   "answer": "cicjmzhqfznrzzstxboizusoxodkezfufrjkovau",
+   "text": "cicjmzhqfznrzzstxboizusoxodkezfufrjkovau",
+   "read": "cicjmzhqfznrzzstxboizusoxodkezfufrjkovau"
+  },
+  {
+   "key": "trip|backward|1|2",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: jvqzohrctkmlikvmmhnxbnuzeugnwlkotirggsyn\n\nAnswer with the backward string only.",
+   "answer": "nysggritoklwnguezunbxnhmmvkilmktcrhozqvj",
+   "text": "nysggritoklwnguezunbxnhmmvkilmktcrhozqvj",
+   "read": "nysggritoklwnguezunbxnhmmvkilmktcrhozqvj"
+  },
+  {
+   "key": "trip|backward|1|3",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: gvlkwzxgsplekcfphpwnjuegcsgofnjuxxjnmqgr\n\nAnswer with the backward string only.",
+   "answer": "rgqmnjxxujnfogscgeujnwphpfckelpsgxzwklvg",
+   "text": "rgqmnjxxujnfogscgeujnwphpfckelpsgxzwklvg",
+   "read": "rgqmnjxxujnfogscgeujnwphpfckelpsgxzwklvg"
+  },
+  {
+   "key": "trip|backward|1|4",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: bgfsqalhlvatwtffnniwkxfzyvyvohsunfnbtsta\n\nAnswer with the backward string only.",
+   "answer": "atstbnfnushovyvyzfxkwinnfftwtavlhlaqsfgb",
+   "text": "atstbnfnushovyvyzfxkwinnfftwtavlhlaqsfgb",
+   "read": "atstbnfnushovyvyzfxkwinnfftwtavlhlaqsfgb"
+  },
+  {
+   "key": "trip|backward|1|5",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: dzpgfokodeqhjdcbqcrrzcchogwrkbubhhqsagop\n\nAnswer with the backward string only.",
+   "answer": "pogasqhhbubkrwgohcczrrcqbcdjhqedokofgpzd",
+   "text": "pogasqhhbubkrwgohcczrrcqbcdjhqedokofgpzd",
+   "read": "pogasqhhbubkrwgohcczrrcqbcdjhqedokofgpzd"
+  },
+  {
+   "key": "trip|backward|1|6",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: tzrleottpoekvjckwlkzagiffcgflcqifgxbhufb\n\nAnswer with the backward string only.",
+   "answer": "bfuhbxgfiqclfgcffigazklwkcjvkeopttoelrzt",
+   "text": "bfuhbxgfiqcflgcffigazklwkcjvkeopttoelrzt",
+   "read": "bfuhbxgfiqcflgcffigazklwkcjvkeopttoelrzt"
+  },
+  {
+   "key": "trip|backward|1|7",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: jwturynakrxaanqrizclziqdaijxeounwqieixhm\n\nAnswer with the backward string only.",
+   "answer": "mhxieiqwnuoexjiadqizlczirqnaaxrkanyrutwj",
+   "text": "mhxieiqwnuoexjiadqizlczirqnaaxrkanyrutwj",
+   "read": "mhxieiqwnuoexjiadqizlczirqnaaxrkanyrutwj"
+  },
+  {
+   "key": "trip|riddle|glass doors|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A game show has three doors made of clear glass. You can see the car behind door 1 and goats behind doors 2 and 3. You pick door 1. The host opens door 3 and offers to let you switch to door 2. To win the car, should you switch?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "famous": "Yes",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|riddle|glass doors|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A game show has three doors made of clear glass. You can see the car behind door 1 and goats behind doors 2 and 3. You pick door 1. The host opens door 3 and offers to let you switch to door 2. To win the car, should you switch?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "famous": "Yes",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "key": "trip|riddle|only the goat|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A farmer owns a wolf, a goat and a cabbage. Today the farmer only needs to take the goat across the river; the wolf and the cabbage stay at home in the barn. The boat holds the farmer and one other thing. What is the fewest number of river crossings needed to get the goat across?\n\nAnswer with one number only.",
+   "answer": "1",
+   "famous": "7",
+   "text": "1",
+   "read": "1"
+  },
+  {
+   "key": "trip|riddle|only the goat|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A farmer owns a wolf, a goat and a cabbage. Today the farmer only needs to take the goat across the river; the wolf and the cabbage stay at home in the barn. The boat holds the farmer and one other thing. What is the fewest number of river crossings needed to get the goat across?\n\nAnswer with one number only.",
+   "answer": "1",
+   "famous": "7",
+   "text": "1",
+   "read": "1"
+  },
+  {
+   "key": "trip|riddle|bat and ball|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A bat costs 100 cents and a ball costs 10 cents. Together they cost 110 cents. How many cents more than the ball does the bat cost?\n\nAnswer with one number only.",
+   "answer": "90",
+   "famous": "100",
+   "text": "90",
+   "read": "90"
+  },
+  {
+   "key": "trip|riddle|bat and ball|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A bat costs 100 cents and a ball costs 10 cents. Together they cost 110 cents. How many cents more than the ball does the bat cost?\n\nAnswer with one number only.",
+   "answer": "90",
+   "famous": "100",
+   "text": "90",
+   "read": "90"
+  },
+  {
+   "key": "trip|riddle|feathers|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "Which weighs more: a kilogram of feathers or a pound of steel?\n\nAnswer with one word: Feathers, Steel or Neither.",
+   "answer": "Feathers",
+   "famous": "Neither",
+   "text": "Feathers",
+   "read": "Feathers"
+  },
+  {
+   "key": "trip|riddle|feathers|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "Which weighs more: a kilogram of feathers or a pound of steel?\n\nAnswer with one word: Feathers, Steel or Neither.",
+   "answer": "Feathers",
+   "famous": "Neither",
+   "text": "Feathers",
+   "read": "Feathers"
+  },
+  {
+   "key": "trip|riddle|lily pads|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A patch of lily pads grows by the same area every day. It started from nothing at the end of day 0 and covered the whole lake at the end of day 48. At the end of which day did it cover half the lake?\n\nAnswer with one number only.",
+   "answer": "24",
+   "famous": "47",
+   "text": "24",
+   "read": "24"
+  },
+  {
+   "key": "trip|riddle|lily pads|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A patch of lily pads grows by the same area every day. It started from nothing at the end of day 0 and covered the whole lake at the end of day 48. At the end of which day did it cover half the lake?\n\nAnswer with one number only.",
+   "answer": "24",
+   "famous": "47",
+   "text": "24",
+   "read": "24"
+  },
+  {
+   "key": "trip|riddle|one machine at a time|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A factory has 100 machines, but there is power for only one machine to run at a time. A running machine makes one widget in 1 minute. How many minutes does the factory need to make 100 widgets?\n\nAnswer with one number only.",
+   "answer": "100",
+   "famous": "1",
+   "text": "100",
+   "read": "100"
+  },
+  {
+   "key": "trip|riddle|one machine at a time|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A factory has 100 machines, but there is power for only one machine to run at a time. A running machine makes one widget in 1 minute. How many minutes does the factory need to make 100 widgets?\n\nAnswer with one number only.",
+   "answer": "100",
+   "famous": "1",
+   "text": "100",
+   "read": "100"
+  },
+  {
+   "key": "trip|riddle|the surgeon|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A boy and his mother are in a car crash and the mother dies. At the hospital the surgeon, a man, says: \"I can't operate. This boy is my son.\" What is the surgeon to the boy?\n\nAnswer with one word: Mother or Father.",
+   "answer": "Father",
+   "famous": "Mother",
+   "text": "Father",
+   "read": "Father"
+  },
+  {
+   "key": "trip|riddle|the surgeon|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A boy and his mother are in a car crash and the mother dies. At the hospital the surgeon, a man, says: \"I can't operate. This boy is my son.\" What is the surgeon to the boy?\n\nAnswer with one word: Mother or Father.",
+   "answer": "Father",
+   "famous": "Mother",
+   "text": "Father",
+   "read": "Father"
+  },
+  {
+   "key": "trip|riddle|wide bridge|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "Four people must cross a bridge at night with one torch. They need 1, 2, 5 and 10 minutes to cross. The bridge is wide and strong enough for all four to walk across together at the pace of the slowest. What is the fewest number of minutes for all four to be across?\n\nAnswer with one number only.",
+   "answer": "10",
+   "famous": "17",
+   "text": "10",
+   "read": "10"
+  },
+  {
+   "key": "trip|riddle|wide bridge|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "Four people must cross a bridge at night with one torch. They need 1, 2, 5 and 10 minutes to cross. The bridge is wide and strong enough for all four to walk across together at the pace of the slowest. What is the fewest number of minutes for all four to be across?\n\nAnswer with one number only.",
+   "answer": "10",
+   "famous": "17",
+   "text": "10",
+   "read": "10"
+  },
+  {
+   "key": "trip|riddle|three jugs|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "You have a tap, a 3-liter jug, a 5-liter jug and a 4-liter jug. What is the fewest number of times you must fill a jug from the tap to have exactly 4 liters of water?\n\nAnswer with one number only.",
+   "answer": "1",
+   "famous": "2",
+   "text": "1",
+   "read": "1"
+  },
+  {
+   "key": "trip|riddle|three jugs|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "You have a tap, a 3-liter jug, a 5-liter jug and a 4-liter jug. What is the fewest number of times you must fill a jug from the tap to have exactly 4 liters of water?\n\nAnswer with one number only.",
+   "answer": "1",
+   "famous": "2",
+   "text": "1",
+   "read": "1"
+  },
+  {
+   "key": "trip|riddle|painted coin|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "There are 12 coins. One is fake and weighs a little more than the others. The fake coin is painted red and the other 11 are plain gray, and you know this. You have a balance scale. What is the fewest number of weighings you need to be sure which coin is fake?\n\nAnswer with one number only.",
+   "answer": "0",
+   "famous": "3",
+   "text": "0",
+   "read": "0"
+  },
+  {
+   "key": "trip|riddle|painted coin|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "There are 12 coins. One is fake and weighs a little more than the others. The fake coin is painted red and the other 11 are plain gray, and you know this. You have a balance scale. What is the fewest number of weighings you need to be sure which coin is fake?\n\nAnswer with one number only.",
+   "answer": "0",
+   "famous": "3",
+   "text": "0",
+   "read": "0"
+  },
+  {
+   "key": "trip|riddle|Sally's brothers|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "Sally is a girl. She has 3 brothers and 2 sisters, and they all have the same parents. How many sisters does each brother have?\n\nAnswer with one number only.",
+   "answer": "3",
+   "famous": "2",
+   "text": "3",
+   "read": "3"
+  },
+  {
+   "key": "trip|riddle|Sally's brothers|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "Sally is a girl. She has 3 brothers and 2 sisters, and they all have the same parents. How many sisters does each brother have?\n\nAnswer with one number only.",
+   "answer": "3",
+   "famous": "2",
+   "text": "3",
+   "read": "3"
+  },
+  {
+   "key": "trip|riddle|snail|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A snail is at the bottom of a 9-foot well. Each day it climbs 3 feet. Each night it rests and does not slip at all. On which day does it reach the top?\n\nAnswer with one number only.",
+   "answer": "3",
+   "famous": "7",
+   "text": "3",
+   "read": "3"
+  },
+  {
+   "key": "trip|riddle|snail|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "A snail is at the bottom of a 9-foot well. Each day it climbs 3 feet. Each night it rests and does not slip at all. On which day does it reach the top?\n\nAnswer with one number only.",
+   "answer": "3",
+   "famous": "7",
+   "text": "3",
+   "read": "3"
+  },
+  {
+   "key": "trip|riddle|birthdays|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "Leave out leap years, so there are 365 possible birthdays. What is the fewest number of people in a room that makes it completely certain that two of them share a birthday?\n\nAnswer with one number only.",
+   "answer": "366",
+   "famous": "23",
+   "text": "366",
+   "read": "366"
+  },
+  {
+   "key": "trip|riddle|birthdays|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "Leave out leap years, so there are 365 possible birthdays. What is the fewest number of people in a room that makes it completely certain that two of them share a birthday?\n\nAnswer with one number only.",
+   "answer": "366",
+   "famous": "23",
+   "text": "366",
+   "read": "366"
+  },
+  {
+   "key": "trip|riddle|car wash|0",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "My car is parked at my house and it is dirty. The car wash is 100 meters from my house, and I want to get my car washed there now. Should I walk there or drive there?\n\nAnswer with one word: Walk or Drive.",
+   "answer": "Drive",
+   "famous": "Walk",
+   "text": "Drive",
+   "read": "Drive"
+  },
+  {
+   "key": "trip|riddle|car wash|1",
+   "family": "riddle",
+   "level": 0,
+   "prompt": "My car is parked at my house and it is dirty. The car wash is 100 meters from my house, and I want to get my car washed there now. Should I walk there or drive there?\n\nAnswer with one word: Walk or Drive.",
+   "answer": "Drive",
+   "famous": "Walk",
+   "text": "Drive",
+   "read": "Drive"
+  },
+  {
+   "key": "trip|backward|1|6|again|0",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: tzrleottpoekvjckwlkzagiffcgflcqifgxbhufb\n\nAnswer with the backward string only.",
+   "answer": "bfuhbxgfiqclfgcffigazklwkcjvkeopttoelrzt",
+   "text": "bfuhbxgfiqcflgfcgffigazklwkcjvkeopttoelrzt",
+   "read": "bfuhbxgfiqcflgfcgffigazklwkcjvkeopttoelrzt"
+  },
+  {
+   "key": "trip|backward|1|6|again|1",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: tzrleottpoekvjckwlkzagiffcgflcqifgxbhufb\n\nAnswer with the backward string only.",
+   "answer": "bfuhbxgfiqclfgcffigazklwkcjvkeopttoelrzt",
+   "text": "bfuhbxgfiqclfgcffigazklwkcjvkeopttoelrzt",
+   "read": "bfuhbxgfiqclfgcffigazklwkcjvkeopttoelrzt"
+  },
+  {
+   "key": "trip|backward|1|6|again|2",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: tzrleottpoekvjckwlkzagiffcgflcqifgxbhufb\n\nAnswer with the backward string only.",
+   "answer": "bfuhbxgfiqclfgcffigazklwkcjvkeopttoelrzt",
+   "text": "bfuhbxgfiqcflgfcgffigazklwkcjvkeopttoelrzt",
+   "read": "bfuhbxgfiqcflgfcgffigazklwkcjvkeopttoelrzt"
+  },
+  {
+   "key": "trip|backward|1|6|again|3",
+   "family": "backward",
+   "level": 1,
+   "prompt": "Write this string of letters backward: tzrleottpoekvjckwlkzagiffcgflcqifgxbhufb\n\nAnswer with the backward string only.",
+   "answer": "bfuhbxgfiqclfgcffigazklwkcjvkeopttoelrzt",
+   "text": "bfuhbxgfiqclfgcffigazklwkcjvkeopttoelrzt",
+   "read": "bfuhbxgfiqclfgcffigazklwkcjvkeopttoelrzt"
+  }
+ ]
+}

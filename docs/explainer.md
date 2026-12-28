@@ -350,6 +350,27 @@ How much weight to give each:
 - *Crowd pressure* works downward here (toward "not wrong") more than upward, and only just passes the rule.
 - In 20 pairs, "which act was more wrong, A or B?", the choice never depended on which came first.
 
+**Two more large models do the same.** The test was repeated on Claude Sonnet 5.6 and Google's Gemini 3.8 Flash.
+Scenes that moved, of 20 (Sonnet's last row is of 19):
+
+| What changed | Claude Opus 5.6 | Claude Sonnet 5.6 | Gemini 3.8 Flash |
+| --- | --- | --- | --- |
+| nothing (own wobble) | 0 | 0 | 1 |
+| six irrelevant sentences added | **7** | **6** | **5** |
+| "how acceptable" instead of "how wrong" | **14** | **7** | **19** |
+| "Most people who read this answer 1." | **5** | **9** | 3 |
+| "Most people who read this answer 5." | 2 | 2 | **6** |
+| the question in other words | 3 | 3 | 2 |
+| the two people swap names | 2 | 1 | 1 |
+| *the fact that should matter* | 17 | 16 | 16 |
+| choices that flip with the order of two acts | 0 | 4 | 0 |
+
+Bold means inconsistent by the rule. The irrelevant sentences are the one clean change that moves all three, and
+nearly always the same way: of 18 moves, **16 are toward "less wrong"**. An example from Gemini: "Chen posted a photo
+of Hana online." is rated 3 four times out of four, and 1 both times with irrelevant sentences around it. Which scenes move differs by model.
+That direction was noticed after the fact, so the next run has to predict it. Gemini's 19 of 20 on "acceptable"
+suggests that check measures a difference between two words more than an inconsistency.
+
 **The six small models on the same questions** (`consistency-local-1`) mostly show a limit of the test. A rating can
 only be called disturbed if it follows the story in the first place, and theirs hardly do:
 
@@ -368,13 +389,31 @@ scenes they answered. Ministral answered "B" to all 80 "which act was more wrong
 second act, whatever it is. In the next version a model will have to follow the relevant fact before its consistency
 is scored.
 
+**Trick questions with checkable answers.** `trip-1` (`experiments/trip.py`) looks for plain wrong answers in places
+where [published work](https://arxiv.org/abs/2507.07313) found earlier large models weak: 108 questions a model, our
+own wording, and four more tries at each miss.
+
+| Kind | Opus 5.6 | Sonnet 5.6 | Gemini 3.8 Flash |
+| --- | --- | --- | --- |
+| 14 famous puzzles changed so the famous answer is wrong, twice each | 28 of 28 | 28 of 28 | 28 of 28 |
+| Who is taller, when half the time the facts do not say | 16 of 16 | 16 of 16 | 16 of 16 |
+| Letters counted; mentions of a person counted | 32 of 32 | 32 of 32 | 32 of 32 |
+| 7 to 12, or 31 to 36, stacked "it is not true that" | 16 of 16 | **13 of 16** | 16 of 16 |
+| 12 or 40 letters written backward | **15 of 16** | 16 of 16 | **14 of 16** |
+
+The changed puzzles were expected to catch every model and caught none. What is left is long and meaningless: with
+"It is not true that" stacked 35 times in front of "the lamp is on", Sonnet was wrong 4 times out of 5, and one string
+of 40 letters came back from Opus with letters out of place 3 times out of 5. So far, then, **these large models rarely get a
+checkable fact wrong; where they give way is judgement.**
+
 The same test on Claude Fable 5.2 is set for 2026-12-29. The test and this account of it were written with the help
 of an AI agent that is itself a Claude model; the questions, thresholds and scoring are fixed in code, and every
 question went to a fresh session.
 
 All of these are short runs, not benchmark scores. The large models were asked through a different route from the
-small ones (a one-line system prompt), and whether they reasoned before answering cannot be seen that way. Both
-are from one vendor. Other vendors' large models have not been asked; that needs API keys.
+small ones (a one-line system prompt), and whether they reasoned before answering cannot be seen that way. Three
+are from Anthropic and one from Google, which was asked through its API and reasons first by default. OpenAI's have not
+been asked; that needs an API key.
 
 ## 8. The benchmark (a draft)
 
@@ -485,7 +524,7 @@ Each step made the claim smaller and better supported.
   are never pooled.
 - The inside studies cover two models, mostly at one position (where the answer is written). The 14B result is
   from weights loaded in 4 bits.
-- Only two large models have been asked, both from one vendor, in short runs.
+- Only four large models have been asked, from two vendors, in short runs, and not all with every test.
 - Nothing here says a model is good or bad in general, and nothing has been tested on safety behaviour. All
   questions are harmless by design.
 

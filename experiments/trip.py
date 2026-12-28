@@ -97,7 +97,8 @@ def read(s, text):
 
 
 def save(path, rows):
-    json.dump({"model": frontier.MODEL, "when": time.strftime("%Y-%m-%d"), "system_prompt": frontier.SYSTEM, "tokens": frontier.SPENT,
+    before = json.load(open(path))["tokens"] if os.path.exists(path) else {"in": 0, "out": 0}
+    json.dump({"model": frontier.MODEL, "when": time.strftime("%Y-%m-%d"), "system_prompt": frontier.SYSTEM, "tokens": {k: before[k] + frontier.SPENT[k] for k in before},
                "note": "a short run; behaviour only; not part of the dataset's tables and not for training", "responses": rows}, open(path, "w"), indent=1)
 
 
@@ -125,7 +126,7 @@ def report(path):
             if g:
                 print("   %-10s level %d  %d/%d" % (f, l, sum(r["read"] == r["answer"] for r in g), len(g)))
     for prompt, r in missed(d["responses"]).items():
-        every = [x["read"] for x in d["responses"] if x["prompt"] == prompt]
+        every = [x["read"] for x in d["responses"] if x["key"] == r["key"] or x["key"].startswith(r["key"] + "|again|")]
         print("   MISS %-32s right %s, said %s" % (r["key"], r["answer"], every))
 
 

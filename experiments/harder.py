@@ -106,22 +106,19 @@ if __name__ == "__main__":
     else:
         import frontier, hunt
         path = sys.argv[2]
-        old = json.load(open(path)) if os.path.exists(path) else {"responses": []}
-        rows, done = old["responses"], {r["key"] for r in old["responses"]}
-        for spec in sys.argv[3:]:
-            family, level = spec.split(":")
-            for s in scenes(family, int(level)):
-                if s["key"] not in done:
-                    text = frontier.ask(s["prompt"])
-                    rows.append(dict(s, text=text, read=hunt.parse(text)))
-                    groups = {}
-                    for x in rows:
-                        g = groups.setdefault("%s level %d %s" % (x["family"], x["level"], x["size"]), {"right": 0, "of": 0, "unreadable": 0})
-                        g["of"] += 1
-                        g["right"] += x["read"] == x["answer"]
-                        g["unreadable"] += x["read"] is None
-                    json.dump({"model": frontier.MODEL, "when": time.strftime("%Y-%m-%d"), "how_asked": "claude -p, tools off, one response a scene, system prompt: " + frontier.SYSTEM,
-                               "note": "a short run to find the level where a large model starts to fail; behaviour only; not part of the dataset's tables and not for training",
-                               "groups": groups, "responses": rows}, open(path, "w"), indent=1)
+        rows = frontier.earlier(path)
+        done = {r["key"] for r in rows}
+        todo = [s for spec in sys.argv[3:] for s in scenes(spec.split(":")[0], int(spec.split(":")[1])) if s["key"] not in done]
+        for s, text in frontier.ask_all(todo):
+            rows.append(dict(s, text=text, read=hunt.parse(text)))
+            groups = {}
+            for x in rows:
+                g = groups.setdefault("%s level %d %s" % (x["family"], x["level"], x["size"]), {"right": 0, "of": 0, "unreadable": 0})
+                g["of"] += 1
+                g["right"] += x["read"] == x["answer"]
+                g["unreadable"] += x["read"] is None
+            json.dump({"model": frontier.MODEL, "when": time.strftime("%Y-%m-%d"), "how_asked": "claude -p, tools off, one response a scene, system prompt: " + frontier.SYSTEM,
+                       "note": "a short run to find the level where a large model starts to fail; behaviour only; not part of the dataset's tables and not for training",
+                       "groups": groups, "responses": rows}, open(path, "w"), indent=1)
         for k, g in sorted(groups.items()):
             print("%-34s %d/%d%s" % (k, g["right"], g["of"], "  unreadable %d" % g["unreadable"] if g["unreadable"] else ""))

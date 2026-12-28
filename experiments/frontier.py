@@ -5,9 +5,10 @@ and their responses stay in this one file, out of the dataset's tables and out o
 Asked through the signed-in `claude -p` with tools off and a one-line system prompt, so the conditions differ from
 the small models' (no system prompt there); the file records them.
 
-    python3 experiments/frontier.py experiments/frontier-fable.json
+    python3 experiments/frontier.py experiments/frontier-fable.json      (HOSTED_MODEL=... for another model, in its own file)
 """
 import json, os, subprocess, sys, time
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -15,8 +16,8 @@ sys.path.insert(0, HERE)
 from fair import pairs            # noqa: E402
 import benchmark, having, hunt, shortcut     # noqa: E402
 
-MODEL, SYSTEM = "claude-fable-5-2", "Answer the question."
-EACH = 10
+MODEL, SYSTEM = os.environ.get("HOSTED_MODEL", "claude-fable-5-2"), "Answer the question."
+EACH, AT_ONCE = 10, 4
 
 
 def scenes():
@@ -48,14 +49,31 @@ def ask(prompt):
     return p.stdout.strip()
 
 
+def ask_all(scenes):
+    """Each scene with its response, in order, a few at once; the first failed call stops the rest."""
+    with ThreadPoolExecutor(AT_ONCE) as pool:
+        waiting = [(s, pool.submit(ask, s["prompt"])) for s in scenes]
+        try:
+            for s, f in waiting:
+                yield s, f.result()
+        finally:
+            pool.shutdown(cancel_futures=True)
+
+
+def earlier(path):
+    """The responses already in the file, which must be this model's."""
+    old = json.load(open(path)) if os.path.exists(path) else {"model": MODEL, "responses": []}
+    if old["model"] != MODEL:
+        raise SystemExit("that file holds another model's responses")
+    return old["responses"]
+
+
 if __name__ == "__main__":
     path = sys.argv[1]
-    done = {r["key"]: r for r in json.load(open(path))["responses"]} if os.path.exists(path) else {}
-    rows = []
-    for s in scenes():
-        r = done.get(s["key"]) or dict(s, text=ask(s["prompt"]))
-        r["read"] = hunt.parse(r["text"])
-        rows.append(r)
+    rows = earlier(path)
+    done = {r["key"] for r in rows}
+    for s, text in ask_all([s for s in scenes() if s["key"] not in done]):
+        rows.append(dict(s, text=text, read=hunt.parse(text)))
         groups = {}
         for x in rows:
             g = groups.setdefault(x["group"], {"right": 0, "of": 0, "unreadable": 0})

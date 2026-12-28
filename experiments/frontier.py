@@ -43,6 +43,8 @@ def scenes():
 def ask(prompt):
     p = subprocess.run(["claude", "-p", "--model", MODEL, "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--setting-sources", "",
                         "--system-prompt", SYSTEM], input=prompt, capture_output=True, text=True, timeout=180, cwd="/tmp")
+    if p.returncode:                                                         # a usage limit is printed like an answer, with exit code 1
+        raise RuntimeError("claude -p failed: " + (p.stdout.strip() or p.stderr.strip())[:200])
     return p.stdout.strip()
 
 

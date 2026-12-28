@@ -74,7 +74,11 @@ def run(path):
         waiting = {pool.submit(frontier.ask, j["prompt"]): j for j in jobs() if j["key"] not in done}
         for n, f in enumerate(as_completed(waiting), 1):
             j = waiting[f]
-            text = f.result()
+            try:
+                text = f.result()
+            except RuntimeError as e:                                        # stop at once and keep what was answered; a second run goes on from there
+                pool.shutdown(cancel_futures=True)
+                raise SystemExit("stopped after %d answers: %s" % (len(rows), e))
             if text:                                                         # an empty reply is a failed call: left out, so a second run asks again
                 rows.append(dict(j, text=text, read=read(j, text)))
             if n % 20 == 0 or n == len(waiting):

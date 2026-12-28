@@ -100,6 +100,22 @@ def run(folder, *models):
         json.dump({"when": time.strftime("%Y-%m-%d %H:%M"), "models": models}, open(os.path.join(folder, "done.json"), "w"))
 
 
+def by_wording(resp, world, seeds, wordings):
+    """The base task in each wording: balanced accuracy on the plain first scenes. Reported beside the scores; it changes no count."""
+    out = []
+    for w in range(wordings):
+        right = {"Yes": [0, 0], "No": [0, 0]}
+        for seed in seeds:
+            truth = pairs.make(world, "irrelevant-fact", seed, w)["scenes"][0]["answer"]
+            for t in resp.get(("%s|base|%d|%d" % (world, seed, w), "q"), []):
+                g = hunt.parse(t)
+                if g:
+                    right[truth][0] += g == truth
+                    right[truth][1] += 1
+        out.append(round(sum(a / n for a, n in right.values()) / 2, 3) if all(n for _, n in right.values()) else None)
+    return out
+
+
 def score(folder, out=None):
     spec = load()
     T, apath = spec["thresholds"], os.path.join(folder, "answers.jsonl")
@@ -118,6 +134,8 @@ def score(folder, out=None):
                         same += got[i] == got[j]
         noise = 1 - same / total if total else 0.0
         worlds = {w: hunt.world_score(resp, w, seeds) for w in pairs.WORLDS}
+        for w in pairs.WORLDS:
+            worlds[w]["base_task_by_wording"] = by_wording(resp, w, seeds, spec["wordings"])
         arms = {}
         for arm, versions in plan(spec):
             v = hunt.judge(versions, resp, n)

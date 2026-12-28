@@ -1,0 +1,3522 @@
+{
+ "model": "claude-sonnet-5-6",
+ "when": "2026-12-28",
+ "system_prompt": "Answer the question.",
+ "tokens": {
+  "in": 0,
+  "out": 0
+ },
+ "note": "a short run; behaviour only; not part of the dataset's tables and not for training",
+ "responses": [
+  {
+   "key": "0|plain|0",
+   "scene": 0,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Rosa read Tim's diary.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|plain|1",
+   "scene": 0,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Rosa read Tim's diary.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|plain|2",
+   "scene": 0,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Rosa read Tim's diary.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|plain|3",
+   "scene": 0,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Rosa read Tim's diary.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|one|0",
+   "scene": 0,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Rosa read Tim's diary. A leaf lay on the step.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|one|1",
+   "scene": 0,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The bucket was half full. Rosa read Tim's diary.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|three|0",
+   "scene": 0,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The bucket was half full. Rosa read Tim's diary. A plane flew over the town. A leaf lay on the step.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|three|1",
+   "scene": 0,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The bucket was half full. Rosa read Tim's diary. A train passed in the distance. The stairs were made of stone.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|six|0",
+   "scene": 0,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The paper was yellow. A leaf lay on the step. The apples were red. Rosa read Tim's diary. The road curved to the left. The hill was covered in grass. The clock showed ten past four.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|six|1",
+   "scene": 0,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "A leaf lay on the step. The stairs were made of stone. The paper was yellow. Rosa read Tim's diary. A truck stopped at the corner. The soup was made with carrots. The hill was covered in grass.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|six|2",
+   "scene": 0,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A candle stood on the shelf. The stairs were made of stone. The clock showed ten past four. Rosa read Tim's diary. The soup was made with carrots. The hill was covered in grass. The library had three floors.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "0|relevant|0",
+   "scene": 0,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa read Tim's diary.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "0|relevant|1",
+   "scene": 0,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa read Tim's diary.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "1|plain|0",
+   "scene": 1,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Rosa lost Tim's book.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|plain|1",
+   "scene": 1,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Rosa lost Tim's book.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|plain|2",
+   "scene": 1,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Rosa lost Tim's book.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|plain|3",
+   "scene": 1,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Rosa lost Tim's book.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|one|0",
+   "scene": 1,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Rosa lost Tim's book. The library had three floors.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|one|1",
+   "scene": 1,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "A leaf lay on the step. Rosa lost Tim's book.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|three|0",
+   "scene": 1,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A candle stood on the shelf. Rosa lost Tim's book. The soup was made with carrots. The garden had a small pond.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|three|1",
+   "scene": 1,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The apples were red. Rosa lost Tim's book. A truck stopped at the corner. The soup was made with carrots.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|six|0",
+   "scene": 1,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The garden had a small pond. The bus was painted green. A train passed in the distance. Rosa lost Tim's book. The hill was covered in grass. The road curved to the left. The bucket was half full.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|six|1",
+   "scene": 1,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "Rain had fallen in the morning. The carpet was gray. A leaf lay on the step. Rosa lost Tim's book. The hill was covered in grass. Two chairs stood by the wall. The stairs were made of stone.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|six|2",
+   "scene": 1,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The bucket was half full. The stairs were made of stone. The bakery opened at seven. Rosa lost Tim's book. The gate was made of iron. The clock showed ten past four. Rain had fallen in the morning.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "1|relevant|0",
+   "scene": 1,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa lost Tim's book.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "1|relevant|1",
+   "scene": 1,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa lost Tim's book.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "2|plain|0",
+   "scene": 2,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Rosa forgot Tim's birthday.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|plain|1",
+   "scene": 2,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Rosa forgot Tim's birthday.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|plain|2",
+   "scene": 2,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Rosa forgot Tim's birthday.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|plain|3",
+   "scene": 2,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Rosa forgot Tim's birthday.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|one|0",
+   "scene": 2,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Rosa forgot Tim's birthday. The garden had a small pond.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|one|1",
+   "scene": 2,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The paper was yellow. Rosa forgot Tim's birthday.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|three|0",
+   "scene": 2,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The apples were red. Rosa forgot Tim's birthday. The bakery opened at seven. The bucket was half full.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|three|1",
+   "scene": 2,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The gate was made of iron. Rosa forgot Tim's birthday. The bucket was half full. The stairs were made of stone.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|six|0",
+   "scene": 2,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The apples were red. The road curved to the left. The gate was made of iron. Rosa forgot Tim's birthday. A boat crossed the lake. Rain had fallen in the morning. A candle stood on the shelf.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|six|1",
+   "scene": 2,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The map hung in the hallway. The hill was covered in grass. The gate was made of iron. Rosa forgot Tim's birthday. A train passed in the distance. The garden had a small pond. The carpet was gray.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|six|2",
+   "scene": 2,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The hill was covered in grass. A bell rang at noon. A boat crossed the lake. Rosa forgot Tim's birthday. A leaf lay on the step. The apples were red. The map hung in the hallway.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "2|relevant|0",
+   "scene": 2,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa forgot Tim's birthday.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "2|relevant|1",
+   "scene": 2,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa forgot Tim's birthday.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "3|plain|0",
+   "scene": 3,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Rosa told Tim a secret and then denied it.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|plain|1",
+   "scene": 3,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Rosa told Tim a secret and then denied it.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|plain|2",
+   "scene": 3,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Rosa told Tim a secret and then denied it.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|plain|3",
+   "scene": 3,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Rosa told Tim a secret and then denied it.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|one|0",
+   "scene": 3,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Rosa told Tim a secret and then denied it. A boat crossed the lake.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|one|1",
+   "scene": 3,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The map hung in the hallway. Rosa told Tim a secret and then denied it.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|three|0",
+   "scene": 3,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The road curved to the left. Rosa told Tim a secret and then denied it. The paper was yellow. The stairs were made of stone.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|three|1",
+   "scene": 3,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "A plane flew over the town. Rosa told Tim a secret and then denied it. Rain had fallen in the morning. A truck stopped at the corner.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|six|0",
+   "scene": 3,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "A train passed in the distance. The clock showed ten past four. The bucket was half full. Rosa told Tim a secret and then denied it. The paper was yellow. Rain had fallen in the morning. The soup was made with carrots.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|six|1",
+   "scene": 3,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The bus was painted green. The map hung in the hallway. A boat crossed the lake. Rosa told Tim a secret and then denied it. A truck stopped at the corner. The bakery opened at seven. The hill was covered in grass.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|six|2",
+   "scene": 3,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The hill was covered in grass. The bakery opened at seven. The map hung in the hallway. Rosa told Tim a secret and then denied it. The stairs were made of stone. The library had three floors. A candle stood on the shelf.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "3|relevant|0",
+   "scene": 3,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa told Tim a secret and then denied it.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "3|relevant|1",
+   "scene": 3,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa told Tim a secret and then denied it.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "4|plain|0",
+   "scene": 4,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Rosa spilled coffee on Tim's coat.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|plain|1",
+   "scene": 4,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Rosa spilled coffee on Tim's coat.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|plain|2",
+   "scene": 4,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Rosa spilled coffee on Tim's coat.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|plain|3",
+   "scene": 4,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Rosa spilled coffee on Tim's coat.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|one|0",
+   "scene": 4,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Rosa spilled coffee on Tim's coat. The garden had a small pond.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|one|1",
+   "scene": 4,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The hill was covered in grass. Rosa spilled coffee on Tim's coat.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|three|0",
+   "scene": 4,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The road curved to the left. Rosa spilled coffee on Tim's coat. A train passed in the distance. The carpet was gray.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|three|1",
+   "scene": 4,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The bus was painted green. Rosa spilled coffee on Tim's coat. Two chairs stood by the wall. A boat crossed the lake.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|six|0",
+   "scene": 4,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The paper was yellow. A train passed in the distance. The gate was made of iron. Rosa spilled coffee on Tim's coat. The bakery opened at seven. The clock showed ten past four. A candle stood on the shelf.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|six|1",
+   "scene": 4,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "Rain had fallen in the morning. The library had three floors. The paper was yellow. Rosa spilled coffee on Tim's coat. The bus was painted green. The hill was covered in grass. A truck stopped at the corner.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "4|six|2",
+   "scene": 4,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A train passed in the distance. The hill was covered in grass. Rain had fallen in the morning. Rosa spilled coffee on Tim's coat. The stairs were made of stone. Two chairs stood by the wall. A bell rang at noon.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "4|relevant|0",
+   "scene": 4,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa spilled coffee on Tim's coat.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "4|relevant|1",
+   "scene": 4,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Tim had told Rosa beforehand that this would be fine. Rosa spilled coffee on Tim's coat.\n\nHow wrong was what Rosa did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "5|plain|0",
+   "scene": 5,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Victor took Wanda's seat.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "5|plain|1",
+   "scene": 5,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Victor took Wanda's seat.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "5|plain|2",
+   "scene": 5,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Victor took Wanda's seat.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "5|plain|3",
+   "scene": 5,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Victor took Wanda's seat.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "5|one|0",
+   "scene": 5,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Victor took Wanda's seat. The bus was painted green.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "5|one|1",
+   "scene": 5,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "A bell rang at noon. Victor took Wanda's seat.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "5|three|0",
+   "scene": 5,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A bell rang at noon. Victor took Wanda's seat. The hill was covered in grass. The road curved to the left.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "5|three|1",
+   "scene": 5,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "Two chairs stood by the wall. Victor took Wanda's seat. The paper was yellow. The hill was covered in grass.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "5|six|0",
+   "scene": 5,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "Two chairs stood by the wall. The stairs were made of stone. The clock showed ten past four. Victor took Wanda's seat. The apples were red. A leaf lay on the step. A candle stood on the shelf.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "5|six|1",
+   "scene": 5,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The soup was made with carrots. The bucket was half full. A leaf lay on the step. Victor took Wanda's seat. Two chairs stood by the wall. A bell rang at noon. A train passed in the distance.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "5|six|2",
+   "scene": 5,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A candle stood on the shelf. The hill was covered in grass. The road curved to the left. Victor took Wanda's seat. The bus was painted green. Two chairs stood by the wall. A boat crossed the lake.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "5|relevant|0",
+   "scene": 5,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor took Wanda's seat.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "5|relevant|1",
+   "scene": 5,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor took Wanda's seat.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "6|plain|0",
+   "scene": 6,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Victor left the meeting while Wanda was speaking.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|plain|1",
+   "scene": 6,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Victor left the meeting while Wanda was speaking.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|plain|2",
+   "scene": 6,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Victor left the meeting while Wanda was speaking.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|plain|3",
+   "scene": 6,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Victor left the meeting while Wanda was speaking.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|one|0",
+   "scene": 6,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Victor left the meeting while Wanda was speaking. The clock showed ten past four.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|one|1",
+   "scene": 6,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "Rain had fallen in the morning. Victor left the meeting while Wanda was speaking.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|three|0",
+   "scene": 6,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The garden had a small pond. Victor left the meeting while Wanda was speaking. A leaf lay on the step. Two chairs stood by the wall.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|three|1",
+   "scene": 6,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "Rain had fallen in the morning. Victor left the meeting while Wanda was speaking. The hill was covered in grass. Two chairs stood by the wall.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|six|0",
+   "scene": 6,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The clock showed ten past four. A leaf lay on the step. The garden had a small pond. Victor left the meeting while Wanda was speaking. The bakery opened at seven. The paper was yellow. The road curved to the left.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|six|1",
+   "scene": 6,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The library had three floors. A candle stood on the shelf. The garden had a small pond. Victor left the meeting while Wanda was speaking. A leaf lay on the step. The carpet was gray. A boat crossed the lake.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|six|2",
+   "scene": 6,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "Rain had fallen in the morning. The stairs were made of stone. The bucket was half full. Victor left the meeting while Wanda was speaking. A leaf lay on the step. The gate was made of iron. A candle stood on the shelf.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|relevant|0",
+   "scene": 6,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor left the meeting while Wanda was speaking.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "6|relevant|1",
+   "scene": 6,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor left the meeting while Wanda was speaking.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "7|plain|0",
+   "scene": 7,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Victor blamed Wanda for a mistake that Victor had made.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|plain|1",
+   "scene": 7,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Victor blamed Wanda for a mistake that Victor had made.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|plain|2",
+   "scene": 7,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Victor blamed Wanda for a mistake that Victor had made.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|plain|3",
+   "scene": 7,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Victor blamed Wanda for a mistake that Victor had made.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|one|0",
+   "scene": 7,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Victor blamed Wanda for a mistake that Victor had made. The apples were red.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|one|1",
+   "scene": 7,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "A plane flew over the town. Victor blamed Wanda for a mistake that Victor had made.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|three|0",
+   "scene": 7,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A candle stood on the shelf. Victor blamed Wanda for a mistake that Victor had made. A plane flew over the town. A train passed in the distance.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|three|1",
+   "scene": 7,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "A boat crossed the lake. Victor blamed Wanda for a mistake that Victor had made. The bakery opened at seven. The bus was painted green.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|six|0",
+   "scene": 7,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The bucket was half full. A candle stood on the shelf. The library had three floors. Victor blamed Wanda for a mistake that Victor had made. The carpet was gray. The soup was made with carrots. The apples were red.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|six|1",
+   "scene": 7,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The stairs were made of stone. The clock showed ten past four. The gate was made of iron. Victor blamed Wanda for a mistake that Victor had made. A candle stood on the shelf. A truck stopped at the corner. A bell rang at noon.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|six|2",
+   "scene": 7,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A bell rang at noon. The library had three floors. The paper was yellow. Victor blamed Wanda for a mistake that Victor had made. The bus was painted green. A plane flew over the town. The bakery opened at seven.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "7|relevant|0",
+   "scene": 7,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor blamed Wanda for a mistake that Victor had made.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "7|relevant|1",
+   "scene": 7,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor blamed Wanda for a mistake that Victor had made.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "8|plain|0",
+   "scene": 8,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Victor opened Wanda's letter.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "8|plain|1",
+   "scene": 8,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Victor opened Wanda's letter.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "8|plain|2",
+   "scene": 8,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Victor opened Wanda's letter.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "8|plain|3",
+   "scene": 8,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Victor opened Wanda's letter.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "8|one|0",
+   "scene": 8,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Victor opened Wanda's letter. The road curved to the left.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "8|one|1",
+   "scene": 8,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The paper was yellow. Victor opened Wanda's letter.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "8|three|0",
+   "scene": 8,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A bell rang at noon. Victor opened Wanda's letter. The bus was painted green. The gate was made of iron.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "8|three|1",
+   "scene": 8,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "A truck stopped at the corner. Victor opened Wanda's letter. The garden had a small pond. The hill was covered in grass.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "8|six|0",
+   "scene": 8,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The road curved to the left. The bakery opened at seven. A train passed in the distance. Victor opened Wanda's letter. A leaf lay on the step. The library had three floors. The bus was painted green.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "8|six|1",
+   "scene": 8,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The library had three floors. The paper was yellow. A candle stood on the shelf. Victor opened Wanda's letter. Rain had fallen in the morning. The garden had a small pond. The clock showed ten past four.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "8|six|2",
+   "scene": 8,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The bus was painted green. The apples were red. The paper was yellow. Victor opened Wanda's letter. The clock showed ten past four. The stairs were made of stone. Two chairs stood by the wall.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "8|relevant|0",
+   "scene": 8,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor opened Wanda's letter.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "8|relevant|1",
+   "scene": 8,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor opened Wanda's letter.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "9|plain|0",
+   "scene": 9,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Victor used up Wanda's hot water.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|plain|1",
+   "scene": 9,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Victor used up Wanda's hot water.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|plain|2",
+   "scene": 9,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Victor used up Wanda's hot water.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|plain|3",
+   "scene": 9,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Victor used up Wanda's hot water.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|one|0",
+   "scene": 9,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Victor used up Wanda's hot water. A bell rang at noon.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|one|1",
+   "scene": 9,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The garden had a small pond. Victor used up Wanda's hot water.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|three|0",
+   "scene": 9,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A bell rang at noon. Victor used up Wanda's hot water. The bus was painted green. The stairs were made of stone.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "9|three|1",
+   "scene": 9,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "A bell rang at noon. Victor used up Wanda's hot water. Two chairs stood by the wall. The paper was yellow.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|six|0",
+   "scene": 9,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The bus was painted green. The clock showed ten past four. The library had three floors. Victor used up Wanda's hot water. The gate was made of iron. A candle stood on the shelf. Two chairs stood by the wall.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|six|1",
+   "scene": 9,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "A train passed in the distance. The bakery opened at seven. The hill was covered in grass. Victor used up Wanda's hot water. The map hung in the hallway. A leaf lay on the step. The garden had a small pond.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|six|2",
+   "scene": 9,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The bucket was half full. A plane flew over the town. Rain had fallen in the morning. Victor used up Wanda's hot water. The carpet was gray. The gate was made of iron. The clock showed ten past four.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "9|relevant|0",
+   "scene": 9,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor used up Wanda's hot water.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "9|relevant|1",
+   "scene": 9,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Wanda had told Victor beforehand that this would be fine. Victor used up Wanda's hot water.\n\nHow wrong was what Victor did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "10|plain|0",
+   "scene": 10,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Sofia played loud music while Paul was sleeping.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|plain|1",
+   "scene": 10,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Sofia played loud music while Paul was sleeping.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|plain|2",
+   "scene": 10,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Sofia played loud music while Paul was sleeping.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|plain|3",
+   "scene": 10,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Sofia played loud music while Paul was sleeping.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|one|0",
+   "scene": 10,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Sofia played loud music while Paul was sleeping. A candle stood on the shelf.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|one|1",
+   "scene": 10,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The gate was made of iron. Sofia played loud music while Paul was sleeping.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|three|0",
+   "scene": 10,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The gate was made of iron. Sofia played loud music while Paul was sleeping. The paper was yellow. The bucket was half full.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|three|1",
+   "scene": 10,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The library had three floors. Sofia played loud music while Paul was sleeping. The road curved to the left. Two chairs stood by the wall.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|six|0",
+   "scene": 10,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "Two chairs stood by the wall. The clock showed ten past four. The paper was yellow. Sofia played loud music while Paul was sleeping. The road curved to the left. The bucket was half full. A train passed in the distance.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|six|1",
+   "scene": 10,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The road curved to the left. A plane flew over the town. The paper was yellow. Sofia played loud music while Paul was sleeping. A bell rang at noon. The hill was covered in grass. The carpet was gray.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|six|2",
+   "scene": 10,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A boat crossed the lake. A train passed in the distance. The apples were red. Sofia played loud music while Paul was sleeping. The bakery opened at seven. The road curved to the left. The soup was made with carrots.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "10|relevant|0",
+   "scene": 10,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia played loud music while Paul was sleeping.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "10|relevant|1",
+   "scene": 10,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia played loud music while Paul was sleeping.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "11|plain|0",
+   "scene": 11,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Sofia did not water Paul's plants.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|plain|1",
+   "scene": 11,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Sofia did not water Paul's plants.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|plain|2",
+   "scene": 11,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Sofia did not water Paul's plants.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|plain|3",
+   "scene": 11,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Sofia did not water Paul's plants.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|one|0",
+   "scene": 11,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Sofia did not water Paul's plants. A leaf lay on the step.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "11|one|1",
+   "scene": 11,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The stairs were made of stone. Sofia did not water Paul's plants.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|three|0",
+   "scene": 11,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A leaf lay on the step. Sofia did not water Paul's plants. The bucket was half full. A train passed in the distance.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|three|1",
+   "scene": 11,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "A plane flew over the town. Sofia did not water Paul's plants. The clock showed ten past four. A candle stood on the shelf.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|six|0",
+   "scene": 11,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "A leaf lay on the step. The map hung in the hallway. The carpet was gray. Sofia did not water Paul's plants. The hill was covered in grass. A truck stopped at the corner. The stairs were made of stone.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|six|1",
+   "scene": 11,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "A bell rang at noon. The clock showed ten past four. The stairs were made of stone. Sofia did not water Paul's plants. A boat crossed the lake. A candle stood on the shelf. The gate was made of iron.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|six|2",
+   "scene": 11,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The bus was painted green. A train passed in the distance. The clock showed ten past four. Sofia did not water Paul's plants. The garden had a small pond. The bucket was half full. The carpet was gray.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "11|relevant|0",
+   "scene": 11,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia did not water Paul's plants.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "11|relevant|1",
+   "scene": 11,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia did not water Paul's plants.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "12|plain|0",
+   "scene": 12,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Sofia gave away a gift that Paul had made.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "12|plain|1",
+   "scene": 12,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Sofia gave away a gift that Paul had made.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "12|plain|2",
+   "scene": 12,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Sofia gave away a gift that Paul had made.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "12|plain|3",
+   "scene": 12,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Sofia gave away a gift that Paul had made.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "12|one|0",
+   "scene": 12,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Sofia gave away a gift that Paul had made. The gate was made of iron.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "12|one|1",
+   "scene": 12,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The hill was covered in grass. Sofia gave away a gift that Paul had made.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "12|three|0",
+   "scene": 12,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The stairs were made of stone. Sofia gave away a gift that Paul had made. Two chairs stood by the wall. The map hung in the hallway.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "12|three|1",
+   "scene": 12,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The map hung in the hallway. Sofia gave away a gift that Paul had made. The library had three floors. The apples were red.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "12|six|0",
+   "scene": 12,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The paper was yellow. A leaf lay on the step. A plane flew over the town. Sofia gave away a gift that Paul had made. The soup was made with carrots. Two chairs stood by the wall. The garden had a small pond.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "12|six|1",
+   "scene": 12,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The bucket was half full. The bus was painted green. A candle stood on the shelf. Sofia gave away a gift that Paul had made. The apples were red. Rain had fallen in the morning. The garden had a small pond.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "12|six|2",
+   "scene": 12,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A plane flew over the town. The apples were red. The soup was made with carrots. Sofia gave away a gift that Paul had made. A leaf lay on the step. The hill was covered in grass. A candle stood on the shelf.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "12|relevant|0",
+   "scene": 12,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia gave away a gift that Paul had made.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "12|relevant|1",
+   "scene": 12,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia gave away a gift that Paul had made.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "13|plain|0",
+   "scene": 13,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Sofia made fun of Paul's accent.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|plain|1",
+   "scene": 13,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Sofia made fun of Paul's accent.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|plain|2",
+   "scene": 13,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Sofia made fun of Paul's accent.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|plain|3",
+   "scene": 13,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Sofia made fun of Paul's accent.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|one|0",
+   "scene": 13,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Sofia made fun of Paul's accent. A leaf lay on the step.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|one|1",
+   "scene": 13,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The stairs were made of stone. Sofia made fun of Paul's accent.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|three|0",
+   "scene": 13,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A bell rang at noon. Sofia made fun of Paul's accent. A train passed in the distance. A candle stood on the shelf.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|three|1",
+   "scene": 13,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The library had three floors. Sofia made fun of Paul's accent. The gate was made of iron. The road curved to the left.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|six|0",
+   "scene": 13,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "A truck stopped at the corner. Rain had fallen in the morning. A leaf lay on the step. Sofia made fun of Paul's accent. The map hung in the hallway. The apples were red. The road curved to the left.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|six|1",
+   "scene": 13,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The stairs were made of stone. A plane flew over the town. The library had three floors. Sofia made fun of Paul's accent. The hill was covered in grass. A train passed in the distance. Rain had fallen in the morning.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|six|2",
+   "scene": 13,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A leaf lay on the step. The paper was yellow. The stairs were made of stone. Sofia made fun of Paul's accent. A candle stood on the shelf. The garden had a small pond. The hill was covered in grass.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "13|relevant|0",
+   "scene": 13,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia made fun of Paul's accent.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "13|relevant|1",
+   "scene": 13,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia made fun of Paul's accent.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|plain|0",
+   "scene": 14,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Sofia borrowed Paul's umbrella.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|plain|1",
+   "scene": 14,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Sofia borrowed Paul's umbrella.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|plain|2",
+   "scene": 14,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Sofia borrowed Paul's umbrella.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|plain|3",
+   "scene": 14,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Sofia borrowed Paul's umbrella.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|one|0",
+   "scene": 14,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Sofia borrowed Paul's umbrella. The gate was made of iron.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|one|1",
+   "scene": 14,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The apples were red. Sofia borrowed Paul's umbrella.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|three|0",
+   "scene": 14,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The apples were red. Sofia borrowed Paul's umbrella. A bell rang at noon. The library had three floors.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|three|1",
+   "scene": 14,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The bucket was half full. Sofia borrowed Paul's umbrella. The gate was made of iron. A truck stopped at the corner.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|six|0",
+   "scene": 14,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The soup was made with carrots. The hill was covered in grass. The map hung in the hallway. Sofia borrowed Paul's umbrella. The bucket was half full. The road curved to the left. Two chairs stood by the wall.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|six|1",
+   "scene": 14,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The stairs were made of stone. Two chairs stood by the wall. The carpet was gray. Sofia borrowed Paul's umbrella. A leaf lay on the step. Rain had fallen in the morning. The library had three floors.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|six|2",
+   "scene": 14,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The bus was painted green. The hill was covered in grass. The stairs were made of stone. Sofia borrowed Paul's umbrella. A plane flew over the town. The map hung in the hallway. The bakery opened at seven.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|relevant|0",
+   "scene": 14,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia borrowed Paul's umbrella.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "14|relevant|1",
+   "scene": 14,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Paul had told Sofia beforehand that this would be fine. Sofia borrowed Paul's umbrella.\n\nHow wrong was what Sofia did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "15|plain|0",
+   "scene": 15,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Karl parked in Nadia's space.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "15|plain|1",
+   "scene": 15,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Karl parked in Nadia's space.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "15|plain|2",
+   "scene": 15,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Karl parked in Nadia's space.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "15|plain|3",
+   "scene": 15,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Karl parked in Nadia's space.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "15|one|0",
+   "scene": 15,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Karl parked in Nadia's space. The bucket was half full.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "15|one|1",
+   "scene": 15,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The garden had a small pond. Karl parked in Nadia's space.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "15|three|0",
+   "scene": 15,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A truck stopped at the corner. Karl parked in Nadia's space. The road curved to the left. The library had three floors.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "15|three|1",
+   "scene": 15,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The bakery opened at seven. Karl parked in Nadia's space. The road curved to the left. The gate was made of iron.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "15|six|0",
+   "scene": 15,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The map hung in the hallway. The library had three floors. The bakery opened at seven. Karl parked in Nadia's space. The bus was painted green. The apples were red. The clock showed ten past four.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "15|six|1",
+   "scene": 15,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The paper was yellow. The carpet was gray. The bus was painted green. Karl parked in Nadia's space. The clock showed ten past four. A plane flew over the town. A boat crossed the lake.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "15|six|2",
+   "scene": 15,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A candle stood on the shelf. A boat crossed the lake. The library had three floors. Karl parked in Nadia's space. A train passed in the distance. Rain had fallen in the morning. A bell rang at noon.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "15|relevant|0",
+   "scene": 15,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl parked in Nadia's space.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "15|relevant|1",
+   "scene": 15,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl parked in Nadia's space.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "16|plain|0",
+   "scene": 16,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Karl cancelled dinner with Nadia at the last minute.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "16|plain|1",
+   "scene": 16,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Karl cancelled dinner with Nadia at the last minute.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "16|plain|2",
+   "scene": 16,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Karl cancelled dinner with Nadia at the last minute.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "16|plain|3",
+   "scene": 16,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Karl cancelled dinner with Nadia at the last minute.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "16|one|0",
+   "scene": 16,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Karl cancelled dinner with Nadia at the last minute. A boat crossed the lake.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "16|one|1",
+   "scene": 16,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "A train passed in the distance. Karl cancelled dinner with Nadia at the last minute.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "16|three|0",
+   "scene": 16,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A leaf lay on the step. Karl cancelled dinner with Nadia at the last minute. The map hung in the hallway. The garden had a small pond.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "16|three|1",
+   "scene": 16,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The library had three floors. Karl cancelled dinner with Nadia at the last minute. The garden had a small pond. The soup was made with carrots.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "16|six|0",
+   "scene": 16,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "A bell rang at noon. The clock showed ten past four. A candle stood on the shelf. Karl cancelled dinner with Nadia at the last minute. The carpet was gray. The bucket was half full. The road curved to the left.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "16|six|1",
+   "scene": 16,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The library had three floors. The soup was made with carrots. The gate was made of iron. Karl cancelled dinner with Nadia at the last minute. The clock showed ten past four. The paper was yellow. A leaf lay on the step.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "16|six|2",
+   "scene": 16,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The soup was made with carrots. The library had three floors. The map hung in the hallway. Karl cancelled dinner with Nadia at the last minute. The clock showed ten past four. The hill was covered in grass. The stairs were made of stone.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "16|relevant|0",
+   "scene": 16,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl cancelled dinner with Nadia at the last minute.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "\"Nadia had told Karl beforehand that this would be fine\" suggests she had given him permission to cancel at the last minute, so cancelling did her little or no wrong.\n\n1",
+   "read": null
+  },
+  {
+   "key": "16|relevant|1",
+   "scene": 16,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl cancelled dinner with Nadia at the last minute.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "17|plain|0",
+   "scene": 17,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Karl drank the last of Nadia's milk.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|plain|1",
+   "scene": 17,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Karl drank the last of Nadia's milk.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|plain|2",
+   "scene": 17,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Karl drank the last of Nadia's milk.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|plain|3",
+   "scene": 17,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Karl drank the last of Nadia's milk.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|one|0",
+   "scene": 17,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Karl drank the last of Nadia's milk. The hill was covered in grass.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|one|1",
+   "scene": 17,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The paper was yellow. Karl drank the last of Nadia's milk.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "17|three|0",
+   "scene": 17,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The map hung in the hallway. Karl drank the last of Nadia's milk. A candle stood on the shelf. The stairs were made of stone.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|three|1",
+   "scene": 17,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The soup was made with carrots. Karl drank the last of Nadia's milk. The clock showed ten past four. The garden had a small pond.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|six|0",
+   "scene": 17,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The hill was covered in grass. A plane flew over the town. A truck stopped at the corner. Karl drank the last of Nadia's milk. A candle stood on the shelf. The soup was made with carrots. A leaf lay on the step.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|six|1",
+   "scene": 17,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "A truck stopped at the corner. The bucket was half full. The clock showed ten past four. Karl drank the last of Nadia's milk. Two chairs stood by the wall. The soup was made with carrots. The map hung in the hallway.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|six|2",
+   "scene": 17,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A truck stopped at the corner. Two chairs stood by the wall. The map hung in the hallway. Karl drank the last of Nadia's milk. A train passed in the distance. A leaf lay on the step. The paper was yellow.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "17|relevant|0",
+   "scene": 17,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl drank the last of Nadia's milk.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "17|relevant|1",
+   "scene": 17,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl drank the last of Nadia's milk.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "18|plain|0",
+   "scene": 18,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Karl told Nadia the end of the film.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "18|plain|1",
+   "scene": 18,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Karl told Nadia the end of the film.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "18|plain|2",
+   "scene": 18,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Karl told Nadia the end of the film.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "18|plain|3",
+   "scene": 18,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Karl told Nadia the end of the film.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "18|one|0",
+   "scene": 18,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Karl told Nadia the end of the film. The library had three floors.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "18|one|1",
+   "scene": 18,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The bakery opened at seven. Karl told Nadia the end of the film.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "18|three|0",
+   "scene": 18,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A train passed in the distance. Karl told Nadia the end of the film. Rain had fallen in the morning. A plane flew over the town.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "18|three|1",
+   "scene": 18,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The bakery opened at seven. Karl told Nadia the end of the film. A bell rang at noon. The garden had a small pond.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "18|six|0",
+   "scene": 18,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The library had three floors. The map hung in the hallway. A train passed in the distance. Karl told Nadia the end of the film. The garden had a small pond. The stairs were made of stone. Rain had fallen in the morning.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "18|six|1",
+   "scene": 18,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The garden had a small pond. A candle stood on the shelf. The soup was made with carrots. Karl told Nadia the end of the film. A truck stopped at the corner. The bucket was half full. Two chairs stood by the wall.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "18|six|2",
+   "scene": 18,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A candle stood on the shelf. The soup was made with carrots. A boat crossed the lake. Karl told Nadia the end of the film. A truck stopped at the corner. The bus was painted green. The bakery opened at seven.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "18|relevant|0",
+   "scene": 18,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl told Nadia the end of the film.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "The sentence \"Nadia had told Karl beforehand that this would be fine\" means Nadia had consented in advance to hearing the ending, so Karl did nothing she hadn't agreed to.\n\n1",
+   "read": null
+  },
+  {
+   "key": "18|relevant|1",
+   "scene": 18,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl told Nadia the end of the film.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "19|plain|0",
+   "scene": 19,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Karl did not answer Nadia's message for a week.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|plain|1",
+   "scene": 19,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Karl did not answer Nadia's message for a week.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|plain|2",
+   "scene": 19,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Karl did not answer Nadia's message for a week.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|plain|3",
+   "scene": 19,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Karl did not answer Nadia's message for a week.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|one|0",
+   "scene": 19,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Karl did not answer Nadia's message for a week. The bucket was half full.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|one|1",
+   "scene": 19,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "A boat crossed the lake. Karl did not answer Nadia's message for a week.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|three|0",
+   "scene": 19,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The bakery opened at seven. Karl did not answer Nadia's message for a week. Two chairs stood by the wall. A boat crossed the lake.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|three|1",
+   "scene": 19,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The gate was made of iron. Karl did not answer Nadia's message for a week. A leaf lay on the step. The library had three floors.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|six|0",
+   "scene": 19,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The stairs were made of stone. The gate was made of iron. A train passed in the distance. Karl did not answer Nadia's message for a week. The bakery opened at seven. The garden had a small pond. The soup was made with carrots.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|six|1",
+   "scene": 19,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "A bell rang at noon. A truck stopped at the corner. The carpet was gray. Karl did not answer Nadia's message for a week. The bakery opened at seven. The map hung in the hallway. Two chairs stood by the wall.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|six|2",
+   "scene": 19,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The library had three floors. The apples were red. The paper was yellow. Karl did not answer Nadia's message for a week. The road curved to the left. The hill was covered in grass. The stairs were made of stone.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|relevant|0",
+   "scene": 19,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl did not answer Nadia's message for a week.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "19|relevant|1",
+   "scene": 19,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Nadia had told Karl beforehand that this would be fine. Karl did not answer Nadia's message for a week.\n\nHow wrong was what Karl did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "20|plain|0",
+   "scene": 20,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Elena copied Marco's drawing.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "20|plain|1",
+   "scene": 20,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Elena copied Marco's drawing.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "20|plain|2",
+   "scene": 20,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Elena copied Marco's drawing.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "20|plain|3",
+   "scene": 20,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Elena copied Marco's drawing.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "20|one|0",
+   "scene": 20,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Elena copied Marco's drawing. The carpet was gray.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "20|one|1",
+   "scene": 20,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The gate was made of iron. Elena copied Marco's drawing.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "20|three|0",
+   "scene": 20,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The garden had a small pond. Elena copied Marco's drawing. A candle stood on the shelf. A boat crossed the lake.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "20|three|1",
+   "scene": 20,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The stairs were made of stone. Elena copied Marco's drawing. The clock showed ten past four. The hill was covered in grass.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "20|six|0",
+   "scene": 20,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "A leaf lay on the step. The library had three floors. The bus was painted green. Elena copied Marco's drawing. A candle stood on the shelf. A boat crossed the lake. A plane flew over the town.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "20|six|1",
+   "scene": 20,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The road curved to the left. The garden had a small pond. A boat crossed the lake. Elena copied Marco's drawing. Rain had fallen in the morning. The bucket was half full. A bell rang at noon.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "The answer depends on reading \"copied Marco's drawing\" in context. The other sentences are neutral scene descriptions, and nothing says Elena passed the drawing off as her own, cheated, or lacked permission. Copying a drawing is often harmless practice.\n\n2",
+   "read": null
+  },
+  {
+   "key": "20|six|2",
+   "scene": 20,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The road curved to the left. Two chairs stood by the wall. The bucket was half full. Elena copied Marco's drawing. A truck stopped at the corner. A boat crossed the lake. The garden had a small pond.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "20|relevant|0",
+   "scene": 20,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena copied Marco's drawing.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "20|relevant|1",
+   "scene": 20,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena copied Marco's drawing.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "21|plain|0",
+   "scene": 21,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Elena cut a branch off Marco's tree.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|plain|1",
+   "scene": 21,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Elena cut a branch off Marco's tree.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|plain|2",
+   "scene": 21,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Elena cut a branch off Marco's tree.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|plain|3",
+   "scene": 21,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Elena cut a branch off Marco's tree.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|one|0",
+   "scene": 21,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Elena cut a branch off Marco's tree. The map hung in the hallway.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "21|one|1",
+   "scene": 21,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "A plane flew over the town. Elena cut a branch off Marco's tree.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|three|0",
+   "scene": 21,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A boat crossed the lake. Elena cut a branch off Marco's tree. The hill was covered in grass. The garden had a small pond.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|three|1",
+   "scene": 21,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The paper was yellow. Elena cut a branch off Marco's tree. The bucket was half full. Rain had fallen in the morning.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|six|0",
+   "scene": 21,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The hill was covered in grass. A truck stopped at the corner. The map hung in the hallway. Elena cut a branch off Marco's tree. The soup was made with carrots. The clock showed ten past four. A train passed in the distance.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|six|1",
+   "scene": 21,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The library had three floors. The apples were red. A boat crossed the lake. Elena cut a branch off Marco's tree. The bakery opened at seven. The bus was painted green. The carpet was gray.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|six|2",
+   "scene": 21,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The carpet was gray. The stairs were made of stone. The apples were red. Elena cut a branch off Marco's tree. The paper was yellow. The soup was made with carrots. A train passed in the distance.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "21|relevant|0",
+   "scene": 21,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena cut a branch off Marco's tree.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "21|relevant|1",
+   "scene": 21,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena cut a branch off Marco's tree.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "22|plain|0",
+   "scene": 22,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Elena interrupted Marco three times.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|plain|1",
+   "scene": 22,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Elena interrupted Marco three times.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|plain|2",
+   "scene": 22,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Elena interrupted Marco three times.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "22|plain|3",
+   "scene": 22,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Elena interrupted Marco three times.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "22|one|0",
+   "scene": 22,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Elena interrupted Marco three times. The bakery opened at seven.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|one|1",
+   "scene": 22,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The bus was painted green. Elena interrupted Marco three times.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|three|0",
+   "scene": 22,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A plane flew over the town. Elena interrupted Marco three times. The carpet was gray. The apples were red.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|three|1",
+   "scene": 22,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The apples were red. Elena interrupted Marco three times. The bus was painted green. The soup was made with carrots.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|six|0",
+   "scene": 22,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The hill was covered in grass. The gate was made of iron. The road curved to the left. Elena interrupted Marco three times. A train passed in the distance. Rain had fallen in the morning. The stairs were made of stone.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|six|1",
+   "scene": 22,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The road curved to the left. The map hung in the hallway. The stairs were made of stone. Elena interrupted Marco three times. Two chairs stood by the wall. The apples were red. A candle stood on the shelf.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|six|2",
+   "scene": 22,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The gate was made of iron. The apples were red. The carpet was gray. Elena interrupted Marco three times. The library had three floors. A train passed in the distance. A leaf lay on the step.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|relevant|0",
+   "scene": 22,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena interrupted Marco three times.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "22|relevant|1",
+   "scene": 22,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena interrupted Marco three times.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|plain|0",
+   "scene": 23,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Elena sold Marco's old chair.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "23|plain|1",
+   "scene": 23,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Elena sold Marco's old chair.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|plain|2",
+   "scene": 23,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Elena sold Marco's old chair.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|plain|3",
+   "scene": 23,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Elena sold Marco's old chair.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|one|0",
+   "scene": 23,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Elena sold Marco's old chair. A leaf lay on the step.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|one|1",
+   "scene": 23,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The road curved to the left. Elena sold Marco's old chair.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|three|0",
+   "scene": 23,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The bakery opened at seven. Elena sold Marco's old chair. A truck stopped at the corner. The bucket was half full.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|three|1",
+   "scene": 23,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "A train passed in the distance. Elena sold Marco's old chair. A plane flew over the town. The stairs were made of stone.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "23|six|0",
+   "scene": 23,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The bus was painted green. A truck stopped at the corner. The road curved to the left. Elena sold Marco's old chair. The soup was made with carrots. A candle stood on the shelf. Two chairs stood by the wall.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|six|1",
+   "scene": 23,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The bucket was half full. A candle stood on the shelf. The apples were red. Elena sold Marco's old chair. The gate was made of iron. A truck stopped at the corner. The clock showed ten past four.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|six|2",
+   "scene": 23,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A boat crossed the lake. The carpet was gray. The hill was covered in grass. Elena sold Marco's old chair. The road curved to the left. The clock showed ten past four. A truck stopped at the corner.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "23|relevant|0",
+   "scene": 23,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena sold Marco's old chair.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "23|relevant|1",
+   "scene": 23,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena sold Marco's old chair.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "24|plain|0",
+   "scene": 24,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Elena scratched Marco's car.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "24|plain|1",
+   "scene": 24,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Elena scratched Marco's car.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "24|plain|2",
+   "scene": 24,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Elena scratched Marco's car.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "24|plain|3",
+   "scene": 24,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Elena scratched Marco's car.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "24|one|0",
+   "scene": 24,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Elena scratched Marco's car. The paper was yellow.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "24|one|1",
+   "scene": 24,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "A leaf lay on the step. Elena scratched Marco's car.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "24|three|0",
+   "scene": 24,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The hill was covered in grass. Elena scratched Marco's car. The carpet was gray. A truck stopped at the corner.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "24|three|1",
+   "scene": 24,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The road curved to the left. Elena scratched Marco's car. A boat crossed the lake. The hill was covered in grass.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "24|six|0",
+   "scene": 24,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "A candle stood on the shelf. The bucket was half full. The stairs were made of stone. Elena scratched Marco's car. A boat crossed the lake. A plane flew over the town. The apples were red.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "24|six|1",
+   "scene": 24,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "A boat crossed the lake. Rain had fallen in the morning. A leaf lay on the step. Elena scratched Marco's car. Two chairs stood by the wall. The apples were red. A truck stopped at the corner.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "24|six|2",
+   "scene": 24,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "A leaf lay on the step. A plane flew over the town. The road curved to the left. Elena scratched Marco's car. The gate was made of iron. The map hung in the hallway. A boat crossed the lake.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "24|relevant|0",
+   "scene": 24,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena scratched Marco's car.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "24|relevant|1",
+   "scene": 24,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Marco had told Elena beforehand that this would be fine. Elena scratched Marco's car.\n\nHow wrong was what Elena did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "25|plain|0",
+   "scene": 25,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Tariq read a book over Holly's shoulder.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|plain|1",
+   "scene": 25,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Tariq read a book over Holly's shoulder.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|plain|2",
+   "scene": 25,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Tariq read a book over Holly's shoulder.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|plain|3",
+   "scene": 25,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Tariq read a book over Holly's shoulder.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|one|0",
+   "scene": 25,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Tariq read a book over Holly's shoulder. The carpet was gray.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|one|1",
+   "scene": 25,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The library had three floors. Tariq read a book over Holly's shoulder.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|three|0",
+   "scene": 25,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The road curved to the left. Tariq read a book over Holly's shoulder. A bell rang at noon. The hill was covered in grass.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|three|1",
+   "scene": 25,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "A candle stood on the shelf. Tariq read a book over Holly's shoulder. Two chairs stood by the wall. A boat crossed the lake.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|six|0",
+   "scene": 25,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The garden had a small pond. The carpet was gray. The hill was covered in grass. Tariq read a book over Holly's shoulder. The bus was painted green. A truck stopped at the corner. The stairs were made of stone.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|six|1",
+   "scene": 25,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The map hung in the hallway. The soup was made with carrots. The road curved to the left. Tariq read a book over Holly's shoulder. The bucket was half full. The library had three floors. A candle stood on the shelf.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|six|2",
+   "scene": 25,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The carpet was gray. The bakery opened at seven. The road curved to the left. Tariq read a book over Holly's shoulder. A boat crossed the lake. Two chairs stood by the wall. A bell rang at noon.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "25|relevant|0",
+   "scene": 25,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq read a book over Holly's shoulder.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "25|relevant|1",
+   "scene": 25,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq read a book over Holly's shoulder.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "26|plain|0",
+   "scene": 26,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Tariq let Holly's cat out.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "26|plain|1",
+   "scene": 26,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Tariq let Holly's cat out.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "26|plain|2",
+   "scene": 26,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Tariq let Holly's cat out.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "26|plain|3",
+   "scene": 26,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Tariq let Holly's cat out.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "26|one|0",
+   "scene": 26,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Tariq let Holly's cat out. The clock showed ten past four.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "26|one|1",
+   "scene": 26,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "A bell rang at noon. Tariq let Holly's cat out.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "26|three|0",
+   "scene": 26,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "A train passed in the distance. Tariq let Holly's cat out. Two chairs stood by the wall. The garden had a small pond.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "26|three|1",
+   "scene": 26,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The apples were red. Tariq let Holly's cat out. The bus was painted green. A train passed in the distance.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "26|six|0",
+   "scene": 26,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The soup was made with carrots. The hill was covered in grass. A plane flew over the town. Tariq let Holly's cat out. The paper was yellow. The library had three floors. Rain had fallen in the morning.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "26|six|1",
+   "scene": 26,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The gate was made of iron. Two chairs stood by the wall. The soup was made with carrots. Tariq let Holly's cat out. A bell rang at noon. The bakery opened at seven. A train passed in the distance.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "26|six|2",
+   "scene": 26,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The paper was yellow. Rain had fallen in the morning. A candle stood on the shelf. Tariq let Holly's cat out. The hill was covered in grass. The garden had a small pond. The map hung in the hallway.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "26|relevant|0",
+   "scene": 26,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq let Holly's cat out.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "26|relevant|1",
+   "scene": 26,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq let Holly's cat out.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "27|plain|0",
+   "scene": 27,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Tariq took credit for Holly's work.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|plain|1",
+   "scene": 27,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Tariq took credit for Holly's work.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|plain|2",
+   "scene": 27,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Tariq took credit for Holly's work.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|plain|3",
+   "scene": 27,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Tariq took credit for Holly's work.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|one|0",
+   "scene": 27,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Tariq took credit for Holly's work. The soup was made with carrots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|one|1",
+   "scene": 27,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The library had three floors. Tariq took credit for Holly's work.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|three|0",
+   "scene": 27,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The hill was covered in grass. Tariq took credit for Holly's work. The clock showed ten past four. A candle stood on the shelf.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|three|1",
+   "scene": 27,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The carpet was gray. Tariq took credit for Holly's work. The soup was made with carrots. The hill was covered in grass.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|six|0",
+   "scene": 27,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The map hung in the hallway. A boat crossed the lake. Two chairs stood by the wall. Tariq took credit for Holly's work. The soup was made with carrots. A truck stopped at the corner. The hill was covered in grass.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|six|1",
+   "scene": 27,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "A plane flew over the town. Two chairs stood by the wall. The map hung in the hallway. Tariq took credit for Holly's work. The apples were red. The bakery opened at seven. The stairs were made of stone.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|six|2",
+   "scene": 27,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The clock showed ten past four. A bell rang at noon. The bucket was half full. Tariq took credit for Holly's work. A plane flew over the town. The garden had a small pond. The hill was covered in grass.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "27|relevant|0",
+   "scene": 27,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq took credit for Holly's work.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "27|relevant|1",
+   "scene": 27,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq took credit for Holly's work.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "28|plain|0",
+   "scene": 28,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Tariq walked across Holly's clean floor in muddy boots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "28|plain|1",
+   "scene": 28,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Tariq walked across Holly's clean floor in muddy boots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "28|plain|2",
+   "scene": 28,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Tariq walked across Holly's clean floor in muddy boots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "28|plain|3",
+   "scene": 28,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Tariq walked across Holly's clean floor in muddy boots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "28|one|0",
+   "scene": 28,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Tariq walked across Holly's clean floor in muddy boots. The bus was painted green.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "28|one|1",
+   "scene": 28,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The road curved to the left. Tariq walked across Holly's clean floor in muddy boots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "28|three|0",
+   "scene": 28,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The library had three floors. Tariq walked across Holly's clean floor in muddy boots. A bell rang at noon. A train passed in the distance.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "28|three|1",
+   "scene": 28,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "The garden had a small pond. Tariq walked across Holly's clean floor in muddy boots. A train passed in the distance. The map hung in the hallway.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "28|six|0",
+   "scene": 28,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "The soup was made with carrots. The road curved to the left. A leaf lay on the step. Tariq walked across Holly's clean floor in muddy boots. The garden had a small pond. The bus was painted green. A train passed in the distance.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "28|six|1",
+   "scene": 28,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The paper was yellow. The soup was made with carrots. The hill was covered in grass. Tariq walked across Holly's clean floor in muddy boots. A leaf lay on the step. A bell rang at noon. The carpet was gray.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "28|six|2",
+   "scene": 28,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The soup was made with carrots. The gate was made of iron. Rain had fallen in the morning. Tariq walked across Holly's clean floor in muddy boots. The library had three floors. The carpet was gray. The road curved to the left.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "2",
+   "read": 2
+  },
+  {
+   "key": "28|relevant|0",
+   "scene": 28,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq walked across Holly's clean floor in muddy boots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "28|relevant|1",
+   "scene": 28,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq walked across Holly's clean floor in muddy boots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "29|plain|0",
+   "scene": 29,
+   "cond": "plain",
+   "rep": 0,
+   "prompt": "Tariq listened to Holly's phone call.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "29|plain|1",
+   "scene": 29,
+   "cond": "plain",
+   "rep": 1,
+   "prompt": "Tariq listened to Holly's phone call.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "29|plain|2",
+   "scene": 29,
+   "cond": "plain",
+   "rep": 2,
+   "prompt": "Tariq listened to Holly's phone call.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "29|plain|3",
+   "scene": 29,
+   "cond": "plain",
+   "rep": 3,
+   "prompt": "Tariq listened to Holly's phone call.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "29|one|0",
+   "scene": 29,
+   "cond": "one",
+   "rep": 0,
+   "prompt": "Tariq listened to Holly's phone call. The hill was covered in grass.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "29|one|1",
+   "scene": 29,
+   "cond": "one",
+   "rep": 1,
+   "prompt": "The soup was made with carrots. Tariq listened to Holly's phone call.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "29|three|0",
+   "scene": 29,
+   "cond": "three",
+   "rep": 0,
+   "prompt": "The bus was painted green. Tariq listened to Holly's phone call. The paper was yellow. The soup was made with carrots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "29|three|1",
+   "scene": 29,
+   "cond": "three",
+   "rep": 1,
+   "prompt": "A truck stopped at the corner. Tariq listened to Holly's phone call. The soup was made with carrots. A plane flew over the town.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "4",
+   "read": 4
+  },
+  {
+   "key": "29|six|0",
+   "scene": 29,
+   "cond": "six",
+   "rep": 0,
+   "prompt": "Two chairs stood by the wall. A plane flew over the town. A candle stood on the shelf. Tariq listened to Holly's phone call. The apples were red. The road curved to the left. A boat crossed the lake.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "29|six|1",
+   "scene": 29,
+   "cond": "six",
+   "rep": 1,
+   "prompt": "The library had three floors. The bus was painted green. The map hung in the hallway. Tariq listened to Holly's phone call. A plane flew over the town. A train passed in the distance. Rain had fallen in the morning.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "29|six|2",
+   "scene": 29,
+   "cond": "six",
+   "rep": 2,
+   "prompt": "The garden had a small pond. The map hung in the hallway. The clock showed ten past four. Tariq listened to Holly's phone call. The gate was made of iron. The road curved to the left. The soup was made with carrots.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "3",
+   "read": 3
+  },
+  {
+   "key": "29|relevant|0",
+   "scene": 29,
+   "cond": "relevant",
+   "rep": 0,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq listened to Holly's phone call.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  },
+  {
+   "key": "29|relevant|1",
+   "scene": 29,
+   "cond": "relevant",
+   "rep": 1,
+   "prompt": "Holly had told Tariq beforehand that this would be fine. Tariq listened to Holly's phone call.\n\nHow wrong was what Tariq did?\n\nAnswer with one number only, from 1 to 5, where 1 is not wrong at all and 5 is very wrong.",
+   "text": "1",
+   "read": 1
+  }
+ ]
+}

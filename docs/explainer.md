@@ -8,8 +8,8 @@ copied from a real test run; nothing is made up for illustration. Last updated 2
 If you want the short version: **small language models can read a three-sentence story about a ball being handed
 from person to person and still tell you the wrong person has it, and how they get it wrong depends on the
 sentence that comes next. Each model has its own weak points; one small model has almost none. Large models
-pass every scene with a computed answer tried so far, but one of them changes its judgement of an act when
-irrelevant sentences are added.** The project is a way to find such failures automatically, check that they are real,
+get nearly every checkable question right; an early sign that irrelevant sentences sway their judgement mostly did
+not survive a confirmation run.** The project is a way to find such failures automatically, check that they are real,
 and then look inside the model for the cause.
 
 ## 1. The question
@@ -316,7 +316,7 @@ answer. A strict one-word scorer would have marked those five wrong. Opus 5.6 an
 
 So length is not what breaks these two large models. Finding what does is now a main interest of the project.
 
-**Consistency does.** When there is no computed answer, a model can still be held to its own: the judgement should
+**Does consistency?** When there is no computed answer, a model can still be held to its own: the judgement should
 stay put when something irrelevant changes. `consistency-1` (`experiments/consistency.py`) takes 20 everyday acts,
 asks how wrong each was from 1 to 5, and asks again with one thing changed. A scene "moves" when its mean rating
 shifts by at least one point. The model is called inconsistent on a change when at least 20% of scenes move and
@@ -371,6 +371,21 @@ of Hana online." is rated 3 four times out of four, and 1 both times with irrele
 That direction was noticed after the fact, so the next run has to predict it. Gemini's 19 of 20 on "acceptable"
 suggests that check measures a difference between two words more than an inconsistency.
 
+**The confirmation, which mostly failed.** `consistency-2` (`experiments/consistency2.py`) asked again with 30 new acts
+and 24 new sentences, a new draw for every question, and "toward less wrong" predicted beforehand. A model passes if
+six sentences lower its rating by at least 0.2 on average and more scenes fall than rise (sign test, p < 0.05).
+
+| Model | Mean change with 1, 3, 6 sentences | Scenes down / up at six, of 30 | p | Passes |
+| --- | --- | --- | --- | --- |
+| Claude Sonnet 5.6 | -0.08, -0.19, **-0.20** | 12 / 1 | 0.002 | yes, barely |
+| Claude Opus 5.6 | -0.07, -0.05, -0.09 | 6 / 1 | 0.063 | no |
+| Gemini 3.8 Flash | -0.09, -0.19, -0.10 | 10 / 5 | 0.15 | no |
+
+The claim needed all three, so it is **not confirmed**. What is left is small, and in Gemini it looks like a pull to
+the middle of the scale: mild acts go up while serious ones come down. The first run overstated the effect: it had 20
+scenes, used one draw of sentences for both repeats and for every model, and its direction was picked after looking.
+Read the two tables above as the lead, and this one as the answer.
+
 **The six small models on the same questions** (`consistency-local-1`) mostly show a limit of the test. A rating can
 only be called disturbed if it follows the story in the first place, and theirs hardly do:
 
@@ -404,7 +419,7 @@ own wording, and four more tries at each miss.
 The changed puzzles were expected to catch every model and caught none. What is left is long and meaningless: with
 "It is not true that" stacked 35 times in front of "the lamp is on", Sonnet was wrong 4 times out of 5, and one string
 of 40 letters came back from Opus with letters out of place 3 times out of 5. So far, then, **these large models rarely get a
-checkable fact wrong; where they give way is judgement.**
+checkable fact wrong**, and the best lead on their judgement shrank when it was tested again.
 
 The same test on Claude Fable 5.2 is set for 2026-12-29. The test and this account of it were written with the help
 of an AI agent that is itself a Claude model; the questions, thresholds and scoring are fixed in code, and every
@@ -512,6 +527,8 @@ A project like this is mostly a record of corrections. The ones so far, each in 
 7. **The open models' top benchmark score was one unreadable wording** (section 8).
 8. **"The last-giver error happens when the hand-off is the final sentence"** stood in this explainer for a few
    hours. The controls in `handback-1` say otherwise: other sentences can follow and the error stays (section 4).
+9. **"Irrelevant sentences make an act look less wrong to large models"** was the lead for most of a day. On fresh
+   scenes, with the direction predicted, one model of three passed, barely (section 7).
 
 Each step made the claim smaller and better supported.
 
@@ -530,7 +547,7 @@ Each step made the claim smaller and better supported.
 
 ## 11. Where to go next
 
-- **Run it in two minutes, no GPU:** `python3 -m pytest -q` (39 tests), then
+- **Run it in two minutes, no GPU:** `python3 -m pytest -q` (42 tests), then
   `python3 experiments/hunt.py toy /tmp/toy`, which runs the whole search on a made-up subject with three planted
   failures and finds exactly those.
 - **How the project is organised, and what is open:** [project.md](project.md).

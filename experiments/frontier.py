@@ -55,11 +55,14 @@ def post(url, token, body):
     req = urllib.request.Request(url, json.dumps(body).encode(), {"Authorization": "Bearer " + token, "Content-Type": "application/json"})
     for wait in (5, 20, 60, None):
         try:
-            return json.load(urllib.request.urlopen(req, timeout=180))
+            return json.load(urllib.request.urlopen(req, timeout=60))
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 503) or wait is None:
                 raise RuntimeError("%s: %s" % (e.code, e.read()[:200]))
-            time.sleep(wait)
+        except (TimeoutError, urllib.error.URLError, ConnectionError) as e:   # the network, not an answer
+            if wait is None:
+                raise RuntimeError("no reply: %r" % e)
+        time.sleep(wait)
 
 
 def ask(prompt):

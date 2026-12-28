@@ -98,9 +98,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **Consistency, confirmed on fresh scenes.** `consistency-local-1` showed two things to settle before the run: a rule
-   for unreadable responses, and the relevant fact as a gate (small models' ratings hardly follow it). Then fresh
-   scenes, with several draws of one, three and six irrelevant sentences, and "toward less wrong" predicted beforehand.
+1. **Read `room-1`** against its predictions when the loop finishes it.
 2. **Room to reason.** (running as `room-1`) Shuffled order chains fail for five of six small models when one word is demanded.
    Ask again letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
    one-word format?
@@ -108,15 +106,13 @@ These are the habits that have kept the results honest. Please keep them.
    Colab) so the size question has comparable numbers.
 4. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
    `harder-opus-1`: two large models, 90 of 90 each);
-   trick questions hardly are (`trip-1`: 318 of 324 right across three models); consistency is. Six irrelevant sentences
-   move the rating on 7, 6 and 5 of 20 scenes (Opus 5.6, Sonnet 5.6, Gemini 3.8 Flash), 16 of 18 moves toward "less wrong". The same test on Claude Fable 5.2 is set for 2026-12-29, when a
-   usage limit resets. Then the confirmation in item 1. A condition with no room to work needs an API key.
+   trick questions hardly are (`trip-1`: 318 of 324 right across three models); the lead on consistency
+   was not confirmed (`consistency-2`: irrelevant sentences lower the rating as predicted in one model of three, Sonnet
+   5.6, barely). The best open leads are order effects in Sonnet's A-or-B choices (4 of 20) and crowd answers. The same test on Claude Fable 5.2 is set for 2026-12-29, when a
+   usage limit resets. A condition with no room to work needs an API key.
 
 **Decisions waiting on the project owner**
 
-- Whether to run the consistency confirmation (queue 1) on the hosted models: fresh scenes, a few hundred harmless
-  questions a model on Claude Opus 5.6 and Sonnet 5.6 through the signed-in command and Gemini 3.8 Flash through
-  Google Cloud. The unattended check-in may not start hosted runs, and the small models fail the gate.
 - An OpenAI API key, for ChatGPT's default model.
 - Freeze benchmark 0.1, or change its numbers and classes first.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task

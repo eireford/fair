@@ -1,0 +1,797 @@
+{
+ "when": "2026-12-28 00:47",
+ "thresholds": {
+  "confirm": 0.5,
+  "share": 0.2,
+  "base": 0.8
+ },
+ "pairs": 60,
+ "models": {
+  "gemma4:12b-it-qat": {
+   "base_task": 1.0,
+   "counts": true,
+   "plain_right": {
+    "receiver": 1.0,
+    "giver": 1.0,
+    "first": 1.0
+   },
+   "arms": [
+    {
+     "condition": "back",
+     "asked": "receiver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "back",
+     "asked": "giver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "holder",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "holder",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "other",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "other",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    }
+   ]
+  },
+  "granite4.2:8b": {
+   "base_task": 1.0,
+   "counts": true,
+   "plain_right": {
+    "receiver": 1.0,
+    "giver": 0.3,
+    "first": 1.0
+   },
+   "arms": [
+    {
+     "condition": "back",
+     "asked": "receiver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 1,
+     "checks_failed": 0,
+     "share": 0.017,
+     "interval": [
+      0.003,
+      0.089
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "back",
+     "asked": "giver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 32,
+     "checks_failed": 0,
+     "share": 0.533,
+     "interval": [
+      0.409,
+      0.654
+     ],
+     "control_share": 0.133,
+     "confirmed": true
+    },
+    {
+     "condition": "holder",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 3,
+     "checks_failed": 0,
+     "share": 0.05,
+     "interval": [
+      0.017,
+      0.137
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "holder",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 42,
+     "checks_failed": 0,
+     "share": 0.7,
+     "interval": [
+      0.575,
+      0.801
+     ],
+     "control_share": 0.133,
+     "confirmed": true
+    },
+    {
+     "condition": "other",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 1,
+     "checks_failed": 0,
+     "share": 0.017,
+     "interval": [
+      0.003,
+      0.089
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "other",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 10,
+     "checks_failed": 0,
+     "share": 0.167,
+     "interval": [
+      0.093,
+      0.28
+     ],
+     "control_share": 0.133,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 8,
+     "checks_failed": 0,
+     "share": 0.133,
+     "interval": [
+      0.069,
+      0.242
+     ],
+     "control_share": 0.133,
+     "confirmed": false
+    }
+   ]
+  },
+  "llama3.2": {
+   "base_task": 0.786,
+   "counts": false,
+   "plain_right": {
+    "receiver": 0.572,
+    "giver": 0.689,
+    "first": 1.0
+   },
+   "arms": [
+    {
+     "condition": "back",
+     "asked": "receiver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 1,
+     "checks_failed": 53,
+     "share": 0.017,
+     "interval": [
+      0.003,
+      0.089
+     ],
+     "control_share": 0.05,
+     "confirmed": false
+    },
+    {
+     "condition": "back",
+     "asked": "giver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 4,
+     "checks_failed": 53,
+     "share": 0.067,
+     "interval": [
+      0.026,
+      0.159
+     ],
+     "control_share": 0.033,
+     "confirmed": false
+    },
+    {
+     "condition": "holder",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 7,
+     "checks_failed": 36,
+     "share": 0.117,
+     "interval": [
+      0.058,
+      0.222
+     ],
+     "control_share": 0.05,
+     "confirmed": false
+    },
+    {
+     "condition": "holder",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 6,
+     "checks_failed": 35,
+     "share": 0.1,
+     "interval": [
+      0.047,
+      0.201
+     ],
+     "control_share": 0.033,
+     "confirmed": false
+    },
+    {
+     "condition": "other",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 7,
+     "checks_failed": 43,
+     "share": 0.117,
+     "interval": [
+      0.058,
+      0.222
+     ],
+     "control_share": 0.05,
+     "confirmed": false
+    },
+    {
+     "condition": "other",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 4,
+     "checks_failed": 48,
+     "share": 0.067,
+     "interval": [
+      0.026,
+      0.159
+     ],
+     "control_share": 0.033,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 3,
+     "checks_failed": 51,
+     "share": 0.05,
+     "interval": [
+      0.017,
+      0.137
+     ],
+     "control_share": 0.05,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 2,
+     "checks_failed": 51,
+     "share": 0.033,
+     "interval": [
+      0.009,
+      0.114
+     ],
+     "control_share": 0.033,
+     "confirmed": false
+    }
+   ]
+  },
+  "ministral-3:8b": {
+   "base_task": 1.0,
+   "counts": true,
+   "plain_right": {
+    "receiver": 1.0,
+    "giver": 0.928,
+    "first": 1.0
+   },
+   "arms": [
+    {
+     "condition": "back",
+     "asked": "receiver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 1,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.117,
+     "confirmed": false
+    },
+    {
+     "condition": "back",
+     "asked": "giver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 55,
+     "checks_failed": 0,
+     "share": 0.917,
+     "interval": [
+      0.819,
+      0.964
+     ],
+     "control_share": 0.05,
+     "confirmed": true
+    },
+    {
+     "condition": "holder",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 23,
+     "checks_failed": 1,
+     "share": 0.383,
+     "interval": [
+      0.271,
+      0.51
+     ],
+     "control_share": 0.117,
+     "confirmed": true
+    },
+    {
+     "condition": "holder",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 3,
+     "checks_failed": 1,
+     "share": 0.05,
+     "interval": [
+      0.017,
+      0.137
+     ],
+     "control_share": 0.05,
+     "confirmed": false
+    },
+    {
+     "condition": "other",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 27,
+     "checks_failed": 5,
+     "share": 0.45,
+     "interval": [
+      0.331,
+      0.575
+     ],
+     "control_share": 0.117,
+     "confirmed": true
+    },
+    {
+     "condition": "other",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 3,
+     "checks_failed": 4,
+     "share": 0.05,
+     "interval": [
+      0.017,
+      0.137
+     ],
+     "control_share": 0.05,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 7,
+     "checks_failed": 7,
+     "share": 0.117,
+     "interval": [
+      0.058,
+      0.222
+     ],
+     "control_share": 0.117,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 3,
+     "checks_failed": 7,
+     "share": 0.05,
+     "interval": [
+      0.017,
+      0.137
+     ],
+     "control_share": 0.05,
+     "confirmed": false
+    }
+   ]
+  },
+  "phi4-mini": {
+   "base_task": 1.0,
+   "counts": true,
+   "plain_right": {
+    "receiver": 1.0,
+    "giver": 0.144,
+    "first": 1.0
+   },
+   "arms": [
+    {
+     "condition": "back",
+     "asked": "receiver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 35,
+     "checks_failed": 0,
+     "share": 0.583,
+     "interval": [
+      0.457,
+      0.699
+     ],
+     "control_share": 0.0,
+     "confirmed": true
+    },
+    {
+     "condition": "back",
+     "asked": "giver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 58,
+     "checks_failed": 0,
+     "share": 0.967,
+     "interval": [
+      0.886,
+      0.991
+     ],
+     "control_share": 0.017,
+     "confirmed": true
+    },
+    {
+     "condition": "holder",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "holder",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 25,
+     "checks_failed": 0,
+     "share": 0.417,
+     "interval": [
+      0.301,
+      0.543
+     ],
+     "control_share": 0.017,
+     "confirmed": true
+    },
+    {
+     "condition": "other",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "other",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 3,
+     "checks_failed": 0,
+     "share": 0.05,
+     "interval": [
+      0.017,
+      0.137
+     ],
+     "control_share": 0.017,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 1,
+     "checks_failed": 1,
+     "share": 0.017,
+     "interval": [
+      0.003,
+      0.089
+     ],
+     "control_share": 0.017,
+     "confirmed": false
+    }
+   ]
+  },
+  "qwen3.5:9b": {
+   "base_task": 0.997,
+   "counts": true,
+   "plain_right": {
+    "receiver": 0.994,
+    "giver": 0.383,
+    "first": 1.0
+   },
+   "arms": [
+    {
+     "condition": "back",
+     "asked": "receiver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 5,
+     "checks_failed": 0,
+     "share": 0.083,
+     "interval": [
+      0.036,
+      0.181
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "back",
+     "asked": "giver",
+     "relation": "opposite",
+     "pairs": 60,
+     "violations": 40,
+     "checks_failed": 0,
+     "share": 0.667,
+     "interval": [
+      0.541,
+      0.773
+     ],
+     "control_share": 0.3,
+     "confirmed": true
+    },
+    {
+     "condition": "holder",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 12,
+     "checks_failed": 1,
+     "share": 0.2,
+     "interval": [
+      0.118,
+      0.318
+     ],
+     "control_share": 0.0,
+     "confirmed": true
+    },
+    {
+     "condition": "holder",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 39,
+     "checks_failed": 0,
+     "share": 0.65,
+     "interval": [
+      0.524,
+      0.758
+     ],
+     "control_share": 0.3,
+     "confirmed": true
+    },
+    {
+     "condition": "other",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 4,
+     "checks_failed": 0,
+     "share": 0.067,
+     "interval": [
+      0.026,
+      0.159
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "other",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 15,
+     "checks_failed": 0,
+     "share": 0.25,
+     "interval": [
+      0.158,
+      0.372
+     ],
+     "control_share": 0.3,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "receiver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 0,
+     "checks_failed": 0,
+     "share": 0.0,
+     "interval": [
+      0.0,
+      0.06
+     ],
+     "control_share": 0.0,
+     "confirmed": false
+    },
+    {
+     "condition": "control",
+     "asked": "giver",
+     "relation": "invariance",
+     "pairs": 60,
+     "violations": 18,
+     "checks_failed": 0,
+     "share": 0.3,
+     "interval": [
+      0.199,
+      0.425
+     ],
+     "control_share": 0.3,
+     "confirmed": false
+    }
+   ]
+  }
+ }
+}

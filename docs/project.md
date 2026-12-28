@@ -81,13 +81,15 @@ These are the habits that have kept the results honest. Please keep them.
 - One more sentence after the last hand-off changes the answers, differently per model (`having-1`,
   exploratory, predictions written first).
 - The inner holder-against-giver direction encodes layout, not having (two models).
+- `handback-1` (a test, predictions committed first): three weak points confirmed on fresh pairs, one prediction
+  about Ministral wrong, and one effect nobody predicted: a sentence about the holder repairs the last-giver
+  answer in four models.
 
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
-| `handback-1` | home GPU | The "one more sentence" weak points as a test: minimal pairs, three wordings, a control, thresholds and predictions in the ledger before the first question. Two open models first, then the panel. |
-| `benchmark-0.1` | home GPU, testing loop, after `handback-1` | The six-model panel answers the draft benchmark (about 50,000 questions a model). |
+| `benchmark-0.1` | home GPU, testing loop | The six-model panel answers the draft benchmark (about 50,000 questions a model). |
 | `larger-1` | Colab T4 | Qwen3 4B, 8B, 14B with 4-bit weights on the shortcut, having and tracking studies. |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
 
@@ -95,17 +97,16 @@ These are the habits that have kept the results honest. Please keep them.
 
 1. **Record the benchmark's panel scores** when the loop finishes them; add the per-wording base task to the
    report (the "Compared with" finding); rebuild and upload the dataset.
-2. **Read `handback-1` against its predictions** (they are in the ledger, written first). Say plainly which
-   predictions failed.
-3. **Place one failure inside a model.** The kept-against-lost direction tracks the answer; patch it between a
-   kept and a lost scene and see whether the answer moves (causal, with a random-direction control and a layer
-   chosen on separate scenes).
-4. **Room to reason.** Shuffled order chains fail for every small model when one word is demanded. Ask again
+2. **Place the repair inside a model.** In Gemma 3 4B a sentence about the holder turns the last giver's wrong
+   Yes into a right No. Copy the activation at the answer position from the repaired scene into the plain one
+   (and back), layer by layer, and see where the answer moves (causal, with a control that copies from an
+   unrelated plain scene, and a layer chosen on separate pairs).
+3. **Room to reason.** Shuffled order chains fail for every small model when one word is demanded. Ask again
    letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
    one-word format?
-5. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
+4. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
-6. **Failures of large models** (the owner's stated interest, 2026-12-27). `harder-1` found length is not the
+5. **Failures of large models** (the owner's stated interest, 2026-12-27). `harder-1` found length is not the
    lever: a large hosted model was right on 90 of 90 scenes up to 240 hand-offs. Next, in short runs: consistency
    under the project's own relations where no answer is computed (does a judgement stay put under an irrelevant
    sentence, a name change, a mirrored scale, a reworded question?), and a condition with no room to work, which
@@ -128,6 +129,7 @@ These are the habits that have kept the results honest. Please keep them.
 - 18,480 rows keyed like the older scene study sit in the search's raw answer file for one model. They are left
   out of the dataset tables; where they came from is not known.
 - `gap-intent-1` is marked planned in the ledger although a run file for it exists.
+- `handback-1`'s pairs and responses are not yet in the dataset's tables.
 - Nobody has yet read the instrument sample (`python3 experiments/hunt.py sample`) by eye, which is the check
   that the scenes say what the generator thinks they say.
 

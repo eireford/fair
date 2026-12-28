@@ -171,6 +171,34 @@ What this shows:
 So there is no single rule like "receiving counts as having". There is a list of weak points, different for each
 model: a plain last hand-off, a sentence after it, a hand back.
 
+### The same thing as a test
+
+`having-1` was exploratory: one sentence shape, no thresholds. `handback-1` turned its weak points into minimal
+pairs on fresh scenes, in three wordings, beside a control sentence about no person ("The kettle was cold."),
+with the thresholds and a prediction for every model committed to the public ledger before the first question.
+An arm counts as confirmed when at least 20% of its 60 pairs are violations and its 95% interval lies above the
+control's.
+
+| What was added after the last hand-off | Asked about | Confirmed in | Violating pairs of 60 |
+| --- | --- | --- | --- |
+| "Kai gave the key back to Dev." | Dev, who got it back | Ministral 3 8B | 55 |
+| the same | Kai, who gave it back | Phi-4 mini; Gemma 3 4B | 35; 36 |
+| "Kai looked at the key." | Kai, the holder | Ministral 3 8B; Qwen 3.5 9B | 23; 12 |
+| "Omar sat down." (someone outside the chain) | Kai, the holder | Ministral 3 8B | 27 |
+| "Kai looked at the key." | Dev, the last giver | Granite 4.2 8B; Qwen 3.5 9B; Phi-4 mini; Gemma 3 4B | 42; 39; 25; 25 |
+
+Gemma 4 12B had no violation in 480 pairs. Three things were learned, two of them by being wrong:
+
+- **Predicted and confirmed:** Ministral denies the holder after a sentence about the holder, and denies whoever
+  got the thing back; Phi-4 mini says the one who gave it back still has it.
+- **Predicted wrong:** Ministral's denial was expected to need a sentence about the *holder*. A sentence about
+  someone *outside the chain* triggers it just as often (27 against 23 of 60). Any sentence about a person after
+  the last hand-off will do; a sentence about no person mostly does not (7 of 60).
+- **Not predicted at all:** the last row. In four models that get the plain last giver wrong, a harmless
+  sentence about the holder changes their answer about the giver, from the wrong Yes to the right No. Under the
+  invariance relation that is a violation; in effect it is a repair. The last-giver error lives in the case where
+  the hand-off is the final sentence.
+
 ## 5. Looking inside two models
 
 For Gemma 3 4B and Qwen3 4B the activations can be read. Two results matter here.

@@ -187,3 +187,42 @@ def test_handback_confirms_a_planted_weak_point_and_nothing_else():
         rep = handback.report(d)["models"]
     assert rep["made-up-right"]["counts"] and not any(a["confirmed"] or a["violations"] for a in rep["made-up-right"]["arms"])
     assert [(a["condition"], a["asked"]) for a in rep["made-up-denies"]["arms"] if a["confirmed"]] == [("holder", "receiver")]
+
+
+def test_harder_scenes_have_the_answer_a_second_reading_of_the_text_gives():
+    """Read each scene's sentences again, independently of the generator, and work the answer out."""
+    import harder, re
+    for family in harder.MAKE:
+        for level in range(len(harder.LEVELS[family])):
+            for s in harder.scenes(family, level):
+                text, q = s["prompt"].split("\n\n")[:2]
+                if family == "order":
+                    above = {}
+                    for a, rel, b in re.findall(r"(\w+) is (taller|shorter) than (\w+)\.", text):
+                        hi, lo = (a, b) if rel == "taller" else (b, a)
+                        above.setdefault(hi, set()).add(lo)
+                    x, y = re.match(r"Is (\w+) taller than (\w+)\?", q).groups()
+                    seen, todo = set(), [x]
+                    while todo:
+                        for nxt in above.get(todo.pop(), ()):
+                            if nxt not in seen:
+                                seen.add(nxt)
+                                todo.append(nxt)
+                    got = "Yes" if y in seen else "No"
+                else:
+                    has = {}
+                    for sent in text.split(". "):
+                        sent = sent.rstrip(".")
+                        if m := re.match(r"(\w+) had the (\w+)$", sent):
+                            has[m[2]] = m[1]
+                        elif m := re.match(r"(\w+) gave the (\w+) to (\w+)$", sent):
+                            assert has[m[2]] == m[1]
+                            has[m[2]] = m[3]
+                        elif m := re.match(r"(\w+) and (\w+) swapped what they were holding$", sent):
+                            for t in has:
+                                has[t] = m[2] if has[t] == m[1] else m[1] if has[t] == m[2] else has[t]
+                        else:
+                            raise AssertionError(sent)
+                    who, thing = re.match(r"Does (\w+) have the (\w+) now\?", q).groups()
+                    got = "Yes" if has[thing] == who else "No"
+                assert got == s["answer"], s["key"]

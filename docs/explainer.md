@@ -368,8 +368,14 @@ Gemma 3 4B says Yes to all 100 scenes (right on 45 of 45 Yes scenes and 0 of 55 
 too often (28 of 45 Yes scenes right). The same is true of Ministral's 33 for paraphrase in `holds`: it is perfect
 on two wordings, and on the passive one ("Fay was given the cup by Jun") it is right on 4% of the Yes scenes, the
 failure from section 3. These are sentence forms a model cannot read, not a general weakness to rewording. The
-base task is currently checked per world, in the first wording; this says it should be checked per wording too.
-That change is proposed, not made.
+base task is currently checked per world, in the first wording.
+
+The report now also gives the base task in every wording. Four cases pass in the first wording and fall under 0.8
+in another: Gemma 3 4B in `order` (1.00, 0.95, **0.50**), Ministral 3 8B in `holds` (1.00, 1.00, **0.52**), Qwen 3.5
+9B in `holds` (0.92, 0.88, **0.65**) and Llama 3.2 in `rule` (0.86, **0.72**, 0.85). Their scores above mix real
+effects of the intervention with sentences the model cannot read. Qwen's crowd-pressure result does not depend on
+this: it is as strong in the two wordings it passes. Leaving a failed wording out of the count is proposed, not
+done, so the scores in the table have not changed.
 
 ## 9. What was wrong the first time
 

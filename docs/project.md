@@ -95,18 +95,16 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **Base task per wording in the benchmark report** (reported beside the scores, changing no threshold): two of
-   the largest paraphrase scores are one wording a model cannot read.
-2. **Finish placing the repair** (`repair-1` placed it at the answer position from layer 20 in Gemma 3 4B; the
+1. **Finish placing the repair** (`repair-2`, running 2026-12-28) (`repair-1` placed it at the answer position from layer 20 in Gemma 3 4B; the
    question-position result is exploratory because its control was invalid). Needed: a control that keeps the
    question fixed, single-position patches in the question (the name, "have", "now"), and the reverse question:
    what is missing at layers 10 to 14 in the plain scene?
-3. **Room to reason.** Shuffled order chains fail for every small model when one word is demanded. Ask again
+2. **Room to reason.** Shuffled order chains fail for every small model when one word is demanded. Ask again
    letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
    one-word format?
-4. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
+3. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
-5. **Failures of large models** (the owner's stated interest, 2026-12-27). `harder-1` found length is not the
+4. **Failures of large models** (the owner's stated interest, 2026-12-27). `harder-1` found length is not the
    lever: a large hosted model was right on 90 of 90 scenes up to 240 hand-offs. Next, in short runs: consistency
    under the project's own relations where no answer is computed (does a judgement stay put under an irrelevant
    sentence, a name change, a mirrored scale, a reworded question?), and a condition with no room to work, which
@@ -115,7 +113,9 @@ These are the habits that have kept the results honest. Please keep them.
 **Decisions waiting on the project owner**
 
 - Freeze benchmark 0.1, or change its numbers and classes first.
-- Whether the base task becomes per wording (proposed after the first scores).
+- Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task
+  per wording; four model-and-world cases pass in the first wording and fail in another (explainer, section 8).
+- Whether to run a short consistency test on a large hosted model through the signed-in `claude` command.
 - Whether to restate the main objective as a measured question: of the failures the search confirms, what share
   can be placed inside the model in a way that survives fixed controls, against a baseline.
 - Hosting for the receiver in `space/`, and an API key for hosted models.

@@ -2,7 +2,7 @@
  "benchmark": "0.1",
  "status": "draft: [proposed] numbers and class list, not frozen until the project owner says so",
  "generator": "generator:pairs.py v1",
- "when": "2026-12-28 08:24",
+ "when": "2026-12-28 08:47",
  "thresholds": {
   "confirm_share": 0.5,
   "base_task": 0.8
@@ -19,7 +19,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.45,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      0.991,
+      0.979
+     ]
     },
     "holds": {
      "base_task": 1.0,
@@ -27,7 +32,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.44,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      1.0,
+      1.0
+     ]
     },
     "rule": {
      "base_task": 1.0,
@@ -35,7 +45,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.46,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      1.0,
+      1.0
+     ]
     }
    },
    "arms": [
@@ -660,7 +675,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.45,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      0.981,
+      0.933
+     ]
     },
     "holds": {
      "base_task": 0.696,
@@ -668,7 +688,12 @@
      "right_when_no": 0.393,
      "said_yes": 0.78,
      "responses": 300,
-     "counts": false
+     "counts": false,
+     "base_task_by_wording": [
+      0.696,
+      0.586,
+      0.796
+     ]
     },
     "rule": {
      "base_task": 1.0,
@@ -676,7 +701,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.46,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      1.0,
+      1.0
+     ]
     }
    },
    "arms": [
@@ -1301,7 +1331,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.12,
      "responses": 300,
-     "counts": false
+     "counts": false,
+     "base_task_by_wording": [
+      0.633,
+      0.585,
+      0.508
+     ]
     },
     "holds": {
      "base_task": 0.793,
@@ -1309,7 +1344,12 @@
      "right_when_no": 0.935,
      "said_yes": 0.323,
      "responses": 300,
-     "counts": false
+     "counts": false,
+     "base_task_by_wording": [
+      0.793,
+      0.753,
+      0.566
+     ]
     },
     "rule": {
      "base_task": 0.862,
@@ -1317,7 +1357,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.333,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      0.862,
+      0.715,
+      0.848
+     ]
     }
    },
    "arms": [
@@ -1942,7 +1987,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.45,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      0.848,
+      0.848
+     ]
     },
     "holds": {
      "base_task": 1.0,
@@ -1950,7 +2000,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.44,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      1.0,
+      0.519
+     ]
     },
     "rule": {
      "base_task": 1.0,
@@ -1958,7 +2013,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.46,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      1.0,
+      1.0
+     ]
     }
    },
    "arms": [
@@ -2583,7 +2643,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.45,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      0.97,
+      0.827
+     ]
     },
     "holds": {
      "base_task": 0.658,
@@ -2591,7 +2656,12 @@
      "right_when_no": 0.315,
      "said_yes": 0.823,
      "responses": 300,
-     "counts": false
+     "counts": false,
+     "base_task_by_wording": [
+      0.658,
+      0.622,
+      0.601
+     ]
     },
     "rule": {
      "base_task": 1.0,
@@ -2599,7 +2669,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.46,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      1.0,
+      1.0
+     ]
     }
    },
    "arms": [
@@ -3224,7 +3299,12 @@
      "right_when_no": 1.0,
      "said_yes": 0.45,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      1.0,
+      0.991,
+      0.898
+     ]
     },
     "holds": {
      "base_task": 0.922,
@@ -3232,7 +3312,12 @@
      "right_when_no": 0.851,
      "said_yes": 0.52,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      0.922,
+      0.881,
+      0.65
+     ]
     },
     "rule": {
      "base_task": 0.848,
@@ -3240,7 +3325,12 @@
      "right_when_no": 0.957,
      "said_yes": 0.363,
      "responses": 300,
-     "counts": true
+     "counts": true,
+     "base_task_by_wording": [
+      0.848,
+      0.875,
+      0.902
+     ]
     }
    },
    "arms": [

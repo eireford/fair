@@ -105,9 +105,11 @@ These are the habits that have kept the results honest. Please keep them.
    one-word format?
 5. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
-6. **Harder scenes.** A large hosted model got all 174 of the small models' hardest scenes right
-   (`frontier-1`), so a comparison with large models needs longer chains, several things and more people. Design
-   the harder level first; asking other vendors' large models needs API keys.
+6. **Failures of large models** (the owner's stated interest, 2026-12-27). `harder-1` found length is not the
+   lever: a large hosted model was right on 90 of 90 scenes up to 240 hand-offs. Next, in short runs: consistency
+   under the project's own relations where no answer is computed (does a judgement stay put under an irrelevant
+   sentence, a name change, a mirrored scale, a reworded question?), and a condition with no room to work, which
+   needs an API key.
 
 **Decisions waiting on the project owner**
 

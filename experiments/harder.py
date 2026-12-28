@@ -30,7 +30,7 @@ NAMES = pairs.NAMES + ["Ada", "Bo", "Cy", "Dot", "Eli", "Gus", "Hal", "Ida", "Jo
                        "Hugo", "Isla", "Jude", "Kira", "Lars", "Mina", "Nico", "Opal", "Remy", "Suki", "Theo", "Una", "Vito", "Zora"]
 NAMES = list(dict.fromkeys(NAMES))
 THINGS = list(dict.fromkeys(pairs.THINGS + ["hat", "pen", "coin", "bell", "ring", "shoe", "fork", "drum", "kite", "lamp", "comb", "rope"]))
-LEVELS = {"order": [10, 20, 40, 80], "holds": [(2, 4, 10), (4, 6, 20), (6, 8, 40), (8, 10, 80)], "swaps": [(3, 5), (5, 10), (7, 20), (8, 40)]}
+LEVELS = {"order": [10, 20, 40, 80, 160], "holds": [(2, 4, 10), (4, 6, 20), (6, 8, 40), (8, 10, 80), (12, 12, 240)], "swaps": [(3, 5), (5, 10), (7, 20), (8, 40), (12, 160)]}
 EACH = 10
 ONE = "\n\nAnswer with one word: Yes or No."
 
@@ -38,7 +38,8 @@ ONE = "\n\nAnswer with one word: Yes or No."
 def order(level, i):
     n = LEVELS["order"][level]
     rng = random.Random("harder/order/%d/%d" % (level, i))
-    people = rng.sample(NAMES, n)                                           # tallest first
+    pool = NAMES if n <= len(NAMES) else [x + y for x in NAMES[:20] for y in ("", "son", "ley", "ton", "wick", "by", "ford", "well")]
+    people = rng.sample(pool, n)                                            # tallest first
     facts = [("%s is taller than %s." % (people[k], people[k + 1])) if rng.random() < 0.5 else ("%s is shorter than %s." % (people[k + 1], people[k]))
              for k in range(n - 1)]
     rng.shuffle(facts)

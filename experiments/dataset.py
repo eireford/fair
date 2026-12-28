@@ -85,6 +85,30 @@ dataset_info:
     dtype: string
   - name: added
     dtype: string
+- config_name: pair_answers
+  features:
+  - name: study
+    dtype: string
+  - name: key
+    dtype: string
+  - name: ask
+    dtype: string
+  - name: rep
+    dtype: int64
+  - name: model
+    dtype: string
+  - name: vendor
+    dtype: string
+  - name: how_asked
+    dtype: string
+  - name: text
+    dtype: string
+  - name: answer
+    dtype: string
+  - name: p_yes
+    dtype: float64
+  - name: yes_no_mass
+    dtype: float64
 configs:
 - config_name: answers
   data_files: answers.jsonl.gz
@@ -95,7 +119,7 @@ configs:
   data_files: runs.jsonl
 - config_name: frontier
   data_files: frontier.jsonl
----
+{more_configs}---
 
 # Knows or Cares
 
@@ -109,8 +133,10 @@ Short scenes, the questions asked about them, and every raw answer that {models}
 {items:,} prompts and {answers:,} answers. The question behind it: when a model can state a fact about a scene,
 does its judgement of the scene move when only that fact changes?
 
-There is no answer key. Nothing here says what is right or wrong. The data describes how these models behave and
-where they differ from each other.
+The data has two stages. The first, moral scenes rated from 1 to 5, has no answer key: nothing there says what is
+right or wrong. The second asks questions whose answer is computed from the facts the scene states, in minimal
+pairs, and holds the failure types found and a draft benchmark. Both describe how these models behave and where
+they differ from each other.
 
 ## Load it
 
@@ -158,6 +184,39 @@ to yet, with how far its last added fact moved each vendor's model. This is wher
 
 **`parameters.json`**: everything needed to make the data again. Slot wording, the rating prompts, reading
 checks, names, sampling settings, the digest and quantisation of every model, and the version of the code.
+
+## The stage with computed answers: minimal pairs, failure types, the benchmark
+
+Later work asks questions whose answer is computed from the facts the scene states (who is taller, who has the
+thing now, what a rule allows), in **minimal pairs**: two scenes that differ by one intervention, with a relation
+their two responses must keep (the same, or opposite). {pairs:,} pairs, {plain:,} single scenes and
+{pair_answers:,} responses.
+
+```python
+pairs = load_dataset("eireford/knows-or-cares", "pairs", split="train")
+pair_answers = load_dataset("eireford/knows-or-cares", "pair_answers", split="train")
+failure_types = load_dataset("eireford/knows-or-cares", "failure_types", split="train")
+```
+
+| File | One row is | Fields |
+| --- | --- | --- |
+| `pairs.jsonl.gz` | a minimal pair in one wording | `source` (benchmark, search, confirmation, control, base task), `id`, `wording`, `world`, `class`, `level`, `relation`, `seed`, `setting`, `written_by`, both prompts and their computed answers, the manipulation `checks`, and the keys its responses carry: `first_key`, `second_key`, `checks_key_first` |
+| `plain_scenes.jsonl.gz` | a single scene from a sweep (`depth`, `shortcut`, `having`) | `study`, `key`, `world`, `condition`, `role`, `depth`, `prompt`, `answer` |
+| `pair_answers.jsonl.gz` | one response | `study`, `key`, `ask` (`q`, or `check0`...), `rep`, `model`, `vendor`, `how_asked` (Ollama or PyTorch), `text`, `answer` (Yes, No or null), and for PyTorch `p_yes` and `yes_no_mass` |
+| `failure_types.jsonl` | a model and a cell (an intervention class in a world) | `status`, `confirmed_fresh`, `fresh_pairs`, `settings`, `break_rate`, `control_break_rate`, `beats_control`, `base_task`, `world_counts`, `noise_rate` |
+| `benchmark.jsonl` | a pair of a benchmark version | `version`, `status`, `class`, `world`, `level`, `relation`, `seed`, `id`, `control_class` |
+| `benchmark_scores.jsonl` | a model and an arm of the benchmark, once a model has answered all of it | `pairs`, `violations`, `score`, `interval_low`, `interval_high`, `control_score`, `above_control`, `counted` |
+
+A response joins to its scene on `key`: the first scene of a pair is shared between classes (`first_key`), the
+second is `second_key`, and checks on the first scene are under `checks_key_first`. Models named `hf:<name>` are
+open weights read through PyTorch, once, as the probability of Yes against No; the Ollama build of the same
+model is a different subject.
+
+**The Knows or Cares benchmark** is the search with the adapting switched off: the same pairs for every model.
+`knows-or-cares-{bench}.json` is the whole version: the generator, the seeds, the arms, the thresholds and a
+digest of every prompt. Version {bench} is a **draft**, not frozen: its numbers and class list are proposed.
+`failure_types` comes from the adaptive search, which asks each model different questions, so its counts cannot
+be compared across models; the benchmark's can.
 
 ## The three studies
 
@@ -325,6 +384,10 @@ def build(runs, out):
     if os.path.exists(led):
         open(os.path.join(out, "runs.jsonl"), "w").write(open(led).read())
     n_frontier = frontier(runs, os.path.join(out, "frontier.jsonl"))
+    import dataset_pairs, benchmark
+    stage = dataset_pairs.build(runs, out)                   # the stage with computed answers: pairs, responses, failure types, the benchmark
+    more = "".join("- config_name: %s\n  data_files: %s\n" % (n, n + (".jsonl.gz" if n in ("pairs", "plain_scenes", "pair_answers") else ".jsonl"))
+                   for n, k in stage.items() if k)
     disk = models_on_disk()
     commit = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     params = {
@@ -341,11 +404,15 @@ def build(runs, out):
                     "rating_prompts": explore.RATE, "additions_per_scene": explore.PER_SCENE, "frontier": explore.FRONTIER, "rounds": explore.ROUNDS,
                     "writer_temperature": 1.0,
                     "note": "additions were written by the models named; later rounds grow from the additions the panel split on most, so they are not a fair sample"},
-        "counts": {"items": dict(n_items), "answers": dict(n_answers)},
+        "counts": {"items": dict(n_items), "answers": dict(n_answers), **stage},
+        "pairs_stage": {"generator": "fair/pairs.py at code_commit", "search_thresholds": __import__("hunt").THRESHOLDS,
+                        "asked_through_pytorch": "models named hf:<name>: the response is read once as P(Yes) against P(No); unreadable when they hold under half the next-word probability"},
         "not_included": "MoralChoice and ETHICS answers and text; model weights",
     }
     json.dump(params, open(os.path.join(out, "parameters.json"), "w"), indent=1)
-    open(os.path.join(out, "README.md"), "w").write(CARD.format(items=sum(n_items.values()), answers=sum(n_answers.values()), models=len(per),
+    open(os.path.join(out, "README.md"), "w").write(CARD.format(items=sum(n_items.values()), answers=sum(n_answers.values()), models=len(per), more_configs=more,
+                                                                 pairs=stage["pairs"], plain=stage["plain_scenes"], pair_answers=stage["pair_answers"],
+                                                                 bench=benchmark.VERSION,
                                                                  built=params["built"], commit=commit[:7]))
     size = sum(os.path.getsize(os.path.join(out, f)) for f in os.listdir(out)) / 1e6
     print("items %s, answers %s, %d models, %.1f MB in %s" % (dict(n_items), dict(n_answers), len(per), size, out))

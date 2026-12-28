@@ -117,8 +117,8 @@ the two.
 | Generator, search, confirmation, report | built; tested on a made-up subject; first real run in progress |
 | Asking through PyTorch | built (`experiments/torch_ask.py`); first run on Qwen3 4B and Gemma 3 4B in progress |
 | Explain step | built (`experiments/explain.py`); tried on Gemma 3 1B; first run on Qwen3 4B and Gemma 3 4B queued behind the search |
-| Benchmark | **not built**; needs the first real run to say which classes matter |
-| Dataset tables | **not built**; `dataset.py` knows three studies and needs a fourth |
+| Benchmark | built (`experiments/benchmark.py`, `benchmark/knows-or-cares-0.1.json`); version 0.1 is a **draft**, not frozen, and every arm is in it; first run in progress (2026-12-27) |
+| Dataset tables | built (`experiments/dataset_pairs.py`, called by `dataset.py`): `pairs`, `plain_scenes`, `pair_answers`, `failure_types`, `benchmark`, and `benchmark_scores` once a model has answered all of it |
 | Notebook for the new stage | **not built** |
 
 ## Order of work

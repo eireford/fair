@@ -78,7 +78,15 @@ scenes and scored on the other half, beside the response and a shuffled-answer c
 **How the parts fit (`docs/how-it-fits.md`, 2026-12-25):** the search finds failure types; interpretability explains them on open
 models; the benchmark (named **the Knows or Cares benchmark** by Eire, 2026-12-25) is the search with the adapting switched off, so models can be compared; the dataset holds
 all of it. It ends with the order of work. Asking through PyTorch is built (the Ollama build and the weights the inside study opens are different
-subjects), and so is the explain step; next is reading both runs, then freezing benchmark 0.1.
+subjects), and so is the explain step; the benchmark and the dataset tables are built too (2026-12-27, Eire: "start
+work on the last parts ... the benchmark in the data set"). `experiments/benchmark.py` (`spec`, `run`, `score`):
+every arm, 100 fixed seeds, three wordings, the same for every model; the version file
+`benchmark/knows-or-cares-0.1.json` carries a digest of every prompt and `benchmark.load` refuses to run if the
+generator has drifted. **Version 0.1 is a draft: freezing it (status "frozen", after which the file is never
+rewritten) is Eire's call**, since its numbers and class list are [proposed]. The testing loop runs it once on the
+panel (`runs/benchmark-0.1/`); open models go to `runs/benchmark-0.1-hf/`. `experiments/dataset_pairs.py` adds the
+tables `pairs`, `plain_scenes`, `pair_answers`, `failure_types`, `benchmark` and `benchmark_scores` to the dataset
+folder. Not done: the notebook job that runs the benchmark on a model nobody has tried.
 
 **Terms (Eire, 2026-12-25: "ensure that the whole project uses the correct terminology").** `docs/terms.md`
 ties the project's words to the standard terms: factor, level, intervention, minimal pair, effect, sensitivity,

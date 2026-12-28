@@ -10,7 +10,7 @@ on small open models that run on one home graphics card. There is no answer key:
 or wrong. It describes how models behave, where they differ, and, for two of them, where the fact lives inside.
 
 - **Data:** [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares) on Hugging Face:
-  about 59,000 prompts and 750,000 answers from ten models, with the parameters that made them and a record of
+  about 226,000 prompts and 3 million answers from ten models on moral scenes, and 48,000 minimal pairs with 419,000 responses on questions with computed answers, with the parameters that made them and a record of
   every experiment. CC BY 4.0.
 - **Code:** this repository. MIT.
 

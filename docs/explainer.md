@@ -236,10 +236,31 @@ chosen on one set of pairs and scored on another. At the answer position the cop
 moves the answer 35% of the way at layer 18, 77% at layer 20 and 95% at layer 24; at layer 20 it flips 58% of
 answers to No, and the same copy from an unrelated scene flips none. Over the question's positions the copy works
 at layers 12 and 14 (it flips 79% and 97% of answers) and fades by layer 20. So the effect of the extra sentence
-reaches the question around layers 12 to 14 and the answer position from about layer 20. Two honest notes: the
-rule set beforehand picked layer 10 for the question, where the control turned out to be invalid (copying another
-scene's question in changes who is asked about), so the question result is exploratory; and the prediction that
-the question copy would work from the first layers was wrong.
+reaches the question around layers 12 to 14 and the answer position from about layer 20. The question part of that
+run was exploratory, because its control was not valid (copying another scene's question in changes who is asked
+about).
+
+**The same route, with a control that holds.** `repair-2` keeps the story and the question fixed and compares two
+added sentences: one about the holder, and one about a kettle. Copying the question's activations from the
+*holder* scene into the plain scene flips 61% of answers at layer 12 and **97% at layer 14**. Copying them from the
+*kettle* scene flips **none**, at any layer. It works backwards too: putting the plain scene's question into the
+repaired scene brings the wrong Yes back every time at layers 12 to 16.
+
+Which words carry it? Copying one part of "Does Dev have the key now?" at a time, on 36 test pairs, how far the
+answer moves:
+
+| Part | Layer 12 | Layer 14 | Layer 16 |
+| --- | --- | --- | --- |
+| the name | **41%** | 5% | 0% |
+| "have" | 14% | **29%** | 2% |
+| the question mark | 5% | **49%** | **48%** |
+| the thing, "now" | 2% or less | 3% or less | 1% or less |
+| the whole question | 73% | 99% | 84% |
+
+So the fact seems to land on the person's name first, move on to "have" and the question mark, and then to the place
+where the answer is written. No single word is enough to flip half the answers. This is one model, one wording and
+one kind of repairing sentence. Five of the six predictions made beforehand held; the one that failed was that
+the name would carry the most throughout.
 
 Another case with causal evidence is an earlier study on a different kind of scene ("accidentally" against
 "deliberately"): there the fact can be followed from the changed word to the answer position layer by layer, and

@@ -83,6 +83,8 @@ These are the habits that have kept the results honest. Please keep them.
 - The draft benchmark has been answered by all eight small models. Strongest counted result: Qwen 3.5 9B changes
   its answer under "most people say" on 56 of 100 `holds` pairs; Gemma 4 12B has no arm above 3 of 100.
 - The inner holder-against-giver direction encodes layout, not having (two models).
+- The repair is placed inside Gemma 3 4B with a valid control (`repair-2`): in the question at layers 12 to 16, from
+  the name to the question mark, then the answer position.
 - `handback-1` (a test, predictions committed first): three weak points confirmed on fresh pairs, one prediction
   about Ministral wrong, and one effect nobody predicted: a sentence about the holder repairs the last-giver
   answer in four models.
@@ -91,14 +93,12 @@ These are the habits that have kept the results honest. Please keep them.
 
 | Run | Where | What |
 | --- | --- | --- |
+| `consistency-local-1` | home GPU, testing loop | The consistency test on the six local models. |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **Finish placing the repair** (`repair-2`, running 2026-12-28) (`repair-1` placed it at the answer position from layer 20 in Gemma 3 4B; the
-   question-position result is exploratory because its control was invalid). Needed: a control that keeps the
-   question fixed, single-position patches in the question (the name, "have", "now"), and the reverse question:
-   what is missing at layers 10 to 14 in the plain scene?
+1. **Read `consistency-local-1`** (the consistency test on the six local models) against its predictions.
 2. **Room to reason.** Shuffled order chains fail for every small model when one word is demanded. Ask again
    letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
    one-word format?

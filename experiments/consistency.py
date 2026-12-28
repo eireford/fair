@@ -86,8 +86,32 @@ def run(path):
                            "note": "a short run; behaviour only; not part of the dataset's tables and not for training", "responses": rows}, open(path, "w"), indent=1)
 
 
+def run_local(folder, *models):
+    """The same questions to the local panel through Ollama (hunt.ask); called once by the testing loop."""
+    import find
+    os.makedirs(folder, exist_ok=True)
+    models = list(models) or find.MODELS
+    for m in models:
+        hunt.ask(m, [{"key": j["key"], "variant": 0, "ask": "q", "rep": j["rep"], "user": j["prompt"]} for j in jobs()], os.path.join(folder, "answers.jsonl"))
+    json.dump({"when": time.strftime("%Y-%m-%d %H:%M"), "models": models}, open(os.path.join(folder, "done.json"), "w"))
+
+
+def report_local(folder, out):
+    """The report for every local model that answered everything, in one file."""
+    by, js = {}, {j["key"]: j for j in jobs()}
+    for r in map(json.loads, open(os.path.join(folder, "answers.jsonl"))):
+        if not r["text"].startswith("ERROR"):
+            by.setdefault(r["model"], {})[r["key"]] = r["text"]
+    rep = {m: score([dict(js[k], text=t, read=read(js[k], t)) for k, t in got.items()]) for m, got in sorted(by.items()) if len(got) == len(js)}
+    json.dump({"thresholds": {"move": MOVE, "share": SHARE}, "models": rep}, open(out, "w"), indent=1)
+    return rep
+
+
 def report(path):
-    rows = json.load(open(path))["responses"]
+    return score(json.load(open(path))["responses"])
+
+
+def score(rows):
     got = {}
     for r in rows:
         if r["cond"] != "pair" and r["read"] is not None:
@@ -123,6 +147,10 @@ if __name__ == "__main__":
         if os.path.exists(sys.argv[2]) and json.load(open(sys.argv[2]))["model"] != frontier.MODEL:
             raise SystemExit("that file holds another model's responses")
         run(sys.argv[2])
+    if sys.argv[1] == "local":                                               # local <runs folder> <report file>
+        for m, r in report_local(sys.argv[2], sys.argv[3]).items():
+            print(m, "unreadable %d" % r["unreadable"], {c: (x["moved"], x["scenes"], x.get("inconsistent")) for c, x in r["conditions"].items()}, "flips", len(r["pairs"]["flip_with_order"]))
+        raise SystemExit
     r = report(sys.argv[2])
     print({k: r[k] for k in ("asked", "expected", "unreadable")}, "plain:", r["plain"])
     for c, x in r["conditions"].items():

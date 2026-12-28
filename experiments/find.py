@@ -173,6 +173,9 @@ def contributions(runs):
     import handback
     if not os.path.exists(os.path.join(runs, "handback", "done.json")):  # once: having-1's weak points as a test, thresholds first; small, so before the benchmark
         handback.run(os.path.join(runs, "handback"))
+    import consistency
+    if not os.path.exists(os.path.join(runs, "consistency", "done.json")):  # once: does a rating stay put when something irrelevant changes?
+        consistency.run_local(os.path.join(runs, "consistency"))
     import benchmark
     if not os.path.exists(os.path.join(runs, "benchmark-" + benchmark.VERSION, "done.json")):  # once a version: the same pairs for every model
         benchmark.run(os.path.join(runs, "benchmark-" + benchmark.VERSION))

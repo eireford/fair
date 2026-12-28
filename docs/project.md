@@ -93,6 +93,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 | Run | Where | What |
 | --- | --- | --- |
+| `room-1` | home GPU, testing loop | Shuffled order chains with one word, with room to work, and with room used for something else. |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
 
 **Queue (in order; this is what runs when nobody is watching)**
@@ -100,8 +101,8 @@ These are the habits that have kept the results honest. Please keep them.
 1. **Consistency, confirmed on fresh scenes.** `consistency-local-1` showed two things to settle before the run: a rule
    for unreadable responses, and the relevant fact as a gate (small models' ratings hardly follow it). Then fresh
    scenes, with several draws of one, three and six irrelevant sentences, and "toward less wrong" predicted beforehand.
-2. **Room to reason.** Shuffled order chains fail for every small model when one word is demanded. Ask again
-   letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
+2. **Room to reason.** (running as `room-1`) Shuffled order chains fail for five of six small models when one word is demanded.
+   Ask again letting the model write its working, and score the final answer. Is the failure in the reasoning or in the
    one-word format?
 3. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
@@ -113,6 +114,10 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Decisions waiting on the project owner**
 
+- Whether to run the consistency confirmation (queue 1) on the hosted models: fresh scenes, a few hundred harmless
+  questions a model on Claude Opus 5.6 and Sonnet 5.6 through the signed-in command and Gemini 3.8 Flash through
+  Google Cloud. The unattended check-in may not start hosted runs, and the small models fail the gate.
+- An OpenAI API key, for ChatGPT's default model.
 - Freeze benchmark 0.1, or change its numbers and classes first.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task
   per wording; four model-and-world cases pass in the first wording and fail in another (explainer, section 8).

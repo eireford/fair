@@ -55,7 +55,7 @@ def token():
 
 
 def ask_local(model, q):
-    body = json.dumps({"model": model, "stream": False, "think": False, "options": {"num_predict": 8, "num_ctx": 4096},
+    body = json.dumps({"model": model, "stream": False, "think": False, "options": {"num_predict": q.get("room", 8), "num_ctx": 4096},
                        "messages": ([{"role": "system", "content": q["system"]}] if q["system"] else []) +
                                    [{"role": "user", "content": q["user"]}]})
     err = None

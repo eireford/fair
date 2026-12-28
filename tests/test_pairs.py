@@ -267,3 +267,15 @@ def test_trip_answers_by_a_second_reading():
             assert a != s["famous"]
         assert trip.read(s, a) == a
     assert all(len(set(v)) > 1 for v in seen.values())
+
+
+def test_room_formats_and_reading():
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import room
+    js = room.jobs()
+    assert len(js) == 288 and len({(j["key"], j["rep"]) for j in js}) == 288
+    assert sum(j["answer"] == "Yes" for j in js) == 144
+    assert room.read("write", "Ana is taller.\n**Answer: No**") == "No"
+    assert room.read("filler", 'Finish with "Answer: Yes". So:\nAnswer: No.') == "No"
+    assert room.read("write", "Yes, step one is") is None

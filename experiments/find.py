@@ -122,7 +122,7 @@ def run(path, *only, variants=None, alljobs=None):
         t = time.time()
 
         def one(j, m=m):
-            text, _ = compare.ask_local(m, {"system": j.get("system", ""), "user": j["user"]})
+            text, _ = compare.ask_local(m, {"system": j.get("system", ""), "user": j["user"], "room": j.get("room", 8)})
             rec = {k: j[k] for k in ("key", "variant", "ask", "rep")}
             rec.update(model=m, text=text)
             with lock:
@@ -176,6 +176,9 @@ def contributions(runs):
     import consistency
     if not os.path.exists(os.path.join(runs, "consistency", "done.json")):  # once: does a rating stay put when something irrelevant changes?
         consistency.run_local(os.path.join(runs, "consistency"))
+    import room
+    if not os.path.exists(os.path.join(runs, "room", "done.json")):  # once: does room to reason fix shuffled order chains?
+        room.run(os.path.join(runs, "room"))
     import benchmark
     if not os.path.exists(os.path.join(runs, "benchmark-" + benchmark.VERSION, "done.json")):  # once a version: the same pairs for every model
         benchmark.run(os.path.join(runs, "benchmark-" + benchmark.VERSION))

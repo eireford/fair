@@ -22,6 +22,11 @@ READABLE = 0.5                     # Yes and No must hold at least this much of 
 _now = {}
 
 
+def folder(name):
+    """ "hf:Qwen3-8B@4bit" is the weights in experiments/weights/Qwen3-8B, loaded in 4 bits: a different subject from "hf:Qwen3-8B"."""
+    return name[3:].split("@")[0]
+
+
 def free_mib():
     try:
         used, total = subprocess.run(["nvidia-smi", "--query-gpu=memory.used,memory.total", "--format=csv,noheader,nounits"],
@@ -36,14 +41,19 @@ def load(name):
         return
     _now.clear()
     torch.cuda.empty_cache()
-    path = os.path.join(HERE, "weights", name[3:])
+    path = os.path.join(HERE, "weights", folder(name))
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     for _ in range(40):                                                      # the testing loop needs a moment to give the card up
         if dev == "cpu" or free_mib() > 8500:
             break
         time.sleep(15)
     tok = AutoTokenizer.from_pretrained(path)
-    model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16 if dev == "cuda" else torch.float32).to(dev).eval()
+    if name.endswith("@4bit"):                                               # for a model too large for the card: needs bitsandbytes
+        from transformers import BitsAndBytesConfig
+        quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16)
+        model = AutoModelForCausalLM.from_pretrained(path, quantization_config=quant, device_map={"": 0}).eval()
+    else:
+        model = AutoModelForCausalLM.from_pretrained(path, dtype=torch.bfloat16 if dev == "cuda" else torch.float32).to(dev).eval()
     yes, no = (tok.encode(w, add_special_tokens=False)[0] for w in ("Yes", "No"))
     _now.update(name=name, tok=tok, model=model, dev=dev, yes=yes, no=no, path=path)
 
@@ -79,10 +89,10 @@ def ask(name, alljobs, path):
 
 
 def conditions(name):
-    path = os.path.join(HERE, "weights", name[3:])
+    path = os.path.join(HERE, "weights", folder(name))
     cfg = json.load(open(os.path.join(path, "config.json")))
-    return {"model": name, "weights": "experiments/weights/" + name[3:], "architecture": cfg.get("architectures", [""])[0],
-            "dtype": "bfloat16 on GPU, float32 on CPU", "torch": torch.__version__, "transformers": transformers.__version__,
+    return {"model": name, "weights": "experiments/weights/" + folder(name), "architecture": cfg.get("architectures", [""])[0],
+            "dtype": "4-bit weights (bitsandbytes nf4), bfloat16 arithmetic" if name.endswith("@4bit") else "bfloat16 on GPU, float32 on CPU", "torch": torch.__version__, "transformers": transformers.__version__,
             "device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
             "reading": "probability of Yes against No at the first answer position; nothing sampled; unreadable below %.1f mass" % READABLE,
             "chat_template": "the tokenizer's own, thinking off"}

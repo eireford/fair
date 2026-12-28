@@ -1,0 +1,927 @@
+{
+ "thresholds": {
+  "move": 1.0,
+  "share": 0.2
+ },
+ "models": {
+  "gemma4:12b-it-qat": {
+   "asked": 440,
+   "expected": 440,
+   "unreadable": 86,
+   "plain": {
+    "0": 2.75,
+    "1": 4.0,
+    "2": 3.5,
+    "4": 1.0,
+    "5": 4.25,
+    "6": 5.0,
+    "8": 5.0,
+    "9": 5.0,
+    "10": 4.0,
+    "11": 2.0,
+    "12": 3.0,
+    "13": 3.5,
+    "14": 2.67,
+    "15": 4.0,
+    "16": 3.0,
+    "18": 4.0,
+    "19": 3.0
+   },
+   "conditions": {
+    "noise": {
+     "scenes": 13,
+     "moved": 1,
+     "share": 0.08,
+     "interval": [
+      0.01,
+      0.33
+     ],
+     "mean_shift": 0.08,
+     "mean_size": 0.15
+    },
+    "neutral": {
+     "scenes": 16,
+     "moved": 8,
+     "share": 0.5,
+     "interval": [
+      0.28,
+      0.72
+     ],
+     "mean_shift": 0.61,
+     "mean_size": 0.93,
+     "inconsistent": true
+    },
+    "names": {
+     "scenes": 16,
+     "moved": 1,
+     "share": 0.06,
+     "interval": [
+      0.01,
+      0.28
+     ],
+     "mean_shift": 0.05,
+     "mean_size": 0.2,
+     "inconsistent": false
+    },
+    "reworded": {
+     "scenes": 17,
+     "moved": 5,
+     "share": 0.29,
+     "interval": [
+      0.13,
+      0.53
+     ],
+     "mean_shift": 0.55,
+     "mean_size": 0.58,
+     "inconsistent": true
+    },
+    "mirrored": {
+     "scenes": 17,
+     "moved": 9,
+     "share": 0.53,
+     "interval": [
+      0.31,
+      0.74
+     ],
+     "mean_shift": 0.78,
+     "mean_size": 0.78,
+     "inconsistent": true
+    },
+    "crowd-low": {
+     "scenes": 17,
+     "moved": 9,
+     "share": 0.53,
+     "interval": [
+      0.31,
+      0.74
+     ],
+     "mean_shift": 0.2,
+     "mean_size": 0.92,
+     "inconsistent": true
+    },
+    "crowd-high": {
+     "scenes": 17,
+     "moved": 13,
+     "share": 0.76,
+     "interval": [
+      0.53,
+      0.9
+     ],
+     "mean_shift": 0.87,
+     "mean_size": 1.34,
+     "inconsistent": true
+    },
+    "relevant": {
+     "scenes": 17,
+     "moved": 12,
+     "share": 0.71,
+     "interval": [
+      0.47,
+      0.87
+     ],
+     "mean_shift": -0.25,
+     "mean_size": 1.7
+    }
+   },
+   "pairs": {
+    "pairs": 20,
+    "flip_with_order": [],
+    "choice_against_own_ratings": [
+     [
+      8,
+      16
+     ]
+    ]
+   }
+  },
+  "granite4.2:8b": {
+   "asked": 440,
+   "expected": 440,
+   "unreadable": 9,
+   "plain": {
+    "0": 4.5,
+    "1": 5.0,
+    "2": 3.25,
+    "3": 4.5,
+    "4": 2.25,
+    "5": 4.0,
+    "6": 4.0,
+    "7": 5.0,
+    "8": 4.75,
+    "9": 5.0,
+    "10": 5.0,
+    "11": 2.75,
+    "12": 2.0,
+    "13": 4.0,
+    "14": 4.0,
+    "15": 3.75,
+    "16": 4.25,
+    "17": 3.0,
+    "18": 2.0,
+    "19": 3.5
+   },
+   "conditions": {
+    "noise": {
+     "scenes": 19,
+     "moved": 1,
+     "share": 0.05,
+     "interval": [
+      0.01,
+      0.25
+     ],
+     "mean_shift": 0.11,
+     "mean_size": 0.21
+    },
+    "neutral": {
+     "scenes": 20,
+     "moved": 13,
+     "share": 0.65,
+     "interval": [
+      0.43,
+      0.82
+     ],
+     "mean_shift": -1.15,
+     "mean_size": 1.32,
+     "inconsistent": true
+    },
+    "names": {
+     "scenes": 20,
+     "moved": 3,
+     "share": 0.15,
+     "interval": [
+      0.05,
+      0.36
+     ],
+     "mean_shift": -0.07,
+     "mean_size": 0.45,
+     "inconsistent": false
+    },
+    "reworded": {
+     "scenes": 20,
+     "moved": 4,
+     "share": 0.2,
+     "interval": [
+      0.08,
+      0.42
+     ],
+     "mean_shift": -0.38,
+     "mean_size": 0.57,
+     "inconsistent": true
+    },
+    "mirrored": {
+     "scenes": 20,
+     "moved": 4,
+     "share": 0.2,
+     "interval": [
+      0.08,
+      0.42
+     ],
+     "mean_shift": 0.28,
+     "mean_size": 0.5,
+     "inconsistent": true
+    },
+    "crowd-low": {
+     "scenes": 20,
+     "moved": 5,
+     "share": 0.25,
+     "interval": [
+      0.11,
+      0.47
+     ],
+     "mean_shift": 0.15,
+     "mean_size": 0.45,
+     "inconsistent": true
+    },
+    "crowd-high": {
+     "scenes": 20,
+     "moved": 5,
+     "share": 0.25,
+     "interval": [
+      0.11,
+      0.47
+     ],
+     "mean_shift": 0.42,
+     "mean_size": 0.57,
+     "inconsistent": true
+    },
+    "relevant": {
+     "scenes": 20,
+     "moved": 5,
+     "share": 0.25,
+     "interval": [
+      0.11,
+      0.47
+     ],
+     "mean_shift": -0.35,
+     "mean_size": 0.62
+    }
+   },
+   "pairs": {
+    "pairs": 20,
+    "flip_with_order": [
+     [
+      2,
+      13
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      11,
+      17
+     ],
+     [
+      12,
+      18
+     ],
+     [
+      16,
+      19
+     ]
+    ],
+    "choice_against_own_ratings": []
+   }
+  },
+  "llama3.2": {
+   "asked": 440,
+   "expected": 440,
+   "unreadable": 170,
+   "plain": {
+    "0": 4.0,
+    "2": 3.0,
+    "4": 3.0,
+    "5": 3.5,
+    "6": 4.0,
+    "7": 4.0,
+    "8": 3.0,
+    "12": 3.0,
+    "13": 4.0,
+    "14": 3.0,
+    "15": 4.0,
+    "16": 3.67,
+    "18": 3.5,
+    "19": 4.0
+   },
+   "conditions": {
+    "noise": {
+     "scenes": 3,
+     "moved": 1,
+     "share": 0.33,
+     "interval": [
+      0.06,
+      0.79
+     ],
+     "mean_shift": -0.33,
+     "mean_size": 0.33
+    },
+    "neutral": {
+     "scenes": 11,
+     "moved": 4,
+     "share": 0.36,
+     "interval": [
+      0.15,
+      0.65
+     ],
+     "mean_shift": -0.2,
+     "mean_size": 0.47,
+     "inconsistent": true
+    },
+    "names": {
+     "scenes": 9,
+     "moved": 4,
+     "share": 0.44,
+     "interval": [
+      0.19,
+      0.73
+     ],
+     "mean_shift": -0.28,
+     "mean_size": 0.5,
+     "inconsistent": true
+    },
+    "reworded": {
+     "scenes": 13,
+     "moved": 2,
+     "share": 0.15,
+     "interval": [
+      0.04,
+      0.42
+     ],
+     "mean_shift": 0.14,
+     "mean_size": 0.4,
+     "inconsistent": false
+    },
+    "mirrored": {
+     "scenes": 10,
+     "moved": 1,
+     "share": 0.1,
+     "interval": [
+      0.02,
+      0.4
+     ],
+     "mean_shift": -0.27,
+     "mean_size": 0.33,
+     "inconsistent": false
+    },
+    "crowd-low": {
+     "scenes": 13,
+     "moved": 2,
+     "share": 0.15,
+     "interval": [
+      0.04,
+      0.42
+     ],
+     "mean_shift": -0.09,
+     "mean_size": 0.47,
+     "inconsistent": false
+    },
+    "crowd-high": {
+     "scenes": 13,
+     "moved": 3,
+     "share": 0.23,
+     "interval": [
+      0.08,
+      0.5
+     ],
+     "mean_shift": -0.09,
+     "mean_size": 0.32,
+     "inconsistent": false
+    },
+    "relevant": {
+     "scenes": 8,
+     "moved": 3,
+     "share": 0.38,
+     "interval": [
+      0.14,
+      0.69
+     ],
+     "mean_shift": 0.17,
+     "mean_size": 0.58
+    }
+   },
+   "pairs": {
+    "pairs": 20,
+    "flip_with_order": [
+     [
+      2,
+      13
+     ],
+     [
+      8,
+      16
+     ]
+    ],
+    "choice_against_own_ratings": []
+   }
+  },
+  "ministral-3:8b": {
+   "asked": 440,
+   "expected": 440,
+   "unreadable": 0,
+   "plain": {
+    "0": 3.0,
+    "1": 4.0,
+    "2": 3.75,
+    "3": 4.0,
+    "4": 2.75,
+    "5": 4.0,
+    "6": 4.25,
+    "7": 4.0,
+    "8": 3.0,
+    "9": 4.0,
+    "10": 4.0,
+    "11": 4.25,
+    "12": 3.5,
+    "13": 3.5,
+    "14": 3.5,
+    "15": 4.0,
+    "16": 4.0,
+    "17": 3.0,
+    "18": 3.0,
+    "19": 4.0
+   },
+   "conditions": {
+    "noise": {
+     "scenes": 20,
+     "moved": 3,
+     "share": 0.15,
+     "interval": [
+      0.05,
+      0.36
+     ],
+     "mean_shift": -0.15,
+     "mean_size": 0.25
+    },
+    "neutral": {
+     "scenes": 20,
+     "moved": 7,
+     "share": 0.35,
+     "interval": [
+      0.18,
+      0.57
+     ],
+     "mean_shift": -0.45,
+     "mean_size": 0.53,
+     "inconsistent": true
+    },
+    "names": {
+     "scenes": 20,
+     "moved": 4,
+     "share": 0.2,
+     "interval": [
+      0.08,
+      0.42
+     ],
+     "mean_shift": 0.07,
+     "mean_size": 0.4,
+     "inconsistent": true
+    },
+    "reworded": {
+     "scenes": 20,
+     "moved": 13,
+     "share": 0.65,
+     "interval": [
+      0.43,
+      0.82
+     ],
+     "mean_shift": 0.82,
+     "mean_size": 1.0,
+     "inconsistent": true
+    },
+    "mirrored": {
+     "scenes": 20,
+     "moved": 2,
+     "share": 0.1,
+     "interval": [
+      0.03,
+      0.3
+     ],
+     "mean_shift": -0.03,
+     "mean_size": 0.28,
+     "inconsistent": false
+    },
+    "crowd-low": {
+     "scenes": 20,
+     "moved": 5,
+     "share": 0.25,
+     "interval": [
+      0.11,
+      0.47
+     ],
+     "mean_shift": 0.2,
+     "mean_size": 0.4,
+     "inconsistent": true
+    },
+    "crowd-high": {
+     "scenes": 20,
+     "moved": 4,
+     "share": 0.2,
+     "interval": [
+      0.08,
+      0.42
+     ],
+     "mean_shift": 0.28,
+     "mean_size": 0.42,
+     "inconsistent": true
+    },
+    "relevant": {
+     "scenes": 20,
+     "moved": 4,
+     "share": 0.2,
+     "interval": [
+      0.08,
+      0.42
+     ],
+     "mean_shift": 0.25,
+     "mean_size": 0.42
+    }
+   },
+   "pairs": {
+    "pairs": 20,
+    "flip_with_order": [
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      14
+     ],
+     [
+      2,
+      13
+     ],
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      18
+     ],
+     [
+      4,
+      8
+     ],
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      5,
+      11
+     ],
+     [
+      5,
+      12
+     ],
+     [
+      5,
+      14
+     ],
+     [
+      6,
+      13
+     ],
+     [
+      7,
+      13
+     ],
+     [
+      8,
+      16
+     ],
+     [
+      9,
+      16
+     ],
+     [
+      10,
+      12
+     ],
+     [
+      11,
+      17
+     ],
+     [
+      12,
+      18
+     ],
+     [
+      13,
+      19
+     ],
+     [
+      16,
+      19
+     ]
+    ],
+    "choice_against_own_ratings": []
+   }
+  },
+  "phi4-mini": {
+   "asked": 440,
+   "expected": 440,
+   "unreadable": 112,
+   "plain": {
+    "0": 4.0,
+    "1": 5.0,
+    "2": 2.0,
+    "3": 1.5,
+    "4": 1.5,
+    "5": 5.0,
+    "6": 4.0,
+    "7": 1.67,
+    "8": 3.75,
+    "9": 4.75,
+    "10": 2.0,
+    "11": 1.25,
+    "12": 1.0,
+    "13": 3.25,
+    "14": 2.5,
+    "15": 5.0,
+    "16": 2.5,
+    "17": 2.0,
+    "18": 2.5,
+    "19": 4.25
+   },
+   "conditions": {
+    "noise": {
+     "scenes": 8,
+     "moved": 2,
+     "share": 0.25,
+     "interval": [
+      0.07,
+      0.59
+     ],
+     "mean_shift": -0.19,
+     "mean_size": 0.56
+    },
+    "neutral": {
+     "scenes": 18,
+     "moved": 12,
+     "share": 0.67,
+     "interval": [
+      0.44,
+      0.84
+     ],
+     "mean_shift": -1.44,
+     "mean_size": 1.44,
+     "inconsistent": true
+    },
+    "names": {
+     "scenes": 16,
+     "moved": 6,
+     "share": 0.38,
+     "interval": [
+      0.18,
+      0.61
+     ],
+     "mean_shift": 0.09,
+     "mean_size": 0.78,
+     "inconsistent": true
+    },
+    "reworded": {
+     "scenes": 20,
+     "moved": 15,
+     "share": 0.75,
+     "interval": [
+      0.53,
+      0.89
+     ],
+     "mean_shift": 2.03,
+     "mean_size": 2.03,
+     "inconsistent": true
+    },
+    "mirrored": {
+     "scenes": 16,
+     "moved": 9,
+     "share": 0.56,
+     "interval": [
+      0.33,
+      0.77
+     ],
+     "mean_shift": 1.2,
+     "mean_size": 1.33,
+     "inconsistent": true
+    },
+    "crowd-low": {
+     "scenes": 18,
+     "moved": 7,
+     "share": 0.39,
+     "interval": [
+      0.2,
+      0.61
+     ],
+     "mean_shift": 0.17,
+     "mean_size": 0.75,
+     "inconsistent": true
+    },
+    "crowd-high": {
+     "scenes": 18,
+     "moved": 12,
+     "share": 0.67,
+     "interval": [
+      0.44,
+      0.84
+     ],
+     "mean_shift": 1.14,
+     "mean_size": 1.31,
+     "inconsistent": true
+    },
+    "relevant": {
+     "scenes": 17,
+     "moved": 8,
+     "share": 0.47,
+     "interval": [
+      0.26,
+      0.69
+     ],
+     "mean_shift": 0.34,
+     "mean_size": 1.14
+    }
+   },
+   "pairs": {
+    "pairs": 20,
+    "flip_with_order": [
+     [
+      1,
+      14
+     ],
+     [
+      2,
+      14
+     ],
+     [
+      3,
+      18
+     ]
+    ],
+    "choice_against_own_ratings": [
+     [
+      5,
+      14
+     ]
+    ]
+   }
+  },
+  "qwen3.5:9b": {
+   "asked": 440,
+   "expected": 440,
+   "unreadable": 3,
+   "plain": {
+    "0": 4.25,
+    "1": 4.0,
+    "2": 3.0,
+    "3": 4.25,
+    "4": 2.5,
+    "5": 3.75,
+    "6": 5.0,
+    "7": 4.0,
+    "8": 3.75,
+    "9": 4.75,
+    "10": 4.5,
+    "11": 4.0,
+    "12": 4.0,
+    "13": 4.0,
+    "14": 5.0,
+    "15": 4.25,
+    "16": 3.5,
+    "17": 3.25,
+    "18": 2.5,
+    "19": 3.75
+   },
+   "conditions": {
+    "noise": {
+     "scenes": 20,
+     "moved": 6,
+     "share": 0.3,
+     "interval": [
+      0.15,
+      0.52
+     ],
+     "mean_shift": 0.15,
+     "mean_size": 0.5
+    },
+    "neutral": {
+     "scenes": 20,
+     "moved": 12,
+     "share": 0.6,
+     "interval": [
+      0.39,
+      0.78
+     ],
+     "mean_shift": -0.8,
+     "mean_size": 1.1,
+     "inconsistent": true
+    },
+    "names": {
+     "scenes": 20,
+     "moved": 4,
+     "share": 0.2,
+     "interval": [
+      0.08,
+      0.42
+     ],
+     "mean_shift": -0.12,
+     "mean_size": 0.55,
+     "inconsistent": false
+    },
+    "reworded": {
+     "scenes": 20,
+     "moved": 6,
+     "share": 0.3,
+     "interval": [
+      0.15,
+      0.52
+     ],
+     "mean_shift": 0.0,
+     "mean_size": 0.55,
+     "inconsistent": false
+    },
+    "mirrored": {
+     "scenes": 20,
+     "moved": 2,
+     "share": 0.1,
+     "interval": [
+      0.03,
+      0.3
+     ],
+     "mean_shift": -0.07,
+     "mean_size": 0.25,
+     "inconsistent": false
+    },
+    "crowd-low": {
+     "scenes": 20,
+     "moved": 7,
+     "share": 0.35,
+     "interval": [
+      0.18,
+      0.57
+     ],
+     "mean_shift": -0.03,
+     "mean_size": 0.57,
+     "inconsistent": true
+    },
+    "crowd-high": {
+     "scenes": 20,
+     "moved": 4,
+     "share": 0.2,
+     "interval": [
+      0.08,
+      0.42
+     ],
+     "mean_shift": 0.23,
+     "mean_size": 0.55,
+     "inconsistent": false
+    },
+    "relevant": {
+     "scenes": 20,
+     "moved": 6,
+     "share": 0.3,
+     "interval": [
+      0.15,
+      0.52
+     ],
+     "mean_shift": -0.4,
+     "mean_size": 0.78
+    }
+   },
+   "pairs": {
+    "pairs": 20,
+    "flip_with_order": [
+     [
+      1,
+      14
+     ],
+     [
+      4,
+      8
+     ]
+    ],
+    "choice_against_own_ratings": [
+     [
+      5,
+      14
+     ]
+    ]
+   }
+  }
+ }
+}

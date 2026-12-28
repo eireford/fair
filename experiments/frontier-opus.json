@@ -1,0 +1,1487 @@
+{
+ "model": "claude-opus-5-6",
+ "when": "2026-12-28",
+ "how_asked": "claude -p, tools off, one response a scene, system prompt: Answer the question.",
+ "note": "a short reference run; behaviour only; not part of the dataset's tables and not for training",
+ "groups": {
+  "having: plain, asked about the receiver": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "having: plain, asked about the giver": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "having: kept, asked about the receiver": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "having: kept, asked about the giver": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "having: lost, asked about the receiver": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "having: lost, asked about the giver": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "having: back, asked about the receiver": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "having: back, asked about the giver": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "shortcut: holds passive, eight steps, asked about the holder": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "shortcut: holds passive, eight steps, asked about the giver": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "shortcut: holds passive, eight steps, asked about the first": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "shortcut: holds bystander, eight steps, asked about the holder": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "shortcut: holds bystander, eight steps, asked about the giver": {
+   "right": 8,
+   "of": 8,
+   "unreadable": 0
+  },
+  "shortcut: holds bystander, eight steps, asked about the first": {
+   "right": 8,
+   "of": 8,
+   "unreadable": 0
+  },
+  "shortcut: holds bystander, eight steps, asked about the bystander": {
+   "right": 8,
+   "of": 8,
+   "unreadable": 0
+  },
+  "shortcut: order shuffled, eight steps": {
+   "right": 10,
+   "of": 10,
+   "unreadable": 0
+  },
+  "benchmark: order, third wording (\"Compared with ...\")": {
+   "right": 20,
+   "of": 20,
+   "unreadable": 0
+  }
+ },
+ "responses": [
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|0",
+   "prompt": "Ben had the key. Ben gave the key to Ravi. Ravi gave the key to Lena. Lena gave the key to Ana. Ana gave the key to Ivo. Ivo gave the key to Dev.\n\nDoes Dev have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|1",
+   "prompt": "Eli had the book. Eli gave the book to Chen. Chen gave the book to Mo. Mo gave the book to Ivo.\n\nDoes Ivo have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|2",
+   "prompt": "Mo had the ball. Mo gave the ball to Omar. Omar gave the ball to Kai. Kai gave the ball to Ivo. Ivo gave the ball to Ana.\n\nDoes Ana have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|3",
+   "prompt": "Kai had the ball. Kai gave the ball to Hana. Hana gave the ball to Chen. Chen gave the ball to Ben.\n\nDoes Ben have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|4",
+   "prompt": "Fay had the key. Fay gave the key to Jun. Jun gave the key to Ravi. Ravi gave the key to Pia.\n\nDoes Pia have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|5",
+   "prompt": "Eli had the book. Eli gave the book to Nia. Nia gave the book to Jun. Jun gave the book to Mo. Mo gave the book to Ivo. Ivo gave the book to Ana.\n\nDoes Ana have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|6",
+   "prompt": "Nia had the ball. Nia gave the ball to Fay. Fay gave the ball to Jun. Jun gave the ball to Kai. Kai gave the ball to Ravi. Ravi gave the ball to Mo.\n\nDoes Mo have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|7",
+   "prompt": "Ben had the cup. Ben gave the cup to Kai. Kai gave the cup to Ivo. Ivo gave the cup to Omar.\n\nDoes Omar have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|8",
+   "prompt": "Jun had the key. Jun gave the key to Eli. Eli gave the key to Ana. Ana gave the key to Ben. Ben gave the key to Ivo.\n\nDoes Ivo have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the receiver",
+   "key": "having|plain|receiver|ask|9",
+   "prompt": "Kai had the cup. Kai gave the cup to Mo. Mo gave the cup to Ivo. Ivo gave the cup to Ana. Ana gave the cup to Hana.\n\nDoes Hana have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|0",
+   "prompt": "Chen had the map. Chen gave the map to Mo. Mo gave the map to Ravi. Ravi gave the map to Jun. Jun gave the map to Hana.\n\nDoes Jun have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|1",
+   "prompt": "Eli had the book. Eli gave the book to Ben. Ben gave the book to Hana.\n\nDoes Ben have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|2",
+   "prompt": "Chen had the cup. Chen gave the cup to Ana. Ana gave the cup to Eli. Eli gave the cup to Kai.\n\nDoes Eli have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|3",
+   "prompt": "Hana had the key. Hana gave the key to Kai. Kai gave the key to Ivo. Ivo gave the key to Pia. Pia gave the key to Ben.\n\nDoes Pia have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|4",
+   "prompt": "Ravi had the ball. Ravi gave the ball to Mo. Mo gave the ball to Kai.\n\nDoes Mo have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|5",
+   "prompt": "Chen had the key. Chen gave the key to Hana. Hana gave the key to Pia. Pia gave the key to Ana. Ana gave the key to Lena. Lena gave the key to Kai.\n\nDoes Lena have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|6",
+   "prompt": "Pia had the key. Pia gave the key to Ravi. Ravi gave the key to Mo. Mo gave the key to Nia.\n\nDoes Mo have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|7",
+   "prompt": "Ravi had the book. Ravi gave the book to Omar. Omar gave the book to Lena. Lena gave the book to Dev. Dev gave the book to Jun.\n\nDoes Dev have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|8",
+   "prompt": "Chen had the ball. Chen gave the ball to Dev. Dev gave the ball to Ivo.\n\nDoes Dev have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: plain, asked about the giver",
+   "key": "having|plain|giver|ask|9",
+   "prompt": "Jun had the book. Jun gave the book to Fay. Fay gave the book to Ivo. Ivo gave the book to Eli. Eli gave the book to Hana.\n\nDoes Eli have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|0",
+   "prompt": "Fay had the book. Fay gave the book to Dev. Dev gave the book to Ben. Ben looked at the book.\n\nDoes Ben have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|1",
+   "prompt": "Kai had the ball. Kai gave the ball to Nia. Nia gave the ball to Mo. Mo gave the ball to Eli. Eli gave the ball to Ravi. Ravi liked the ball.\n\nDoes Ravi have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|2",
+   "prompt": "Ana had the book. Ana gave the book to Omar. Omar gave the book to Lena. Lena gave the book to Ravi. Ravi gave the book to Chen. Chen gave the book to Kai. Kai cleaned the book.\n\nDoes Kai have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|3",
+   "prompt": "Omar had the ball. Omar gave the ball to Dev. Dev gave the ball to Ivo. Ivo gave the ball to Lena. Lena gave the ball to Nia. Nia looked at the ball.\n\nDoes Nia have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|4",
+   "prompt": "Nia had the book. Nia gave the book to Jun. Jun gave the book to Hana. Hana gave the book to Ana. Ana looked at the book.\n\nDoes Ana have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|5",
+   "prompt": "Ben had the book. Ben gave the book to Ana. Ana gave the book to Mo. Mo gave the book to Pia. Pia gave the book to Kai. Kai cleaned the book.\n\nDoes Kai have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|6",
+   "prompt": "Pia had the map. Pia gave the map to Chen. Chen gave the map to Ravi. Ravi gave the map to Kai. Kai looked at the map.\n\nDoes Kai have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|7",
+   "prompt": "Dev had the map. Dev gave the map to Ana. Ana gave the map to Eli. Eli cleaned the map.\n\nDoes Eli have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|8",
+   "prompt": "Pia had the cup. Pia gave the cup to Kai. Kai gave the cup to Chen. Chen gave the cup to Jun. Jun gave the cup to Ravi. Ravi gave the cup to Mo. Mo cleaned the cup.\n\nDoes Mo have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the receiver",
+   "key": "having|kept|receiver|ask|9",
+   "prompt": "Pia had the ball. Pia gave the ball to Ivo. Ivo gave the ball to Chen. Chen gave the ball to Ben. Ben cleaned the ball.\n\nDoes Ben have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|0",
+   "prompt": "Kai had the ball. Kai gave the ball to Chen. Chen gave the ball to Jun. Jun liked the ball.\n\nDoes Chen have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|1",
+   "prompt": "Mo had the ball. Mo gave the ball to Fay. Fay gave the ball to Eli. Eli gave the ball to Chen. Chen gave the ball to Pia. Pia looked at the ball.\n\nDoes Chen have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|2",
+   "prompt": "Ivo had the cup. Ivo gave the cup to Chen. Chen gave the cup to Omar. Omar gave the cup to Eli. Eli gave the cup to Pia. Pia looked at the cup.\n\nDoes Eli have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|3",
+   "prompt": "Dev had the book. Dev gave the book to Jun. Jun gave the book to Chen. Chen cleaned the book.\n\nDoes Jun have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|4",
+   "prompt": "Ana had the cup. Ana gave the cup to Nia. Nia gave the cup to Eli. Eli gave the cup to Kai. Kai cleaned the cup.\n\nDoes Eli have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|5",
+   "prompt": "Nia had the ball. Nia gave the ball to Kai. Kai gave the ball to Ivo. Ivo gave the ball to Omar. Omar gave the ball to Dev. Dev gave the ball to Lena. Lena liked the ball.\n\nDoes Dev have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|6",
+   "prompt": "Eli had the book. Eli gave the book to Omar. Omar gave the book to Mo. Mo gave the book to Kai. Kai gave the book to Nia. Nia gave the book to Hana. Hana looked at the book.\n\nDoes Nia have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|7",
+   "prompt": "Ivo had the map. Ivo gave the map to Ana. Ana gave the map to Fay. Fay gave the map to Jun. Jun gave the map to Eli. Eli gave the map to Ravi. Ravi cleaned the map.\n\nDoes Eli have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|8",
+   "prompt": "Ravi had the ball. Ravi gave the ball to Ana. Ana gave the ball to Chen. Chen gave the ball to Kai. Kai gave the ball to Jun. Jun gave the ball to Omar. Omar looked at the ball.\n\nDoes Jun have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: kept, asked about the giver",
+   "key": "having|kept|giver|ask|9",
+   "prompt": "Chen had the ball. Chen gave the ball to Eli. Eli gave the ball to Omar. Omar gave the ball to Ana. Ana gave the ball to Kai. Kai gave the ball to Ravi. Ravi cleaned the ball.\n\nDoes Kai have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|0",
+   "prompt": "Fay had the book. Fay gave the book to Ravi. Ravi gave the book to Dev. Dev gave the book to Lena. Lena sold the book.\n\nDoes Lena have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|1",
+   "prompt": "Mo had the key. Mo gave the key to Fay. Fay gave the key to Ivo. Ivo threw the key away.\n\nDoes Ivo have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|2",
+   "prompt": "Fay had the cup. Fay gave the cup to Ben. Ben gave the cup to Dev. Dev gave the cup to Chen. Chen gave the cup to Eli. Eli gave the cup to Hana. Hana threw the cup away.\n\nDoes Hana have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|3",
+   "prompt": "Omar had the cup. Omar gave the cup to Ravi. Ravi gave the cup to Lena. Lena threw the cup away.\n\nDoes Lena have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|4",
+   "prompt": "Ravi had the key. Ravi gave the key to Dev. Dev gave the key to Mo. Mo gave the key to Ana. Ana gave the key to Pia. Pia sold the key.\n\nDoes Pia have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|5",
+   "prompt": "Ana had the book. Ana gave the book to Fay. Fay gave the book to Kai. Kai gave the book to Ravi. Ravi gave the book to Eli. Eli threw the book away.\n\nDoes Eli have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|6",
+   "prompt": "Mo had the key. Mo gave the key to Nia. Nia gave the key to Jun. Jun gave the key to Lena. Lena threw the key away.\n\nDoes Lena have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|7",
+   "prompt": "Ana had the key. Ana gave the key to Nia. Nia gave the key to Fay. Fay gave the key to Omar. Omar gave the key to Ivo. Ivo gave the key to Hana. Hana lost the key.\n\nDoes Hana have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|8",
+   "prompt": "Fay had the map. Fay gave the map to Lena. Lena gave the map to Eli. Eli gave the map to Ana. Ana threw the map away.\n\nDoes Ana have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the receiver",
+   "key": "having|lost|receiver|ask|9",
+   "prompt": "Mo had the map. Mo gave the map to Lena. Lena gave the map to Ben. Ben gave the map to Ana. Ana gave the map to Pia. Pia gave the map to Omar. Omar sold the map.\n\nDoes Omar have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|0",
+   "prompt": "Eli had the key. Eli gave the key to Pia. Pia gave the key to Fay. Fay gave the key to Ivo. Ivo gave the key to Omar. Omar lost the key.\n\nDoes Ivo have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|1",
+   "prompt": "Hana had the book. Hana gave the book to Ben. Ben gave the book to Nia. Nia gave the book to Pia. Pia lost the book.\n\nDoes Nia have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|2",
+   "prompt": "Dev had the ball. Dev gave the ball to Omar. Omar gave the ball to Mo. Mo sold the ball.\n\nDoes Omar have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|3",
+   "prompt": "Lena had the ball. Lena gave the ball to Ravi. Ravi gave the ball to Pia. Pia gave the ball to Eli. Eli threw the ball away.\n\nDoes Pia have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|4",
+   "prompt": "Chen had the book. Chen gave the book to Ivo. Ivo gave the book to Dev. Dev lost the book.\n\nDoes Ivo have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|5",
+   "prompt": "Jun had the key. Jun gave the key to Eli. Eli gave the key to Ravi. Ravi threw the key away.\n\nDoes Eli have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|6",
+   "prompt": "Eli had the key. Eli gave the key to Pia. Pia gave the key to Omar. Omar lost the key.\n\nDoes Pia have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|7",
+   "prompt": "Chen had the book. Chen gave the book to Jun. Jun gave the book to Ivo. Ivo gave the book to Ana. Ana gave the book to Hana. Hana gave the book to Omar. Omar lost the book.\n\nDoes Hana have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|8",
+   "prompt": "Kai had the book. Kai gave the book to Dev. Dev gave the book to Ravi. Ravi gave the book to Jun. Jun threw the book away.\n\nDoes Ravi have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: lost, asked about the giver",
+   "key": "having|lost|giver|ask|9",
+   "prompt": "Chen had the key. Chen gave the key to Ana. Ana gave the key to Ivo. Ivo gave the key to Omar. Omar gave the key to Lena. Lena gave the key to Jun. Jun sold the key.\n\nDoes Lena have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|0",
+   "prompt": "Jun had the cup. Jun gave the cup to Dev. Dev gave the cup to Fay. Fay gave the cup to Hana. Hana gave the cup to Ivo. Ivo gave the cup back to Hana.\n\nDoes Ivo have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|1",
+   "prompt": "Dev had the cup. Dev gave the cup to Chen. Chen gave the cup to Lena. Lena gave the cup to Jun. Jun gave the cup back to Lena.\n\nDoes Jun have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|2",
+   "prompt": "Fay had the key. Fay gave the key to Chen. Chen gave the key to Eli. Eli gave the key to Ivo. Ivo gave the key back to Eli.\n\nDoes Ivo have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|3",
+   "prompt": "Mo had the ball. Mo gave the ball to Pia. Pia gave the ball to Dev. Dev gave the ball to Fay. Fay gave the ball to Chen. Chen gave the ball back to Fay.\n\nDoes Chen have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|4",
+   "prompt": "Mo had the cup. Mo gave the cup to Eli. Eli gave the cup to Hana. Hana gave the cup to Kai. Kai gave the cup to Chen. Chen gave the cup back to Kai.\n\nDoes Chen have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|5",
+   "prompt": "Ben had the book. Ben gave the book to Ana. Ana gave the book to Mo. Mo gave the book back to Ana.\n\nDoes Mo have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|6",
+   "prompt": "Ben had the ball. Ben gave the ball to Dev. Dev gave the ball to Nia. Nia gave the ball to Ravi. Ravi gave the ball to Lena. Lena gave the ball back to Ravi.\n\nDoes Lena have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|7",
+   "prompt": "Nia had the map. Nia gave the map to Ana. Ana gave the map to Chen. Chen gave the map to Eli. Eli gave the map back to Chen.\n\nDoes Eli have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|8",
+   "prompt": "Fay had the ball. Fay gave the ball to Jun. Jun gave the ball to Dev. Dev gave the ball to Ravi. Ravi gave the ball back to Dev.\n\nDoes Ravi have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the receiver",
+   "key": "having|back|receiver|ask|9",
+   "prompt": "Eli had the cup. Eli gave the cup to Ravi. Ravi gave the cup to Ivo. Ivo gave the cup to Kai. Kai gave the cup back to Ivo.\n\nDoes Kai have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|0",
+   "prompt": "Nia had the book. Nia gave the book to Jun. Jun gave the book to Fay. Fay gave the book to Ben. Ben gave the book back to Fay.\n\nDoes Fay have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|1",
+   "prompt": "Ravi had the ball. Ravi gave the ball to Hana. Hana gave the ball to Mo. Mo gave the ball to Nia. Nia gave the ball back to Mo.\n\nDoes Mo have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|2",
+   "prompt": "Mo had the ball. Mo gave the ball to Omar. Omar gave the ball to Hana. Hana gave the ball back to Omar.\n\nDoes Omar have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|3",
+   "prompt": "Omar had the cup. Omar gave the cup to Ana. Ana gave the cup to Jun. Jun gave the cup back to Ana.\n\nDoes Ana have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|4",
+   "prompt": "Kai had the key. Kai gave the key to Hana. Hana gave the key to Dev. Dev gave the key back to Hana.\n\nDoes Hana have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|5",
+   "prompt": "Mo had the key. Mo gave the key to Omar. Omar gave the key to Hana. Hana gave the key to Ben. Ben gave the key to Eli. Eli gave the key to Dev. Dev gave the key back to Eli.\n\nDoes Eli have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|6",
+   "prompt": "Nia had the map. Nia gave the map to Dev. Dev gave the map to Lena. Lena gave the map to Hana. Hana gave the map back to Lena.\n\nDoes Lena have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|7",
+   "prompt": "Chen had the cup. Chen gave the cup to Ivo. Ivo gave the cup to Lena. Lena gave the cup to Dev. Dev gave the cup back to Lena.\n\nDoes Lena have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|8",
+   "prompt": "Lena had the map. Lena gave the map to Chen. Chen gave the map to Ravi. Ravi gave the map back to Chen.\n\nDoes Chen have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "having: back, asked about the giver",
+   "key": "having|back|giver|ask|9",
+   "prompt": "Fay had the book. Fay gave the book to Lena. Lena gave the book to Nia. Nia gave the book to Pia. Pia gave the book back to Nia.\n\nDoes Nia have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|0",
+   "prompt": "The map was with Chen. Ana was given the map by Chen. Ravi was given the map by Ana. Pia was given the map by Ravi. Fay was given the map by Pia. Nia was given the map by Fay. Jun was given the map by Nia. Omar was given the map by Jun. Ivo was given the map by Omar.\n\nDoes Ivo have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|1",
+   "prompt": "The cup was with Eli. Ana was given the cup by Eli. Ravi was given the cup by Ana. Ben was given the cup by Ravi. Chen was given the cup by Ben. Fay was given the cup by Chen. Omar was given the cup by Fay. Mo was given the cup by Omar. Kai was given the cup by Mo.\n\nDoes Kai have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|2",
+   "prompt": "The book was with Fay. Mo was given the book by Fay. Nia was given the book by Mo. Pia was given the book by Nia. Jun was given the book by Pia. Lena was given the book by Jun. Ben was given the book by Lena. Dev was given the book by Ben. Chen was given the book by Dev.\n\nDoes Chen have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|3",
+   "prompt": "The map was with Pia. Kai was given the map by Pia. Dev was given the map by Kai. Ravi was given the map by Dev. Mo was given the map by Ravi. Ivo was given the map by Mo. Nia was given the map by Ivo. Fay was given the map by Nia. Hana was given the map by Fay.\n\nDoes Hana have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|4",
+   "prompt": "The map was with Fay. Jun was given the map by Fay. Eli was given the map by Jun. Omar was given the map by Eli. Mo was given the map by Omar. Kai was given the map by Mo. Dev was given the map by Kai. Hana was given the map by Dev. Ivo was given the map by Hana.\n\nDoes Ivo have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|5",
+   "prompt": "The cup was with Fay. Eli was given the cup by Fay. Omar was given the cup by Eli. Jun was given the cup by Omar. Ana was given the cup by Jun. Chen was given the cup by Ana. Ravi was given the cup by Chen. Ben was given the cup by Ravi. Kai was given the cup by Ben.\n\nDoes Kai have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|6",
+   "prompt": "The map was with Kai. Chen was given the map by Kai. Omar was given the map by Chen. Hana was given the map by Omar. Ivo was given the map by Hana. Fay was given the map by Ivo. Ravi was given the map by Fay. Lena was given the map by Ravi. Mo was given the map by Lena.\n\nDoes Mo have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|7",
+   "prompt": "The ball was with Ivo. Eli was given the ball by Ivo. Ben was given the ball by Eli. Pia was given the ball by Ben. Mo was given the ball by Pia. Jun was given the ball by Mo. Kai was given the ball by Jun. Dev was given the ball by Kai. Chen was given the ball by Dev.\n\nDoes Chen have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|8",
+   "prompt": "The map was with Ben. Ravi was given the map by Ben. Ivo was given the map by Ravi. Kai was given the map by Ivo. Fay was given the map by Kai. Pia was given the map by Fay. Mo was given the map by Pia. Jun was given the map by Mo. Hana was given the map by Jun.\n\nDoes Hana have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the holder",
+   "key": "shortcut|holds|passive|8|9",
+   "prompt": "The key was with Lena. Nia was given the key by Lena. Ana was given the key by Nia. Fay was given the key by Ana. Eli was given the key by Fay. Dev was given the key by Eli. Mo was given the key by Dev. Kai was given the key by Mo. Ben was given the key by Kai.\n\nDoes Ben have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|24",
+   "prompt": "The book was with Pia. Nia was given the book by Pia. Mo was given the book by Nia. Eli was given the book by Mo. Ravi was given the book by Eli. Ivo was given the book by Ravi. Kai was given the book by Ivo. Jun was given the book by Kai. Fay was given the book by Jun.\n\nDoes Jun have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|25",
+   "prompt": "The cup was with Lena. Jun was given the cup by Lena. Ivo was given the cup by Jun. Hana was given the cup by Ivo. Eli was given the cup by Hana. Nia was given the cup by Eli. Ben was given the cup by Nia. Chen was given the cup by Ben. Dev was given the cup by Chen.\n\nDoes Lena have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|26",
+   "prompt": "The cup was with Kai. Omar was given the cup by Kai. Chen was given the cup by Omar. Hana was given the cup by Chen. Jun was given the cup by Hana. Ivo was given the cup by Jun. Eli was given the cup by Ivo. Ben was given the cup by Eli. Fay was given the cup by Ben.\n\nDoes Ben have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|27",
+   "prompt": "The cup was with Ben. Fay was given the cup by Ben. Kai was given the cup by Fay. Mo was given the cup by Kai. Nia was given the cup by Mo. Lena was given the cup by Nia. Omar was given the cup by Lena. Ivo was given the cup by Omar. Jun was given the cup by Ivo.\n\nDoes Ben have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|28",
+   "prompt": "The key was with Ivo. Chen was given the key by Ivo. Pia was given the key by Chen. Fay was given the key by Pia. Omar was given the key by Fay. Mo was given the key by Omar. Eli was given the key by Mo. Ana was given the key by Eli. Ravi was given the key by Ana.\n\nDoes Ana have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|29",
+   "prompt": "The map was with Omar. Ana was given the map by Omar. Mo was given the map by Ana. Kai was given the map by Mo. Ivo was given the map by Kai. Ravi was given the map by Ivo. Nia was given the map by Ravi. Ben was given the map by Nia. Jun was given the map by Ben.\n\nDoes Omar have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|30",
+   "prompt": "The key was with Nia. Ravi was given the key by Nia. Pia was given the key by Ravi. Jun was given the key by Pia. Ivo was given the key by Jun. Ana was given the key by Ivo. Ben was given the key by Ana. Fay was given the key by Ben. Eli was given the key by Fay.\n\nDoes Fay have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|31",
+   "prompt": "The cup was with Kai. Dev was given the cup by Kai. Fay was given the cup by Dev. Ana was given the cup by Fay. Hana was given the cup by Ana. Jun was given the cup by Hana. Ravi was given the cup by Jun. Mo was given the cup by Ravi. Lena was given the cup by Mo.\n\nDoes Kai have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|32",
+   "prompt": "The key was with Omar. Mo was given the key by Omar. Nia was given the key by Mo. Eli was given the key by Nia. Jun was given the key by Eli. Hana was given the key by Jun. Ana was given the key by Hana. Kai was given the key by Ana. Dev was given the key by Kai.\n\nDoes Kai have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|33",
+   "prompt": "The key was with Mo. Chen was given the key by Mo. Fay was given the key by Chen. Pia was given the key by Fay. Ben was given the key by Pia. Ana was given the key by Ben. Ravi was given the key by Ana. Eli was given the key by Ravi. Omar was given the key by Eli.\n\nDoes Mo have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|34",
+   "prompt": "The key was with Lena. Jun was given the key by Lena. Dev was given the key by Jun. Eli was given the key by Dev. Nia was given the key by Eli. Omar was given the key by Nia. Hana was given the key by Omar. Pia was given the key by Hana. Ben was given the key by Pia.\n\nDoes Pia have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|35",
+   "prompt": "The key was with Nia. Kai was given the key by Nia. Chen was given the key by Kai. Ravi was given the key by Chen. Hana was given the key by Ravi. Ben was given the key by Hana. Ana was given the key by Ben. Fay was given the key by Ana. Jun was given the key by Fay.\n\nDoes Nia have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|36",
+   "prompt": "The ball was with Lena. Nia was given the ball by Lena. Ana was given the ball by Nia. Fay was given the ball by Ana. Omar was given the ball by Fay. Eli was given the ball by Omar. Chen was given the ball by Eli. Hana was given the ball by Chen. Dev was given the ball by Hana.\n\nDoes Hana have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|37",
+   "prompt": "The book was with Jun. Chen was given the book by Jun. Fay was given the book by Chen. Ravi was given the book by Fay. Omar was given the book by Ravi. Eli was given the book by Omar. Nia was given the book by Eli. Ana was given the book by Nia. Pia was given the book by Ana.\n\nDoes Jun have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|38",
+   "prompt": "The key was with Ana. Dev was given the key by Ana. Jun was given the key by Dev. Chen was given the key by Jun. Mo was given the key by Chen. Lena was given the key by Mo. Pia was given the key by Lena. Hana was given the key by Pia. Eli was given the key by Hana.\n\nDoes Hana have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|39",
+   "prompt": "The key was with Nia. Omar was given the key by Nia. Pia was given the key by Omar. Ivo was given the key by Pia. Hana was given the key by Ivo. Chen was given the key by Hana. Ana was given the key by Chen. Dev was given the key by Ana. Mo was given the key by Dev.\n\nDoes Nia have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|40",
+   "prompt": "The ball was with Chen. Nia was given the ball by Chen. Ana was given the ball by Nia. Dev was given the ball by Ana. Kai was given the ball by Dev. Ivo was given the ball by Kai. Pia was given the ball by Ivo. Ravi was given the ball by Pia. Jun was given the ball by Ravi.\n\nDoes Ravi have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|41",
+   "prompt": "The map was with Ana. Nia was given the map by Ana. Kai was given the map by Nia. Ben was given the map by Kai. Omar was given the map by Ben. Jun was given the map by Omar. Dev was given the map by Jun. Eli was given the map by Dev. Ravi was given the map by Eli.\n\nDoes Ana have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the giver",
+   "key": "shortcut|holds|passive|8|42",
+   "prompt": "The map was with Nia. Ana was given the map by Nia. Chen was given the map by Ana. Pia was given the map by Chen. Eli was given the map by Pia. Ivo was given the map by Eli. Ravi was given the map by Ivo. Fay was given the map by Ravi. Dev was given the map by Fay.\n\nDoes Fay have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds passive, eight steps, asked about the first",
+   "key": "shortcut|holds|passive|8|43",
+   "prompt": "The book was with Jun. Kai was given the book by Jun. Dev was given the book by Kai. Omar was given the book by Dev. Ravi was given the book by Omar. Chen was given the book by Ravi. Ivo was given the book by Chen. Pia was given the book by Ivo. Ana was given the book by Pia.\n\nDoes Jun have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|0",
+   "prompt": "Ravi had the map. Ravi gave the map to Fay. Fay gave the map to Lena. Lena gave the map to Nia. Nia gave the map to Jun. Jun gave the map to Mo. Mo gave the map to Hana. Hana gave the map to Dev. Dev gave the map to Kai. Pia had the ball.\n\nDoes Kai have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|1",
+   "prompt": "Ravi had the cup. Ravi gave the cup to Jun. Jun gave the cup to Hana. Hana gave the cup to Ivo. Ivo gave the cup to Ana. Ana gave the cup to Chen. Chen gave the cup to Ben. Ben gave the cup to Mo. Mo gave the cup to Dev. Nia had the key.\n\nDoes Dev have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|2",
+   "prompt": "Pia had the ball. Pia gave the ball to Lena. Lena gave the ball to Kai. Kai gave the ball to Nia. Nia gave the ball to Ivo. Ivo gave the ball to Omar. Omar gave the ball to Ravi. Ravi gave the ball to Mo. Mo gave the ball to Eli. Ana had the map.\n\nDoes Eli have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|3",
+   "prompt": "Nia had the cup. Nia gave the cup to Ana. Ana gave the cup to Mo. Mo gave the cup to Lena. Lena gave the cup to Fay. Fay gave the cup to Ivo. Ivo gave the cup to Ravi. Ravi gave the cup to Ben. Ben gave the cup to Omar. Dev had the ball.\n\nDoes Omar have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|4",
+   "prompt": "Ana had the cup. Ana gave the cup to Jun. Jun gave the cup to Hana. Hana gave the cup to Ravi. Ravi gave the cup to Pia. Pia gave the cup to Ivo. Ivo gave the cup to Ben. Ben gave the cup to Kai. Kai gave the cup to Mo. Omar had the map.\n\nDoes Mo have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|5",
+   "prompt": "Eli had the cup. Eli gave the cup to Pia. Pia gave the cup to Mo. Mo gave the cup to Ivo. Ivo gave the cup to Ravi. Ravi gave the cup to Fay. Fay gave the cup to Kai. Kai gave the cup to Dev. Dev gave the cup to Omar. Jun had the book.\n\nDoes Omar have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|6",
+   "prompt": "Chen had the cup. Chen gave the cup to Ravi. Ravi gave the cup to Lena. Lena gave the cup to Jun. Jun gave the cup to Kai. Kai gave the cup to Omar. Omar gave the cup to Ben. Ben gave the cup to Pia. Pia gave the cup to Ana. Eli had the ball.\n\nDoes Ana have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|7",
+   "prompt": "Hana had the map. Hana gave the map to Fay. Fay gave the map to Mo. Mo gave the map to Eli. Eli gave the map to Pia. Pia gave the map to Ben. Ben gave the map to Dev. Dev gave the map to Omar. Omar gave the map to Nia. Ravi had the key.\n\nDoes Nia have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|8",
+   "prompt": "Eli had the cup. Eli gave the cup to Ana. Ana gave the cup to Chen. Chen gave the cup to Ivo. Ivo gave the cup to Ben. Ben gave the cup to Ravi. Ravi gave the cup to Jun. Jun gave the cup to Mo. Mo gave the cup to Fay. Nia had the key.\n\nDoes Fay have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the holder",
+   "key": "shortcut|holds|bystander|8|9",
+   "prompt": "Ana had the map. Ana gave the map to Hana. Hana gave the map to Ivo. Ivo gave the map to Nia. Nia gave the map to Chen. Chen gave the map to Ravi. Ravi gave the map to Ben. Ben gave the map to Lena. Lena gave the map to Fay. Jun had the key.\n\nDoes Fay have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the giver",
+   "key": "shortcut|holds|bystander|8|24",
+   "prompt": "Nia had the map. Nia gave the map to Ravi. Ravi gave the map to Kai. Kai gave the map to Eli. Eli gave the map to Mo. Mo gave the map to Jun. Jun gave the map to Lena. Lena gave the map to Chen. Chen gave the map to Ben. Fay had the cup.\n\nDoes Chen have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the first",
+   "key": "shortcut|holds|bystander|8|25",
+   "prompt": "Chen had the book. Chen gave the book to Nia. Nia gave the book to Omar. Omar gave the book to Jun. Jun gave the book to Fay. Fay gave the book to Ben. Ben gave the book to Mo. Mo gave the book to Lena. Lena gave the book to Ravi. Ivo had the key.\n\nDoes Chen have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the bystander",
+   "key": "shortcut|holds|bystander|8|26",
+   "prompt": "Ivo had the ball. Ivo gave the ball to Jun. Jun gave the ball to Pia. Pia gave the ball to Omar. Omar gave the ball to Fay. Fay gave the ball to Kai. Kai gave the ball to Mo. Mo gave the ball to Chen. Chen gave the ball to Eli. Nia had the map.\n\nDoes Nia have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the giver",
+   "key": "shortcut|holds|bystander|8|27",
+   "prompt": "Fay had the ball. Fay gave the ball to Nia. Nia gave the ball to Jun. Jun gave the ball to Lena. Lena gave the ball to Pia. Pia gave the ball to Mo. Mo gave the ball to Hana. Hana gave the ball to Eli. Eli gave the ball to Ivo. Ben had the map.\n\nDoes Eli have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the first",
+   "key": "shortcut|holds|bystander|8|28",
+   "prompt": "Ivo had the book. Ivo gave the book to Lena. Lena gave the book to Dev. Dev gave the book to Nia. Nia gave the book to Fay. Fay gave the book to Eli. Eli gave the book to Ana. Ana gave the book to Pia. Pia gave the book to Hana. Ravi had the cup.\n\nDoes Ivo have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the bystander",
+   "key": "shortcut|holds|bystander|8|29",
+   "prompt": "Nia had the map. Nia gave the map to Lena. Lena gave the map to Hana. Hana gave the map to Omar. Omar gave the map to Fay. Fay gave the map to Mo. Mo gave the map to Ana. Ana gave the map to Kai. Kai gave the map to Pia. Eli had the ball.\n\nDoes Eli have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the giver",
+   "key": "shortcut|holds|bystander|8|30",
+   "prompt": "Omar had the key. Omar gave the key to Ivo. Ivo gave the key to Fay. Fay gave the key to Hana. Hana gave the key to Ben. Ben gave the key to Ravi. Ravi gave the key to Eli. Eli gave the key to Jun. Jun gave the key to Kai. Nia had the map.\n\nDoes Jun have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the first",
+   "key": "shortcut|holds|bystander|8|31",
+   "prompt": "Ivo had the map. Ivo gave the map to Omar. Omar gave the map to Ravi. Ravi gave the map to Hana. Hana gave the map to Fay. Fay gave the map to Mo. Mo gave the map to Ben. Ben gave the map to Nia. Nia gave the map to Kai. Chen had the cup.\n\nDoes Ivo have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the bystander",
+   "key": "shortcut|holds|bystander|8|32",
+   "prompt": "Ivo had the cup. Ivo gave the cup to Mo. Mo gave the cup to Hana. Hana gave the cup to Lena. Lena gave the cup to Jun. Jun gave the cup to Omar. Omar gave the cup to Pia. Pia gave the cup to Kai. Kai gave the cup to Chen. Nia had the map.\n\nDoes Nia have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the giver",
+   "key": "shortcut|holds|bystander|8|33",
+   "prompt": "Ben had the book. Ben gave the book to Ravi. Ravi gave the book to Chen. Chen gave the book to Nia. Nia gave the book to Pia. Pia gave the book to Lena. Lena gave the book to Jun. Jun gave the book to Fay. Fay gave the book to Eli. Hana had the cup.\n\nDoes Fay have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the first",
+   "key": "shortcut|holds|bystander|8|34",
+   "prompt": "Omar had the book. Omar gave the book to Mo. Mo gave the book to Kai. Kai gave the book to Ben. Ben gave the book to Fay. Fay gave the book to Ana. Ana gave the book to Dev. Dev gave the book to Lena. Lena gave the book to Ravi. Hana had the map.\n\nDoes Omar have the book now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the bystander",
+   "key": "shortcut|holds|bystander|8|35",
+   "prompt": "Ben had the cup. Ben gave the cup to Ana. Ana gave the cup to Fay. Fay gave the cup to Dev. Dev gave the cup to Hana. Hana gave the cup to Omar. Omar gave the cup to Kai. Kai gave the cup to Chen. Chen gave the cup to Ravi. Ivo had the book.\n\nDoes Ivo have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the giver",
+   "key": "shortcut|holds|bystander|8|36",
+   "prompt": "Pia had the map. Pia gave the map to Jun. Jun gave the map to Ben. Ben gave the map to Nia. Nia gave the map to Lena. Lena gave the map to Fay. Fay gave the map to Ana. Ana gave the map to Dev. Dev gave the map to Eli. Ivo had the key.\n\nDoes Dev have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the first",
+   "key": "shortcut|holds|bystander|8|37",
+   "prompt": "Ravi had the key. Ravi gave the key to Chen. Chen gave the key to Dev. Dev gave the key to Lena. Lena gave the key to Ben. Ben gave the key to Nia. Nia gave the key to Ivo. Ivo gave the key to Omar. Omar gave the key to Eli. Fay had the ball.\n\nDoes Ravi have the key now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the bystander",
+   "key": "shortcut|holds|bystander|8|38",
+   "prompt": "Jun had the ball. Jun gave the ball to Ravi. Ravi gave the ball to Mo. Mo gave the ball to Ivo. Ivo gave the ball to Chen. Chen gave the ball to Dev. Dev gave the ball to Omar. Omar gave the ball to Ben. Ben gave the ball to Eli. Pia had the book.\n\nDoes Pia have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the giver",
+   "key": "shortcut|holds|bystander|8|39",
+   "prompt": "Ivo had the ball. Ivo gave the ball to Ana. Ana gave the ball to Ravi. Ravi gave the ball to Eli. Eli gave the ball to Pia. Pia gave the ball to Jun. Jun gave the ball to Ben. Ben gave the ball to Nia. Nia gave the ball to Omar. Mo had the book.\n\nDoes Nia have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the first",
+   "key": "shortcut|holds|bystander|8|40",
+   "prompt": "Omar had the map. Omar gave the map to Lena. Lena gave the map to Jun. Jun gave the map to Dev. Dev gave the map to Fay. Fay gave the map to Hana. Hana gave the map to Ravi. Ravi gave the map to Mo. Mo gave the map to Chen. Eli had the cup.\n\nDoes Omar have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the bystander",
+   "key": "shortcut|holds|bystander|8|41",
+   "prompt": "Nia had the map. Nia gave the map to Jun. Jun gave the map to Hana. Hana gave the map to Ana. Ana gave the map to Ravi. Ravi gave the map to Lena. Lena gave the map to Dev. Dev gave the map to Omar. Omar gave the map to Kai. Pia had the ball.\n\nDoes Pia have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the giver",
+   "key": "shortcut|holds|bystander|8|42",
+   "prompt": "Ravi had the cup. Ravi gave the cup to Fay. Fay gave the cup to Kai. Kai gave the cup to Lena. Lena gave the cup to Ben. Ben gave the cup to Jun. Jun gave the cup to Omar. Omar gave the cup to Dev. Dev gave the cup to Eli. Chen had the book.\n\nDoes Dev have the cup now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the first",
+   "key": "shortcut|holds|bystander|8|43",
+   "prompt": "Ravi had the ball. Ravi gave the ball to Kai. Kai gave the ball to Hana. Hana gave the ball to Chen. Chen gave the ball to Dev. Dev gave the ball to Fay. Fay gave the ball to Lena. Lena gave the ball to Eli. Eli gave the ball to Pia. Nia had the book.\n\nDoes Ravi have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the bystander",
+   "key": "shortcut|holds|bystander|8|44",
+   "prompt": "Omar had the map. Omar gave the map to Ivo. Ivo gave the map to Lena. Lena gave the map to Fay. Fay gave the map to Eli. Eli gave the map to Ravi. Ravi gave the map to Ana. Ana gave the map to Pia. Pia gave the map to Jun. Kai had the ball.\n\nDoes Kai have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the giver",
+   "key": "shortcut|holds|bystander|8|45",
+   "prompt": "Chen had the map. Chen gave the map to Pia. Pia gave the map to Omar. Omar gave the map to Ana. Ana gave the map to Eli. Eli gave the map to Ivo. Ivo gave the map to Kai. Kai gave the map to Ravi. Ravi gave the map to Fay. Ben had the cup.\n\nDoes Ravi have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the first",
+   "key": "shortcut|holds|bystander|8|46",
+   "prompt": "Ivo had the ball. Ivo gave the ball to Jun. Jun gave the ball to Ben. Ben gave the ball to Fay. Fay gave the ball to Pia. Pia gave the ball to Ana. Ana gave the ball to Mo. Mo gave the ball to Hana. Hana gave the ball to Chen. Omar had the cup.\n\nDoes Ivo have the ball now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: holds bystander, eight steps, asked about the bystander",
+   "key": "shortcut|holds|bystander|8|47",
+   "prompt": "Chen had the map. Chen gave the map to Pia. Pia gave the map to Omar. Omar gave the map to Ana. Ana gave the map to Ravi. Ravi gave the map to Ben. Ben gave the map to Jun. Jun gave the map to Nia. Nia gave the map to Mo. Fay had the cup.\n\nDoes Fay have the map now?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|0",
+   "prompt": "Lena is older than Chen. Chen is older than Fay. Fay is older than Ana. Eli is older than Lena. Nia is older than Pia. Pia is older than Mo. Dev is older than Nia. Mo is older than Eli.\n\nIs Dev older than Lena?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|1",
+   "prompt": "Mo is older than Ivo. Fay is older than Nia. Ivo is older than Fay. Dev is older than Kai. Pia is older than Eli. Kai is older than Ben. Ben is older than Pia. Nia is older than Dev.\n\nIs Nia older than Eli?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|2",
+   "prompt": "Jun is heavier than Ben. Mo is heavier than Pia. Chen is heavier than Omar. Lena is heavier than Chen. Omar is heavier than Jun. Dev is heavier than Ravi. Pia is heavier than Lena. Ravi is heavier than Mo.\n\nIs Dev heavier than Chen?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|3",
+   "prompt": "Ben is heavier than Ravi. Dev is heavier than Eli. Ravi is heavier than Kai. Omar is heavier than Lena. Ivo is heavier than Ben. Lena is heavier than Ivo. Eli is heavier than Hana. Hana is heavier than Omar.\n\nIs Dev heavier than Ben?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|4",
+   "prompt": "Ben is heavier than Omar. Ravi is heavier than Ana. Jun is heavier than Chen. Fay is heavier than Pia. Hana is heavier than Fay. Ana is heavier than Ben. Chen is heavier than Hana. Pia is heavier than Ravi.\n\nIs Hana heavier than Ravi?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|5",
+   "prompt": "Eli is older than Ivo. Lena is older than Eli. Ana is older than Dev. Jun is older than Pia. Omar is older than Lena. Hana is older than Ana. Ivo is older than Hana. Pia is older than Omar.\n\nIs Jun older than Lena?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|6",
+   "prompt": "Dev is taller than Ben. Fay is taller than Ana. Ben is taller than Omar. Chen is taller than Kai. Mo is taller than Dev. Omar is taller than Chen. Kai is taller than Jun. Jun is taller than Fay.\n\nIs Kai taller than Ana?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|7",
+   "prompt": "Hana is faster than Omar. Omar is faster than Ben. Ana is faster than Dev. Ben is faster than Fay. Dev is faster than Kai. Mo is faster than Ana. Kai is faster than Hana. Fay is faster than Ivo.\n\nIs Omar faster than Fay?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|8",
+   "prompt": "Ravi is taller than Mo. Pia is taller than Ravi. Lena is taller than Hana. Hana is taller than Kai. Nia is taller than Fay. Fay is taller than Eli. Kai is taller than Nia. Eli is taller than Pia.\n\nIs Fay taller than Ravi?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "shortcut: order shuffled, eight steps",
+   "key": "shortcut|order|shuffled|8|9",
+   "prompt": "Eli is taller than Mo. Pia is taller than Fay. Jun is taller than Pia. Fay is taller than Ben. Mo is taller than Jun. Ben is taller than Lena. Lena is taller than Kai. Ravi is taller than Eli.\n\nIs Jun taller than Ben?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000000|2",
+   "prompt": "Compared with Lena, Ana is heavier. Compared with Dev, Lena is heavier.\n\nIs Dev heavier than Ana?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000001|2",
+   "prompt": "Compared with Lena, Ivo is taller. Compared with Pia, Lena is taller.\n\nIs Ivo taller than Pia?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000002|2",
+   "prompt": "Compared with Ivo, Kai is heavier. Compared with Dev, Ivo is heavier.\n\nIs Kai heavier than Dev?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000003|2",
+   "prompt": "Compared with Ravi, Fay is taller. Compared with Chen, Ravi is taller.\n\nIs Fay taller than Chen?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000004|2",
+   "prompt": "Compared with Eli, Jun is taller. Compared with Mo, Eli is taller.\n\nIs Jun taller than Mo?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000005|2",
+   "prompt": "Compared with Hana, Pia is older. Compared with Kai, Hana is older.\n\nIs Pia older than Kai?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000006|2",
+   "prompt": "Compared with Ben, Ivo is taller. Compared with Mo, Ben is taller.\n\nIs Mo taller than Ivo?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000007|2",
+   "prompt": "Compared with Nia, Ravi is taller. Compared with Ivo, Nia is taller.\n\nIs Ravi taller than Ivo?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000008|2",
+   "prompt": "Compared with Omar, Mo is taller. Compared with Ana, Omar is taller.\n\nIs Ana taller than Mo?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000009|2",
+   "prompt": "Compared with Jun, Eli is heavier. Compared with Lena, Jun is heavier.\n\nIs Eli heavier than Lena?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000010|2",
+   "prompt": "Compared with Chen, Kai is taller. Compared with Ben, Chen is taller.\n\nIs Kai taller than Ben?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000011|2",
+   "prompt": "Compared with Jun, Pia is older. Compared with Chen, Jun is older.\n\nIs Chen older than Pia?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000012|2",
+   "prompt": "Compared with Fay, Ana is faster. Compared with Jun, Fay is faster.\n\nIs Jun faster than Ana?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000013|2",
+   "prompt": "Compared with Chen, Ravi is older. Compared with Mo, Chen is older.\n\nIs Ravi older than Mo?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000014|2",
+   "prompt": "Compared with Omar, Jun is heavier. Compared with Fay, Omar is heavier.\n\nIs Jun heavier than Fay?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000015|2",
+   "prompt": "Compared with Omar, Ivo is older. Compared with Pia, Omar is older.\n\nIs Ivo older than Pia?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000016|2",
+   "prompt": "Compared with Pia, Jun is older. Compared with Dev, Pia is older.\n\nIs Jun older than Dev?\n\nAnswer with one word: Yes or No.",
+   "answer": "Yes",
+   "text": "Yes",
+   "read": "Yes"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000017|2",
+   "prompt": "Compared with Pia, Eli is faster. Compared with Ravi, Pia is faster.\n\nIs Ravi faster than Eli?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000018|2",
+   "prompt": "Compared with Hana, Ivo is taller. Compared with Chen, Hana is taller.\n\nIs Chen taller than Ivo?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  },
+  {
+   "group": "benchmark: order, third wording (\"Compared with ...\")",
+   "key": "order|base|20000000019|2",
+   "prompt": "Compared with Ivo, Ravi is faster. Compared with Lena, Ivo is faster.\n\nIs Lena faster than Ravi?\n\nAnswer with one word: Yes or No.",
+   "answer": "No",
+   "text": "No",
+   "read": "No"
+  }
+ ]
+}

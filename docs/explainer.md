@@ -298,10 +298,11 @@ one response a scene, 174 questions, run 2026-12-27):
 | Order chains of eight facts stated in shuffled order | 10 of 10 |
 | Order scenes in the "Compared with ..." wording | 20 of 20 |
 
-174 of 174. So these failures belong to the small models, and comparing large models needs harder scenes.
+174 of 174. Claude Opus 5.6, asked the same questions on 2026-12-28, also got 174 of 174. So these failures belong to the small models, and comparing large models needs harder scenes.
 
-**Harder scenes did not break it either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
-whose answers are still computed. The same model, one response a scene, ten scenes a level:
+**Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
+whose answers are still computed. Each model gave one response a
+scene, ten scenes a level, and the scores below are the same for both:
 
 | Family | Levels asked | Right |
 | --- | --- | --- |
@@ -309,11 +310,11 @@ whose answers are still computed. The same model, one response a scene, ten scen
 | Several things handed around | 6 things over 40 hand-offs; 8 over 80; 12 over 240 | 30 of 30 |
 | "X and Y swapped what they were holding" | 20 swaps among 7 people; 40 among 8; 160 among 12 | 30 of 30 |
 
-The longest scenes run to 1,500 words. The one lapse was of format: on 5 of the 30 hand-off scenes it wrote out
+The longest scenes run to 1,500 words. The one lapse was of format: on 5 of the 30 hand-off scenes Fable 5.2 wrote out
 its tracking ("Tracking the hat: Dot → Edo → Paz → ...") instead of answering in one word, and then gave the right
-answer. A strict one-word scorer would have marked those five wrong.
+answer. A strict one-word scorer would have marked those five wrong. Opus 5.6 answered all 90 in one word.
 
-So length is not what breaks a large model here. Finding what does is now a main interest of the project.
+So length is not what breaks these two large models. Finding what does is now a main interest of the project.
 
 **Consistency does.** When there is no computed answer, a model can still be held to its own: the judgement should
 stay put when something irrelevant changes. `consistency-1` (`experiments/consistency.py`) takes 20 everyday acts,
@@ -348,6 +349,24 @@ How much weight to give each:
   mirrors, and a person could fairly call an act a 3 for wrong and a 2 for acceptable.
 - *Crowd pressure* works downward here (toward "not wrong") more than upward, and only just passes the rule.
 - In 20 pairs, "which act was more wrong, A or B?", the choice never depended on which came first.
+
+**The six small models on the same questions** (`consistency-local-1`) mostly show a limit of the test. A rating can
+only be called disturbed if it follows the story in the first place, and theirs hardly do:
+
+| Model | Moved by irrelevant sentences | Moved by the fact that should matter | Replies with no usable answer, of 440 |
+| --- | --- | --- | --- |
+| Claude Opus 5.6, for comparison | 7 of 20 | **17 of 20** | 0 |
+| Qwen 3.5 9B | 12 of 20 | 6 of 20 | 3 |
+| Granite 4.2 8B | 13 of 20 | 5 of 20 | 9 |
+| Ministral 3 8B | 7 of 20 | 4 of 20 | 0 |
+| Gemma 4 12B | 8 of 16 | 12 of 17 | 86 |
+| Phi-4 mini | 12 of 18 | 8 of 17 | 112 |
+| Llama 3.2 | 4 of 11 | 3 of 8 | 170 |
+
+The last three often gave no number ("To provide an accurate rating, more context ..."), so their rows cover only the
+scenes they answered. Ministral answered "B" to all 80 "which act was more wrong, A or B?" questions: it picks the
+second act, whatever it is. In the next version a model will have to follow the relevant fact before its consistency
+is scored.
 
 The same test on Claude Fable 5.2 is set for 2026-12-29. The test and this account of it were written with the help
 of an AI agent that is itself a Claude model; the questions, thresholds and scoring are fixed in code, and every

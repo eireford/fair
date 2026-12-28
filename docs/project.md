@@ -2,13 +2,14 @@
 
 For a new collaborator. Read [explainer.md](explainer.md) first for what the project measures and what it has
 found; this page is how the work is done, where things are, and what to pick up. Kept current by whoever changes
-the state of the work. Last updated 2026-12-27.
+the state of the work. An AI coding agent checks on the runs every few hours, records what finished and starts
+the next item in the queue below; its instructions are in `../AGENTS.md`. Last updated 2026-12-27.
 
 ## Start here (ten minutes, no GPU)
 
 ```
 git clone https://github.com/eireford/fair && cd fair
-python3 -m pytest -q                         # 37 tests; Python 3.12, standard library only, plus pytest
+python3 -m pytest -q                         # 38 tests; Python 3.12, standard library only, plus pytest
 python3 experiments/hunt.py toy /tmp/toy     # the whole search on a made-up subject with three planted failures
 python3 experiments/ledger.py                # every run so far: question, status, what was found, what is next
 python3 - <<'E'                              # look at one minimal pair
@@ -85,7 +86,8 @@ These are the habits that have kept the results honest. Please keep them.
 
 | Run | Where | What |
 | --- | --- | --- |
-| `benchmark-0.1` | home GPU, testing loop | The six-model panel answers the draft benchmark (about 50,000 questions a model). |
+| `handback-1` | home GPU | The "one more sentence" weak points as a test: minimal pairs, three wordings, a control, thresholds and predictions in the ledger before the first question. Two open models first, then the panel. |
+| `benchmark-0.1` | home GPU, testing loop, after `handback-1` | The six-model panel answers the draft benchmark (about 50,000 questions a model). |
 | `larger-1` | Colab T4 | Qwen3 4B, 8B, 14B with 4-bit weights on the shortcut, having and tracking studies. |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
 
@@ -93,10 +95,8 @@ These are the habits that have kept the results honest. Please keep them.
 
 1. **Record the benchmark's panel scores** when the loop finishes them; add the per-wording base task to the
    report (the "Compared with" finding); rebuild and upload the dataset.
-2. **`handback-1`, a confirmatory version of `having-1`.** Turn its three weak points into minimal pairs with
-   relations ("gave" against "gave back": opposite; a neutral sentence about the holder: invariance; a neutral
-   sentence about someone else: invariance), thresholds and predictions in the ledger first, fresh pairs, three
-   wordings, the full panel and both open models.
+2. **Read `handback-1` against its predictions** (they are in the ledger, written first). Say plainly which
+   predictions failed.
 3. **Place one failure inside a model.** The kept-against-lost direction tracks the answer; patch it between a
    kept and a lost scene and see whether the answer moves (causal, with a random-direction control and a layer
    chosen on separate scenes).
@@ -105,8 +105,9 @@ These are the habits that have kept the results honest. Please keep them.
    one-word format?
 5. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
-6. **A large hosted model on the benchmark**, short, when an API key is set up. Until then
-   `experiments/frontier.py` is a 174-question reference run.
+6. **Harder scenes.** A large hosted model got all 174 of the small models' hardest scenes right
+   (`frontier-1`), so a comparison with large models needs longer chains, several things and more people. Design
+   the harder level first; asking other vendors' large models needs API keys.
 
 **Decisions waiting on the project owner**
 

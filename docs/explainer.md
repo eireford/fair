@@ -295,7 +295,7 @@ Each step made the claim smaller and better supported.
 
 ## 11. Where to go next
 
-- **Run it in two minutes, no GPU:** `python3 -m pytest -q` (37 tests), then
+- **Run it in two minutes, no GPU:** `python3 -m pytest -q` (38 tests), then
   `python3 experiments/hunt.py toy /tmp/toy`, which runs the whole search on a made-up subject with three planted
   failures and finds exactly those.
 - **How the project is organised, and what is open:** [project.md](project.md).

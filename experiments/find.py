@@ -170,6 +170,9 @@ def contributions(runs):
     import having
     if not os.path.exists(os.path.join(runs, "having", "done.json")):  # once: having or receiving?
         having.run(os.path.join(runs, "having"))
+    import handback
+    if not os.path.exists(os.path.join(runs, "handback", "done.json")):  # once: having-1's weak points as a test, thresholds first; small, so before the benchmark
+        handback.run(os.path.join(runs, "handback"))
     import benchmark
     if not os.path.exists(os.path.join(runs, "benchmark-" + benchmark.VERSION, "done.json")):  # once a version: the same pairs for every model
         benchmark.run(os.path.join(runs, "benchmark-" + benchmark.VERSION))

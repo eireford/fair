@@ -161,3 +161,29 @@ def test_the_benchmark_finds_the_planted_failures_and_does_not_count_a_constant_
     assert rep["toy"]["complete"] and all(a["counted"] for a in rep["toy"]["arms"])
     assert not rep["toy-constant"]["worlds"]["holds"]["counts"]
     assert all(not a["counted"] for a in rep["toy-constant"]["arms"] if a["world"] == "holds")
+
+
+def test_handback_confirms_a_planted_weak_point_and_nothing_else():
+    """Two made-up subjects: one always right; one that denies the holder whenever a sentence about the holder follows."""
+    import handback, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "answers.jsonl")
+        with open(path, "w") as f:
+            for model in ("made-up-right", "made-up-denies"):
+                for (cond, asked), versions in handback.plan():
+                    for p in versions:
+                        for j in hunt.jobs(p, handback.SAMPLES):
+                            if j["ask"] == "q":
+                                sc = p["scenes"][0 if "|base|" in j["key"] else 1]
+                                text = sc["answer"]
+                                if model == "made-up-denies" and cond == "holder" and asked == "receiver" and "|base|" not in j["key"]:
+                                    text = "No"
+                            else:
+                                text = j["truth"]["check"]
+                            f.write(json.dumps({"key": j["key"], "variant": 0, "ask": j["ask"], "rep": j["rep"], "model": model, "text": text}) + "\n")
+                for s in handback.base_scenes():
+                    for r in range(handback.SAMPLES):
+                        f.write(json.dumps({"key": s["key"], "variant": 0, "ask": "q", "rep": r, "model": model, "text": "No"}) + "\n")
+        rep = handback.report(d)["models"]
+    assert rep["made-up-right"]["counts"] and not any(a["confirmed"] or a["violations"] for a in rep["made-up-right"]["arms"])
+    assert [(a["condition"], a["asked"]) for a in rep["made-up-denies"]["arms"] if a["confirmed"]] == [("holder", "receiver")]

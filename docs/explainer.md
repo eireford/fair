@@ -212,9 +212,24 @@ each other, not with the full-precision results elsewhere on this page.
 
 ## 7. A large model, for reference
 
-<!-- frontier -->
-*This section is filled in from `experiments/frontier-fable.json` when the short reference run ends.*
-<!-- /frontier -->
+The scenes small models fail were put to one large hosted model, Claude Fable 5.2 (`experiments/frontier.py`;
+one response a scene, 174 questions, run 2026-12-27):
+
+| Scenes | Right |
+| --- | --- |
+| All eight kinds of `having-1` scene (plain, kept, lost, back; asked about receiver and giver), 10 each | 80 of 80 |
+| Chains of eight hand-offs in passive wording, asked about the holder, the last giver, the first holder | 30 of 30 |
+| Chains of eight hand-offs with a bystander sentence, asked about all four roles | 34 of 34 |
+| Order chains of eight facts stated in shuffled order | 10 of 10 |
+| Order scenes in the "Compared with ..." wording | 20 of 20 |
+
+174 of 174. So at this difficulty the task does not separate a large model from a perfect one, which is the
+expected result and still worth having: it says these failures belong to small models, and that a comparison
+with large models will need harder scenes (longer chains, more things, more people) before it can show anything.
+
+This is a short reference run, not a benchmark score. The large model was asked through a different route from
+the small ones (a one-line system prompt, one response instead of three), it is one model from one vendor, and
+each kind of scene has only ten examples. Other vendors' large models have not been asked; that needs API keys.
 
 ## 8. The benchmark (a draft)
 

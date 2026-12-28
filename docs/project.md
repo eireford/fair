@@ -104,11 +104,11 @@ These are the habits that have kept the results honest. Please keep them.
    one-word format?
 3. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
-4. **Failures of large models** (the owner's stated interest, 2026-12-27). `harder-1` found length is not the
-   lever: a large hosted model was right on 90 of 90 scenes up to 240 hand-offs. Next is `consistency-1`
-   (`experiments/consistency.py`, predictions in the ledger): does its judgement stay put when something irrelevant
-   changes? Approved, and waiting for a usage limit to reset on 2026-12-29. After that, a condition with no room to
-   work, which needs an API key.
+4. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`);
+   consistency is. `consistency-opus-1`: Claude Opus 5.6 moves its rating on 7 of 20 scenes when six irrelevant
+   sentences are added, with no wobble of its own. The same test on Claude Fable 5.2 is set for 2026-12-29, when a
+   usage limit resets. Then: the test on the local models (no usage cost), and a confirmation on fresh scenes with
+   several draws of one, three and six sentences. A condition with no room to work needs an API key.
 
 **Decisions waiting on the project owner**
 

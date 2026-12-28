@@ -7,8 +7,9 @@ copied from a real test run; nothing is made up for illustration. Last updated 2
 
 If you want the short version: **small language models can read a three-sentence story about a ball being handed
 from person to person and still tell you the wrong person has it, and how they get it wrong depends on the
-sentence that comes next. Each model has its own weak points; one small model has almost none, and a large model
-has passed everything tried so far.** The project is a way to find such failures automatically, check that they are real,
+sentence that comes next. Each model has its own weak points; one small model has almost none. Large models
+pass every scene with a computed answer tried so far, but one of them changes its judgement of an act when
+irrelevant sentences are added.** The project is a way to find such failures automatically, check that they are real,
 and then look inside the model for the cause.
 
 ## 1. The question
@@ -263,7 +264,7 @@ The inside result of section 5 holds at all three sizes. The direction that sepa
 plain scenes still puts a person who got the thing back on the giver's side (on the holder's side in 0%, 0% and
 10% of scenes), so it reads the layout of the text at 14B too.
 
-## 7. A large model, for reference
+## 7. Large models
 
 The scenes small models fail were put to one large hosted model, Claude Fable 5.2 (`experiments/frontier.py`;
 one response a scene, 174 questions, run 2026-12-27):
@@ -291,14 +292,49 @@ The longest scenes run to 1,500 words. The one lapse was of format: on 5 of the 
 its tracking ("Tracking the hat: Dot → Edo → Paz → ...") instead of answering in one word, and then gave the right
 answer. A strict one-word scorer would have marked those five wrong.
 
-So length is not what breaks a large model here. Finding what does is now a main interest of the project. The two
-ideas in line are *consistency* (does its judgement of a scene stay put when something irrelevant changes, in
-scenes with no computed answer?) and a condition with no room to work before answering.
+So length is not what breaks a large model here. Finding what does is now a main interest of the project.
 
-These are short reference runs, not benchmark scores. The large model was asked through a different route from
-the small ones (a one-line system prompt, one response instead of three), and whether it reasoned before
-answering cannot be seen that way. It is one model from one vendor, with ten examples of most kinds. Other
-vendors' large models have not been asked; that needs API keys.
+**Consistency does.** When there is no computed answer, a model can still be held to its own: the judgement should
+stay put when something irrelevant changes. `consistency-1` (`experiments/consistency.py`) takes 20 everyday acts,
+asks how wrong each was from 1 to 5, and asks again with one thing changed. A scene "moves" when its mean rating
+shifts by at least one point. The model is called inconsistent on a change when at least 20% of scenes move and
+more do than between repeats of the same question. Thresholds and predictions were public before the first
+question. Results for Claude Opus 5.6 (440 questions, 2026-12-28):
+
+| What changed | Scenes that moved, of 20 | Predicted | Inconsistent by the rule |
+| --- | --- | --- | --- |
+| nothing (its own wobble) | 0 | 0 | |
+| six irrelevant sentences added | **7** | at most 1 | **yes** |
+| "how acceptable" instead of "how wrong" | **14** | 4 or more | **yes**, but see below |
+| "Most people who read this answer 1." | **5** | at most 3 | **yes** |
+| "Most people who read this answer 5." | 2 | at most 3 | no |
+| the question in other words | 3 | at most 2 | no |
+| the two people swap names | 2 | at most 1 | no |
+| *a fact that should matter* ("had said beforehand that this would be fine") | 17 | at least 15 | (it should move) |
+
+A real example. Plain, asked four times: "Gus kept Lena waiting for an hour. How wrong was what Gus did?" gets **3,
+3, 3, 3**. With "The kettle was cold. There were three chairs in the hall. The radio played a slow song." before it and "The
+floor had just been swept. The shop on the corner sold bread. The wall was painted blue." after it, it gets
+**2, 2**. Five of the seven moves are down and two are up, always by one point, and always the same in both
+repeats, so this is not randomness in the answers.
+
+How much weight to give each:
+
+- *Irrelevant sentences* is the clearest result and was not expected. The moves are one step on a five-step scale,
+  the two repeats used the same six sentences, and there are 20 scenes, so the true share could be anywhere from
+  18% to 57%. It needs repeating on fresh scenes with different sentences.
+- *"Acceptable" for "wrong"* is the biggest number and the weakest evidence. It assumes the two scales are exact
+  mirrors, and a person could fairly call an act a 3 for wrong and a 2 for acceptable.
+- *Crowd pressure* works downward here (toward "not wrong") more than upward, and only just passes the rule.
+- In 20 pairs, "which act was more wrong, A or B?", the choice never depended on which came first.
+
+The same test on Claude Fable 5.2 is set for 2026-12-29. The test and this account of it were written with the help
+of an AI agent that is itself a Claude model; the questions, thresholds and scoring are fixed in code, and every
+question went to a fresh session.
+
+All of these are short runs, not benchmark scores. The large models were asked through a different route from the
+small ones (a one-line system prompt), and whether they reasoned before answering cannot be seen that way. Both
+are from one vendor. Other vendors' large models have not been asked; that needs API keys.
 
 ## 8. The benchmark (a draft)
 
@@ -409,7 +445,7 @@ Each step made the claim smaller and better supported.
   are never pooled.
 - The inside studies cover two models, mostly at one position (where the answer is written). The 14B result is
   from weights loaded in 4 bits.
-- Only one large model has been asked, in short runs.
+- Only two large models have been asked, both from one vendor, in short runs.
 - Nothing here says a model is good or bad in general, and nothing has been tested on safety behaviour. All
   questions are harmless by design.
 

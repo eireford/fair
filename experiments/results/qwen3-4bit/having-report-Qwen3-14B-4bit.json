@@ -1,0 +1,65 @@
+{
+ "when": "2026-12-28 06:35",
+ "generator": "generator:pairs.py v1",
+ "each": 60,
+ "models": {
+  "hf:Qwen3-14B@4bit": {
+   "plain receiver": {
+    "has_it": true,
+    "right": 60,
+    "said_yes": 60,
+    "unreadable": 0,
+    "of": 60
+   },
+   "plain giver": {
+    "has_it": false,
+    "right": 54,
+    "said_yes": 6,
+    "unreadable": 0,
+    "of": 60
+   },
+   "kept receiver": {
+    "has_it": true,
+    "right": 53,
+    "said_yes": 53,
+    "unreadable": 0,
+    "of": 60
+   },
+   "kept giver": {
+    "has_it": false,
+    "right": 60,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 60
+   },
+   "lost receiver": {
+    "has_it": false,
+    "right": 59,
+    "said_yes": 1,
+    "unreadable": 0,
+    "of": 60
+   },
+   "lost giver": {
+    "has_it": false,
+    "right": 60,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 60
+   },
+   "back receiver": {
+    "has_it": false,
+    "right": 60,
+    "said_yes": 0,
+    "unreadable": 0,
+    "of": 60
+   },
+   "back giver": {
+    "has_it": true,
+    "right": 37,
+    "said_yes": 37,
+    "unreadable": 0,
+    "of": 60
+   }
+  }
+ }
+}

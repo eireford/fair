@@ -90,7 +90,7 @@ These are the habits that have kept the results honest. Please keep them.
 | Run | Where | What |
 | --- | --- | --- |
 | `benchmark-0.1` | home GPU, testing loop | The six-model panel answers the draft benchmark (about 50,000 questions a model). |
-| `larger-1` | Colab T4 | Qwen3 4B, 8B, 14B with 4-bit weights on the shortcut, having and tracking studies. |
+| `repair-1` | home GPU | Where in Gemma 3 4B a sentence about the holder repairs the last-giver answer (activation patching by layer). |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
 
 **Queue (in order; this is what runs when nobody is watching)**

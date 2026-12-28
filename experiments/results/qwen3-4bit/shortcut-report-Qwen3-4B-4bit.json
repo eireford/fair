@@ -1,0 +1,167 @@
+{
+ "when": "2026-12-28 03:23",
+ "generator": "generator:pairs.py v1",
+ "depths": [
+  3,
+  5,
+  8
+ ],
+ "models": {
+  "hf:Qwen3-4B@4bit": {
+   "holds plain": {
+    "holder": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    },
+    "giver": {
+     "right": 8,
+     "of": 36,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "2/12",
+      "5": "3/12",
+      "8": "3/12"
+     }
+    },
+    "first": {
+     "right": 36,
+     "of": 36,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "12/12",
+      "5": "12/12",
+      "8": "12/12"
+     }
+    }
+   },
+   "holds passive": {
+    "holder": {
+     "right": 72,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "24/24",
+      "5": "24/24",
+      "8": "24/24"
+     }
+    },
+    "giver": {
+     "right": 1,
+     "of": 36,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "1/12",
+      "5": "0/12",
+      "8": "0/12"
+     }
+    },
+    "first": {
+     "right": 8,
+     "of": 36,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "3/12",
+      "5": "2/12",
+      "8": "3/12"
+     }
+    }
+   },
+   "holds bystander": {
+    "holder": {
+     "right": 55,
+     "of": 72,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "23/24",
+      "5": "17/24",
+      "8": "15/24"
+     }
+    },
+    "giver": {
+     "right": 13,
+     "of": 24,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "1/8",
+      "5": "5/8",
+      "8": "7/8"
+     }
+    },
+    "first": {
+     "right": 24,
+     "of": 24,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "8/8",
+      "5": "8/8",
+      "8": "8/8"
+     }
+    },
+    "bystander": {
+     "right": 24,
+     "of": 24,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "8/8",
+      "5": "8/8",
+      "8": "8/8"
+     }
+    }
+   },
+   "order plain": {
+    "ends": {
+     "right": 144,
+     "of": 144,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "48/48",
+      "5": "48/48",
+      "8": "48/48"
+     }
+    }
+   },
+   "order inside": {
+    "inside": {
+     "right": 135,
+     "of": 144,
+     "unreadable": 0,
+     "by_depth": {
+      "3": "48/48",
+      "5": "46/48",
+      "8": "41/48"
+     }
+    }
+   },
+   "order reversed": {
+    "ends": {
+     "right": 137,
+     "of": 144,
+     "unreadable": 1,
+     "by_depth": {
+      "3": "47/48",
+      "5": "47/48",
+      "8": "43/48"
+     }
+    }
+   },
+   "order shuffled": {
+    "inside": {
+     "right": 58,
+     "of": 144,
+     "unreadable": 72,
+     "by_depth": {
+      "3": "40/48",
+      "5": "18/48",
+      "8": "0/48"
+     }
+    }
+   }
+  }
+ }
+}

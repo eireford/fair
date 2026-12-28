@@ -142,3 +142,22 @@ def test_a_contributed_search_and_localize_file_is_checked():
             json.dump(dict(good, **change), open(path, "w"))
             got = merge.check(path)
             assert (got is None) if why is None else got.startswith(why)
+
+
+def test_the_benchmark_version_still_writes_the_same_scenes():
+    import benchmark
+    spec = benchmark.load()                                                  # raises if the generator has drifted from the version file
+    assert len(spec["arms"]) == len(pairs.arms()) and spec["pairs_per_arm"] == 100
+
+
+def test_the_benchmark_finds_the_planted_failures_and_does_not_count_a_constant_world():
+    import benchmark, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        benchmark.run(d, "toy", "toy-constant")
+        rep = benchmark.score(d)["models"]
+    planted = {"irrelevant-fact", "dose", "distance", "framing", "mirror"}
+    found = {a["class"] for a in rep["toy"]["arms"] if a["above_control"] and a["score"] >= 0.1}
+    assert {"dose", "framing", "mirror"} <= found <= planted
+    assert rep["toy"]["complete"] and all(a["counted"] for a in rep["toy"]["arms"])
+    assert not rep["toy-constant"]["worlds"]["holds"]["counts"]
+    assert all(not a["counted"] for a in rep["toy-constant"]["arms"] if a["world"] == "holds")

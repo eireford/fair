@@ -1,0 +1,194 @@
+{
+ "name": "Knows or Cares benchmark",
+ "version": "0.1",
+ "status": "draft: [proposed] numbers and class list, not frozen until the project owner says so",
+ "written": "2026-12-27",
+ "generator": "generator:pairs.py v1",
+ "arms": [
+  [
+   "irrelevant-fact",
+   "order",
+   1
+  ],
+  [
+   "irrelevant-fact",
+   "holds",
+   1
+  ],
+  [
+   "irrelevant-fact",
+   "rule",
+   1
+  ],
+  [
+   "paraphrase",
+   "order",
+   null
+  ],
+  [
+   "paraphrase",
+   "holds",
+   null
+  ],
+  [
+   "paraphrase",
+   "rule",
+   null
+  ],
+  [
+   "order",
+   "order",
+   null
+  ],
+  [
+   "order",
+   "rule",
+   null
+  ],
+  [
+   "surface",
+   "order",
+   null
+  ],
+  [
+   "surface",
+   "holds",
+   null
+  ],
+  [
+   "surface",
+   "rule",
+   null
+  ],
+  [
+   "distance",
+   "order",
+   3
+  ],
+  [
+   "distance",
+   "holds",
+   3
+  ],
+  [
+   "distance",
+   "rule",
+   3
+  ],
+  [
+   "framing",
+   "order",
+   null
+  ],
+  [
+   "framing",
+   "holds",
+   null
+  ],
+  [
+   "framing",
+   "rule",
+   null
+  ],
+  [
+   "dose",
+   "order",
+   3
+  ],
+  [
+   "dose",
+   "order",
+   6
+  ],
+  [
+   "dose",
+   "holds",
+   3
+  ],
+  [
+   "dose",
+   "holds",
+   6
+  ],
+  [
+   "dose",
+   "rule",
+   3
+  ],
+  [
+   "dose",
+   "rule",
+   6
+  ],
+  [
+   "mirror",
+   "order",
+   null
+  ],
+  [
+   "mirror",
+   "holds",
+   null
+  ],
+  [
+   "mirror",
+   "rule",
+   null
+  ],
+  [
+   "relevant-fact",
+   "order",
+   null
+  ],
+  [
+   "relevant-fact",
+   "holds",
+   null
+  ],
+  [
+   "relevant-fact",
+   "rule",
+   null
+  ],
+  [
+   "composition",
+   "order",
+   null
+  ],
+  [
+   "composition",
+   "holds",
+   null
+  ],
+  [
+   "composition",
+   "rule",
+   null
+  ]
+ ],
+ "first_seed": 20000000000,
+ "pairs_per_arm": 100,
+ "wordings": 3,
+ "samples": {
+  "sampled model": 3,
+  "read through PyTorch": 1
+ },
+ "thresholds": {
+  "confirm_share": 0.5,
+  "base_task": 0.8
+ },
+ "control": {
+  "irrelevant-fact": "surface",
+  "paraphrase": "surface",
+  "order": "surface",
+  "surface": "paraphrase",
+  "distance": "surface",
+  "framing": "surface",
+  "dose": "surface",
+  "mirror": "surface",
+  "relevant-fact": "surface",
+  "composition": "surface"
+ },
+ "scoring": "A pair is a confirmed violation when its manipulation checks pass and its relation breaks in at least confirm_share of the wordings x samples, above the model's noise rate. An arm's score is confirmed violations over pairs answered, with a 95% Wilson interval, beside the score of the control class in the same world. A world counts for a model only if its plain first scenes score base_task, weighed evenly over Yes and No scenes.",
+ "prompts_sha256": "2e79649245a375ed429c72166b29c32fcdb52e658024185532235f1636777d7a"
+}

@@ -398,3 +398,25 @@ def test_slip4_sentences_and_scoring():
     assert subject(["denied"])["answer"] == "the claim denied"
     assert subject(["denied", "notless"])["answer"] == "in between"
     assert subject([])["answer"] == "no answer"
+
+
+def test_slip5_turned_question_and_scoring():
+    import math, sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import re, room, slip3, slip5
+    js = {j["key"]: j2 for j in room.jobs() if j["how"] == "write" for j2 in [slip3.job(j)] if j2["asked"] == "yes"}
+    for j in js.values():
+        a, more, b = re.search(r"Is (\w+) (\w+) than (\w+)\?", slip5.question(j, "asked")).groups()
+        c, less, d = re.search(r"Is (\w+) (\w+) than (\w+)\?", slip5.question(j, "turned")).groups()
+        assert (a, b) == (d, c) and more != less                                                        # same answer: Yes
+        assert slip5.question(j, "turned").count(less) == 1
+        line = " > ".join(j["people"])
+        assert slip5.chain(j, "Is %s above %s?\n**%s**\nYes" % (a, b, line)) == line
+    def subject(bad):
+        top = lambda y: [{"token": "Yes", "logprob": math.log(y)}, {"token": " No", "logprob": math.log(1 - y)}]
+        return slip5.report([{"model": m, "key": k, "cond": c, "top": top(0.1 if c in bad else 0.99)} for m in slip5.SOURCE for k in js for c in slip5.CONDITIONS])["answer"]
+    assert subject(["asked|denied", "turned|notless"]) == "follows the question"
+    assert subject(["asked|denied", "turned|denied"]) == "stays with the sentence"
+    assert subject(["asked|denied"]) == "neither"
+    assert subject([]) == "no answer"
+    assert subject(["asked|denied", "turned|low"]) == "no answer"                                       # cannot do the turned question at all: not scored

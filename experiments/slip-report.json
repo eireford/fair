@@ -1,0 +1,160 @@
+{
+ "model": "ministral-3:8b",
+ "cells": {
+  "yesno": {
+   "yes": {
+    "of": 80,
+    "right": 80,
+    "no_last_line": 0,
+    "chain_read": 77,
+    "chain_right": 77,
+    "slips": 0
+   },
+   "no": {
+    "of": 80,
+    "right": 69,
+    "no_last_line": 1,
+    "chain_read": 78,
+    "chain_right": 78,
+    "slips": 10
+   }
+  },
+  "truth": {
+   "yes": {
+    "of": 80,
+    "right": 78,
+    "no_last_line": 0,
+    "chain_read": 78,
+    "chain_right": 78,
+    "slips": 1
+   },
+   "no": {
+    "of": 80,
+    "right": 77,
+    "no_last_line": 0,
+    "chain_read": 77,
+    "chain_right": 75,
+    "slips": 5
+   }
+  },
+  "who": {
+   "yes": {
+    "of": 80,
+    "right": 79,
+    "no_last_line": 1,
+    "chain_read": 78,
+    "chain_right": 78,
+    "slips": 0
+   },
+   "no": {
+    "of": 80,
+    "right": 78,
+    "no_last_line": 1,
+    "chain_read": 72,
+    "chain_right": 72,
+    "slips": 0
+   }
+  }
+ },
+ "slipped": [
+  [
+   "truth",
+   "no",
+   4
+  ],
+  [
+   "truth",
+   "no",
+   24
+  ],
+  [
+   "truth",
+   "no",
+   46
+  ],
+  [
+   "truth",
+   "no",
+   47
+  ],
+  [
+   "truth",
+   "no",
+   50
+  ],
+  [
+   "truth",
+   "yes",
+   63
+  ],
+  [
+   "yesno",
+   "no",
+   10
+  ],
+  [
+   "yesno",
+   "no",
+   32
+  ],
+  [
+   "yesno",
+   "no",
+   41
+  ],
+  [
+   "yesno",
+   "no",
+   44
+  ],
+  [
+   "yesno",
+   "no",
+   53
+  ],
+  [
+   "yesno",
+   "no",
+   56
+  ],
+  [
+   "yesno",
+   "no",
+   57
+  ],
+  [
+   "yesno",
+   "no",
+   63
+  ],
+  [
+   "yesno",
+   "no",
+   67
+  ],
+  [
+   "yesno",
+   "no",
+   73
+  ]
+ ],
+ "no_against_yes": {
+  "only_first": 10,
+  "only_second": 0,
+  "p": 0.00098
+ },
+ "false_against_true": {
+  "only_first": 5,
+  "only_second": 1,
+  "p": 0.10938
+ },
+ "yesno_against_who": {
+  "only_first": 10,
+  "only_second": 0,
+  "p": 0.00098
+ },
+ "readable": true,
+ "slip_confirmed": true,
+ "pull_to_yes": true,
+ "format_matters": true
+}

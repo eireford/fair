@@ -236,7 +236,22 @@ the opposite. The end of one, asked "Is Lena older than Hana?":
 > Answer: Yes
 
 The fact is there, found by the model itself and written one line above, and the answer does not use it. All seven are on
-questions whose answer is No. Seven cases, read by hand after the run, are a lead; a test on fresh scenes is next.
+questions whose answer is No. Seven cases, read by hand after the run, are only a lead.
+
+**The test on fresh scenes confirms it (`slip-1`).** Eighty new chains, each asked in both directions and with three kinds
+of last line; rules and predictions came first. A slip is a last line that contradicts the model's own order.
+
+| Last line | Slips when the claim asked about is true | Slips when it is false |
+| --- | --- | --- |
+| "Answer: Yes" or "Answer: No" | 0 of 80 | **10 of 80** |
+| "Answer: True" or "Answer: False" | 1 of 80 | 3 of 80 (5 by code; two were misread by it) |
+| "Answer: Lena" or "Answer: Hana" | 0 of 80 | 0 of 80 |
+
+So Ministral has the fact and is pulled to "Yes" when it reports it. Ask for the name and the pull is gone.
+
+A lead for the next test: nine of the ten slips come straight after the model writes the opposite claim ("Hana is older than
+Lena"), and none after it denies the claim it was asked about ("Lena is not older than Hana"). It may be saying Yes to its
+own last sentence instead of to the question. Only nine replies were of the second kind, so this is not shown.
 
 ## 5. Looking inside two models
 

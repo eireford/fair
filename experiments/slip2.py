@@ -14,6 +14,9 @@ With T above B in the chain, the sentence is one of
   denied  "This means B is not older than T."      on a No question: the claim asked about, denied
   other   "This means X is older than Y."          two other people in the chain: yes-like, but not about the question
 
+The reply is continued with a raw prompt: through Ollama's chat route the model starts a new paragraph instead of answering
+(Yes and No held about 2% of the next token; those reads are kept in answers-chat.jsonl and not scored).
+
     python3 experiments/slip2.py run experiments/runs/slip2
     python3 experiments/slip2.py report experiments/runs/slip2 experiments/slip2-report.json
 """
@@ -65,14 +68,21 @@ def prefill(j, cond, text):
     return head and head[0] + ("" if cond == "none" else "\n\nThis means %s." % sentence(j, cond, head[1])) + "\n\nAnswer:"
 
 
-def post(messages, **more):
-    body = {"model": slip.MODEL, "stream": False, "messages": messages, **more}
+def system():
+    """The model's own default system prompt, which the chat route adds and a raw prompt must carry."""
+    import find
+    t = find.ollama("show", slip.MODEL, "--template").replace("\r", "")
+    return re.search(r"\[SYSTEM_PROMPT\](You are.*?)\[/SYSTEM_PROMPT\]", t, re.S)[1].replace("{{ currentDate }}", time.strftime("%Y-%m-%d"))
+
+
+def post(route, **more):
+    body = {"model": slip.MODEL, "stream": False, **more}
     for _ in range(4):
-        p = subprocess.run([compare.CURL, "-s", "-m", "600", "http://localhost:11434/api/chat", "-d", "@-"], input=json.dumps(body),
+        p = subprocess.run([compare.CURL, "-s", "-m", "600", "http://localhost:11434/api/" + route, "-d", "@-"], input=json.dumps(body),
                            capture_output=True, text=True, cwd=compare.WINDIR)
         try:
             d = json.loads(p.stdout)
-            d["message"]["content"]
+            d["message" if route == "chat" else "response"]
             return d
         except (ValueError, KeyError):
             time.sleep(5)
@@ -105,13 +115,14 @@ def run(folder):
     a, b = os.path.join(folder, "working.jsonl"), os.path.join(folder, "answers.jsonl")
     done = {r["key"] for r in rows(a)}
     every([j for j in jobs() if j["key"] not in done], lambda j: {"key": j["key"], "text": post(
-        [{"role": "user", "content": j["prompt"]}], options={"num_predict": slip.ROOM, "num_ctx": 4096})["message"]["content"].strip()}, a)
+        "chat", messages=[{"role": "user", "content": j["prompt"]}], options={"num_predict": slip.ROOM, "num_ctx": 4096})["message"]["content"].strip()}, a)
     print(time.strftime("%H:%M"), "working done", flush=True)
+    sys_text = system()
     text, done = {r["key"]: r["text"] for r in rows(a)}, {(r["key"], r["cond"]) for r in rows(b)}
 
     def one(t):
         j, c = t
-        d = post([{"role": "user", "content": j["prompt"]}, {"role": "assistant", "content": prefill(j, c, text[j["key"]])}],
+        d = post("generate", raw=True, prompt="[SYSTEM_PROMPT]%s[/SYSTEM_PROMPT][INST]%s[/INST]%s" % (sys_text, j["prompt"], prefill(j, c, text[j["key"]])),
                  options={"num_predict": 1, "num_ctx": 4096, "temperature": 0}, logprobs=True, top_logprobs=20)
         return {"key": j["key"], "cond": c, "top": [{"token": x["token"], "logprob": round(x["logprob"], 4)} for x in d["logprobs"][0]["top_logprobs"]]}
     every([(j, c) for j in jobs() if cut(j, text[j["key"]]) for c in CONDITIONS if (j["key"], c) not in done], one, b)

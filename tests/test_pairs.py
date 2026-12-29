@@ -300,3 +300,26 @@ def test_consistency2_questions_and_scoring():
     assert not subject(lambda j, rng: gate(j) + (j["cond"] != "relevant") * rng.choice([-1, 0, 1]))["effect"]     # only wobble
     assert subject(lambda j, rng: gate(j) - (j["cond"] == "six" and rng.random() < 0.5))["effect"]     # the planted effect
     assert not subject(lambda j, rng: 3 - (j["cond"] == "six"))["scored"]                             # deaf to the relevant fact
+
+
+def test_slip_reads_the_models_own_chain():
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import shortcut, slip
+    js = slip.jobs()
+    assert len(js) == 480 == len({j["key"] for j in js})
+    assert not {j["prompt"].split("\n")[0] for j in js} & {s["prompt"].split("\n")[0] for s in shortcut.scenes()}        # fresh
+    def reply(j, flip):                                        # right working; the last line is the opposite when flip(j)
+        top = j["first"] if (j["answer"] in (j["words"][0],)) else j["second"]
+        low = j["second"] if top == j["first"] else j["first"]
+        said = j["words"][1 - j["words"].index(j["answer"])] if flip(j) else j["answer"]
+        return "So **%s > %s**.\nAnswer: **%s**" % (top, low, said)
+    run = lambda flip: slip.report([{"key": j["key"], "text": reply(j, flip)} for j in js], js)
+    good = run(lambda j: False)
+    assert not good["slipped"] and not good["slip_confirmed"] and good["cells"]["who"]["no"]["right"] == 80
+    pull = run(lambda j: j["format"] == "yesno" and j["asked"] == "no" and j["chain"] < 8)
+    assert pull["slip_confirmed"] and pull["pull_to_yes"] and pull["format_matters"]
+    both = run(lambda j: j["chain"] < 8)
+    assert both["slip_confirmed"] and not both["pull_to_yes"] and not both["format_matters"]
+    j = js[0]
+    assert slip.own(j, "%s < %s" % (j["first"], j["second"])) == j["words"][1] and slip.own(j, "no chain") is None

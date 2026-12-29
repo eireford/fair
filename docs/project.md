@@ -95,6 +95,8 @@ These are the habits that have kept the results honest. Please keep them.
   `slip-2` (7 and 0 of 80), where one true sentence with "not" after the right order turns 70 of 78 right Yes answers to No.
 - **The failure is shared** (`slip-3`, rules first): after their own right order, Ministral 3, Phi-4 mini, Granite 4.2 and
   (weakly) Qwen 3.5 lean toward No after a true "not" sentence; Gemma 4 does not; Llama 3.2 could not be scored.
+- **The word "not" is not enough** (`slip-4`, rules first): "Lena is not older than Hana" does far more than "Hana is not younger
+  than Lena" or a "not" about two other people, in all four models that fail. Word or name order is still open.
 
 **Running now**
 
@@ -104,9 +106,9 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **`slip-4`: the word "not", or the meaning?** On the same working (`slip3.py`), a "not" sentence that supports Yes ("Hana is
-   not younger than Lena") and one about two other people. Thresholds first. Then look inside Phi-4 mini, which shows
-   the failure and is small: does the answer position read the sentence or the order?
+1. **`slip-5`: the question turned round.** On the same working (`slip3.py`, `slip4.py`), ask "Is Lena younger than Hana?" (still
+   Yes). If what counts is the question's own word under a "not", the two "not" sentences swap roles. Thresholds first.
+   Then look inside Phi-4 mini, which shows the failure and is small: does the answer position read the sentence or the order?
 2. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
 3. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
@@ -135,7 +137,7 @@ These are the habits that have kept the results honest. Please keep them.
 - 18,480 rows keyed like the older scene study sit in the search's raw answer file for one model. They are left
   out of the dataset tables; where they came from is not known.
 - `gap-intent-1` is marked planned in the ledger although a run file for it exists.
-- `handback-1`'s, `room-1`'s, `room-2`'s, `slip-1`'s, `slip-2`'s and `slip-3`'s questions and responses are not yet in the dataset's tables.
+- `handback-1`'s, `room-1`'s, `room-2`'s, `slip-1`'s, `slip-2`'s, `slip-3`'s and `slip-4`'s questions and responses are not yet in the dataset's tables.
 - Nobody has yet read the instrument sample (`python3 experiments/hunt.py sample`) by eye, which is the check
   that the scenes say what the generator thinks they say.
 

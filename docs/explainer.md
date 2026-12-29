@@ -284,8 +284,24 @@ The question is "Is Hana older than Lena?", the model's own order says yes, and 
 The first four pass the rule set before the run; Gemma does not. Llama 3.2 wrote too little usable working to score. Before
 a model counted, our reading had to match what it had really said on its own finished replies (29 or 30 of 30 for each).
 
-What this does not settle: is it the word "not", or what the sentence means? A "not" sentence that supports Yes ("Hana is not
-younger than Lena") would tell them apart. That is next.
+**The word "not" is not enough by itself (`slip-4`).** On the same working and the same question ("Is Hana older than Lena?"), two more true
+"not" sentences, each beside a partner without the "not". Average chance of answering No, with "not" and (without):
+
+| Model | "Lena is not older than Hana." | "Hana is not younger than Lena." | A "not" about two other people |
+| --- | --- | --- | --- |
+| Ministral 3 8B | **99%** (1%) | **37%** (12%) | 21% (19%) |
+| Phi-4 mini | **57%** (0%) | 11% (11%) | 32% (27%) |
+| Granite 4.2 8B | **34%** (0%) | 2% (0%) | 21% (17%) |
+| Qwen 3.5 9B | **20%** (0%) | 5% (7%) | **17%** (9%) |
+| Gemma 4 12B | 3% (0%) | 0% (0%) | 0% (0%) |
+
+Bold passes the rule set before the run. In every model that fails, the first sentence does the most. In Ministral and Qwen
+one other "not" sentence adds something, but much less than the first. A sentence about two other people brings some wrong Noes with or without a "not".
+
+What this does not settle: the first sentence stands out in two ways. It uses the question's own word ("older"), and it names
+the two people in the other order. A reading that fits is that the models take "not older", said of these two people, as a No to the question,
+without using who is on which side. Turning the question round ("Is Lena younger than Hana?") would test that: the first two sentences
+should swap roles. That is next.
 
 ## 5. Looking inside two models
 

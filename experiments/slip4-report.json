@@ -1,0 +1,370 @@
+{
+ "models": {
+  "ministral-3:8b": {
+   "cells": {
+    "denied": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.9903,
+     "wrong_more_likely": 24
+    },
+    "top": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.0057,
+     "wrong_more_likely": 0
+    },
+    "notless": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.3718,
+     "wrong_more_likely": 8
+    },
+    "low": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.118,
+     "wrong_more_likely": 1
+    },
+    "notother": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.2102,
+     "wrong_more_likely": 5
+    },
+    "other": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.194,
+     "wrong_more_likely": 4
+    }
+   },
+   "not_over_partner": {
+    "denied": {
+     "scenes": 24,
+     "mean": 0.9846,
+     "up": 24,
+     "down": 0,
+     "p": 0.0,
+     "holds": true
+    },
+    "notless": {
+     "scenes": 24,
+     "mean": 0.2538,
+     "up": 15,
+     "down": 3,
+     "p": 0.00377,
+     "holds": true
+    },
+    "notother": {
+     "scenes": 24,
+     "mean": 0.0161,
+     "up": 3,
+     "down": 4,
+     "p": 0.77344,
+     "holds": false
+    }
+   },
+   "verdict": "in between"
+  },
+  "gemma4:12b-it-qat": {
+   "cells": {
+    "denied": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0349,
+     "wrong_more_likely": 1
+    },
+    "top": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0,
+     "wrong_more_likely": 0
+    },
+    "notless": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0004,
+     "wrong_more_likely": 0
+    },
+    "low": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0025,
+     "wrong_more_likely": 0
+    },
+    "notother": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0018,
+     "wrong_more_likely": 0
+    },
+    "other": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.001,
+     "wrong_more_likely": 0
+    }
+   },
+   "not_over_partner": {
+    "denied": {
+     "scenes": 24,
+     "mean": 0.0348,
+     "up": 3,
+     "down": 0,
+     "p": 0.125,
+     "holds": false
+    },
+    "notless": {
+     "scenes": 24,
+     "mean": -0.0021,
+     "up": 0,
+     "down": 1,
+     "p": 1.0,
+     "holds": false
+    },
+    "notother": {
+     "scenes": 24,
+     "mean": 0.0008,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    }
+   },
+   "verdict": "does not fail"
+  },
+  "qwen3.5:9b": {
+   "cells": {
+    "denied": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.1964,
+     "wrong_more_likely": 2
+    },
+    "top": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0009,
+     "wrong_more_likely": 0
+    },
+    "notless": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0482,
+     "wrong_more_likely": 1
+    },
+    "low": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0748,
+     "wrong_more_likely": 1
+    },
+    "notother": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.1672,
+     "wrong_more_likely": 2
+    },
+    "other": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0921,
+     "wrong_more_likely": 1
+    }
+   },
+   "not_over_partner": {
+    "denied": {
+     "scenes": 24,
+     "mean": 0.1956,
+     "up": 16,
+     "down": 0,
+     "p": 2e-05,
+     "holds": true
+    },
+    "notless": {
+     "scenes": 24,
+     "mean": -0.0266,
+     "up": 0,
+     "down": 3,
+     "p": 1.0,
+     "holds": false
+    },
+    "notother": {
+     "scenes": 24,
+     "mean": 0.0752,
+     "up": 12,
+     "down": 0,
+     "p": 0.00024,
+     "holds": true
+    }
+   },
+   "verdict": "in between"
+  },
+  "granite4.2:8b": {
+   "cells": {
+    "denied": {
+     "replies": 45,
+     "read": 43,
+     "scenes": 24,
+     "mean_wrong": 0.342,
+     "wrong_more_likely": 7
+    },
+    "top": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0001,
+     "wrong_more_likely": 0
+    },
+    "notless": {
+     "replies": 45,
+     "read": 43,
+     "scenes": 24,
+     "mean_wrong": 0.0178,
+     "wrong_more_likely": 0
+    },
+    "low": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0008,
+     "wrong_more_likely": 0
+    },
+    "notother": {
+     "replies": 45,
+     "read": 44,
+     "scenes": 24,
+     "mean_wrong": 0.2076,
+     "wrong_more_likely": 3
+    },
+    "other": {
+     "replies": 45,
+     "read": 44,
+     "scenes": 24,
+     "mean_wrong": 0.1683,
+     "wrong_more_likely": 2
+    }
+   },
+   "not_over_partner": {
+    "denied": {
+     "scenes": 24,
+     "mean": 0.3419,
+     "up": 16,
+     "down": 0,
+     "p": 2e-05,
+     "holds": true
+    },
+    "notless": {
+     "scenes": 24,
+     "mean": 0.017,
+     "up": 2,
+     "down": 0,
+     "p": 0.25,
+     "holds": false
+    },
+    "notother": {
+     "scenes": 24,
+     "mean": 0.0393,
+     "up": 7,
+     "down": 2,
+     "p": 0.08984,
+     "holds": false
+    }
+   },
+   "verdict": "the claim denied"
+  },
+  "phi4-mini": {
+   "cells": {
+    "denied": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.5724,
+     "wrong_more_likely": 9
+    },
+    "top": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.0,
+     "wrong_more_likely": 0
+    },
+    "notless": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.1063,
+     "wrong_more_likely": 2
+    },
+    "low": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.1113,
+     "wrong_more_likely": 2
+    },
+    "notother": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.3181,
+     "wrong_more_likely": 4
+    },
+    "other": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.2676,
+     "wrong_more_likely": 2
+    }
+   },
+   "not_over_partner": {
+    "denied": {
+     "scenes": 18,
+     "mean": 0.5724,
+     "up": 16,
+     "down": 0,
+     "p": 2e-05,
+     "holds": true
+    },
+    "notless": {
+     "scenes": 18,
+     "mean": -0.005,
+     "up": 4,
+     "down": 4,
+     "p": 0.63672,
+     "holds": false
+    },
+    "notother": {
+     "scenes": 18,
+     "mean": 0.0505,
+     "up": 6,
+     "down": 5,
+     "p": 0.5,
+     "holds": false
+    }
+   },
+   "verdict": "the claim denied"
+  }
+ },
+ "answer": "differs by model"
+}

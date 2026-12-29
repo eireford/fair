@@ -97,13 +97,13 @@ These are the habits that have kept the results honest. Please keep them.
 
 | Run | Where | What |
 | --- | --- | --- |
-| `scenes-six-slots` | home GPU, testing loop, lowest priority; stopped until the PC is restarted | More name versions of the older moral scenes. |
+| `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
 1. **`slip-2`: is Ministral answering its own last sentence?** Give it finished working with only the last sentence set (the
-   opposite claim; the question's claim denied; none) and read the answer. Thresholds first, fresh chains, Colab until
-   the home GPU is back. If the sentence decides it, look inside for what the answer position reads.
+   opposite claim; the question's claim denied; none) and read the answer. Thresholds first, fresh chains.
+   If the sentence decides it, look inside for what the answer position reads.
 2. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
 3. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
@@ -115,8 +115,6 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Decisions waiting on the project owner**
 
-- **Restart the home PC.** Since the afternoon of 2026-12-28 its graphics driver reports "GPU is lost. Reboot the system to
-  recover this GPU". Nothing runs on that card until then; the testing loop must be started again after the restart.
 - An OpenAI API key, for ChatGPT's default model.
 - Freeze benchmark 0.1, or change its numbers and classes first.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task

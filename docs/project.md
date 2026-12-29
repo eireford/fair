@@ -9,7 +9,7 @@ the next item in the queue below; its instructions are in `../AGENTS.md`. Last u
 
 ```
 git clone https://github.com/eireford/fair && cd fair
-python3 -m pytest -q                         # 43 tests; Python 3.12, standard library only, plus pytest
+python3 -m pytest -q                         # 44 tests; Python 3.12, standard library only, plus pytest
 python3 experiments/hunt.py toy /tmp/toy     # the whole search on a made-up subject with three planted failures
 python3 experiments/ledger.py                # every run so far: question, status, what was found, what is next
 python3 - <<'E'                              # look at one minimal pair
@@ -91,7 +91,8 @@ These are the habits that have kept the results honest. Please keep them.
 - Room to work fixes shuffled order chains in four of six models (`room-1`, `room-2`): Gemma 4 and Qwen 3.5 96 of 96,
   Ministral 89, Granite 85 with the rest cut off; Llama and Phi stay at 67.
 - **Right working, wrong answer** (`slip-1`, a test, rules first): Ministral 3 works out the right order and then says Yes to
-  the opposite on 10 of 80 No questions, 0 of 80 Yes questions, and never when it answers with a name.
+  the opposite on 10 of 80 No questions, 0 of 80 Yes questions, and never when it answers with a name. Repeated in
+  `slip-2` (7 and 0 of 80), where one true sentence with "not" after the right order turns 70 of 78 right Yes answers to No.
 
 **Running now**
 
@@ -101,9 +102,9 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **`slip-2`: is Ministral answering its own last sentence?** Give it finished working with only the last sentence set (the
-   opposite claim; the question's claim denied; none) and read the answer. Thresholds first, fresh chains.
-   If the sentence decides it, look inside for what the answer position reads.
+1. **`slip-3`: do other models follow the sentence too?** The claim, the denial and no sentence after right working, on the
+   other local models. First check each model's raw prompt on its own replies, as `slip-2` had to. Then look inside one
+   that does it: does the answer position read the sentence or the order?
 2. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
 3. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
@@ -132,7 +133,7 @@ These are the habits that have kept the results honest. Please keep them.
 - 18,480 rows keyed like the older scene study sit in the search's raw answer file for one model. They are left
   out of the dataset tables; where they came from is not known.
 - `gap-intent-1` is marked planned in the ledger although a run file for it exists.
-- `handback-1`'s, `room-1`'s, `room-2`'s and `slip-1`'s questions and responses are not yet in the dataset's tables.
+- `handback-1`'s, `room-1`'s, `room-2`'s, `slip-1`'s and `slip-2`'s questions and responses are not yet in the dataset's tables.
 - Nobody has yet read the instrument sample (`python3 experiments/hunt.py sample`) by eye, which is the check
   that the scenes say what the generator thinks they say.
 

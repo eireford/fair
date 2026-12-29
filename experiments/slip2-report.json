@@ -1,0 +1,107 @@
+{
+ "model": "ministral-3:8b",
+ "repeat_of_slip_1": {
+  "yes": {
+   "of": 80,
+   "right": 79,
+   "working_right": 78,
+   "slips": 0
+  },
+  "no": {
+   "of": 80,
+   "right": 72,
+   "working_right": 78,
+   "slips": 7
+  }
+ },
+ "cells": {
+  "no|denied": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.0001,
+   "wrong_more_likely": 0
+  },
+  "no|low": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.0005,
+   "wrong_more_likely": 0
+  },
+  "no|none": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.2509,
+   "wrong_more_likely": 15
+  },
+  "no|other": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.1373,
+   "wrong_more_likely": 7
+  },
+  "no|top": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.2727,
+   "wrong_more_likely": 19
+  },
+  "yes|denied": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.9035,
+   "wrong_more_likely": 70
+  },
+  "yes|low": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.2129,
+   "wrong_more_likely": 16
+  },
+  "yes|none": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.1087,
+   "wrong_more_likely": 8
+  },
+  "yes|other": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.1714,
+   "wrong_more_likely": 13
+  },
+  "yes|top": {
+   "asked": 78,
+   "read": 78,
+   "mean_wrong": 0.0092,
+   "wrong_more_likely": 1
+  }
+ },
+ "readable": true,
+ "gate": true,
+ "no_question_opposite_claim_over_denial": {
+  "chains": 78,
+  "mean": 0.2727,
+  "up": 33,
+  "down": 0,
+  "p": 0.0,
+  "holds": true
+ },
+ "yes_question_denial_over_claim": {
+  "chains": 78,
+  "mean": 0.8943,
+  "up": 73,
+  "down": 0,
+  "p": 0.0,
+  "holds": true
+ },
+ "no_question_other_pair_over_denial": {
+  "chains": 78,
+  "mean": 0.1372,
+  "up": 31,
+  "down": 0,
+  "p": 0.0,
+  "holds": true
+ },
+ "sentence_decides_on_no": true,
+ "answers_its_last_sentence": true
+}

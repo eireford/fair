@@ -249,9 +249,26 @@ of last line; rules and predictions came first. A slip is a last line that contr
 
 So Ministral has the fact and is pulled to "Yes" when it reports it. Ask for the name and the pull is gone.
 
-A lead for the next test: nine of the ten slips come straight after the model writes the opposite claim ("Hana is older than
-Lena"), and none after it denies the claim it was asked about ("Lena is not older than Hana"). It may be saying Yes to its
-own last sentence instead of to the question. Only nine replies were of the second kind, so this is not shown.
+**What decides the answer? (`slip-2`)** Nine of the ten slips came straight after the model wrote the opposite claim ("Hana is
+older than Lena"), so perhaps it was saying Yes to its own last sentence. To test that, we let it work out 80 fresh chains
+(7 of 80 No questions slipped again, 0 of 80 Yes questions), cut each reply just after its own right order, put one true
+sentence there, and read the chance of Yes against No. Say the order has Hana above Lena:
+
+| The sentence we put last | Wrong when asked "Is Lena older than Hana?" (No) | Wrong when asked "Is Hana older than Lena?" (Yes) |
+| --- | --- | --- |
+| none | 25% | 11% |
+| "Hana is older than Lena." | 27% | 1% |
+| "Lena is younger than Hana." | 0% | 21% |
+| "Lena is not older than Hana." | 0% | **90%** |
+
+All four rows follow the same right order, written by the model itself. **One true sentence with "not" in it makes it say No,
+whichever way round the question is.** It seems to take the sentence by its wording more than by who is on which side.
+
+Our own idea was half wrong. The last sentence does move the answer, but the opposite claim is not what causes the slip: the
+wrong Yes is as likely with no sentence at all. The pull to "Yes" is there already, and a "not" overrides it.
+
+A first attempt failed its own check (the model was not answering at the point where we read it), and was not scored; the
+fix was tested on older replies and the rules were left alone. One model so far; the others are next.
 
 ## 5. Looking inside two models
 

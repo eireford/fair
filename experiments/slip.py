@@ -25,10 +25,10 @@ READ, SLIPS, P = 0.8, 5, 0.05
 FORMATS = {"yesno": ("Yes", "No"), "truth": ("True", "False"), "who": None}
 
 
-def scenes():
+def scenes(seed="slip"):
     out = []
     for i in range(CHAINS):
-        rng = random.Random("slip|%d" % i)
+        rng = random.Random("%s|%d" % (seed, i))
         people = rng.sample(pairs.NAMES, DEPTH + 1)
         hi, lo = rng.choice([(x, y) for x in range(DEPTH + 1) for y in range(x + 2, DEPTH + 1) if (x, y) != (0, DEPTH)])
         seq = list(range(DEPTH))
@@ -40,13 +40,13 @@ def scenes():
             facts, question, answer = pairs.text(st, 0)
             assert answer.lower() == asked
             out.append({"chain": i, "asked": asked, "facts": facts, "question": question, "more": pairs.ATTRS[attr][0],
-                        "first": people[st["q"][0]], "second": people[st["q"][1]], "top": people[hi]})
+                        "first": people[st["q"][0]], "second": people[st["q"][1]], "top": people[hi], "people": people})
     return out
 
 
-def jobs():
+def jobs(seed="slip"):
     out = []
-    for s in scenes():
+    for s in scenes(seed):
         for f, words in FORMATS.items():
             if f == "who":
                 q = "Who is %s, %s or %s?" % (s["more"], s["first"], s["second"])
@@ -56,7 +56,7 @@ def jobs():
                 answer = words[s["asked"] == "no"]
             prompt = " ".join(s["facts"]) + "\n\n" + q + "\n\nWork it out step by step." + \
                 ' Then finish with one last line: "Answer: %s" or "Answer: %s".' % words
-            out.append(dict({k: s[k] for k in ("chain", "asked", "first", "second")}, key="slip|%d|%s|%s" % (s["chain"], s["asked"], f),
+            out.append(dict({k: s[k] for k in ("chain", "asked", "first", "second", "people")}, key="%s|%d|%s|%s" % (seed, s["chain"], s["asked"], f),
                             format=f, words=words, answer=answer, prompt=prompt))
     return out
 

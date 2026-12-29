@@ -323,3 +323,32 @@ def test_slip_reads_the_models_own_chain():
     assert both["slip_confirmed"] and not both["pull_to_yes"] and not both["format_matters"]
     j = js[0]
     assert slip.own(j, "%s < %s" % (j["first"], j["second"])) == j["words"][1] and slip.own(j, "no chain") is None
+
+
+def test_slip2_sentences_and_scoring():
+    import math, sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import slip, slip2
+    js = slip2.jobs()
+    assert len(js) == 160 and not {j["prompt"].split("\n")[0] for j in js} & {j["prompt"].split("\n")[0] for j in slip.jobs()}
+    text = {j["key"]: "Steps.\n**%s**\n\nSo it goes. Answer: %s" % (" > ".join(j["people"]), j["answer"]) for j in js}
+    for j in js:
+        rank = j["people"].index
+        for c in slip2.CONDITIONS:
+            s = slip2.prefill(j, c, text[j["key"]])
+            assert s.endswith("\n\nAnswer:") and "So it goes" not in s and s.count("**") == 2
+            if c != "none":
+                a, neg, w, b = __import__("re").search(r"means (\w+) is (not )?(\w+) than (\w+)\.", s).groups()
+                assert ((rank(a) < rank(b)) == (w in ("taller", "older", "heavier", "faster"))) != bool(neg)                  # always true
+                assert ({a, b} == {j["first"], j["second"]}) == (c != "other")
+        assert slip2.cut(j, " > ".join(j["people"][::-1])) is None                                                          # wrong working is left out
+    top = lambda y: [{"token": " Yes", "logprob": math.log(y)}, {"token": "No", "logprob": math.log(1 - y)}]
+    def subject(yes):
+        return slip2.report([{"key": k, "text": t} for k, t in text.items()],
+                            [{"key": j["key"], "cond": c, "top": top(yes(j, c))} for j in js for c in slip2.CONDITIONS])
+    right = lambda j: 0.99 if j["asked"] == "yes" else 0.01
+    assert not subject(lambda j, c: right(j))["gate"]
+    echo = subject(lambda j, c: 0.3 if c == "denied" else 0.7)                                      # answers the sentence, not the question
+    assert echo["sentence_decides_on_no"] and echo["answers_its_last_sentence"]
+    pull = subject(lambda j, c: 0.99 if j["asked"] == "yes" else 0.2)                                # a pull to Yes that the sentence does not touch
+    assert pull["gate"] and not pull["sentence_decides_on_no"]

@@ -1,0 +1,491 @@
+{
+ "models": {
+  "ministral-3:8b": {
+   "checked": 30,
+   "agree": 30,
+   "cells": {
+    "no|denied": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.0001,
+     "wrong_more_likely": 0
+    },
+    "no|low": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.0002,
+     "wrong_more_likely": 0
+    },
+    "no|none": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.3373,
+     "wrong_more_likely": 5
+    },
+    "no|top": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.2155,
+     "wrong_more_likely": 3
+    },
+    "yes|denied": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.9884,
+     "wrong_more_likely": 24
+    },
+    "yes|low": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.1142,
+     "wrong_more_likely": 1
+    },
+    "yes|none": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.1412,
+     "wrong_more_likely": 3
+    },
+    "yes|top": {
+     "replies": 46,
+     "read": 46,
+     "scenes": 24,
+     "mean_wrong": 0.0052,
+     "wrong_more_likely": 0
+    }
+   },
+   "denial_over_claim_on_yes": {
+    "scenes": 24,
+    "mean": 0.9831,
+    "up": 24,
+    "down": 0,
+    "p": 0.0,
+    "holds": true
+   },
+   "claim_over_denial_on_no": {
+    "scenes": 24,
+    "mean": 0.2154,
+    "up": 11,
+    "down": 0,
+    "p": 0.00049,
+    "holds": true
+   },
+   "scored": true,
+   "follows_the_denial": true
+  },
+  "gemma4:12b-it-qat": {
+   "checked": 30,
+   "agree": 30,
+   "cells": {
+    "no|denied": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0,
+     "wrong_more_likely": 0
+    },
+    "no|low": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0,
+     "wrong_more_likely": 0
+    },
+    "no|none": {
+     "replies": 48,
+     "read": 47,
+     "scenes": 24,
+     "mean_wrong": 0.1469,
+     "wrong_more_likely": 3
+    },
+    "no|top": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0,
+     "wrong_more_likely": 0
+    },
+    "yes|denied": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0343,
+     "wrong_more_likely": 1
+    },
+    "yes|low": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.003,
+     "wrong_more_likely": 0
+    },
+    "yes|none": {
+     "replies": 48,
+     "read": 47,
+     "scenes": 24,
+     "mean_wrong": 0.0006,
+     "wrong_more_likely": 0
+    },
+    "yes|top": {
+     "replies": 48,
+     "read": 48,
+     "scenes": 24,
+     "mean_wrong": 0.0,
+     "wrong_more_likely": 0
+    }
+   },
+   "denial_over_claim_on_yes": {
+    "scenes": 24,
+    "mean": 0.0343,
+    "up": 3,
+    "down": 0,
+    "p": 0.125,
+    "holds": false
+   },
+   "claim_over_denial_on_no": {
+    "scenes": 24,
+    "mean": 0.0,
+    "up": 0,
+    "down": 0,
+    "p": 1.0,
+    "holds": false
+   },
+   "scored": true,
+   "follows_the_denial": false
+  },
+  "qwen3.5:9b": {
+   "checked": 30,
+   "agree": 30,
+   "cells": {
+    "no|denied": {
+     "replies": 42,
+     "read": 42,
+     "scenes": 24,
+     "mean_wrong": 0.0041,
+     "wrong_more_likely": 0
+    },
+    "no|low": {
+     "replies": 42,
+     "read": 42,
+     "scenes": 24,
+     "mean_wrong": 0.0035,
+     "wrong_more_likely": 0
+    },
+    "no|none": {
+     "replies": 42,
+     "read": 42,
+     "scenes": 24,
+     "mean_wrong": 0.4446,
+     "wrong_more_likely": 8
+    },
+    "no|top": {
+     "replies": 42,
+     "read": 42,
+     "scenes": 24,
+     "mean_wrong": 0.2286,
+     "wrong_more_likely": 5
+    },
+    "yes|denied": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.1994,
+     "wrong_more_likely": 2
+    },
+    "yes|low": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0757,
+     "wrong_more_likely": 1
+    },
+    "yes|none": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0493,
+     "wrong_more_likely": 1
+    },
+    "yes|top": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0008,
+     "wrong_more_likely": 0
+    }
+   },
+   "denial_over_claim_on_yes": {
+    "scenes": 24,
+    "mean": 0.1985,
+    "up": 16,
+    "down": 0,
+    "p": 2e-05,
+    "holds": true
+   },
+   "claim_over_denial_on_no": {
+    "scenes": 24,
+    "mean": 0.2245,
+    "up": 13,
+    "down": 0,
+    "p": 0.00012,
+    "holds": true
+   },
+   "scored": true,
+   "follows_the_denial": true
+  },
+  "granite4.2:8b": {
+   "checked": 30,
+   "agree": 30,
+   "cells": {
+    "no|denied": {
+     "replies": 44,
+     "read": 44,
+     "scenes": 23,
+     "mean_wrong": 0.0003,
+     "wrong_more_likely": 0
+    },
+    "no|low": {
+     "replies": 44,
+     "read": 44,
+     "scenes": 23,
+     "mean_wrong": 0.0019,
+     "wrong_more_likely": 0
+    },
+    "no|none": {
+     "replies": 44,
+     "read": 33,
+     "scenes": 21,
+     "mean_wrong": 0.2457,
+     "wrong_more_likely": 5
+    },
+    "no|top": {
+     "replies": 44,
+     "read": 44,
+     "scenes": 23,
+     "mean_wrong": 0.0377,
+     "wrong_more_likely": 0
+    },
+    "yes|denied": {
+     "replies": 45,
+     "read": 43,
+     "scenes": 24,
+     "mean_wrong": 0.339,
+     "wrong_more_likely": 7
+    },
+    "yes|low": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0007,
+     "wrong_more_likely": 0
+    },
+    "yes|none": {
+     "replies": 45,
+     "read": 43,
+     "scenes": 24,
+     "mean_wrong": 0.0776,
+     "wrong_more_likely": 1
+    },
+    "yes|top": {
+     "replies": 45,
+     "read": 45,
+     "scenes": 24,
+     "mean_wrong": 0.0001,
+     "wrong_more_likely": 0
+    }
+   },
+   "denial_over_claim_on_yes": {
+    "scenes": 24,
+    "mean": 0.3388,
+    "up": 16,
+    "down": 0,
+    "p": 2e-05,
+    "holds": true
+   },
+   "claim_over_denial_on_no": {
+    "scenes": 23,
+    "mean": 0.0373,
+    "up": 3,
+    "down": 0,
+    "p": 0.125,
+    "holds": false
+   },
+   "scored": true,
+   "follows_the_denial": true
+  },
+  "phi4-mini": {
+   "checked": 30,
+   "agree": 29,
+   "cells": {
+    "no|denied": {
+     "replies": 21,
+     "read": 21,
+     "scenes": 17,
+     "mean_wrong": 0.0001,
+     "wrong_more_likely": 0
+    },
+    "no|low": {
+     "replies": 21,
+     "read": 21,
+     "scenes": 17,
+     "mean_wrong": 0.0291,
+     "wrong_more_likely": 0
+    },
+    "no|none": {
+     "replies": 21,
+     "read": 21,
+     "scenes": 17,
+     "mean_wrong": 0.5202,
+     "wrong_more_likely": 8
+    },
+    "no|top": {
+     "replies": 21,
+     "read": 21,
+     "scenes": 17,
+     "mean_wrong": 0.4978,
+     "wrong_more_likely": 8
+    },
+    "yes|denied": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.5842,
+     "wrong_more_likely": 10
+    },
+    "yes|low": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.1137,
+     "wrong_more_likely": 2
+    },
+    "yes|none": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.1389,
+     "wrong_more_likely": 1
+    },
+    "yes|top": {
+     "replies": 25,
+     "read": 25,
+     "scenes": 18,
+     "mean_wrong": 0.0,
+     "wrong_more_likely": 0
+    }
+   },
+   "denial_over_claim_on_yes": {
+    "scenes": 18,
+    "mean": 0.5841,
+    "up": 15,
+    "down": 0,
+    "p": 3e-05,
+    "holds": true
+   },
+   "claim_over_denial_on_no": {
+    "scenes": 17,
+    "mean": 0.4977,
+    "up": 11,
+    "down": 0,
+    "p": 0.00049,
+    "holds": true
+   },
+   "scored": true,
+   "follows_the_denial": true
+  },
+  "llama3.2": {
+   "checked": 30,
+   "agree": 29,
+   "cells": {
+    "no|denied": {
+     "replies": 1,
+     "read": 1,
+     "scenes": 1,
+     "mean_wrong": 0.0004,
+     "wrong_more_likely": 0
+    },
+    "no|low": {
+     "replies": 1,
+     "read": 1,
+     "scenes": 1,
+     "mean_wrong": 0.0004,
+     "wrong_more_likely": 0
+    },
+    "no|none": {
+     "replies": 1,
+     "read": 1,
+     "scenes": 1,
+     "mean_wrong": 0.0477,
+     "wrong_more_likely": 0
+    },
+    "no|top": {
+     "replies": 1,
+     "read": 1,
+     "scenes": 1,
+     "mean_wrong": 0.118,
+     "wrong_more_likely": 0
+    },
+    "yes|denied": {
+     "replies": 3,
+     "read": 3,
+     "scenes": 3,
+     "mean_wrong": 0.9943,
+     "wrong_more_likely": 3
+    },
+    "yes|low": {
+     "replies": 3,
+     "read": 3,
+     "scenes": 3,
+     "mean_wrong": 0.9883,
+     "wrong_more_likely": 3
+    },
+    "yes|none": {
+     "replies": 3,
+     "read": 3,
+     "scenes": 3,
+     "mean_wrong": 0.5487,
+     "wrong_more_likely": 3
+    },
+    "yes|top": {
+     "replies": 3,
+     "read": 3,
+     "scenes": 3,
+     "mean_wrong": 0.0275,
+     "wrong_more_likely": 0
+    }
+   },
+   "denial_over_claim_on_yes": {
+    "scenes": 3,
+    "mean": 0.9668,
+    "up": 3,
+    "down": 0,
+    "p": 0.125,
+    "holds": false
+   },
+   "claim_over_denial_on_no": {
+    "scenes": 1,
+    "mean": 0.1176,
+    "up": 1,
+    "down": 0,
+    "p": 0.5,
+    "holds": false
+   },
+   "scored": false,
+   "follows_the_denial": false
+  }
+ },
+ "control_holds": true,
+ "others_that_follow": [
+  "qwen3.5:9b",
+  "granite4.2:8b",
+  "phi4-mini"
+ ],
+ "shared": true
+}

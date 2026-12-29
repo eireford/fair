@@ -268,7 +268,24 @@ Our own idea was half wrong. The last sentence does move the answer, but the opp
 wrong Yes is as likely with no sentence at all. The pull to "Yes" is there already, and a "not" overrides it.
 
 A first attempt failed its own check (the model was not answering at the point where we read it), and was not scored; the
-fix was tested on older replies and the rules were left alone. One model so far; the others are next.
+fix was tested on older replies and the rules were left alone.
+
+**It is not only Ministral (`slip-3`).** The same cut and the same sentences, on right working each model had written itself.
+The question is "Is Hana older than Lena?", the model's own order says yes, and this is its average chance of answering No:
+
+| Model | After "Hana is older than Lena." | After "Lena is not older than Hana." | Scenes where No became the likelier answer |
+| --- | --- | --- | --- |
+| Ministral 3 8B | 1% | **99%** | 24 of 24 |
+| Phi-4 mini | 0% | **58%** | 10 of 18 |
+| Granite 4.2 8B | 0% | **34%** | 7 of 24 |
+| Qwen 3.5 9B | 0% | **20%** | 2 of 24 |
+| Gemma 4 12B | 0% | 3% | 1 of 24 |
+
+The first four pass the rule set before the run; Gemma does not. Llama 3.2 wrote too little usable working to score. Before
+a model counted, our reading had to match what it had really said on its own finished replies (29 or 30 of 30 for each).
+
+What this does not settle: is it the word "not", or what the sentence means? A "not" sentence that supports Yes ("Hana is not
+younger than Lena") would tell them apart. That is next.
 
 ## 5. Looking inside two models
 

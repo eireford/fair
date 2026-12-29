@@ -219,10 +219,15 @@ more.
 | --- | --- | --- | --- |
 | Gemma 4 12B | 86% | 95% | **100%** |
 | Ministral 3 8B | 57% | 60% | **93%** |
-| Qwen 3.5 9B | 71% | 62% | 90%; the rest were cut off by our length limit |
+| Qwen 3.5 9B | 71% | 62% | **100%** (`room-2`) |
 | Llama 3.2 | 56% | 56% | 70% |
 | Phi-4 mini | 62% | 70% | 70% |
-| Granite 4.2 8B | 55% | 55% | not known: 90 of 96 were cut off; being run again |
+| Granite 4.2 8B | 55% | 55% | 89% (`room-2`); the other 11% were cut off |
+
+The first run's length limit (700 tokens) cut off 90 of Granite's 96 replies and 10 of Qwen's, so `room-2` asked those two
+again with 2,500. Every answer either of them finished is right. So for four of the six models the failure on this
+question belongs to the one-word format; Llama and Phi, in the replies read,
+lose the chain itself.
 
 **Ministral's seven misses are the interesting part.** Each one works out the right order, and then the last line answers
 the opposite. The end of one, asked "Is Lena older than Hana?":

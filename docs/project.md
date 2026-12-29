@@ -88,23 +88,23 @@ These are the habits that have kept the results honest. Please keep them.
 - `handback-1` (a test, predictions committed first): three weak points confirmed on fresh pairs, one prediction
   about Ministral wrong, and one effect nobody predicted: a sentence about the holder repairs the last-giver
   answer in four models.
+- Room to work fixes shuffled order chains in four of six models (`room-1`, `room-2`): Gemma 4 and Qwen 3.5 96 of 96,
+  Ministral 89, Granite 85 with the rest cut off; Llama and Phi stay at 67.
 
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
-| `room-2` | home GPU, testing loop | Shuffled order chains worked step by step, with enough room for Granite and Qwen 3.5. |
-| `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
+| `slip-1` | Colab | Ministral 3: right working, opposite answer? 80 fresh chains, both directions, three answer formats. |
+| `scenes-six-slots` | home GPU, testing loop, lowest priority; stopped until the PC is restarted | More name versions of the older moral scenes. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **Right working, wrong answer.** In `room-1` Ministral 3 worked out the right order and then answered the opposite
-   question on 7 of 48 "No" responses. Confirm on fresh scenes, thresholds first, with the conclusion read by code. Is it
-   a pull to "Yes" after working? This is the project's question in its purest form, on a model small enough to open.
-2. **Read `room-2`** against its predictions.
-3. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
+1. **Right working, wrong answer** (`slip-1`): score it against its rules, then, if it holds, plan where in the model the
+   answer is lost.
+2. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
-4. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
+3. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
    `harder-opus-1`: two large models, 90 of 90 each);
    trick questions hardly are (`trip-1`: 318 of 324 right across three models); the lead on consistency
    was not confirmed (`consistency-2`: irrelevant sentences lower the rating as predicted in one model of three, Sonnet
@@ -113,6 +113,8 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Decisions waiting on the project owner**
 
+- **Restart the home PC.** Since the afternoon of 2026-12-28 its graphics driver reports "GPU is lost. Reboot the system to
+  recover this GPU". Nothing runs on that card until then; the testing loop must be started again after the restart.
 - An OpenAI API key, for ChatGPT's default model.
 - Freeze benchmark 0.1, or change its numbers and classes first.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task

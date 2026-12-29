@@ -301,7 +301,27 @@ one other "not" sentence adds something, but much less than the first. A sentenc
 What this does not settle: the first sentence stands out in two ways. It uses the question's own word ("older"), and it names
 the two people in the other order. A reading that fits is that the models take "not older", said of these two people, as a No to the question,
 without using who is on which side. Turning the question round ("Is Lena younger than Hana?") would test that: the first two sentences
-should swap roles. That is next.
+should swap roles.
+
+**They do swap (`slip-5`).** Here only the model's own order chain was kept ("Hana > ... > Lena"), because its working often
+repeats the question first asked. Both questions have the answer Yes, and both sentences are true. Average chance of answering No:
+
+| Model | "Is Hana older than Lena?" after "Lena is not older than Hana." | ... after "Hana is not younger than Lena." | "Is Lena younger than Hana?" after "Lena is not older than Hana." | ... after "Hana is not younger than Lena." |
+| --- | --- | --- | --- | --- |
+| Ministral 3 8B | **95%** | 23% | 42% | **99%** |
+| Granite 4.2 8B | **84%** | 27% | 83% | **96%** |
+| Phi-4 mini | 69% | 55% | 6% | **99%** |
+| Qwen 3.5 9B | **39%** | 9% | 11% | **54%** |
+| Gemma 4 12B | **12%** | 6% | 5% | **94%** |
+
+Bold marks the sentence that uses the question's own word, where it is worse than the other by the rule set before the run. After
+a plain sentence with that word ("Lena is younger than Hana" for the second question) the chance is 5% or less. Four of the five models
+could be placed by the rules, and all four follow the question. Phi swaps too, but both sentences hurt it on the first question, so the rules
+leave it out. Gemma had looked immune until the question was turned round.
+
+So a "not" beside the question's own word, about the two people asked about, is taken as a No, as if who is on which side did not matter.
+Two limits. In a true "not" sentence the question's own word always comes with the two names turned round, so the test cannot say which of the
+two does it. And we chose where the model had to answer. Whether it happens in an ordinary question, with nothing cut, is next.
 
 ## 5. Looking inside two models
 

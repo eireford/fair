@@ -375,3 +375,26 @@ def test_slip3_cuts_and_scoring():
     one = subject(lambda m, j, c: 0.1 if c == "denied" and m == slip3.CONTROL else right(j))
     assert one["control_holds"] and not one["others_that_follow"] and not one["shared"]
     assert subject(lambda m, j, c: 0.1 if c == "denied" else right(j))["shared"]
+
+
+def test_slip4_sentences_and_scoring():
+    import math, sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import re, room, slip3, slip4
+    from fair import pairs
+    less = dict(pairs.ATTRS)
+    js = {j["key"]: j2 for j in room.jobs() if j["how"] == "write" for j2 in [slip3.job(j)] if j2["asked"] == "yes"}
+    assert len(js) == 24
+    for j in js.values():
+        for c in slip4.CONDITIONS:                                                                      # every sentence is true
+            a, no, word, b = re.fullmatch(r"(\w+) is (not )?(\w+) than (\w+)", slip4.sentence(j, c)).groups()
+            higher = j["people"].index(a) < j["people"].index(b)
+            assert higher == ((word in less) != bool(no)) and bool(no) == (c in slip4.PARTNER)
+            assert ({a, b} == {j["first"], j["second"]}) == (c not in ("other", "notother"))
+    def subject(bad):
+        top = lambda y: [{"token": "Yes", "logprob": math.log(y)}, {"token": " No", "logprob": math.log(1 - y)}]
+        return slip4.report([{"model": m, "key": k, "rep": 0, "cond": c, "top": top(0.1 if c in bad else 0.99)} for m in slip4.SOURCE for k in js for c in slip4.CONDITIONS])
+    assert subject(slip4.PARTNER)["answer"] == "the word"
+    assert subject(["denied"])["answer"] == "the claim denied"
+    assert subject(["denied", "notless"])["answer"] == "in between"
+    assert subject([])["answer"] == "no answer"

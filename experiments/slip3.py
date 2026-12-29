@@ -74,11 +74,11 @@ def todo(model, runs):
     return out
 
 
-def run(folder):
+def run(folder, todo=todo, source=SOURCE):
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "answers.jsonl")
     done = {(r["model"], r["kind"], r["key"], r["rep"], r["cond"]) for r in slip2.rows(path)}
-    for model in SOURCE:
+    for model in source:
         slip.MODEL = model
         wrap = slip2.post("chat", messages=[{"role": "user", "content": "@@"}], think=False, _debug_render_only=True)["_debug_info"]["rendered_template"]
         assert wrap.count("@@") == 1, wrap

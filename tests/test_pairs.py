@@ -352,3 +352,26 @@ def test_slip2_sentences_and_scoring():
     assert echo["sentence_decides_on_no"] and echo["answers_its_last_sentence"]
     pull = subject(lambda j, c: 0.99 if j["asked"] == "yes" else 0.2)                                # a pull to Yes that the sentence does not touch
     assert pull["gate"] and not pull["sentence_decides_on_no"]
+
+
+def test_slip3_cuts_and_scoring():
+    import math, sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import room, slip3
+    js = {j["key"]: slip3.job(j) for j in room.jobs() if j["how"] == "write"}
+    assert len(js) == 48 and sum(j["asked"] == "yes" for j in js.values()) == 24
+    for j in js.values():
+        rank = j["people"].index
+        assert len(set(j["people"])) == 9 and (rank(j["first"]) < rank(j["second"])) == (j["answer"] == "Yes")
+        good = "Is %s > %s?\n**%s**" % (j["second"], j["first"], " > ".join(j["people"]))
+        assert slip3.head(j, good + "\nSo Answer: Yes") == good                                         # a restated question is not a chain
+        assert slip3.head(j, " > ".join(j["people"][::-1])) is None
+    def subject(yes):
+        top = lambda y: [{"token": "Yes", "logprob": math.log(y)}, {"token": " No", "logprob": math.log(1 - y)}]
+        rows = [{"model": m, "kind": "test", "key": k, "rep": 0, "cond": c, "said": None, "top": top(yes(m, j, c))} for m in slip3.SOURCE for k, j in js.items() for c in slip3.CONDITIONS]
+        return slip3.report(rows + [{"model": m, "kind": "check", "key": k, "rep": 0, "cond": "own", "said": "Yes", "top": top(0.9)} for m in slip3.SOURCE for k in list(js)[:30]])
+    right = lambda j: 0.99 if j["asked"] == "yes" else 0.01
+    assert not subject(lambda m, j, c: right(j))["control_holds"]
+    one = subject(lambda m, j, c: 0.1 if c == "denied" and m == slip3.CONTROL else right(j))
+    assert one["control_holds"] and not one["others_that_follow"] and not one["shared"]
+    assert subject(lambda m, j, c: 0.1 if c == "denied" else right(j))["shared"]

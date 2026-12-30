@@ -469,3 +469,27 @@ def test_sizes_scores_like_the_benchmark():
     assert r["all_checks"] and r["4B_to_14B"]["verdict"] == "fails less" and r["4B_to_8B"]["verdict"] == "no clear change"
     assert r["models"]["Qwen3-4B"]["arms"]["framing|order|None"] == {"pairs": 100, "violations": 50}
     assert r["models"]["Qwen3-14B"]["violations"] == {"order": 0, "rule": 0} and r["models"]["Qwen3-4B"]["violations"]["rule"] >= 50     # rule scenes repeat between seeds
+
+
+def test_precision_compares_two_ways_of_loading():
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import precision, sizes
+    truth, framed = {}, set()
+    for arm, versions in sizes.plan():
+        for p in versions:
+            for sc in p["scenes"]:
+                truth[sc["prompt"]] = sc["answer"]
+                for ch in sc["checks"]:
+                    truth[ch["prompt"]] = ch["expected"]
+            if arm[0] == "framing" and p["seed"] % 2:
+                framed.add(p["scenes"][1]["prompt"])
+    flip = {"Yes": "No", "No": "Yes"}
+    worse = {k: flip[v] if k in framed else v for k, v in truth.items()}
+    one = lambda a: {k: a[k] for k in list(a)[:64]}
+    full, four = {"Qwen3-4B": truth, "Qwen3-8B": worse}, {"Qwen3-4B": worse, "Qwen3-8B": worse}
+    r = precision.report(full, {s: one(a) for s, a in full.items()}, four, {s: one(a) for s, a in four.items()}, truth)
+    assert r["control_ok"] and r["counts"] == {"Qwen3-4B": True, "Qwen3-8B": True}
+    assert r["compare"]["Qwen3-4B"]["verdict"] == "4 bits fails more" and r["compare"]["Qwen3-8B"]["verdict"] == "no clear change"
+    r = precision.report(full, {s: one(a) for s, a in full.items()}, four, {s: one(a) for s, a in four.items()}, worse)
+    assert not r["control_ok"] and not any(r["counts"].values())                    # the control protects every comparison

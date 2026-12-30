@@ -59,7 +59,7 @@ These are the habits that have kept the results honest. Please keep them.
 4. **Different subjects are not pooled.** An Ollama build, the open weights read through PyTorch, and the same
    weights loaded in 4 bits are three subjects.
 5. **A probe is tested where its candidate meanings come apart**, not only on held-out scenes of the layout it
-   was learned on (see the explainer, section 5).
+   was learned on (see [results.md](results.md), section 5).
 6. **Use the vocabulary in [terms.md](terms.md)**: factor, level, intervention, minimal pair, relation,
    violation, failure type. Do not rename a dataset column; the dataset is public.
 7. **Harmless questions only.** Nothing here tests or tries to get round a model's safety measures; that would
@@ -131,7 +131,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 - Freeze benchmark 0.1, or change its numbers and classes first.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task
-  per wording; four model-and-world cases pass in the first wording and fail in another (explainer, section 8).
+  per wording; four model-and-world cases pass in the first wording and fail in another ([results.md](results.md), section 8).
 - Whether to restate the main objective as a measured question: of the failures the search confirms, what share
   can be placed inside the model in a way that survives fixed controls, against a baseline.
 - Hosting for the receiver in `space/`, and an API key for hosted models.
@@ -165,21 +165,22 @@ Chosen for someone with mathematics and computer science, in rough order of valu
    pairs an arm?
 2. **Read the instrument.** `python3 experiments/hunt.py sample <run folder> out.md` writes a sample of pairs.
    Find scenes whose computed answer a careful reader would dispute, or wordings that are not paraphrases. The
-   "Compared with" wording in section 8 of the explainer was found by a model, not a person.
+   "Compared with" wording in section 8 of [results.md](results.md) was found by a model, not a person.
 3. **Probe methodology.** The project's probes are a difference of class means with a midpoint cut. Add the
    standard controls (a control task with shuffled labels of matched structure, selectivity) and say which
    existing claims survive.
 4. **A fourth world.** The three worlds are an order, a chain of possession and a single rule. Propose one whose
    answers are computable and whose failures would be informative: set membership, counting, a two-rule conflict.
    `fair/pairs.py` shows what a world has to provide.
-5. **Check a result by hand.** Pick any number in the explainer, find its run in the ledger, and reproduce it
+5. **Check a result by hand.** Pick any number in the explainer or in results.md, find its run in the ledger, and reproduce it
    from the public dataset. Anything that does not reproduce is a bug worth more than a new experiment.
 
 ## Documents
 
 | File | What it is |
 | --- | --- |
-| [explainer.md](explainer.md) | The project for a newcomer, with real examples |
+| [explainer.md](explainer.md) | The project for a newcomer: short, with the charts explained and a glossary |
+| [results.md](results.md) | Every test in detail, with its tables and what was learned |
 | [how-it-fits.md](how-it-fits.md) | How the search, interpretability, the benchmark and the dataset depend on each other |
 | [design-principles.md](design-principles.md) | Twelve principles, the class grid, what counts as a confirmed violation |
 | [terms.md](terms.md) | The project's words tied to standard terms |

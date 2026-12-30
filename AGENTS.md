@@ -19,7 +19,8 @@ project also reads inside two open models (probes, logit lens, patching, steerin
 behaviour from outside and which have causal evidence from inside.
 
 **For people (2026-12-27, Eire is bringing in a collaborator): `docs/explainer.md` is the project for a newcomer,
-with real scenes and responses, and `docs/project.md` is the project guide: the pipeline, the working rules, what
+kept short, with explained charts and a glossary; `docs/results.md` holds every test in detail; the charts are drawn by
+`experiments/figures.py`; and `docs/project.md` is the project guide: the pipeline, the working rules, what
 is running, the queue of work in order, decisions waiting on Eire, known debt.** Keep both current: when a run
 changes what the explainer says, change the explainer; when the state of work changes, change the guide's "Where
 things stand". The queue in the guide is what to work on when nobody is directing.

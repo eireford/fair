@@ -58,7 +58,7 @@ The whole process is public and written down in [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## What has been found so far
 
-In short (details, examples and limits are in [the explainer](docs/explainer.md)):
+In short (charts and a glossary are in [the explainer](docs/explainer.md), every table in [results.md](docs/results.md)):
 
 - **The last giver.** Asked who has a thing after a chain of hand-offs, six of eight small models are unreliable
   about the person who has just given it away; one is wrong every time. The error follows the role, not where the

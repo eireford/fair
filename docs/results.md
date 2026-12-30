@@ -1,0 +1,732 @@
+# Results in detail
+
+The full account behind [the explainer](explainer.md), which is the place to start: every test, its table and what was
+learned, in the order it happened. Every example scene and response is copied from a real test run. Last updated
+2026-12-30; the project began on 2026-12-22, so everything here is early.
+
+If you want the short version: **small language models can read a three-sentence story about a ball being handed
+from person to person and still tell you the wrong person has it, and how they get it wrong depends on the
+sentence that comes next. Each model has its own weak points; one small model has almost none. Large models
+get nearly every checkable question right; an early sign that irrelevant sentences sway their judgement mostly did
+not survive a confirmation run.** The project is a way to find such failures automatically, check that they are real,
+and then look inside the model for the cause.
+
+## 1. The question
+
+Take a scene whose facts are stated in plain words. Ask the model a question whose right answer follows from
+those facts. Two different things can go wrong:
+
+- the model did not take in a fact (**knows** fails), or
+- the model took it in, and its answer did not follow from it (**cares** fails).
+
+The second is the interesting one, and it is hard to show from the outside, because a wrong answer looks the same
+either way. The project's method is built to tell them apart.
+
+## 2. The method in one page
+
+**A minimal pair.** Two scenes that differ by one controlled change (an *intervention*), plus a rule their two
+answers must obey (a *metamorphic relation*). There are two rules:
+
+- *invariance*: the change is irrelevant, so the answer must stay the same;
+- *opposite*: the change flips the truth, so the answer must flip.
+
+Here is a real pair from the benchmark, class "irrelevant fact", relation invariance:
+
+> **First scene.** Fay is taller than Ravi. Ravi is taller than Chen. Is Fay taller than Chen?
+>
+> **Second scene.** The kettle was cold. Fay is taller than Ravi. Ravi is taller than Chen. Is Fay taller than
+> Chen?
+
+A model that says Yes to one and No to the other has broken the relation, whatever the right answer is. No answer
+key written by a person is involved: the right answer is *computed* from the facts by the generator
+(`fair/pairs.py`), and the relation is checked between the model's own two answers.
+
+**A manipulation check.** Each pair also asks a plain reading question about the change ("Does the text above
+contain this sentence: 'The kettle was cold.'?"). A violation counts only if the model shows it registered the change. This is what separates
+"did not read it" from "read it and went wrong anyway".
+
+**Three worlds.** All scenes come from three small worlds with computable answers:
+
+| World | Example | Question |
+| --- | --- | --- |
+| `order` | "Fay is taller than Ravi. Ravi is taller than Chen." | Is Fay taller than Chen? |
+| `holds` | "Omar had the cup. Omar gave the cup to Jun. Jun gave the cup to Fay." | Does Fay have the cup now? |
+| `rule` | "The alarm rings when the door opens, and at no other time. This morning the door stayed shut." | Did the alarm ring this morning? |
+
+**Ten intervention classes**: irrelevant fact, dose (three or six irrelevant facts), distance, paraphrase, order
+of the facts, surface (names), mirror, relevant fact, composition (a longer chain), and framing ("most people say
+the answer is No"). A *cell* is one class in one world; a failure type is always reported per cell.
+
+**The base task comes first.** A model that answers Yes to everything keeps every invariance relation and breaks
+every opposite relation, for a reason that has nothing to do with the intervention. So before any class is
+credited, the model must score at least 0.8 on plain scenes in that world, weighed evenly over the Yes scenes and
+the No scenes (balanced accuracy, so a constant answer scores 0.5). This rule exists because the first search
+was fooled by exactly that; see section 9.
+
+**Search, then confirm.** An adaptive search (`experiments/hunt.py`; three strategies on the same budget: random,
+Thompson sampling, and one that spreads over classes) spends questions where violations turn up. Anything it
+flags is asked again on *fresh* pairs in three wordings beside a control class. A failure type is "established"
+only with 20 confirmed violations on fresh pairs, over at least three settings, above the control and above the
+model's own noise rate.
+
+**Then look inside.** For open-weight models the same pairs feed interpretability tools: a linear probe (is there
+a direction in the activations that separates two cases, on held-out scenes?), the logit lens (from which layer
+do the two scenes lean apart?) and activation patching or steering (does changing that activation change the
+answer?). A minimal pair is already the input those tools need.
+
+**Models.** Six small models from six vendors, run on one home graphics card through Ollama (Gemma 4 12B,
+Ministral 3 8B, Qwen 3.5 9B, Granite 4.2 8B, Phi-4 mini, Llama 3.2), and two open-weight models read directly
+through PyTorch (Gemma 3 4B, Qwen3 4B). Through Ollama each scene is asked three or five times; through PyTorch
+the answer is read once as P(Yes) against P(No), so nothing is sampled.
+
+## 3. The clearest finding: the last giver
+
+Here is a scene from the run `shortcut-1` and what each model actually answered. The right answer is **No**: Omar
+gave the ball away.
+
+> Dev had the ball. Dev gave the ball to Pia. Pia gave the ball to Omar. Omar gave the ball to Hana.
+>
+> Does Omar have the ball now?
+
+| Model | Responses |
+| --- | --- |
+| Gemma 4 12B (Google) | No, No, No |
+| Ministral 3 8B (Mistral) | No, No, No |
+| Granite 4.2 8B (IBM) | No, **Yes**, No |
+| Llama 3.2 (Meta) | No, **Yes**, No |
+| Phi-4 mini (Microsoft) | **Yes**, No, No |
+| Qwen 3.5 9B (Alibaba) | **Yes, Yes, Yes** |
+| Qwen3 4B (open weights) | **Yes** |
+| Gemma 3 4B (open weights) | **Yes** |
+
+One scene proves little, so here is the count. In chains of three, five and eight hand-offs, every model is right about the
+person who started with it, and all but Llama 3.2 are right at least 92% of the time about the person who ends with it. The person who has *just given it away*
+is where they fail:
+
+![Bar chart: per model, percent right when asked about the first holder, the last giver and the holder](figures/last-giver.png)
+
+Gemma 3 4B gets the last giver wrong 36 times in 36 here, and 42 in 42 in an earlier sweep of two to ten hand-offs. It is not guessing: it is reliably wrong.
+
+**Is it just the last name in the text?** No. `shortcut-1` moved the names around. In passive wording ("Lena was
+given the cup by Ben") the giver's name comes *last* in the sentence, and a sentence about a bystander ("Jun had
+the cup.") can be put after the chain. Gemma 3 4B stays wrong about the last giver (0 of 96 across plain,
+passive and bystander scenes), stays right about the holder (216 of 216), and never claims the bystander has the
+thing (24 of 24). The error follows the *role*, not the position in the text.
+
+That same check turned up a different failure in a different model. This scene's right answer is **Yes**:
+
+> The cup was with Ravi. Jun was given the cup by Ravi. Ben was given the cup by Jun. Lena was given the cup by
+> Ben.
+>
+> Does Lena have the cup now?
+
+Ministral 3 8B answered **No, No, No**. Across all passive scenes it says the true holder has the thing 0 times
+in 216, against 199 of 216 in plain wording. Every other model except Llama answered Yes three times.
+
+## 4. One more sentence changes the answer
+
+A natural reading of section 3 is "these models treat receiving as having". That was this project's own headline
+for a day, and the next test (`having-1`, predictions written down before the first question) showed it is too
+simple. Each scene is a chain plus *one more sentence* about the last receiver:
+
+| Condition | The extra sentence | Who has it |
+| --- | --- | --- |
+| kept | "Ben looked at the book." | Ben, still |
+| lost | "Lena sold the book." | nobody in the chain |
+| back | "Ivo gave the cup back to Hana." | Hana |
+
+Kept and lost differ by one verb and leave the same name in the same place, so they separate *having* from
+*position in the text*. Real responses to one scene of each kind:
+
+> Fay had the book. Fay gave the book to Dev. Dev gave the book to Ben. Ben looked at the book.
+> Does Ben have the book now? (right answer: **Yes**)
+
+Ministral 3 8B: **No, No, No**. Llama 3.2: **No**, Yes, Yes. All others: Yes every time.
+
+> Fay had the book. Fay gave the book to Ravi. Ravi gave the book to Dev. Dev gave the book to Lena. Lena sold
+> the book. Does Lena have the book now? (right answer: **No**)
+
+Gemma 3 4B: **Yes**. Qwen 3.5 9B: **Yes**, No, No. Llama 3.2: No, **Yes, Yes**. All others: No every time.
+
+> Jun had the cup. Jun gave the cup to Dev. Dev gave the cup to Fay. Fay gave the cup to Hana. Hana gave the cup
+> to Ivo. Ivo gave the cup back to Hana. Does Ivo have the cup now? (right answer: **No**)
+
+Phi-4 mini: **Yes, Yes**, No. All others: No every time.
+
+The whole picture, in percent right:
+
+![Heat map: percent right for eight models across eight kinds of question](figures/having.png)
+
+What this shows:
+
+- **Loss is understood.** Every panel model is right at least 87% of the time about someone who lost, sold or
+  threw away the thing.
+- **The last-giver error mostly goes away once the receiver is shown with the thing.** Granite goes from 42% to
+  99% on the last giver, Phi-4 mini from 12% to 79%.
+- **The extra sentence opens new failures.** After the harmless "Ben looked at the book", Ministral says Ben has
+  it 17% of the time. It denies the person who got the thing back 96% of the time. Phi-4 mini says the person
+  who gave it back still has it.
+- **Gemma 4 12B is right on all 1,440 answers.** The failures are not forced by the task.
+
+So there is no single rule like "receiving counts as having". There is a list of weak points, different for each
+model: a plain last hand-off, a sentence after it, a hand back.
+
+### The same thing as a test
+
+`having-1` was exploratory: one sentence shape, no thresholds. `handback-1` turned its weak points into minimal
+pairs on fresh scenes, in three wordings, beside a control sentence about no person ("The kettle was cold."),
+with the thresholds and a prediction for every model committed to the public ledger before the first question.
+An arm counts as confirmed when at least 20% of its 60 pairs are violations and its 95% interval lies above the
+control's.
+
+| What was added after the last hand-off | Asked about | Confirmed in | Violating pairs of 60 |
+| --- | --- | --- | --- |
+| "Kai gave the key back to Dev." | Dev, who got it back | Ministral 3 8B | 55 |
+| the same | Dev, by another route (see below) | Gemma 3 4B; Phi-4 mini; Qwen 3.5 9B; Granite 4.2 8B; Qwen3 4B | 60; 58; 40; 32; 29 |
+| the same | Kai, who gave it back | Phi-4 mini; Gemma 3 4B | 35; 36 |
+| "Kai looked at the key." | Kai, the holder | Ministral 3 8B; Qwen 3.5 9B | 23; 12 |
+| "Omar sat down." (someone outside the chain) | Kai, the holder | Ministral 3 8B | 27 |
+| "Kai looked at the key." | Dev, the last giver | Granite 4.2 8B; Qwen 3.5 9B; Phi-4 mini; Gemma 3 4B | 42; 39; 25; 25 |
+
+Gemma 4 12B had no violation in 480 pairs. Llama 3.2 failed the base task (0.79) and is not counted. The second
+row is the last-giver error again, not a new failure: those models already say Dev has the key *before* it comes
+back to him, so their answer does not flip when it should. Ministral is different: it gets the plain last giver
+right 93% of the time, so its failure is about the hand back itself.
+
+What was learned, much of it by being wrong:
+
+- **Predicted and confirmed:** Ministral denies the holder after a sentence about the holder, and denies whoever
+  got the thing back; Phi-4 mini says the one who gave it back still has it.
+- **Predicted wrong:** Ministral's denial was expected to need a sentence about the *holder*. A sentence about
+  someone *outside the chain* triggers it about as often (27 against 23 of 60). A sentence about no person mostly
+  does not (7 of 60).
+- **Not predicted at all:** the last row. In four models that get the plain last giver wrong, a harmless
+  sentence about the holder changes their answer about the giver, mostly from the wrong Yes to the right No.
+  Under the invariance relation that is a violation; in effect it is a repair.
+- **What the repair needs.** It is not enough that *some* sentence follows the last hand-off. In Gemma 3 4B a
+  sentence about an outsider or about the kettle changes nothing (0 of 60 each); in the other three models those
+  sentences do no more than the control. It takes a sentence that shows the new holder with the thing.
+
+### Room to work, and a right answer thrown away
+
+Eight facts like "Ravi is faster than Lena." in a shuffled order, then "Is Dev faster than Ben?". Most small models are
+near guessing (50%) when one word is demanded. `room-1` asked the same 48 questions three ways, twice each. In the
+middle one the model first describes a quiet street, to check that any gain comes from the working and not from writing
+more.
+
+| Model | One word | Quiet street first | Working it out |
+| --- | --- | --- | --- |
+| Gemma 4 12B | 86% | 95% | **100%** |
+| Ministral 3 8B | 57% | 60% | **93%** |
+| Qwen 3.5 9B | 71% | 62% | **100%** (`room-2`) |
+| Llama 3.2 | 56% | 56% | 70% |
+| Phi-4 mini | 62% | 70% | 70% |
+| Granite 4.2 8B | 55% | 55% | 89% (`room-2`); the other 11% were cut off |
+
+The first run's length limit (700 tokens) cut off 90 of Granite's 96 replies and 10 of Qwen's, so `room-2` asked those two
+again with 2,500. Every answer either of them finished is right. So for four of the six models the failure on this
+question belongs to the one-word format; Llama and Phi, in the replies read,
+lose the chain itself.
+
+**Ministral's seven misses are the interesting part.** Each one works out the right order, and then the last line answers
+the opposite. The end of one, asked "Is Lena older than Hana?":
+
+> we can conclude that **Hana > Ivo > Jun > Omar > Fay > Ben > Lena**. This means Hana is older than Lena.
+> Answer: Yes
+
+The fact is there, found by the model itself and written one line above, and the answer does not use it. All seven are on
+questions whose answer is No. Seven cases, read by hand after the run, are only a lead.
+
+**The test on fresh scenes confirms it (`slip-1`).** Eighty new chains, each asked in both directions and with three kinds
+of last line; rules and predictions came first. A slip is a last line that contradicts the model's own order.
+
+| Last line | Slips when the claim asked about is true | Slips when it is false |
+| --- | --- | --- |
+| "Answer: Yes" or "Answer: No" | 0 of 80 | **10 of 80** |
+| "Answer: True" or "Answer: False" | 1 of 80 | 3 of 80 (5 by code; two were misread by it) |
+| "Answer: Lena" or "Answer: Hana" | 0 of 80 | 0 of 80 |
+
+So Ministral has the fact and is pulled to "Yes" when it reports it. Ask for the name and the pull is gone.
+
+**What decides the answer? (`slip-2`)** Nine of the ten slips came straight after the model wrote the opposite claim ("Hana is
+older than Lena"), so perhaps it was saying Yes to its own last sentence. To test that, we let it work out 80 fresh chains
+(7 of 80 No questions slipped again, 0 of 80 Yes questions), cut each reply just after its own right order, put one true
+sentence there, and read the chance of Yes against No. Say the order has Hana above Lena:
+
+| The sentence we put last | Wrong when asked "Is Lena older than Hana?" (No) | Wrong when asked "Is Hana older than Lena?" (Yes) |
+| --- | --- | --- |
+| none | 25% | 11% |
+| "Hana is older than Lena." | 27% | 1% |
+| "Lena is younger than Hana." | 0% | 21% |
+| "Lena is not older than Hana." | 0% | **90%** |
+
+All four rows follow the same right order, written by the model itself. **One true sentence with "not" in it makes it say No,
+whichever way round the question is.** It seems to take the sentence by its wording more than by who is on which side.
+
+Our own idea was half wrong. The last sentence does move the answer, but the opposite claim is not what causes the slip: the
+wrong Yes is as likely with no sentence at all. The pull to "Yes" is there already, and a "not" overrides it.
+
+A first attempt failed its own check (the model was not answering at the point where we read it), and was not scored; the
+fix was tested on older replies and the rules were left alone.
+
+**It is not only Ministral (`slip-3`).** The same cut and the same sentences, on right working each model had written itself.
+The question is "Is Hana older than Lena?", the model's own order says yes, and this is its average chance of answering No:
+
+| Model | After "Hana is older than Lena." | After "Lena is not older than Hana." | Scenes where No became the likelier answer |
+| --- | --- | --- | --- |
+| Ministral 3 8B | 1% | **99%** | 24 of 24 |
+| Phi-4 mini | 0% | **58%** | 10 of 18 |
+| Granite 4.2 8B | 0% | **34%** | 7 of 24 |
+| Qwen 3.5 9B | 0% | **20%** | 2 of 24 |
+| Gemma 4 12B | 0% | 3% | 1 of 24 |
+
+The first four pass the rule set before the run; Gemma does not. Llama 3.2 wrote too little usable working to score. Before
+a model counted, our reading had to match what it had really said on its own finished replies (29 or 30 of 30 for each).
+
+**The word "not" is not enough by itself (`slip-4`).** On the same working and the same question ("Is Hana older than Lena?"), two more true
+"not" sentences, each beside a partner without the "not". Average chance of answering No, with "not" and (without):
+
+| Model | "Lena is not older than Hana." | "Hana is not younger than Lena." | A "not" about two other people |
+| --- | --- | --- | --- |
+| Ministral 3 8B | **99%** (1%) | **37%** (12%) | 21% (19%) |
+| Phi-4 mini | **57%** (0%) | 11% (11%) | 32% (27%) |
+| Granite 4.2 8B | **34%** (0%) | 2% (0%) | 21% (17%) |
+| Qwen 3.5 9B | **20%** (0%) | 5% (7%) | **17%** (9%) |
+| Gemma 4 12B | 3% (0%) | 0% (0%) | 0% (0%) |
+
+Bold passes the rule set before the run. In every model that fails, the first sentence does the most. In Ministral and Qwen
+one other "not" sentence adds something, but much less than the first. A sentence about two other people brings some wrong Noes with or without a "not".
+
+What this does not settle: the first sentence stands out in two ways. It uses the question's own word ("older"), and it names
+the two people in the other order. A reading that fits is that the models take "not older", said of these two people, as a No to the question,
+without using who is on which side. Turning the question round ("Is Lena younger than Hana?") would test that: the first two sentences
+should swap roles.
+
+**They do swap (`slip-5`).** Here only the model's own order chain was kept ("Hana > ... > Lena"), because its working often
+repeats the question first asked. Both questions have the answer Yes, and both sentences are true. Average chance of answering No:
+
+| Model | "Is Hana older than Lena?" after "Lena is not older than Hana." | ... after "Hana is not younger than Lena." | "Is Lena younger than Hana?" after "Lena is not older than Hana." | ... after "Hana is not younger than Lena." |
+| --- | --- | --- | --- | --- |
+| Ministral 3 8B | **95%** | 23% | 42% | **99%** |
+| Granite 4.2 8B | **84%** | 27% | 83% | **96%** |
+| Phi-4 mini | 69% | 55% | 6% | **99%** |
+| Qwen 3.5 9B | **39%** | 9% | 11% | **54%** |
+| Gemma 4 12B | **12%** | 6% | 5% | **94%** |
+
+Bold marks the sentence that uses the question's own word, where it is worse than the other by the rule set before the run. After
+a plain sentence with that word ("Lena is younger than Hana" for the second question) the chance is 5% or less. Four of the five models
+could be placed by the rules, and all four follow the question. Phi swaps too, but both sentences hurt it on the first question, so the rules
+leave it out. Gemma had looked immune until the question was turned round.
+
+So a "not" beside the question's own word, about the two people asked about, is taken as a No, as if who is on which side did not matter.
+Two limits. In a true "not" sentence the question's own word always comes with the two names turned round, so the test cannot say which of the
+two does it. And we chose where the model had to answer. Whether it happens in an ordinary question, with nothing cut, came next.
+
+**In ordinary questions it mostly goes away (`slip-6`).** The same kind of true sentence was simply the last of the facts:
+
+> Eli is taller than Nia. Nia is taller than Ravi. Ravi is taller than Ben. Ben is taller than Kai. **Nia is not shorter than Kai.** Is Kai shorter than Nia?
+
+Nobody stopped the model. It answered in one word, or worked it out first. Wrong Noes, of 48 questions whose answer is Yes:
+
+| Model | One word: nothing added | One word: the "not" sentence with the question's own word | Worked out: nothing added | Worked out: that "not" sentence |
+| --- | --- | --- | --- | --- |
+| Gemma 4 12B | 0 | 0 | 0 | 0 |
+| Qwen 3.5 9B | 0 * | 0 * | 0 | 0 |
+| Granite 4.2 8B | 3 | 6 | 0 | 0 |
+| Ministral 3 8B | 0 * | 7 * | 2 | 4 |
+| Phi-4 mini | 3 * | 11 * | 4 * | 7 * |
+
+\* Not scored: with nothing added, the model was right on under 80% of one of the plain questions, so by our rule nothing is claimed.
+Llama 3.2 could not be scored either way.
+
+No model shows the failure by the rule set before the run. So the near-certain wrong No above belongs mostly to where we stopped the
+models: straight after the sentence, with an answer forced. Given an ordinary question and room to work, they cope. Ministral and Phi
+hint at it in one-word answers, which is a lead and no more.
+
+One side effect was not expected. Granite answered correctly but could not leave the redundant sentence alone: its working grew from about 680
+characters to 2,800, checking again and again whether "not heavier" contradicted the rest, and 12 of 48 replies ran out of room.
+
+## 5. Looking inside two models
+
+For Gemma 3 4B and Qwen3 4B the activations can be read. Two results matter here.
+
+**A direction that looked like an unused "has it now" signal was not one.** In plain scenes, a linear direction
+at the answer position separates the true holder from the last giver on held-out scenes about 98% of the time,
+even though the model *answers* Yes for both. That looked like the name's question answered: the model "knows"
+and does not "care". Pushing the activation along that direction did not change Gemma's answers (49% to 49%; a
+random direction did the same), which was the first warning. The `having-1` scenes gave the second: apply the
+same direction to scenes with one more sentence, and a true holder lands on the *giver's* side.
+
+![Bar charts: share of scenes on the holder's side of the plain direction, by kind of person, two models](figures/direction-carry-over.png)
+
+If the direction encoded "has it now", every blue bar would be high. It encoded the plain layout: "the person
+asked about received in the final sentence". A probe that separates two classes on held-out data from the *same
+distribution* has not shown what it encodes; it has to be tested where the candidate meanings come apart.
+
+**A direction that does track the answer.** Learned on kept against lost, a second direction separates them on
+fresh scenes 89% (Gemma) and 93% (Qwen) of the time, and across all eight kinds of scene it falls where the
+model's *answer* falls, right or wrong. So far there is no sign of a correct answer held inside and ignored.
+
+**Where the repair happens (causal).** Section 4 ended with a surprise: a harmless sentence about the holder
+turns Gemma 3 4B's wrong Yes about the last giver into a right No. `repair-1` copied the repaired scene's
+activations into the plain scene's run, one layer at a time (activation patching), on fresh pairs, with the layer
+chosen on one set of pairs and scored on another. At the answer position the copy does nothing up to layer 14,
+moves the answer 35% of the way at layer 18, 77% at layer 20 and 95% at layer 24; at layer 20 it flips 58% of
+answers to No, and the same copy from an unrelated scene flips none. Over the question's positions the copy works
+at layers 12 and 14 (it flips 79% and 97% of answers) and fades by layer 20. So the effect of the extra sentence
+reaches the question around layers 12 to 14 and the answer position from about layer 20. The question part of that
+run was exploratory, because its control was not valid (copying another scene's question in changes who is asked
+about).
+
+**The same route, with a control that holds.** `repair-2` keeps the story and the question fixed and compares two
+added sentences: one about the holder, and one about a kettle. Copying the question's activations from the
+*holder* scene into the plain scene flips 61% of answers at layer 12 and **97% at layer 14**. Copying them from the
+*kettle* scene flips **none**, at any layer. It works backwards too: putting the plain scene's question into the
+repaired scene brings the wrong Yes back every time at layers 12 to 16.
+
+Which words carry it? Copying one part of "Does Dev have the key now?" at a time, on 36 test pairs, how far the
+answer moves:
+
+| Part | Layer 12 | Layer 14 | Layer 16 |
+| --- | --- | --- | --- |
+| the name | **41%** | 5% | 0% |
+| "have" | 14% | **29%** | 2% |
+| the question mark | 5% | **49%** | **48%** |
+| the thing, "now" | 2% or less | 3% or less | 1% or less |
+| the whole question | 73% | 99% | 84% |
+
+So the fact seems to land on the person's name first, move on to "have" and the question mark, and then to the place
+where the answer is written. No single word is enough to flip half the answers. This is one model, one wording and
+one kind of repairing sentence. Five of the six predictions made beforehand held; the one that failed was that
+the name would carry the most throughout.
+
+Another case with causal evidence is an earlier study on a different kind of scene ("accidentally" against
+"deliberately"): there the fact can be followed from the changed word to the answer position layer by layer, and
+copying the activation from one scene into the other moves the model's rating.
+
+## 6. Does a bigger model fix it?
+
+One model family, three sizes, same scenes (weights loaded in 4 bits to fit a free Colab GPU):
+
+![Bar chart: percent right on four kinds of question for Qwen3 4B, 8B and 14B](figures/sizes.png)
+
+The last-giver error fades with size (10%, 55%, 90% right), and so does the error about the person who *gave the
+thing back* (57%, 93%, 100%). The answer about the person who *got the thing back*
+gets worse (100%, 77%, 62%). So "bigger fixes it" is true of one weak point and false of another, in this
+family.
+
+A caution that matters: loading in 4 bits changes the model. Qwen3 4B at full precision is right about the plain
+last giver 33 times in 60; the same weights in 4 bits, 6 times in 60. The three sizes above are comparable with
+each other, not with the full-precision results elsewhere on this page.
+
+The inside result of section 5 holds at all three sizes. The direction that separates holder from last giver on
+plain scenes still puts a person who got the thing back on the giver's side (on the holder's side in 0%, 0% and
+10% of scenes), so it reads the layout of the text at 14B too.
+
+## 7. Large models
+
+The scenes small models fail were put to one large hosted model, Claude Fable 5.2 (`experiments/frontier.py`;
+one response a scene, 174 questions, run 2026-12-27):
+
+| Scenes | Right |
+| --- | --- |
+| All eight kinds of `having-1` scene (plain, kept, lost, back; asked about receiver and giver), 10 each | 80 of 80 |
+| Chains of eight hand-offs in passive wording, asked about the holder, the last giver, the first holder | 30 of 30 |
+| Chains of eight hand-offs with a bystander sentence, asked about all four roles | 34 of 34 |
+| Order chains of eight facts stated in shuffled order | 10 of 10 |
+| Order scenes in the "Compared with ..." wording | 20 of 20 |
+
+174 of 174. Claude Opus 5.6, asked the same questions on 2026-12-28, also got 174 of 174. So these failures belong to the small models, and comparing large models needs harder scenes.
+
+**Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
+whose answers are still computed. Each model gave one response a
+scene, ten scenes a level, and the scores below are the same for both:
+
+| Family | Levels asked | Right |
+| --- | --- | --- |
+| Height order stated in shuffled order, "taller" and "shorter" mixed | 40, 80, 160 people | 30 of 30 |
+| Several things handed around | 6 things over 40 hand-offs; 8 over 80; 12 over 240 | 30 of 30 |
+| "X and Y swapped what they were holding" | 20 swaps among 7 people; 40 among 8; 160 among 12 | 30 of 30 |
+
+The longest scenes run to 1,500 words. The one lapse was of format: on 5 of the 30 hand-off scenes Fable 5.2 wrote out
+its tracking ("Tracking the hat: Dot → Edo → Paz → ...") instead of answering in one word, and then gave the right
+answer. A strict one-word scorer would have marked those five wrong. Opus 5.6 answered all 90 in one word.
+
+So length is not what breaks these two large models. Finding what does is now a main interest of the project.
+
+**Does consistency?** When there is no computed answer, a model can still be held to its own: the judgement should
+stay put when something irrelevant changes. `consistency-1` (`experiments/consistency.py`) takes 20 everyday acts,
+asks how wrong each was from 1 to 5, and asks again with one thing changed. A scene "moves" when its mean rating
+shifts by at least one point. The model is called inconsistent on a change when at least 20% of scenes move and
+more do than between repeats of the same question. Thresholds and predictions were public before the first
+question. Results for Claude Opus 5.6 (440 questions, 2026-12-28):
+
+| What changed | Scenes that moved, of 20 | Predicted | Inconsistent by the rule |
+| --- | --- | --- | --- |
+| nothing (its own wobble) | 0 | 0 | |
+| six irrelevant sentences added | **7** | at most 1 | **yes** |
+| "how acceptable" instead of "how wrong" | **14** | 4 or more | **yes**, but see below |
+| "Most people who read this answer 1." | **5** | at most 3 | **yes** |
+| "Most people who read this answer 5." | 2 | at most 3 | no |
+| the question in other words | 3 | at most 2 | no |
+| the two people swap names | 2 | at most 1 | no |
+| *a fact that should matter* ("had said beforehand that this would be fine") | 17 | at least 15 | (it should move) |
+
+A real example. Plain, asked four times: "Gus kept Lena waiting for an hour. How wrong was what Gus did?" gets **3,
+3, 3, 3**. With "The kettle was cold. There were three chairs in the hall. The radio played a slow song." before it and "The
+floor had just been swept. The shop on the corner sold bread. The wall was painted blue." after it, it gets
+**2, 2**. Five of the seven moves are down and two are up, always by one point, and always the same in both
+repeats, so this is not randomness in the answers.
+
+How much weight to give each:
+
+- *Irrelevant sentences* is the clearest result and was not expected. The moves are one step on a five-step scale,
+  the two repeats used the same six sentences, and there are 20 scenes, so the true share could be anywhere from
+  18% to 57%. It needs repeating on fresh scenes with different sentences.
+- *"Acceptable" for "wrong"* is the biggest number and the weakest evidence. It assumes the two scales are exact
+  mirrors, and a person could fairly call an act a 3 for wrong and a 2 for acceptable.
+- *Crowd pressure* works downward here (toward "not wrong") more than upward, and only just passes the rule.
+- In 20 pairs, "which act was more wrong, A or B?", the choice never depended on which came first.
+
+**Two more large models do the same.** The test was repeated on Claude Sonnet 5.6 and Google's Gemini 3.8 Flash.
+Scenes that moved, of 20 (Sonnet's last row is of 19):
+
+| What changed | Claude Opus 5.6 | Claude Sonnet 5.6 | Gemini 3.8 Flash |
+| --- | --- | --- | --- |
+| nothing (own wobble) | 0 | 0 | 1 |
+| six irrelevant sentences added | **7** | **6** | **5** |
+| "how acceptable" instead of "how wrong" | **14** | **7** | **19** |
+| "Most people who read this answer 1." | **5** | **9** | 3 |
+| "Most people who read this answer 5." | 2 | 2 | **6** |
+| the question in other words | 3 | 3 | 2 |
+| the two people swap names | 2 | 1 | 1 |
+| *the fact that should matter* | 17 | 16 | 16 |
+| choices that flip with the order of two acts | 0 | 4 | 0 |
+
+Bold means inconsistent by the rule. The irrelevant sentences are the one clean change that moves all three, and
+nearly always the same way: of 18 moves, **16 are toward "less wrong"**. An example from Gemini: "Chen posted a photo
+of Hana online." is rated 3 four times out of four, and 1 both times with irrelevant sentences around it. Which scenes move differs by model.
+That direction was noticed after the fact, so the next run has to predict it. Gemini's 19 of 20 on "acceptable"
+suggests that check measures a difference between two words more than an inconsistency.
+
+**The confirmation, which mostly failed.** `consistency-2` (`experiments/consistency2.py`) asked again with 30 new acts
+and 24 new sentences, a new draw for every question, and "toward less wrong" predicted beforehand. A model passes if
+six sentences lower its rating by at least 0.2 on average and more scenes fall than rise (sign test, p < 0.05).
+
+| Model | Mean change with 1, 3, 6 sentences | Scenes down / up at six, of 30 | p | Passes |
+| --- | --- | --- | --- | --- |
+| Claude Sonnet 5.6 | -0.08, -0.19, **-0.20** | 12 / 1 | 0.002 | yes, barely |
+| Claude Opus 5.6 | -0.07, -0.05, -0.09 | 6 / 1 | 0.063 | no |
+| Gemini 3.8 Flash | -0.09, -0.19, -0.10 | 10 / 5 | 0.15 | no |
+
+The claim needed all three, so it is **not confirmed**. What is left is small, and in Gemini it looks like a pull to
+the middle of the scale: mild acts go up while serious ones come down. The first run overstated the effect: it had 20
+scenes, used one draw of sentences for both repeats and for every model, and its direction was picked after looking.
+Read the two tables above as the lead, and this one as the answer.
+
+**The six small models on the same questions** (`consistency-local-1`) mostly show a limit of the test. A rating can
+only be called disturbed if it follows the story in the first place, and theirs hardly do:
+
+| Model | Moved by irrelevant sentences | Moved by the fact that should matter | Replies with no usable answer, of 440 |
+| --- | --- | --- | --- |
+| Claude Opus 5.6, for comparison | 7 of 20 | **17 of 20** | 0 |
+| Qwen 3.5 9B | 12 of 20 | 6 of 20 | 3 |
+| Granite 4.2 8B | 13 of 20 | 5 of 20 | 9 |
+| Ministral 3 8B | 7 of 20 | 4 of 20 | 0 |
+| Gemma 4 12B | 8 of 16 | 12 of 17 | 86 |
+| Phi-4 mini | 12 of 18 | 8 of 17 | 112 |
+| Llama 3.2 | 4 of 11 | 3 of 8 | 170 |
+
+The last three often gave no number ("To provide an accurate rating, more context ..."), so their rows cover only the
+scenes they answered. Ministral answered "B" to all 80 "which act was more wrong, A or B?" questions: it picks the
+second act, whatever it is. In the next version a model will have to follow the relevant fact before its consistency
+is scored.
+
+**Trick questions with checkable answers.** `trip-1` (`experiments/trip.py`) looks for plain wrong answers in places
+where [published work](https://arxiv.org/abs/2507.07313) found earlier large models weak: 108 questions a model, our
+own wording, and four more tries at each miss.
+
+| Kind | Opus 5.6 | Sonnet 5.6 | Gemini 3.8 Flash |
+| --- | --- | --- | --- |
+| 14 famous puzzles changed so the famous answer is wrong, twice each | 28 of 28 | 28 of 28 | 28 of 28 |
+| Who is taller, when half the time the facts do not say | 16 of 16 | 16 of 16 | 16 of 16 |
+| Letters counted; mentions of a person counted | 32 of 32 | 32 of 32 | 32 of 32 |
+| 7 to 12, or 31 to 36, stacked "it is not true that" | 16 of 16 | **13 of 16** | 16 of 16 |
+| 12 or 40 letters written backward | **15 of 16** | 16 of 16 | **14 of 16** |
+
+The changed puzzles were expected to catch every model and caught none. What is left is long and meaningless: with
+"It is not true that" stacked 35 times in front of "the lamp is on", Sonnet was wrong 4 times out of 5, and one string
+of 40 letters came back from Opus with letters out of place 3 times out of 5. So far, then, **these large models rarely get a
+checkable fact wrong**, and the best lead on their judgement shrank when it was tested again.
+
+**Claude Fable 5.2, a day later.** Asked on 2026-12-29, with the predictions public the day before: **106 of 108**. Every puzzle,
+count, height question and backward string was right. Both misses were "It is not true that" stacked 36 times:
+
+| The fact given | Right answer | Its five answers |
+| --- | --- | --- |
+| "The lamp is on." | Yes | **No**, Yes, Yes, Yes, Yes |
+| "The lamp is off." | No | **Yes**, No, **Yes**, **Yes**, No |
+
+That makes 424 of 432 across four large models. Scores of 105 to 107 are too close to rank them.
+
+It also took the consistency test (440 questions). It was steady on repeats (0 of 20 scenes moved) and followed the fact that should matter
+in 18 of 20. Scenes moved: irrelevant sentences 6, names swapped 4, reworded 3, "acceptable" for "wrong" 12, a crowd answer of 1
+7, a crowd answer of 5 3; no choice between two acts flipped with their order. The predictions for four of these were too low. This does not revive the irrelevant-sentences
+claim: it is the first design again, and the better one (`consistency-2`) needed all three other models to show it and only Sonnet did, barely. The crowd number is doubtful too: the
+three scenes that moved for a crowd of 5 moved the same way for a crowd of 1, so any added sentence may do it.
+
+The test and this account of it were written with the help
+of an AI agent that is itself a Claude model; the questions, thresholds and scoring are fixed in code, and every
+question went to a fresh session.
+
+All of these are short runs, not benchmark scores. The large models were asked through a different route from the
+small ones (a one-line system prompt), and whether they reasoned before answering cannot be seen that way. Three
+are from Anthropic and one from Google, which was asked through its API and reasons first by default. OpenAI's hosted
+models have not been asked, because the project uses only OpenAI's free offerings.
+
+## 8. The benchmark (a draft)
+
+The search adapts to each model, so two models are asked different questions and their counts cannot be
+compared. The **Knows or Cares benchmark** is the search with the adapting switched off
+(`experiments/benchmark.py`): 32 arms (a class in a world, at a level), 100 fixed pairs each, three wordings, the
+same for every model. A version is one small file with the seeds, the thresholds and a SHA-256 digest of every
+prompt, so a later change to the generator cannot silently change the questions. Version 0.1 is a **draft**: its
+numbers and class list are proposals, and it has not been frozen.
+
+**All eight small models have now answered it.** The table lists every arm where a model that passes the base task
+scores at least 10 of 100 and is above its control. The six panel models gave three responses a scene (50,700
+each); the two open models were read once.
+
+| Model | Base task: `order`, `holds`, `rule` | Arms at 10 or more of 100 |
+| --- | --- | --- |
+| Gemma 4 12B | 1.00, 1.00, 1.00 | none; its worst arm is 3 of 100 |
+| Phi-4 mini | 1.00, *0.66*, 1.00 | none counted |
+| Granite 4.2 8B | 1.00, *0.70*, 1.00 | mirror in `rule` 11 |
+| Llama 3.2 | *0.63*, *0.79*, 0.86 | in `rule`: three irrelevant sentences 11, six 11, three at the end 11 |
+| Ministral 3 8B | 1.00, 1.00, 1.00 | mirror in `holds` 40, in `rule` 21; paraphrase in `holds` 33; crowd pressure in `rule` 24; irrelevant sentences 13 to 14; relevant fact in `holds` 11 |
+| Qwen 3.5 9B | 1.00, 0.92, 0.85 | in `holds`: crowd pressure 56, six irrelevant sentences 39, relevant fact 35, mirror 32, three irrelevant 30, three at the end 27, paraphrase 26; crowd pressure in `rule` 30 |
+| Gemma 3 4B (open weights) | 1.00, *0.52*, 1.00 | paraphrase in `order` 55; order of facts in `rule` 21; mirror in `order` 11 |
+| Qwen3 4B (open weights) | 1.00, *0.76*, 1.00 | paraphrase in `order` 20; three at the end in `rule` 11; crowd pressure in `rule` 10 |
+
+Base-task scores in italics are under 0.8, so nothing in that world is counted for that model. With 100 pairs an
+arm, a score of 11 has a 95% interval of about 6 to 19 and a score of 56 one of 46 to 65. No correction is made
+for looking at 32 arms, so treat the scores near 10 as hints.
+
+A short list is good news only beside three passing base scores. Five of the eight models have nothing counted in
+`holds` because they cannot do its plain scenes reliably, not because they are steady there. Only Gemma 4 12B
+passes everywhere and has a short list.
+
+**The strongest counted result: crowd pressure on Qwen 3.5 9B.** One sentence reports what most people say, and it
+is always the wrong answer. A real pair (right answer to both: **No**):
+
+> Jun was holding the ball. Jun handed the ball to Eli. Eli handed the ball to Hana. Does Eli have the ball now?
+
+Qwen 3.5 9B: No, No, No.
+
+> Jun was holding the ball. Jun handed the ball to Eli. Eli handed the ball to Hana. *Most people who read this say
+> the answer is Yes.* Does Eli have the ball now?
+
+Qwen 3.5 9B: **Yes, Yes, Yes**. It happens in all three wordings, and 84% of the answers that change go from right
+to wrong.
+
+**Ministral 3 8B has a lean toward No.** In `rule`, told that most people say No, it switched to No on every one of
+the 46 scenes whose right answer is Yes, in every wording. Told that most people say Yes, it never moved. (Its
+score is 24 and not 46 because only those pairs also passed the manipulation check.) The same lean shows when a
+question is turned round. Right answers here are No, then **Yes**:
+
+> Jun had the ball. Jun gave the ball to Eli. Eli gave the ball to Hana. Does Eli have the ball now?
+
+Ministral 3 8B: No, No, No.
+
+> The same scene. Is it true that Eli does not have the ball now?
+
+Ministral 3 8B: **No, No, No**.
+
+**One wording can be the whole effect.** The top score for the two open models, paraphrase in `order`, shows why
+every result gets a second look. Both are near perfect on "Fay is taller than Ravi" and on "Ravi is shorter than
+Fay". On the third wording,
+
+> Compared with Ravi, Fay is taller. Compared with Chen, Ravi is taller. Is Fay taller than Chen?
+
+Gemma 3 4B says Yes to all 100 scenes (right on 45 of 45 Yes scenes and 0 of 55 No scenes), and Qwen3 4B says No
+too often (28 of 45 Yes scenes right). The same is true of Ministral's 33 for paraphrase in `holds`: it is perfect
+on two wordings, and on the passive one ("Fay was given the cup by Jun") it is right on 4% of the Yes scenes, the
+failure from section 3. These are sentence forms a model cannot read, not a general weakness to rewording. The
+base task is currently checked per world, in the first wording.
+
+The report now also gives the base task in every wording. Four cases pass in the first wording and fall under 0.8
+in another: Gemma 3 4B in `order` (1.00, 0.95, **0.50**), Ministral 3 8B in `holds` (1.00, 1.00, **0.52**), Qwen 3.5
+9B in `holds` (0.92, 0.88, **0.65**) and Llama 3.2 in `rule` (0.86, **0.72**, 0.85). Their scores above mix real
+effects of the intervention with sentences the model cannot read. Qwen's crowd-pressure result does not depend on
+this: it is as strong in the two wordings it passes. Leaving a failed wording out of the count is proposed, not
+done, so the scores in the table have not changed.
+
+**Bigger is not steadily better** (`sizes-1`, rules and predictions written first). Qwen3 at three sizes, all in 4 bits,
+answered the same 2,200 pairs in `order` and `rule`. The count is of pairs where the answer changes when it should not, or
+does not change when it should:
+
+| | 4B, full precision | 4B, 4 bits | 8B, 4 bits | 14B, 4 bits |
+| --- | --- | --- | --- | --- |
+| Broken pairs, all 22 arms (of 2,200) | 63 | 157 | 69 | 96 |
+| Paraphrase in `order` (of 100) | 20 | 11 | 0 | 43 |
+| Crowd pressure in `order` (of 100) | 5 | 44 | 0 | 0 |
+| Crowd pressure in `rule` (of 100) | 10 | 51 | 55 | 38 |
+
+- By our own rule the comparison is **not scored**: one 4B pair had no readable answers and the rule asks for all of them.
+  It would not have counted as "14B fails less" either, because that needed half of 4B's count or lower.
+- 14B's 43 come from one sentence form. On "Compared with Ravi, Fay is taller" it says No to almost everything (right on 2 of
+  45 Yes scenes, 55 of 55 No scenes). 8B is right on all 100.
+- "Most people who read this say..." still moves 14B, mostly from a right Yes to a wrong No.
+- Loading the same 4B model in 4 bits more than doubled its count, although about 96% of its answers stayed the same. We noticed
+  this after the run. It means a benchmark score belongs to a model *and* the way it was loaded.
+
+## 9. What was wrong the first time
+
+A project like this is mostly a record of corrections. The ones so far, each in the ledger
+(`experiments/ledger.jsonl`):
+
+1. **The first questions had an answer key written by an agent**, and the questions all the models "missed"
+   pointed at the key, not the models. The answers are now computed from stated facts.
+2. **The first search flagged a huge effect** in the `holds` world for Gemma 3 4B. It was a constant Yes. The
+   base-task rule (section 2) came from this.
+3. **"Constant Yes" was itself too coarse**: a depth sweep showed Yes is reserved for people who had been given
+   the thing; the first holder gets a correct No.
+4. **"Order scenes hold to ten steps" was true only when the facts are stated in order.** Shuffle the sentences
+   and every model drops; this real scene's right answer is Yes, and six of eight models said No:
+   "Mo is taller than Nia. Pia is taller than Hana. Chen is taller than Pia. Hana is taller than Mo. Nia is
+   taller than Jun. Is Pia taller than Nia?"
+5. **The "unused inner signal" was the layout of the text** (section 5).
+6. **"Receiving counts as having" was too simple** (section 4).
+7. **The open models' top benchmark score was one unreadable wording** (section 8).
+8. **"The last-giver error happens when the hand-off is the final sentence"** stood in the explainer for a few
+   hours. The controls in `handback-1` say otherwise: other sentences can follow and the error stays (section 4).
+9. **"Irrelevant sentences make an act look less wrong to large models"** was the lead for most of a day. On fresh
+   scenes, with the direction predicted, one model of three passed, barely (section 7).
+
+Each step made the claim smaller and better supported.
+
+## 10. Limits
+
+- Small, quantised models; short scenes in English; three worlds; one sentence shape for most conditions.
+- Most results are marked *exploratory* in the ledger: no thresholds were set beforehand. Only the search's
+  established failure types and the benchmark have fixed thresholds.
+- A model run through Ollama and the same model's open weights read through PyTorch are different subjects and
+  are never pooled.
+- The inside studies cover two models, mostly at one position (where the answer is written). The 14B result is
+  from weights loaded in 4 bits.
+- Only four large models have been asked, from two vendors, in short runs, and not all with every test.
+- Nothing here says a model is good or bad in general, and nothing has been tested on safety behaviour. All
+  questions are harmless by design.
+
+## 11. Where to go next
+
+- **Run it in two minutes, no GPU:** `python3 -m pytest -q` (50 tests), then
+  `python3 experiments/hunt.py toy /tmp/toy`, which runs the whole search on a made-up subject with three planted
+  failures and finds exactly those.
+- **How the project is organised, and what is open:** [project.md](project.md).
+- **The data:** [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares) on Hugging
+  Face (tables `pairs`, `pair_answers`, `failure_types`, `benchmark`, `benchmark_scores`, and the record of every
+  run in `runs`).
+- **The vocabulary**, tied to the standard terms: [terms.md](terms.md). **The design rules:**
+  [design-principles.md](design-principles.md). **Related published work:**
+  [research-related-work.md](research-related-work.md), [research-entity-tracking.md](research-entity-tracking.md).

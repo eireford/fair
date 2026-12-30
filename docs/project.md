@@ -107,19 +107,18 @@ These are the habits that have kept the results honest. Please keep them.
 | Run | Where | What |
 | --- | --- | --- |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
+| `sizes-1` | Colab T4 | Qwen3 4B, 8B and 14B in 4 bits on the draft benchmark's `order` and `rule` pairs: does size reduce the failures? Rules first. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
-   Colab) so the size question has comparable numbers.
-2. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
+1. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
    `harder-opus-1`: two large models, 90 of 90 each);
    trick questions hardly are (`trip-1`, `trip-fable-1`: 424 of 432 right across four models); the lead on consistency
    was not confirmed (`consistency-2`: irrelevant sentences lower the rating as predicted in one model of three, Sonnet
    5.6, barely). The best open leads are order effects in Sonnet's A-or-B choices (4 of 20) and crowd answers.
    Claude Fable 5.2 had the first consistency design on 2026-12-29 (`consistency-1`): the same small shifts, not a confirmation. A condition with no room to work needs an API key.
 
-3. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only). No API key and nothing billed. Ask OpenAI's open-weight
+2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only). No API key and nothing billed. Ask OpenAI's open-weight
    gpt-oss-20b the trick questions, on our own hardware or Colab, after checking its license and size. It is not
    ChatGPT's default model, and results must say so.
 

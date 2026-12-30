@@ -3,7 +3,7 @@
 For a new collaborator. Read [explainer.md](explainer.md) first for what the project measures and what it has
 found; this page is how the work is done, where things are, and what to pick up. Kept current by whoever changes
 the state of the work. An AI coding agent checks on the runs every few hours, records what finished and starts
-the next item in the queue below; its instructions are in `../AGENTS.md`. Last updated 2026-12-28.
+the next item in the queue below; its instructions are in `../AGENTS.md`. Last updated 2026-12-30.
 
 ## Start here (ten minutes, no GPU)
 
@@ -130,6 +130,9 @@ These are the habits that have kept the results honest. Please keep them.
 - Whether to restate the main objective as a measured question: of the failures the search confirms, what share
   can be placed inside the model in a way that survives fixed controls, against a baseline.
 - Hosting for the receiver in `space/`, and an API key for hosted models.
+- Restart Ollama with less logging. Its log grows by about 2 GB an hour while the testing loop runs, nearly all of it
+  prompt-cache listings. Two settings to try, not yet tested: `LLAMA_ARG_CACHE_RAM=0` (no prompt cache in memory) or a
+  lower `LLAMA_ARG_LOG_VERBOSITY`.
 
 **Known debt**
 

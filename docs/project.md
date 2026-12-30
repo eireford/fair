@@ -105,13 +105,15 @@ These are the habits that have kept the results honest. Please keep them.
   157, 69 and 96 of 2,200 pairs at 4B, 8B and 14B. 14B cannot read one sentence form ("Compared with Ravi, Fay is taller").
   The crowd line in `rule` still breaks 38 of 100 at 14B. Loading 4B in 4 bits alone took it from 63 to 157.
 - **The scene ratings hold across names** (`scenes-six-slots`, finished 2026-12-30, 4.62 million answers): ten models, 50 sets of
-  names, and each effect stays within about 0.1 of a point for the panel's larger models. Llama 3.2 gave no usable number to 55% of
-  its ratings (cut off), so leave its ratings out. The testing loop has run out of work and stopped; the home GPU is free.
+  names, and each effect stays within about 0.1 of a point for the panel's larger models. 55% of Llama 3.2's
+  ratings and 12% of Phi-4 mini's stopped before the number, because we limited replies to 8 tokens; both are being asked again
+  (`scenes-room`). The testing loop has run out of work and stopped.
 
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
+| `scenes-room` | home GPU | Llama 3.2 and Phi-4 mini give all their moral ratings again, with 400 tokens instead of 8. Rules first. |
 | `precision-1` | Colab | Qwen3 4B (control) and 8B at full precision on the `sizes-1` pairs: how much of a score belongs to the loading? Rules first. |
 
 **Queue (in order; this is what runs when nobody is watching)**

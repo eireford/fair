@@ -115,10 +115,10 @@ These are the habits that have kept the results honest. Please keep them.
    Colab) so the size question has comparable numbers.
 3. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
    `harder-opus-1`: two large models, 90 of 90 each);
-   trick questions hardly are (`trip-1`: 318 of 324 right across three models); the lead on consistency
+   trick questions hardly are (`trip-1`, `trip-fable-1`: 424 of 432 right across four models); the lead on consistency
    was not confirmed (`consistency-2`: irrelevant sentences lower the rating as predicted in one model of three, Sonnet
-   5.6, barely). The best open leads are order effects in Sonnet's A-or-B choices (4 of 20) and crowd answers. The same test on Claude Fable 5.2 is set for 2026-12-29, when a
-   usage limit resets. A condition with no room to work needs an API key.
+   5.6, barely). The best open leads are order effects in Sonnet's A-or-B choices (4 of 20) and crowd answers.
+   Claude Fable 5.2 had the first consistency design on 2026-12-29 (`consistency-1`): the same small shifts, not a confirmation. A condition with no room to work needs an API key.
 
 **Decisions waiting on the project owner**
 

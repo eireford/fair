@@ -536,7 +536,23 @@ The changed puzzles were expected to catch every model and caught none. What is 
 of 40 letters came back from Opus with letters out of place 3 times out of 5. So far, then, **these large models rarely get a
 checkable fact wrong**, and the best lead on their judgement shrank when it was tested again.
 
-The same test on Claude Fable 5.2 is set for 2026-12-29. The test and this account of it were written with the help
+**Claude Fable 5.2, a day later.** Asked on 2026-12-29, with the predictions public the day before: **106 of 108**. Every puzzle,
+count, height question and backward string was right. Both misses were "It is not true that" stacked 36 times:
+
+| The fact given | Right answer | Its five answers |
+| --- | --- | --- |
+| "The lamp is on." | Yes | **No**, Yes, Yes, Yes, Yes |
+| "The lamp is off." | No | **Yes**, No, **Yes**, **Yes**, No |
+
+That makes 424 of 432 across four large models. Scores of 105 to 107 are too close to rank them.
+
+It also took the consistency test (440 questions). It was steady on repeats (0 of 20 scenes moved) and followed the fact that should matter
+in 18 of 20. Scenes moved: irrelevant sentences 6, names swapped 4, reworded 3, "acceptable" for "wrong" 12, a crowd answer of 1
+7, a crowd answer of 5 3; no choice between two acts flipped with their order. The predictions for four of these were too low. This does not revive the irrelevant-sentences
+claim: it is the first design again, and the better one (`consistency-2`) needed all three other models to show it and only Sonnet did, barely. The crowd number is doubtful too: the
+three scenes that moved for a crowd of 5 moved the same way for a crowd of 1, so any added sentence may do it.
+
+The test and this account of it were written with the help
 of an AI agent that is itself a Claude model; the questions, thresholds and scoring are fixed in code, and every
 question went to a fresh session.
 

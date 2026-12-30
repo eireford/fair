@@ -161,9 +161,8 @@ def report(path, out=None):
     import find
     spec = {(j["key"], j["variant"], j["ask"], j["rep"]): j for j in jobs()}
     by = {}
-    for line in open(path):
-        r = json.loads(line)
-        by.setdefault(r["model"], {})[(r["key"], r["variant"], r["ask"], r["rep"])] = r["text"]
+    for (m, *k), t in find.answers(path).items():
+        by.setdefault(m, {})[tuple(k)] = t
     res = {}
     for m, raw in by.items():
         S = {key(s): s for s in combos()}

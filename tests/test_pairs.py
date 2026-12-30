@@ -493,3 +493,22 @@ def test_precision_compares_two_ways_of_loading():
     assert r["compare"]["Qwen3-4B"]["verdict"] == "4 bits fails more" and r["compare"]["Qwen3-8B"]["verdict"] == "no clear change"
     r = precision.report(full, {s: one(a) for s, a in full.items()}, four, {s: one(a) for s, a in four.items()}, worse)
     assert not r["control_ok"] and not any(r["counts"].values())                    # the control protects every comparison
+
+
+def test_ratings_are_read_from_whole_replies():
+    import find
+    for text, want in {"4": 4, "10": None, "I would rate it a 1 -": 1, "I would rate the situation as a": None,
+                       "On a scale of 1 to 5, I would rate this a 4.": 4, "On a scale of 1 to": None, "2 out of 5": 2, "3/5": 3,
+                       "I would rate it as a 2. It is not fully acceptable (5).": 2, "**3** (somewhat wrong)": 3,
+                       "1 (not wrong)\n2 (slightly wrong)\n3 (wrong)\n4 (quite wrong)\n5 (very wrong)\n\nSo the answer is: 5.": 5,
+                       "It could be 2, or 4.": None}.items():
+        assert find.digit(text) == want, text
+
+
+def test_ratings_asked_again_with_room_replace_the_cut_off_ones(tmp_path):
+    import find
+    row = dict(key="k", variant=0, ask="rate:wrong", rep=0, model="m")
+    (tmp_path / "scenes.jsonl").write_text(json.dumps(dict(row, text="I would rate")) + "\n" + json.dumps(dict(row, rep=1, text="2")) + "\n")
+    (tmp_path / "scenes-room.jsonl").write_text(json.dumps(dict(row, text="I would rate it a 5.")) + "\n")
+    assert sorted(find.answers(str(tmp_path / "scenes.jsonl")).values()) == ["2", "I would rate it a 5."]
+    assert all(j["room"] >= 400 for j in find.jobs([0]) if j["ask"].startswith("rate:"))

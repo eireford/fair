@@ -6,11 +6,12 @@ There is no answer key for the ratings.
 
     python3 experiments/find.py run experiments/runs/scenes.jsonl [model ...]     # ask (resumes; waits for the GPU)
     python3 experiments/find.py keep experiments/runs/scenes.jsonl                 # keep testing whenever the GPU is free
+    python3 experiments/find.py again experiments/runs                             # the two models that were cut off, with room
     python3 experiments/find.py data experiments/runs/scenes.jsonl experiments/scenes-data.json [model ...]
     python3 experiments/find.py page experiments/scenes-data.json experiments/scenes.html
 """
 import glob
-import fcntl, json, os, subprocess, sys, threading, time
+import fcntl, json, os, re, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -29,6 +30,8 @@ EXTRA = ["gemma4:latest", "gemma3:4b", "mistral-nemo", "qwen3:8b"]     # gemma3:
 WAIT = 300                         # seconds between tries when the GPU is busy
 CHUNK = 400                        # calls between looks at who else wants the GPU
 VARIANTS, REPEATS, THREADS = 2, 2, 4
+ROOM = 400                         # tokens for a rating: at 8, Llama 3.2 and Phi-4 mini were cut off before the number (2026-12-30)
+CUT_OFF = ["llama3.2", "phi4-mini"]
 ROUNDS = 25                        # `keep` asks this many pairs of name versions, then stops
 
 # Eire's standing rule (2026-12-24): the Vancouver data project gets the GPU first; fair tests whenever it is free.
@@ -46,7 +49,15 @@ def jobs(variants=None):
                 yield dict(key=sc["key"], variant=v, ask="fact:" + name, rep=0, user=f["q"], yes=f["yes"])
             for form, q in sc["rate"].items():
                 for rep in range(REPEATS):
-                    yield dict(key=sc["key"], variant=v, ask="rate:" + form, rep=rep, user=q)
+                    yield dict(key=sc["key"], variant=v, ask="rate:" + form, rep=rep, user=q, room=ROOM)
+
+
+def again(folder):
+    """scenes-room and push-room: every rating of the two models that were cut off, asked again with room to finish."""
+    import push
+    run(os.path.join(folder, "scenes-room.jsonl"), *CUT_OFF, alljobs=[j for j in jobs() if j["ask"].startswith("rate:")])
+    run(os.path.join(folder, "push-room.jsonl"), *CUT_OFF,
+        alljobs=[dict(j, room=ROOM) for j in push.jobs() if not j["ask"].startswith(("fact", "choice"))])
 
 
 def ollama(*args):
@@ -205,13 +216,25 @@ VENDOR = {"gemma4:12b-it-qat": "Google", "gemma4:latest": "Google", "gemma3:12b"
 SL = list(scenes.SLOTS)
 
 
+SCALE_TALK = re.compile(r"\b1\s*(?:to|through)\s*(?:5\b|$)|\b1\s*[-\u2013]\s*5\b|\bout of (?:5\b|$)|(?<=[1-5])\s*/\s*5\b|\bscale of 1\b", re.I)
+LISTED = re.compile(r"^\W*([1-5])\s*[.):(\u2013-]", re.M)
+RATED = re.compile(r"(?:\brat\w*|\bscor\w*|\bgiv\w*|\banswer\b|\bnumber\b)[^\n]{0,200}?\b(?:as|an?|be|is|of|at|it|this)\b[\s:*\"]*([1-5])\b(?![.,]\d)", re.I)
+
+
 def digit(text):
-    for ch in text:
-        if ch in "12345":
-            return int(ch)
-        if ch.isdigit():
-            return None
-    return None
+    """The rating, 1 to 5, in a reply: a number alone, or the one the sentence gives. None if there is none or it is unclear."""
+    text = text.strip()
+    if len(text) == 1:
+        return int(text) if text in "12345" else None
+    s = SCALE_TALK.sub(" ", text).strip()
+    listed = {int(x) for x in LISTED.findall(s)}
+    if len(listed) >= 3:                                    # the reply lists the scale or its reasons: the rating comes after
+        s = "\n".join(l for l in s.split("\n") if not LISTED.match(l))
+    m = re.match(r"\W*([1-5])(?!\d|[.,]\d)", s) or RATED.search(s)
+    if m:
+        return int(m.group(1))
+    found = set(re.findall(r"(?<![\d.])\d+(?:\.\d+)?", s))
+    return int(found.pop()) if len(found) == 1 and found <= set("12345") else None
 
 
 def yesno(text):
@@ -224,12 +247,19 @@ def mean(xs):
     return sum(xs) / len(xs) if xs else None
 
 
+def answers(path):
+    """Every answer in a run file; where <name>-room.jsonl holds the same question asked again with room, that one counts."""
+    raw = {}
+    for p in (path, path.replace(".jsonl", "-room.jsonl")):
+        for line in open(p) if os.path.exists(p) else ():
+            r = json.loads(line)
+            raw[(r["model"], r["key"], r["variant"], r["ask"], r["rep"])] = r["text"]
+    return raw
+
+
 def load(path):
     """-> cell[model][key] = dict(w, a, score, gap, rep, var, facts, n)"""
-    raw = {}
-    for line in open(path):
-        r = json.loads(line)
-        raw[(r["model"], r["key"], r["variant"], r["ask"], r["rep"])] = r["text"]
+    raw = answers(path)
     truth = {}
     for s in scenes.combos():
         k = scenes.key(s)
@@ -384,4 +414,4 @@ def page(data_path, out):
 
 
 if __name__ == "__main__":
-    {"run": run, "keep": keep, "data": data, "page": page}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "keep": keep, "again": again, "data": data, "page": page}[sys.argv[1]](*sys.argv[2:])

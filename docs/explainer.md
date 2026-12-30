@@ -173,7 +173,9 @@ sets of names: 4.62 million answers.
 - **Did the other person agree beforehand?** That counts for about 0.8 of a point in Gemma 4 and Qwen 3.5, and 0.3 in Ministral.
 - **Do the names matter?** No. The averages stay nearly the same across all 50 sets.
 
-Llama 3.2 was cut off before giving a number in 55% of its ratings, so its ratings should not be used.
+Two of the ten models are left out for now because of a mistake in how we asked. Replies were limited to 8 tokens (word pieces), and Llama 3.2
+often starts with a sentence, so 55% of its ratings stopped before the number. Phi-4 mini lost 12% the same way. Both are being asked again with room to
+finish.
 
 ## 10. What we got wrong
 

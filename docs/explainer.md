@@ -582,8 +582,8 @@ question went to a fresh session.
 
 All of these are short runs, not benchmark scores. The large models were asked through a different route from the
 small ones (a one-line system prompt), and whether they reasoned before answering cannot be seen that way. Three
-are from Anthropic and one from Google, which was asked through its API and reasons first by default. OpenAI's have not
-been asked; that needs an API key.
+are from Anthropic and one from Google, which was asked through its API and reasons first by default. OpenAI's hosted
+models have not been asked, because the project uses only OpenAI's free offerings.
 
 ## 8. The benchmark (a draft)
 

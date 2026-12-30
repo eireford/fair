@@ -119,9 +119,12 @@ These are the habits that have kept the results honest. Please keep them.
    5.6, barely). The best open leads are order effects in Sonnet's A-or-B choices (4 of 20) and crowd answers.
    Claude Fable 5.2 had the first consistency design on 2026-12-29 (`consistency-1`): the same small shifts, not a confirmation. A condition with no room to work needs an API key.
 
+3. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only). No API key and nothing billed. Ask OpenAI's open-weight
+   gpt-oss-20b the trick questions, on our own hardware or Colab, after checking its license and size. It is not
+   ChatGPT's default model, and results must say so.
+
 **Decisions waiting on the project owner**
 
-- An OpenAI API key, for ChatGPT's default model.
 - Freeze benchmark 0.1, or change its numbers and classes first.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task
   per wording; four model-and-world cases pass in the first wording and fail in another (explainer, section 8).

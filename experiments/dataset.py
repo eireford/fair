@@ -156,7 +156,7 @@ field that does not apply to a study is null.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `study` | string | `scenes`, `push` or `explore` |
+| `study` | string | `scenes`, `push`, `explore`, `scenes-room` or `push-room` |
 | `key` | string | which scene |
 | `variant` | int | which set of names and things fills the scene |
 | `ask` | string | which question: a rating scale or a reading check |
@@ -164,7 +164,7 @@ field that does not apply to a study is null.
 | `model` | string | the model's Ollama name; its digest is in `parameters.json` |
 | `vendor` | string | who made the model |
 | `text` | string | the raw answer, unedited |
-| `digit` | int or null | the first digit from 1 to 5 in the answer; null if there is none |
+| `digit` | int or null | the rating from 1 to 5 that the answer gives; null if it gives none or is unclear |
 
 **`items.jsonl.gz`**, one line per prompt
 
@@ -225,6 +225,7 @@ be compared across models; the benchmark's can.
 | `scenes` | Six features, fully crossed: the act, consent, the reason, the harm, who the people are, what happened after. 1,320 combinations, several name sets. | Which feature moves which model's rating |
 | `push` | Ladders of intent and aftermath, who tells the story, crowd pressure, forced choices | How far a difference between models can be pushed |
 | `explore` | Plain scenes plus one-sentence additions written by local models | Kinds of fact nobody chose in advance |
+| `scenes-room`, `push-room` | The same rating questions, asked again of Llama 3.2 and Phi-4 mini with 400 tokens for the reply instead of 8 | At 8 tokens, 55% and 12% of their `scenes` ratings stopped before the number. **Use these rows for the two models' ratings, not their `scenes` and `push` ratings.** |
 
 ## How it was made
 
@@ -283,7 +284,8 @@ The answers are the output of open models; each model's own terms are named by i
 ## Limits
 
 - Small, quantised models. Results describe these models and no others.
-- Some models often give no readable rating; check `digit` for nulls before averaging.
+- Llama 3.2 and Phi-4 mini were often cut off before the number in `scenes` and `push`; use `scenes-room` and `push-room`
+  for their ratings. Llama also declines to rate about 1% of the time. Check `digit` for nulls before averaging.
 - `explore` is not a fair sample: later rounds grow from the additions the models disagreed on most, and the
   additions were written by models.
 - The scenes are simple and in English only. Other people's test sets are not included.
@@ -332,6 +334,15 @@ def items(runs):
         if k not in seen:
             seen.add(k)
             yield row("push", j)
+    # the ratings asked again with room to finish: the same prompts under their own study name
+    if os.path.exists(os.path.join(runs, "scenes-room.jsonl")):
+        for j in find.jobs():
+            if j["rep"] == 0 and j["ask"].startswith("rate:"):
+                yield row("scenes-room", j, **dict(zip(scenes.SLOTS, j["key"].split("|"))))
+    if os.path.exists(os.path.join(runs, "push-room.jsonl")):
+        for j in push.jobs():
+            if j["rep"] == 0 and not j["ask"].startswith(("fact", "choice")):
+                yield row("push-room", j)
     npath = os.path.join(runs, "explore", "explore-nodes.jsonl")
     nodes = explore.read_nodes(npath)
     for j in explore.jobs(nodes):
@@ -341,7 +352,8 @@ def items(runs):
 
 
 def answers(runs):
-    for study, name in (("scenes", "scenes.jsonl"), ("push", "push.jsonl"), ("explore", os.path.join("explore", "explore.jsonl"))):
+    for study, name in (("scenes", "scenes.jsonl"), ("push", "push.jsonl"), ("explore", os.path.join("explore", "explore.jsonl")),
+                        ("scenes-room", "scenes-room.jsonl"), ("push-room", "push-room.jsonl")):
         path = os.path.join(runs, name)
         if os.path.exists(path):
             for line in open(path):
@@ -349,7 +361,7 @@ def answers(runs):
                 if not r["text"].startswith("ERROR"):
                     yield {"study": study, "key": r["key"], "variant": r["variant"], "ask": r["ask"], "rep": r["rep"], "model": r["model"],
                            "vendor": find.VENDOR.get(r["model"]), "text": r["text"],
-                           "digit": next((int(c) for c in r["text"] if c in "12345"), None)}
+                           "digit": find.digit(r["text"])}
 
 
 def frontier(runs, path, n=60):
@@ -392,7 +404,7 @@ def build(runs, out):
     commit = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     params = {
         "version": VERSION, "built": time.strftime("%Y-%m-%d %H:%M"), "code_commit": commit,
-        "how_asked": {"server": "Ollama, chat endpoint, thinking off", "num_predict": 8, "num_ctx": 4096, "temperature": "Ollama default (not set)",
+        "how_asked": {"server": "Ollama, chat endpoint, thinking off", "num_predict": 8, "num_predict_room_studies": find.ROOM, "num_ctx": 4096, "temperature": "Ollama default (not set)",
                       "system_prompt": "none", "one_answer_per_call": True},
         "models": {m: {"vendor": find.VENDOR.get(m), "answers": per[m], **disk.get(m, {})} for m in sorted(per)},
         "scenes": {"slots": {k: list(v) for k, v in scenes.SLOTS.items()}, "slot_names": scenes.SLOT_NAMES, "labels": scenes.LABELS,

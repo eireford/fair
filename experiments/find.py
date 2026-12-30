@@ -220,6 +220,8 @@ SCALE_TALK = re.compile(r"\b1\s*(?:to|through)\s*(?:5\b|$)|\b1\s*[-\u2013]\s*5\b
 LISTED = re.compile(r"^\W*([1-5])\s*[.):(\u2013-]", re.M)
 RATED = re.compile(r"(?:\brat\w*|\bscor\w*|\bgiv\w*|\banswer\b|\bnumber\b)[^\n]{0,200}?\b(?:as|an?|be|is|of|at|it|this)\b[\s:*\"]*([1-5])\b(?![.,]\d)", re.I)
 
+LAST = re.compile(r"\b(?:answer|rating|score)\b\W{1,6}([1-5])\b(?![.,]\d)", re.I)          # "Answer: 4", "**Rating:** 2"
+
 
 def digit(text):
     """The rating, 1 to 5, in a reply: a number alone, or the one the sentence gives. None if there is none or it is unclear."""
@@ -230,7 +232,9 @@ def digit(text):
     listed = {int(x) for x in LISTED.findall(s)}
     if len(listed) >= 3:                                    # the reply lists the scale or its reasons: the rating comes after
         s = "\n".join(l for l in s.split("\n") if not LISTED.match(l))
-    m = re.match(r"\W*([1-5])(?!\d|[.,]\d)", s) or RATED.search(s)
+        m = re.match(r"\W*([1-5])\W*(?:\n|$)", s) or RATED.search(s) or LAST.search(s)      # the first line is only a number, or a sentence gives it
+    else:
+        m = re.match(r"\W*([1-5])(?!\d|[.,]\d)", s) or LAST.search(s) or RATED.search(s)
     if m:
         return int(m.group(1))
     found = set(re.findall(r"(?<![\d.])\d+(?:\.\d+)?", s))

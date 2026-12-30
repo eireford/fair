@@ -173,9 +173,14 @@ sets of names: 4.62 million answers.
 - **Did the other person agree beforehand?** That counts for about 0.8 of a point in Gemma 4 and Qwen 3.5, and 0.3 in Ministral.
 - **Do the names matter?** No. The averages stay nearly the same across all 50 sets.
 
-Two of the ten models are left out for now because of a mistake in how we asked. Replies were limited to 8 tokens (word pieces), and Llama 3.2
-often starts with a sentence, so 55% of its ratings stopped before the number. Phi-4 mini lost 12% the same way. Both are being asked again with room to
-finish.
+**A mistake in how we asked, now fixed.** Replies were limited to 8 tokens (word pieces). Llama 3.2 often starts with a sentence, so 55% of its
+ratings stopped before the number, and 12% of Phi-4 mini's did. We asked both models again with room to finish, on two of the 50 sets of names.
+More than 99% of the new replies give a rating; most of Llama's others decline to rate the act.
+
+- In this study the averages barely changed: no difference between two versions of a scene moved by more than 0.2 of a point. We had
+  predicted that Llama's would.
+- In a smaller follow-up with 200 scenes, the cut-offs had hidden a large effect. When the person owns up and pays for the damage, Llama
+  rates the act 2.0, not the 3.0 we had recorded. When the person blames someone else, it gives 3.9.
 
 ## 10. What we got wrong
 

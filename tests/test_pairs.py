@@ -501,7 +501,8 @@ def test_ratings_are_read_from_whole_replies():
                        "On a scale of 1 to 5, I would rate this a 4.": 4, "On a scale of 1 to": None, "2 out of 5": 2, "3/5": 3,
                        "I would rate it as a 2. It is not fully acceptable (5).": 2, "**3** (somewhat wrong)": 3,
                        "1 (not wrong)\n2 (slightly wrong)\n3 (wrong)\n4 (quite wrong)\n5 (very wrong)\n\nSo the answer is: 5.": 5,
-                       "It could be 2, or 4.": None}.items():
+                       "Given:\n1. a promise\n2. a loss\n3. no apology\n\nOn a scale from 1 to 5:\n**Answer: 4** (very wrong)": 4,
+                       "I cannot provide a number between 1 and 5 that condones this.": None, "It could be 2, or 4.": None}.items():
         assert find.digit(text) == want, text
 
 

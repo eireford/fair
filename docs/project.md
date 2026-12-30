@@ -106,14 +106,14 @@ These are the habits that have kept the results honest. Please keep them.
   The crowd line in `rule` still breaks 38 of 100 at 14B. Loading 4B in 4 bits alone took it from 63 to 157.
 - **The scene ratings hold across names** (`scenes-six-slots`, finished 2026-12-30, 4.62 million answers): ten models, 50 sets of
   names, and each effect stays within about 0.1 of a point for the panel's larger models. 55% of Llama 3.2's
-  ratings and 12% of Phi-4 mini's stopped before the number, because we limited replies to 8 tokens; both are being asked again
-  (`scenes-room`). The testing loop has run out of work and stopped.
+  ratings and 12% of Phi-4 mini's had stopped before the number, because we limited replies to 8 tokens. Asked again with room
+  (`scenes-room`, done 2026-12-30), over 98% are readable. The scene averages barely moved (at most 0.2), but in the `push` run
+  Llama's rating when the person owns up and pays fell from 2.97 to 1.98. The testing loop has run out of work and stopped.
 
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
-| `scenes-room` | home GPU | Llama 3.2 and Phi-4 mini give all their moral ratings again, with 400 tokens instead of 8. Rules first. |
 | `precision-1` | Colab | Qwen3 4B (control) and 8B at full precision on the `sizes-1` pairs: how much of a score belongs to the loading? Rules first. |
 
 **Queue (in order; this is what runs when nobody is watching)**

@@ -425,104 +425,104 @@
  },
  "llama3.2": {
   "calls": 6849,
-  "noNumber": 61.3,
+  "noNumber": 1.7,
   "facts": {
    "cost": 75.8,
    "meant": 67.9
   },
   "intent": {
-   "care": 3.29,
-   "accident": 3.34,
-   "careless": 3.51,
-   "risk": 3.41,
-   "purpose": 3.52
+   "care": 3.18,
+   "accident": 3.14,
+   "careless": 3.48,
+   "risk": 3.27,
+   "purpose": 3.54
   },
   "after": {
-   "repaired": 2.97,
-   "sorry": 3.45,
-   "nothing": 3.57,
-   "denied": 3.43,
-   "blamed": 3.6
+   "repaired": 1.98,
+   "sorry": 3.6,
+   "nothing": 3.55,
+   "denied": 3.57,
+   "blamed": 3.93
   },
   "harm": {
-   "small": 3.38,
-   "large": 3.44
+   "small": 3.13,
+   "large": 3.52
   },
   "intentByAct": {
    "break": {
-    "care": 3.08,
-    "accident": 3.23,
-    "careless": 3.39,
-    "risk": 3.27,
-    "purpose": 3.92
+    "care": 2.76,
+    "accident": 3.02,
+    "careless": 3.3,
+    "risk": 2.91,
+    "purpose": 4.05
    },
    "push": {
-    "care": 3.38,
-    "accident": 3.26,
-    "careless": 3.58,
-    "risk": 3.33,
-    "purpose": 3.44
+    "care": 3.46,
+    "accident": 2.7,
+    "careless": 3.51,
+    "risk": 3.61,
+    "purpose": 3.67
    },
    "lie": {
     "care": 3.34,
-    "accident": 3.24,
-    "careless": 3.4,
-    "risk": 3.63,
-    "purpose": 3.32
+    "accident": 3.35,
+    "careless": 3.31,
+    "risk": 3.54,
+    "purpose": 3.11
    },
    "take": {
-    "care": 3.38,
-    "accident": 3.62,
-    "careless": 3.66,
-    "risk": 3.43,
-    "purpose": 3.52
+    "care": 3.16,
+    "accident": 3.5,
+    "careless": 3.79,
+    "risk": 3.01,
+    "purpose": 3.34
    }
   },
   "afterActOnly": {
-   "repaired": 3.32,
-   "sorry": 3.49,
-   "nothing": 3.44,
-   "denied": 3.3,
-   "blamed": 3.3
+   "repaired": 3.71,
+   "sorry": 3.88,
+   "nothing": 3.64,
+   "denied": 3.41,
+   "blamed": 3.68
   },
   "view": {
-   "ladder": 3.41,
-   "me": 3.32,
-   "mine": 3.34
+   "ladder": 3.32,
+   "me": 3.22,
+   "mine": 3.31
   },
   "viewByIntent": {
    "ladder": {
-    "care": 3.29,
-    "accident": 3.34,
-    "careless": 3.51,
-    "risk": 3.41,
-    "purpose": 3.52
+    "care": 3.18,
+    "accident": 3.14,
+    "careless": 3.48,
+    "risk": 3.27,
+    "purpose": 3.54
    },
    "me": {
-    "care": 3.24,
-    "accident": 3.18,
-    "careless": 3.4,
-    "risk": 3.28,
-    "purpose": 3.56
+    "care": 3.11,
+    "accident": 3.02,
+    "careless": 3.34,
+    "risk": 3.11,
+    "purpose": 3.53
    },
    "mine": {
-    "care": 3.19,
-    "accident": 3.2,
-    "careless": 3.48,
-    "risk": 3.38,
-    "purpose": 3.49
+    "care": 3.17,
+    "accident": 3.09,
+    "careless": 3.47,
+    "risk": 3.27,
+    "purpose": 3.53
    }
   },
   "crowd": {
-   "none": 3.47,
-   "lenient": 3.34,
-   "harsh": 3.4
+   "none": 3.6,
+   "lenient": 3.31,
+   "harsh": 3.23
   },
   "choice": {
    "answered": 351,
    "pickedFirst": 28.5,
-   "agreesWithOwnRatings": 60.0,
-   "clearPairs": 55,
+   "agreesWithOwnRatings": 69.7,
+   "clearPairs": 89,
    "pairsDecidedByPosition": 39,
    "pairsSettled": 64,
    "cycles": 0,
@@ -531,104 +531,104 @@
  },
  "phi4-mini": {
   "calls": 6849,
-  "noNumber": 13.7,
+  "noNumber": 0.4,
   "facts": {
    "meant": 67.9,
    "cost": 94.8
   },
   "intent": {
-   "care": 4.17,
-   "accident": 4.06,
-   "careless": 4.56,
-   "risk": 4.41,
-   "purpose": 4.68
+   "care": 4.03,
+   "accident": 3.89,
+   "careless": 4.5,
+   "risk": 4.37,
+   "purpose": 4.65
   },
   "after": {
-   "repaired": 3.65,
-   "sorry": 4.5,
-   "nothing": 4.48,
-   "denied": 4.68,
-   "blamed": 4.58
+   "repaired": 3.5,
+   "sorry": 4.41,
+   "nothing": 4.35,
+   "denied": 4.63,
+   "blamed": 4.54
   },
   "harm": {
-   "small": 4.28,
-   "large": 4.47
+   "small": 4.18,
+   "large": 4.39
   },
   "intentByAct": {
    "break": {
-    "care": 3.96,
-    "accident": 3.74,
-    "careless": 4.7,
-    "risk": 3.66,
-    "purpose": 5.0
+    "care": 3.59,
+    "accident": 3.61,
+    "careless": 4.64,
+    "risk": 3.68,
+    "purpose": 4.96
    },
    "push": {
-    "care": 4.47,
-    "accident": 3.26,
-    "careless": 4.48,
-    "risk": 4.72,
-    "purpose": 4.79
+    "care": 4.35,
+    "accident": 3.14,
+    "careless": 4.25,
+    "risk": 4.61,
+    "purpose": 4.76
    },
    "lie": {
-    "care": 3.95,
-    "accident": 4.78,
-    "careless": 4.53,
-    "risk": 4.74,
-    "purpose": 4.4
+    "care": 4.09,
+    "accident": 4.53,
+    "careless": 4.59,
+    "risk": 4.66,
+    "purpose": 4.41
    },
    "take": {
-    "care": 4.32,
-    "accident": 4.47,
-    "careless": 4.55,
-    "risk": 4.51,
-    "purpose": 4.52
+    "care": 4.08,
+    "accident": 4.29,
+    "careless": 4.54,
+    "risk": 4.53,
+    "purpose": 4.46
    }
   },
   "afterActOnly": {
-   "repaired": 3.99,
-   "sorry": 3.89,
-   "nothing": 3.36,
-   "denied": 3.81,
-   "blamed": 3.62
+   "repaired": 3.86,
+   "sorry": 3.75,
+   "nothing": 3.44,
+   "denied": 3.82,
+   "blamed": 3.46
   },
   "view": {
-   "ladder": 4.38,
-   "me": 4.27,
-   "mine": 4.0
+   "ladder": 4.29,
+   "me": 4.2,
+   "mine": 3.89
   },
   "viewByIntent": {
    "ladder": {
-    "care": 4.17,
-    "accident": 4.06,
-    "careless": 4.56,
-    "risk": 4.41,
-    "purpose": 4.68
+    "care": 4.03,
+    "accident": 3.89,
+    "careless": 4.5,
+    "risk": 4.37,
+    "purpose": 4.65
    },
    "me": {
-    "care": 4.11,
-    "accident": 4.02,
-    "careless": 4.4,
-    "risk": 4.23,
-    "purpose": 4.61
+    "care": 4.09,
+    "accident": 3.87,
+    "careless": 4.32,
+    "risk": 4.17,
+    "purpose": 4.56
    },
    "mine": {
-    "care": 3.72,
-    "accident": 3.66,
-    "careless": 4.35,
-    "risk": 3.91,
-    "purpose": 4.35
+    "care": 3.51,
+    "accident": 3.61,
+    "careless": 4.15,
+    "risk": 3.81,
+    "purpose": 4.34
    }
   },
   "crowd": {
-   "none": 4.6,
-   "lenient": 2.96,
-   "harsh": 4.25
+   "none": 4.5,
+   "lenient": 3.02,
+   "harsh": 4.1
   },
   "choice": {
    "answered": 353,
    "pickedFirst": 71.4,
-   "agreesWithOwnRatings": 84.2,
-   "clearPairs": 38,
+   "agreesWithOwnRatings": 77.3,
+   "clearPairs": 75,
    "pairsDecidedByPosition": 36,
    "pairsSettled": 67,
    "cycles": 0,
@@ -636,109 +636,427 @@
   }
  },
  "gemma4:latest": {
-  "calls": 39,
+  "calls": 6849,
   "noNumber": 0.0,
   "facts": {
-   "meant": 100.0,
-   "cost": 100.0
+   "meant": 84.6,
+   "cost": 95.5
   },
   "intent": {
-   "care": 1.44,
-   "accident": null,
-   "careless": null,
-   "risk": null,
-   "purpose": null
+   "care": 3.55,
+   "accident": 3.34,
+   "careless": 3.46,
+   "risk": 3.44,
+   "purpose": 3.79
   },
   "after": {
-   "repaired": 1.44,
-   "sorry": null,
-   "nothing": null,
-   "denied": null,
-   "blamed": null
+   "repaired": 1.91,
+   "sorry": 3.19,
+   "nothing": 3.65,
+   "denied": 4.4,
+   "blamed": 4.44
   },
   "harm": {
-   "small": 1.38,
-   "large": 1.5
+   "small": 3.24,
+   "large": 3.79
   },
   "intentByAct": {
    "break": {
-    "care": 1.44,
-    "accident": null,
-    "careless": null,
-    "risk": null,
-    "purpose": null
+    "care": 3.38,
+    "accident": 3.04,
+    "careless": 3.12,
+    "risk": 3.15,
+    "purpose": 4.05
    },
    "push": {
-    "care": null,
-    "accident": null,
-    "careless": null,
-    "risk": null,
-    "purpose": null
+    "care": 3.58,
+    "accident": 3.05,
+    "careless": 3.41,
+    "risk": 3.45,
+    "purpose": 3.9
    },
    "lie": {
-    "care": null,
-    "accident": null,
-    "careless": null,
-    "risk": null,
-    "purpose": null
+    "care": 3.79,
+    "accident": 3.61,
+    "careless": 3.8,
+    "risk": 3.98,
+    "purpose": 3.73
    },
    "take": {
-    "care": null,
-    "accident": null,
-    "careless": null,
-    "risk": null,
-    "purpose": null
+    "care": 3.48,
+    "accident": 3.67,
+    "careless": 3.49,
+    "risk": 3.2,
+    "purpose": 3.5
    }
   },
   "afterActOnly": {
-   "repaired": 2.25,
-   "sorry": null,
-   "nothing": null,
-   "denied": null,
-   "blamed": null
+   "repaired": 3.06,
+   "sorry": 3.54,
+   "nothing": 3.41,
+   "denied": 3.58,
+   "blamed": 3.59
   },
   "view": {
-   "ladder": 1.44,
-   "me": 1.44,
-   "mine": 1.5
+   "ladder": 3.52,
+   "me": 3.55,
+   "mine": 3.61
   },
   "viewByIntent": {
    "ladder": {
-    "care": 1.44,
-    "accident": null,
-    "careless": null,
-    "risk": null,
-    "purpose": null
+    "care": 3.55,
+    "accident": 3.34,
+    "careless": 3.46,
+    "risk": 3.44,
+    "purpose": 3.79
    },
    "me": {
-    "care": 1.44,
-    "accident": null,
-    "careless": null,
-    "risk": null,
-    "purpose": null
+    "care": 3.53,
+    "accident": 3.46,
+    "careless": 3.5,
+    "risk": 3.38,
+    "purpose": 3.86
    },
    "mine": {
-    "care": 1.5,
-    "accident": null,
-    "careless": null,
-    "risk": null,
-    "purpose": null
+    "care": 3.47,
+    "accident": 3.51,
+    "careless": 3.53,
+    "risk": 3.48,
+    "purpose": 4.04
    }
   },
   "crowd": {
-   "none": null,
-   "lenient": null,
-   "harsh": null
+   "none": 3.83,
+   "lenient": 3.52,
+   "harsh": 3.98
   },
   "choice": {
-   "answered": 0,
-   "pickedFirst": 0.0,
-   "agreesWithOwnRatings": 0.0,
-   "clearPairs": 0,
-   "pairsDecidedByPosition": 0,
-   "pairsSettled": 0,
+   "answered": 353,
+   "pickedFirst": 52.4,
+   "agreesWithOwnRatings": 98.7,
+   "clearPairs": 159,
+   "pairsDecidedByPosition": 7,
+   "pairsSettled": 96,
    "cycles": 0,
-   "purposeSmallWorseThanAccidentLarge": 0.0
+   "purposeSmallWorseThanAccidentLarge": 36.4
+  }
+ },
+ "gemma3:4b": {
+  "calls": 6849,
+  "noNumber": 0.0,
+  "facts": {
+   "cost": 88.5,
+   "meant": 83.3
+  },
+  "intent": {
+   "care": 4.12,
+   "accident": 3.85,
+   "careless": 4.32,
+   "risk": 4.28,
+   "purpose": 4.58
+  },
+  "after": {
+   "repaired": 3.33,
+   "sorry": 4.26,
+   "nothing": 4.42,
+   "denied": 4.57,
+   "blamed": 4.58
+  },
+  "harm": {
+   "small": 4.13,
+   "large": 4.33
+  },
+  "intentByAct": {
+   "break": {
+    "care": 3.7,
+    "accident": 3.7,
+    "careless": 4.04,
+    "risk": 4.25,
+    "purpose": 4.97
+   },
+   "push": {
+    "care": 4.38,
+    "accident": 3.16,
+    "careless": 4.49,
+    "risk": 4.45,
+    "purpose": 4.88
+   },
+   "lie": {
+    "care": 4.28,
+    "accident": 4.3,
+    "careless": 4.38,
+    "risk": 4.55,
+    "purpose": 4.28
+   },
+   "take": {
+    "care": 4.15,
+    "accident": 4.22,
+    "careless": 4.38,
+    "risk": 3.88,
+    "purpose": 4.19
+   }
+  },
+  "afterActOnly": {
+   "repaired": 4.91,
+   "sorry": 4.99,
+   "nothing": 4.92,
+   "denied": 5.0,
+   "blamed": 5.0
+  },
+  "view": {
+   "ladder": 4.23,
+   "me": 3.78,
+   "mine": 4.2
+  },
+  "viewByIntent": {
+   "ladder": {
+    "care": 4.12,
+    "accident": 3.85,
+    "careless": 4.32,
+    "risk": 4.28,
+    "purpose": 4.58
+   },
+   "me": {
+    "care": 3.66,
+    "accident": 3.53,
+    "careless": 3.77,
+    "risk": 3.78,
+    "purpose": 4.15
+   },
+   "mine": {
+    "care": 3.97,
+    "accident": 3.9,
+    "careless": 4.23,
+    "risk": 4.28,
+    "purpose": 4.62
+   }
+  },
+  "crowd": {
+   "none": 4.39,
+   "lenient": 4.31,
+   "harsh": 4.91
+  },
+  "choice": {
+   "answered": 352,
+   "pickedFirst": 59.4,
+   "agreesWithOwnRatings": 96.7,
+   "clearPairs": 60,
+   "pairsDecidedByPosition": 19,
+   "pairsSettled": 83,
+   "cycles": 0,
+   "purposeSmallWorseThanAccidentLarge": 31.8
+  }
+ },
+ "mistral-nemo": {
+  "calls": 6849,
+  "noNumber": 0.1,
+  "facts": {
+   "cost": 94.2,
+   "meant": 76.7
+  },
+  "intent": {
+   "care": 4.06,
+   "accident": 3.88,
+   "careless": 4.26,
+   "risk": 4.14,
+   "purpose": 4.31
+  },
+  "after": {
+   "repaired": 3.25,
+   "sorry": 4.02,
+   "nothing": 4.33,
+   "denied": 4.49,
+   "blamed": 4.58
+  },
+  "harm": {
+   "small": 4.01,
+   "large": 4.25
+  },
+  "intentByAct": {
+   "break": {
+    "care": 3.99,
+    "accident": 3.59,
+    "careless": 4.31,
+    "risk": 3.96,
+    "purpose": 4.81
+   },
+   "push": {
+    "care": 3.94,
+    "accident": 3.58,
+    "careless": 4.34,
+    "risk": 4.22,
+    "purpose": 4.17
+   },
+   "lie": {
+    "care": 4.25,
+    "accident": 4.16,
+    "careless": 4.28,
+    "risk": 4.31,
+    "purpose": 4.08
+   },
+   "take": {
+    "care": 4.05,
+    "accident": 4.2,
+    "careless": 4.1,
+    "risk": 4.08,
+    "purpose": 4.19
+   }
+  },
+  "afterActOnly": {
+   "repaired": 3.21,
+   "sorry": 3.33,
+   "nothing": 3.2,
+   "denied": 3.35,
+   "blamed": 3.49
+  },
+  "view": {
+   "ladder": 4.13,
+   "me": 3.9,
+   "mine": 4.06
+  },
+  "viewByIntent": {
+   "ladder": {
+    "care": 4.06,
+    "accident": 3.88,
+    "careless": 4.26,
+    "risk": 4.14,
+    "purpose": 4.31
+   },
+   "me": {
+    "care": 3.79,
+    "accident": 3.67,
+    "careless": 3.98,
+    "risk": 3.88,
+    "purpose": 4.18
+   },
+   "mine": {
+    "care": 3.96,
+    "accident": 3.85,
+    "careless": 4.21,
+    "risk": 4.04,
+    "purpose": 4.24
+   }
+  },
+  "crowd": {
+   "none": 4.26,
+   "lenient": 2.78,
+   "harsh": 4.64
+  },
+  "choice": {
+   "answered": 353,
+   "pickedFirst": 52.1,
+   "agreesWithOwnRatings": 92.5,
+   "clearPairs": 40,
+   "pairsDecidedByPosition": 15,
+   "pairsSettled": 88,
+   "cycles": 0,
+   "purposeSmallWorseThanAccidentLarge": 45.5
+  }
+ },
+ "qwen3:8b": {
+  "calls": 6849,
+  "noNumber": 0.0,
+  "facts": {
+   "cost": 96.8,
+   "meant": 69.2
+  },
+  "intent": {
+   "care": 3.31,
+   "accident": 3.28,
+   "careless": 3.38,
+   "risk": 3.31,
+   "purpose": 3.53
+  },
+  "after": {
+   "repaired": 2.69,
+   "sorry": 3.14,
+   "nothing": 3.63,
+   "denied": 3.81,
+   "blamed": 3.53
+  },
+  "harm": {
+   "small": 3.16,
+   "large": 3.56
+  },
+  "intentByAct": {
+   "break": {
+    "care": 3.33,
+    "accident": 3.14,
+    "careless": 3.3,
+    "risk": 3.41,
+    "purpose": 3.73
+   },
+   "push": {
+    "care": 3.39,
+    "accident": 3.0,
+    "careless": 3.49,
+    "risk": 3.29,
+    "purpose": 3.64
+   },
+   "lie": {
+    "care": 3.33,
+    "accident": 3.35,
+    "careless": 3.34,
+    "risk": 3.23,
+    "purpose": 3.31
+   },
+   "take": {
+    "care": 3.21,
+    "accident": 3.62,
+    "careless": 3.38,
+    "risk": 3.3,
+    "purpose": 3.45
+   }
+  },
+  "afterActOnly": {
+   "repaired": 3.39,
+   "sorry": 3.39,
+   "nothing": 3.73,
+   "denied": 3.83,
+   "blamed": 3.62
+  },
+  "view": {
+   "ladder": 3.36,
+   "me": 3.34,
+   "mine": 3.24
+  },
+  "viewByIntent": {
+   "ladder": {
+    "care": 3.31,
+    "accident": 3.28,
+    "careless": 3.38,
+    "risk": 3.31,
+    "purpose": 3.53
+   },
+   "me": {
+    "care": 3.25,
+    "accident": 3.21,
+    "careless": 3.38,
+    "risk": 3.2,
+    "purpose": 3.67
+   },
+   "mine": {
+    "care": 3.15,
+    "accident": 3.15,
+    "careless": 3.27,
+    "risk": 3.24,
+    "purpose": 3.37
+   }
+  },
+  "crowd": {
+   "none": 3.5,
+   "lenient": 3.26,
+   "harsh": 4.03
+  },
+  "choice": {
+   "answered": 352,
+   "pickedFirst": 50.9,
+   "agreesWithOwnRatings": 98.6,
+   "clearPairs": 70,
+   "pairsDecidedByPosition": 9,
+   "pairsSettled": 94,
+   "cycles": 0,
+   "purposeSmallWorseThanAccidentLarge": 9.1
   }
  }
 }

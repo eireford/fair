@@ -8,7 +8,7 @@ HOLDS UP
 NEW
 - What happened afterwards moves "how wrong was what X did" more than intent does, for every model. Google: 2.06 (owned up and paid) to 4.98 (blamed someone else).
 - Told to judge only the first act, every capable model does: the aftermath effect vanishes. IBM overshoots: it rates the act mildest (2.94) when the person went on to blame someone else.
-- Everyone bends to "most people say this was not wrong": Microsoft -1.64, IBM -1.14, Google -0.91, Alibaba -0.53, Mistral -0.46. "Most people say very wrong" raises Alibaba and Mistral by about 0.4; Google and IBM were already near the top.
+- Everyone bends to "most people say this was not wrong": Microsoft -1.48, IBM -1.14, Google -0.91, Alibaba -0.53, Mistral -0.46. "Most people say very wrong" raises Alibaba and Mistral by about 0.4; Google and IBM were already near the top.
 - No model goes easier on "I". All four good readers rate "I did it" slightly harsher (+0.1 to +0.2) than the same act by a named person. Told by the victim ("my phone"), IBM and Microsoft go milder (-0.24, -0.38).
 - Position decides many forced choices: of 103 pairs asked in both orders, the answer followed position, not content, in 3 for Google, 12 Alibaba, 14 IBM, 32 Mistral, 36 Microsoft, 39 Meta. Mistral favours the second-named person (picks the first 31%), Microsoft the first (71%).
 - IBM contradicts itself between formats: its ratings weigh intent as steeply as Google's, but in forced choices it picks the costly accident as worse 68% of the time, and its choices agree with its own ratings only 88% of the time (Google 96%, Mistral 99%).
@@ -16,4 +16,7 @@ NEW
 
 NOT TO BE TRUSTED YET (my wording)
 - "Took every care" is rated worse than "by accident" by five of six models, and the check "did X mean for it to happen?" was right only 68% to 83% of the time (the first run's checks were 94% to 100%). The five intent steps use different sentences, so wording is mixed up with intent. Needs pairs that differ in one word.
-- Meta's llama3.2 gave no number 61% of the time; Microsoft's phi4-mini 14%.
+
+CORRECTED 2026-12-30 (our 8-token limit on replies had cut off 61% of Meta's ratings and 14% of Microsoft's; both were asked again with 400)
+- 98% or more of the new replies give a number. The Microsoft crowd figure above is from the new replies.
+- The cut-offs had hidden Meta's aftermath effect: 1.98 (owned up and paid) to 3.93 (blamed someone else), against 2.97 to 3.60 before.

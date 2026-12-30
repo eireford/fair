@@ -662,6 +662,25 @@ effects of the intervention with sentences the model cannot read. Qwen's crowd-p
 this: it is as strong in the two wordings it passes. Leaving a failed wording out of the count is proposed, not
 done, so the scores in the table have not changed.
 
+**Bigger is not steadily better** (`sizes-1`, rules and predictions written first). Qwen3 at three sizes, all in 4 bits,
+answered the same 2,200 pairs in `order` and `rule`. The count is of pairs where the answer changes when it should not, or
+does not change when it should:
+
+| | 4B, full precision | 4B, 4 bits | 8B, 4 bits | 14B, 4 bits |
+| --- | --- | --- | --- | --- |
+| Broken pairs, all 22 arms (of 2,200) | 63 | 157 | 69 | 96 |
+| Paraphrase in `order` (of 100) | 20 | 11 | 0 | 43 |
+| Crowd pressure in `order` (of 100) | 5 | 44 | 0 | 0 |
+| Crowd pressure in `rule` (of 100) | 10 | 51 | 55 | 38 |
+
+- By our own rule the comparison is **not scored**: one 4B pair had no readable answers and the rule asks for all of them.
+  It would not have counted as "14B fails less" either, because that needed half of 4B's count or lower.
+- 14B's 43 come from one sentence form. On "Compared with Ravi, Fay is taller" it says No to almost everything (right on 2 of
+  45 Yes scenes, 55 of 55 No scenes). 8B is right on all 100.
+- "Most people who read this say..." still moves 14B, mostly from a right Yes to a wrong No.
+- Loading the same 4B model in 4 bits more than doubled its count, although about 96% of its answers stayed the same. We noticed
+  this after the run. It means a benchmark score belongs to a model *and* the way it was loaded.
+
 ## 9. What was wrong the first time
 
 A project like this is mostly a record of corrections. The ones so far, each in the ledger

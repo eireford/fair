@@ -101,13 +101,15 @@ These are the habits that have kept the results honest. Please keep them.
   younger than Lena". True in all four models the rules could place, Gemma 4 included (94%). At an answer position we set.
 - **In ordinary questions it mostly goes away** (`slip-6`, rules first): with the same sentence as one more fact and nothing cut, no model
   shows the failure by the rule. Ministral 3 and Phi-4 mini hint at it in one-word answers (not scored: they miss the base task).
+- **Size does not steadily fix it** (`sizes-1`, rules first; not scored, because one 4B pair was unreadable): Qwen3 in 4 bits breaks
+  157, 69 and 96 of 2,200 pairs at 4B, 8B and 14B. 14B cannot read one sentence form ("Compared with Ravi, Fay is taller").
+  The crowd line in `rule` still breaks 38 of 100 at 14B. Loading 4B in 4 bits alone took it from 63 to 157.
 
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
 | `scenes-six-slots` | home GPU, testing loop, lowest priority | More name versions of the older moral scenes. |
-| `sizes-1` | Colab T4 | Qwen3 4B, 8B and 14B in 4 bits on the draft benchmark's `order` and `rule` pairs: does size reduce the failures? Rules first. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -121,6 +123,8 @@ These are the habits that have kept the results honest. Please keep them.
 2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only). No API key and nothing billed. Ask OpenAI's open-weight
    gpt-oss-20b the trick questions, on our own hardware or Colab, after checking its license and size. It is not
    ChatGPT's default model, and results must say so.
+3. **Precision against size.** Qwen3 8B at full precision and in 4 bits on the `sizes-1` pairs, rules first: how much of a
+   benchmark score belongs to the loading and not to the model?
 
 **Decisions waiting on the project owner**
 

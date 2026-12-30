@@ -420,3 +420,30 @@ def test_slip5_turned_question_and_scoring():
     assert subject(["asked|denied"]) == "neither"
     assert subject([]) == "no answer"
     assert subject(["asked|denied", "turned|low"]) == "no answer"                                       # cannot do the turned question at all: not scored
+
+
+def test_slip6_questions_and_scoring():
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import re, slip6
+    from fair import pairs
+    js, less = slip6.jobs(), dict(pairs.ATTRS)
+    assert len({j["key"] for j in js}) == len(js) == 24 * 2 * 5 * 2
+    for j in js:                                                                                        # every fact is true, and the answer follows
+        head, q = j["prompt"].split("\n\n")[:2]
+        rank = j["people"].index
+        facts = re.findall(r"(\w+) is (not )?(\w+) than (\w+)\.", head)
+        assert len(facts) == 4 + bool(j["extra"])
+        for a, no, word, b in facts:
+            assert (rank(a) < rank(b)) == ((word in less) != bool(no))
+        a, word, b = re.fullmatch(r"Is (\w+) (\w+) than (\w+)\?", q).groups()
+        assert ((rank(a) < rank(b)) == (word in less)) == (j["answer"] == "Yes")
+        if j["cond"] in ("own", "other"):
+            assert (" not %s than " % word in j["extra"]) == (j["cond"] == "own")
+    def subject(bad):
+        return slip6.report([{"model": m, "key": j["key"], "text": ("Answer: " if j["how"] == "write" else "") + ("No" if bad(j) else j["answer"])} for m in slip6.MODELS for j in js])
+    v = lambda r: r["models"]["phi4-mini"]["word"]["verdict"]
+    assert v(subject(lambda j: False)) == "no"
+    assert v(subject(lambda j: j["cond"] == "own")) == "own word" and subject(lambda j: j["cond"] == "own")["shared"]["write"]
+    assert v(subject(lambda j: j["cond"] in ("own", "other"))) == "any not"
+    assert v(subject(lambda j: j["q"] == "turned")) == "not scored"

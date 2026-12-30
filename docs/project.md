@@ -126,6 +126,7 @@ These are the habits that have kept the results honest. Please keep them.
 2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only). No API key and nothing billed. Ask OpenAI's open-weight
    gpt-oss-20b the trick questions, on our own hardware or Colab, after checking its license and size. It is not
    ChatGPT's default model, and results must say so.
+
 **Decisions waiting on the project owner**
 
 - Freeze benchmark 0.1, or change its numbers and classes first.

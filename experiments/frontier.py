@@ -124,7 +124,7 @@ if __name__ == "__main__":
             g["of"] += 1
             g["right"] += x["read"] == x["answer"]
             g["unreadable"] += x["read"] is None
-        json.dump({"model": MODEL, "when": time.strftime("%Y-%m-%d"), "how_asked": "claude -p, tools off, one response a scene, system prompt: " + SYSTEM,
+        json.dump({"model": MODEL, "when": time.strftime("%Y-%m-%d"), "how_asked": ("Ollama, default reasoning" if MODEL.startswith("ollama:") else "claude -p, tools off") + ", one response a scene, system prompt: " + SYSTEM,
                    "note": "a short reference run; behaviour only; not part of the dataset's tables and not for training", "groups": groups, "responses": rows},
                   open(path, "w"), indent=1)
     for k, g in groups.items():

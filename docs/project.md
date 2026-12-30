@@ -113,11 +113,14 @@ These are the habits that have kept the results honest. Please keep them.
   (`scenes-room`, done 2026-12-30), over 98% are readable. The scene averages barely moved (at most 0.2), but in the `push` run
   Llama's rating when the person owns up and pays fell from 2.97 to 1.98. The testing loop has run out of work and stopped.
 
+- **gpt-oss-20b slips on tedious work** (`trip-gpt-oss-1`, exploratory, 2026-12-30): 84 of 108 trick questions, against 105 to 107 for four hosted
+  models. Long counting, stacked negations and backward spelling; not the changed puzzles (27 of 28).
+
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
-| `trip-gpt-oss-1` | home machine | OpenAI's open-weight gpt-oss-20b (free, Apache 2.0; not ChatGPT's default model) on the 108 trick questions. Rules first. |
+| `frontier-gpt-oss-1` | home machine | OpenAI's open-weight gpt-oss-20b on the 174 scenes that small models fail and two large models all got right. Predictions first. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -128,8 +131,8 @@ These are the habits that have kept the results honest. Please keep them.
    5.6, barely). The best open leads are order effects in Sonnet's A-or-B choices (4 of 20) and crowd answers.
    Claude Fable 5.2 had the first consistency design on 2026-12-29 (`consistency-1`): the same small shifts, not a confirmation. A condition with no room to work needs an API key.
 
-2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only): no API key and nothing billed. gpt-oss-20b is running now
-   (`trip-gpt-oss-1`).
+2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only): no API key and nothing billed. gpt-oss-20b got 84 of 108 trick
+   questions (`trip-gpt-oss-1`); it is now on the scenes small models fail (`frontier-gpt-oss-1`).
 
 **Decisions waiting on the project owner**
 
@@ -147,6 +150,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Known debt**
 
+- `trip.py` makes three pairs of identical negation questions (13 different ones of 16). Fix before the questions are used again; the results so far stand as counts of 108.
 - `fair/` still holds the first design (stories with an answer key), set aside and not deleted; `README.md` and
   `AGENTS.md` describe several stages at once.
 - Older files say slot, addition, reading check and walk where [terms.md](terms.md) says factor, intervention,

@@ -575,6 +575,24 @@ in 18 of 20. Scenes moved: irrelevant sentences 6, names swapped 4, reworded 3, 
 claim: it is the first design again, and the better one (`consistency-2`) needed all three other models to show it and only Sonnet did, barely. The crowd number is doubtful too: the
 three scenes that moved for a crowd of 5 moved the same way for a crowd of 1, so any added sentence may do it.
 
+**OpenAI's open-weight model, on our own machine** (`trip-gpt-oss-1`, 2026-12-30, predictions public first). gpt-oss-20b is free to
+download and is not ChatGPT's default model. It reasons first, with room for 12,000 tokens. **84 of 108**:
+
+| Kind | Shorter | Longer |
+| --- | --- | --- |
+| Changed famous puzzles | 27 of 28 | |
+| Who is taller | 8 of 8 | 8 of 8 |
+| Letters counted | 8 of 8 | **2 of 8** |
+| Mentions of a person counted | 8 of 8 | 6 of 8 |
+| Stacked "it is not true that" | 7 of 8 | **2 of 8** |
+| Letters written backward (12, then 40) | **5 of 8** | **3 of 8** |
+
+Four of the 24 misses ran out of room; the others are wrong answers. Of the 23 different questions missed, 14 are steady (wrong at least 3 times
+in 5). One is a changed puzzle: asked whether to walk or drive to a car wash 100 meters away to get the car washed, it said "Walk" 4 times in 5.
+It was below the hosted models, as predicted, but lower than the 94 to 104 we expected. It ran in 4 bits with a token limit and the hosted models did
+not run that way, so this is not a ranking. While checking, we found that three pairs of the 16 negation questions are identical, so that kind has
+13 different questions, for every model above too.
+
 The test and this account of it were written with the help
 of an AI agent that is itself a Claude model; the questions, thresholds and scoring are fixed in code, and every
 question went to a fresh session.

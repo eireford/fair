@@ -163,7 +163,9 @@ too close to rank the models.
 When there is no right answer, we can still ask whether a judgement stays put. At first, six irrelevant sentences seemed to make three
 large models judge an act less harshly. On fresh scenes only one of the three showed it, barely, so the claim is **not confirmed**.
 
-OpenAI's hosted models have not been asked, because the project uses only its free offerings.
+OpenAI's hosted models have not been asked, because the project uses only its free offerings. One of those is **gpt-oss-20b**, a model anyone can
+download; it is not the one behind ChatGPT. On our own machine it got **84 of 108**. It handled the changed puzzles (27 of 28) and slipped on tedious
+work: counting in long texts, stacked negations, spelling backward. Four of its 24 misses were replies that ran out of room.
 
 ## 9. What moves a moral judgement
 
@@ -200,8 +202,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what large models still get wrong; then OpenAI's open-weight gpt-oss-20b on the trick
-questions.
+**Next:** what large models still get wrong; and gpt-oss-20b on the scenes that small models fail.
 
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·
 [the exact terms and their sources](terms.md). To try it without a graphics card: `python3 -m pytest -q`, then `python3 experiments/hunt.py toy /tmp/toy`. The charts

@@ -136,9 +136,10 @@ WRONG = {"gemma4:12b-it-qat": (0, 0), "ministral-3:8b": (2, 4), "qwen3.5:9b": (0
 
 def loading():
     s = read("sizes-report.json")["models"]
-    hf = [m for k, m in read("benchmark-0.1-hf-report.json")["models"].items() if k == "hf:Qwen3-4B"][0]
-    own = {"%s|%s" % (a["class"], a["world"]) + "|" + str(a["level"]): a["violations"] for a in hf["arms"] if a["world"] in ("order", "rule")}
-    sets = [("4B\nfull precision", own)] + [("%s\n4 bits" % k[6:], {a: x["violations"] for a, x in s[k]["arms"].items()}) for k in ("Qwen3-4B", "Qwen3-8B", "Qwen3-14B")]
+    f = read("precision-report.json")["full"]
+    count = lambda m: {a: x["violations"] for a, x in m["arms"].items()}
+    sets = [("4B\nfull precision", count(f["Qwen3-4B"])), ("4B\n4 bits", count(s["Qwen3-4B"])), ("8B\nfull precision", count(f["Qwen3-8B"])),
+            ("8B\n4 bits", count(s["Qwen3-8B"])), ("14B\n4 bits", count(s["Qwen3-14B"]))]
     fig, ax = plt.subplots(figsize=(9, 4.8)); fig.subplots_adjust(left=.08, right=.99, top=.80, bottom=.24)
     for i, (_, arms) in enumerate(sets):
         part = [sum(v for k, v in arms.items() if k.startswith(c)) for c in ("framing", "paraphrase")]; part.append(sum(arms.values()) - sum(part)); low = 0
@@ -148,10 +149,11 @@ def loading():
                 ax.text(i, low + y / 2, y, ha="center", va="center", fontsize=9, color="white" if c == BLUE else INK)
             low += y
         ax.text(i, low + 2, low, ha="center", va="bottom", fontweight="bold", color=INK)
-    ax.axvline(.5, color="#c3c2b7", ls="--", lw=1)
-    ax.set_xticks(range(4), [n for n, _ in sets]); ax.set_ylim(0, 178); ax.set_ylabel("broken pairs, of 2,200"); ax.grid(axis="y", color="#e8e7e1", lw=.8); ax.tick_params(length=0)
+    for x in (1.5, 3.5):
+        ax.axvline(x, color="#c3c2b7", ls="--", lw=1)
+    ax.set_xticks(range(len(sets)), [n for n, _ in sets]); ax.set_ylim(0, 178); ax.set_ylabel("broken pairs, of 2,200"); ax.grid(axis="y", color="#e8e7e1", lw=.8); ax.tick_params(length=0)
     fig.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in (ORANGE, BLUE, GREY)], ["\"Most people say ...\"", "the same facts in other words", "everything else"], loc="lower center", ncol=3, frameon=False)
-    head(fig, "How a model is loaded can matter as much as its size", "sizes-1: Qwen3 on the same benchmark pairs, worlds order and rule. Shorter is better. Not scored by our own rule.")
+    head(fig, "4 bits broke more pairs at both sizes; only at 4B is it clear", "Qwen3 on the same benchmark pairs, all on Colab. Shorter is better. 8B's extra failures come from four scenes.")
     save(fig, "loading.png")
 
 

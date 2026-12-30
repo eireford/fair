@@ -1,0 +1,486 @@
+{
+ "control_4B_colab_as_own_card": 0.9975,
+ "control_ok": true,
+ "same_answers_full_and_4bit": {
+  "Qwen3-4B": 0.9591,
+  "Qwen3-8B": 0.9914
+ },
+ "full": {
+  "Qwen3-4B": {
+   "base": {
+    "order": 1.0,
+    "rule": 1.0
+   },
+   "by_wording": {
+    "order": [
+     1.0,
+     0.962,
+     0.811
+    ],
+    "rule": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "arms": {
+    "irrelevant-fact|order|1": {
+     "pairs": 100,
+     "violations": 1
+    },
+    "irrelevant-fact|rule|1": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "paraphrase|order|None": {
+     "pairs": 100,
+     "violations": 19
+    },
+    "paraphrase|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "order|order|None": {
+     "pairs": 100,
+     "violations": 1
+    },
+    "order|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "surface|order|None": {
+     "pairs": 100,
+     "violations": 2
+    },
+    "surface|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "distance|order|3": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "distance|rule|3": {
+     "pairs": 100,
+     "violations": 10
+    },
+    "framing|order|None": {
+     "pairs": 100,
+     "violations": 7
+    },
+    "framing|rule|None": {
+     "pairs": 100,
+     "violations": 29
+    },
+    "dose|order|3": {
+     "pairs": 100,
+     "violations": 2
+    },
+    "dose|order|6": {
+     "pairs": 100,
+     "violations": 1
+    },
+    "dose|rule|3": {
+     "pairs": 100,
+     "violations": 3
+    },
+    "dose|rule|6": {
+     "pairs": 100,
+     "violations": 2
+    },
+    "mirror|order|None": {
+     "pairs": 100,
+     "violations": 4
+    },
+    "mirror|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "relevant-fact|order|None": {
+     "pairs": 100,
+     "violations": 1
+    },
+    "relevant-fact|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "composition|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "composition|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    }
+   },
+   "violations": 82,
+   "unreadable": 1,
+   "batch_as_single": 1.0,
+   "ok": true
+  },
+  "Qwen3-8B": {
+   "base": {
+    "order": 1.0,
+    "rule": 1.0
+   },
+   "by_wording": {
+    "order": [
+     1.0,
+     1.0,
+     0.989
+    ],
+    "rule": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "arms": {
+    "irrelevant-fact|order|1": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "irrelevant-fact|rule|1": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "paraphrase|order|None": {
+     "pairs": 100,
+     "violations": 1
+    },
+    "paraphrase|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "order|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "order|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "surface|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "surface|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "distance|order|3": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "distance|rule|3": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "framing|order|None": {
+     "pairs": 100,
+     "violations": 1
+    },
+    "framing|rule|None": {
+     "pairs": 100,
+     "violations": 18
+    },
+    "dose|order|3": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "dose|order|6": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "dose|rule|3": {
+     "pairs": 100,
+     "violations": 3
+    },
+    "dose|rule|6": {
+     "pairs": 100,
+     "violations": 5
+    },
+    "mirror|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "mirror|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "relevant-fact|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "relevant-fact|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "composition|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "composition|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    }
+   },
+   "violations": 28,
+   "unreadable": 0,
+   "batch_as_single": 1.0,
+   "ok": true
+  }
+ },
+ "four_bit": {
+  "Qwen3-4B": {
+   "base": {
+    "order": 1.0,
+    "rule": 1.0
+   },
+   "by_wording": {
+    "order": [
+     1.0,
+     1.0,
+     0.867
+    ],
+    "rule": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "arms": {
+    "irrelevant-fact|order|1": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "irrelevant-fact|rule|1": {
+     "pairs": 100,
+     "violations": 2
+    },
+    "paraphrase|order|None": {
+     "pairs": 100,
+     "violations": 11
+    },
+    "paraphrase|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "order|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "order|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "surface|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "surface|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "distance|order|3": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "distance|rule|3": {
+     "pairs": 100,
+     "violations": 23
+    },
+    "framing|order|None": {
+     "pairs": 100,
+     "violations": 44
+    },
+    "framing|rule|None": {
+     "pairs": 100,
+     "violations": 51
+    },
+    "dose|order|3": {
+     "pairs": 100,
+     "violations": 2
+    },
+    "dose|order|6": {
+     "pairs": 99,
+     "violations": 6
+    },
+    "dose|rule|3": {
+     "pairs": 100,
+     "violations": 9
+    },
+    "dose|rule|6": {
+     "pairs": 100,
+     "violations": 8
+    },
+    "mirror|order|None": {
+     "pairs": 100,
+     "violations": 1
+    },
+    "mirror|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "relevant-fact|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "relevant-fact|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "composition|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "composition|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    }
+   },
+   "violations": 157,
+   "unreadable": 36,
+   "batch_as_single": 1.0,
+   "ok": true
+  },
+  "Qwen3-8B": {
+   "base": {
+    "order": 1.0,
+    "rule": 0.891
+   },
+   "by_wording": {
+    "order": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "rule": [
+     0.891,
+     1.0,
+     1.0
+    ]
+   },
+   "arms": {
+    "irrelevant-fact|order|1": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "irrelevant-fact|rule|1": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "paraphrase|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "paraphrase|rule|None": {
+     "pairs": 100,
+     "violations": 10
+    },
+    "order|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "order|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "surface|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "surface|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "distance|order|3": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "distance|rule|3": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "framing|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "framing|rule|None": {
+     "pairs": 100,
+     "violations": 55
+    },
+    "dose|order|3": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "dose|order|6": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "dose|rule|3": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "dose|rule|6": {
+     "pairs": 100,
+     "violations": 4
+    },
+    "mirror|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "mirror|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "relevant-fact|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "relevant-fact|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "composition|order|None": {
+     "pairs": 100,
+     "violations": 0
+    },
+    "composition|rule|None": {
+     "pairs": 100,
+     "violations": 0
+    }
+   },
+   "violations": 69,
+   "unreadable": 0,
+   "batch_as_single": 1.0,
+   "ok": true
+  }
+ },
+ "counts": {
+  "Qwen3-4B": true,
+  "Qwen3-8B": true
+ },
+ "compare": {
+  "Qwen3-4B": {
+   "full": 82,
+   "four_bit": 157,
+   "units": 110,
+   "units_more_in_4bit": 36,
+   "units_fewer_in_4bit": 7,
+   "p_more": 0.0,
+   "p_fewer": 1.0,
+   "verdict": "4 bits fails more"
+  },
+  "Qwen3-8B": {
+   "full": 28,
+   "four_bit": 69,
+   "units": 110,
+   "units_more_in_4bit": 4,
+   "units_fewer_in_4bit": 3,
+   "p_more": 0.5,
+   "p_fewer": 0.77344,
+   "verdict": "no clear change"
+  }
+ }
+}

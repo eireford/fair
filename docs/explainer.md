@@ -12,8 +12,8 @@ everything here is early.
 - **Each model has its own weak points.** One more sentence repairs one model and breaks another. Gemma 4 12B has almost
   none.
 - **Large models rarely miss a checkable fact:** 424 of 432 trick questions right across four of them.
-- **Bigger is not steadily better, and loading matters.** The same model broke 63 pairs at full precision and 157 when
-  squeezed into 4 bits. Whether the squeezing is the cause needs its own test, which is waiting for a graphics card.
+- **Bigger is not steadily better, and loading matters.** On the same kind of machine, a 4B model broke 82 pairs at full precision and 157 when
+  squeezed into 4 bits. For the 8B model the difference was too narrow to call.
 - **Several of our own early claims did not survive a second test.** They are listed below too.
 
 ## 1. The question
@@ -130,22 +130,24 @@ that repair happens, in one model and one wording.
 - **What to take from it.** The last giver (blue) goes from 10 to 90, and "who gave it back" (purple) reaches 100. But "who got it back" (orange)
   *falls* from 100 to 62. Size fixes one weak point and worsens another.
 
-**The newest result** (`sizes-1`, finished 2026-12-30) asked the same family 2,200 fixed pairs from our draft benchmark:
+**The newest results** (`sizes-1` and `precision-1`, both finished 2026-12-30) asked the same family 2,200 fixed pairs from our draft benchmark:
 
-![Stacked bar chart: broken pairs for Qwen3 4B at full precision and for 4B, 8B and 14B in 4 bits](figures/loading.png)
+![Stacked bar chart: broken pairs for Qwen3 4B and 8B at full precision and in 4 bits, and for 14B in 4 bits](figures/loading.png)
 
 - **What it shows.** How many pairs each version broke, split by the kind of change that broke them.
-- **How to read it.** *Shorter* is better. The first two bars are the *same model*: once at full precision, once squeezed into 4 bits to
-  save memory. The last three compare sizes, all in 4 bits.
+- **How to read it.** *Shorter* is better. Each pair of bars between the dashed lines is the *same model*: once at full precision, once squeezed into
+  4 bits to save memory. 14B was only run in 4 bits.
 - **What to take from it.**
-  - Going from 4B to 14B does not steadily help: 157, 69, then 96.
+  - In 4 bits, going from 4B to 14B does not steadily help: 157, 69, then 96.
   - Nearly half of 14B's failures come from one way of saying things. After "Compared with Ravi, Fay is taller" it says No to nearly everything.
   - "Most people who read this say ..." (orange) still moves every size.
-  - The squeezed 4B gave the same answer about 96% of the time, yet broke 157 pairs and not 63.
+  - Squeezing makes 4B worse: 82 broken pairs become 157, spread over many scenes. That passes the test we set beforehand.
+  - For 8B, 28 become 69, but the extra failures come from just four scenes. That is *no clear change* by our rule. We had predicted a clear one.
 
-Two cautions. By our own rule this comparison is *not scored*, because one 4B pair could not be read. And we noticed the effect of squeezing only
-afterwards; the two 4B runs were also on different machines. A test of exactly that (`precision-1`) has its rules and
-predictions public and has **not started**: it is waiting for a large enough graphics card.
+**A weakness in our own benchmark.** The same 4B model at full precision broke 63 pairs on our own graphics card and 82 on Colab's, although 99.75% of
+its answers were the same. The reason: all the alarm-and-door pairs are built from only 10 different first scenes, so one changed answer is counted many
+times. Until that is fixed, small differences between two scores mean little. The comparison of the three sizes is also *not scored* by our own rule, because one
+4B pair could not be read.
 
 ## 8. Large models
 
@@ -198,7 +200,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** the test of 4 bits against full precision; then what large models still get wrong; then OpenAI's open-weight gpt-oss-20b on the trick
+**Next:** what large models still get wrong; then OpenAI's open-weight gpt-oss-20b on the trick
 questions.
 
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·

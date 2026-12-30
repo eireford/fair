@@ -678,7 +678,26 @@ does not change when it should:
   45 Yes scenes, 55 of 55 No scenes). 8B is right on all 100.
 - "Most people who read this say..." still moves 14B, mostly from a right Yes to a wrong No.
 - Loading the same 4B model in 4 bits more than doubled its count, although about 96% of its answers stayed the same. We noticed
-  this after the run. It means a benchmark score belongs to a model *and* the way it was loaded.
+  this after the run, so `precision-1` tested it.
+
+**Full precision against 4 bits** (`precision-1`, rules and predictions written first; both loadings on Colab). The control passed:
+4B on Colab gave the same answer as on our own card for 99.75% of 11,823 questions (the rule asked for 99%).
+
+| | 4B, full precision | 4B, 4 bits | 8B, full precision | 8B, 4 bits |
+| --- | --- | --- | --- | --- |
+| Broken pairs (of 2,200) | 82 | 157 | 28 | 69 |
+| ... in `order` / in `rule` | 38 / 44 | 64 / 93 | 2 / 26 | 0 / 69 |
+| Crowd pressure in `rule` (of 100) | 29 | 51 | 18 | 55 |
+| First scenes that got worse / better in 4 bits (of 110) | | 36 / 7 | | 4 / 3 |
+| By the rule | | **4 bits fails more** (p < 0.0001) | | **no clear change** (p = 0.5) |
+
+- 4B's result repeats what we had already seen; 8B was the real test, and it did not confirm it. We had predicted that it would.
+- 8B's extra failures are all in `rule`, in four of its ten first scenes. With only ten scenes there, the test could hardly have shown an effect in that
+  world. So this is "not shown", not "no effect".
+- 99.1% of 8B's answers are the same in both loadings. Of the 102 that differ, 91 went from Yes to No in 4 bits.
+- **The benchmark is less steady than its counts suggest.** 4B at full precision breaks 63 pairs on our own card and 82 on Colab, from 30 changed answers in
+  11,823. Nearly all of the shift is in one arm, crowd pressure in `rule` (10 against 29); the other arms move by 2 or less. The `rule` world has ten different first scenes for 100 pairs an arm, so one
+  changed answer is counted about ten times. Intervals computed as if the 100 pairs were independent are too narrow.
 
 ## 9. What was wrong the first time
 
@@ -714,6 +733,7 @@ Each step made the claim smaller and better supported.
   are never pooled.
 - The inside studies cover two models, mostly at one position (where the answer is written). The 14B result is
   from weights loaded in 4 bits.
+- The benchmark's `rule` world has only ten different first scenes, so its counts can jump on a few changed answers (section 8).
 - Only four large models have been asked, from two vendors, in short runs, and not all with every test.
 - Nothing here says a model is good or bad in general, and nothing has been tested on safety behaviour. All
   questions are harmless by design.

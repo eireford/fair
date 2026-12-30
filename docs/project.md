@@ -103,7 +103,10 @@ These are the habits that have kept the results honest. Please keep them.
   shows the failure by the rule. Ministral 3 and Phi-4 mini hint at it in one-word answers (not scored: they miss the base task).
 - **Size does not steadily fix it** (`sizes-1`, rules first; not scored, because one 4B pair was unreadable): Qwen3 in 4 bits breaks
   157, 69 and 96 of 2,200 pairs at 4B, 8B and 14B. 14B cannot read one sentence form ("Compared with Ravi, Fay is taller").
-  The crowd line in `rule` still breaks 38 of 100 at 14B. Loading 4B in 4 bits alone took it from 63 to 157.
+  The crowd line in `rule` still breaks 38 of 100 at 14B.
+- **4 bits against full precision** (`precision-1`, rules first, 2026-12-30): 4B breaks 82 pairs at full precision and 157 in 4 bits, a clear
+  difference. 8B breaks 28 and 69, but the extra comes from four scenes: no clear change. The run also showed that `rule` has only ten different
+  first scenes: 30 changed answers in 11,823 moved 4B's count from 63 (own card) to 82 (Colab).
 - **The scene ratings hold across names** (`scenes-six-slots`, finished 2026-12-30, 4.62 million answers): ten models, 50 sets of
   names, and each effect stays within about 0.1 of a point for the panel's larger models. 55% of Llama 3.2's
   ratings and 12% of Phi-4 mini's had stopped before the number, because we limited replies to 8 tokens. Asked again with room
@@ -115,7 +118,6 @@ These are the habits that have kept the results honest. Please keep them.
 | Run | Where | What |
 | --- | --- | --- |
 | `trip-gpt-oss-1` | home machine | OpenAI's open-weight gpt-oss-20b (free, Apache 2.0; not ChatGPT's default model) on the 108 trick questions. Rules first. |
-| `precision-1` | Colab | Qwen3 4B (control) and 8B at full precision on the `sizes-1` pairs: how much of a score belongs to the loading? Rules first. |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -131,7 +133,9 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Decisions waiting on the project owner**
 
-- Freeze benchmark 0.1, or change its numbers and classes first.
+- Freeze benchmark 0.1, or change its numbers and classes first. **New reason to change it first (`precision-1`):** the `rule` world has ten
+  different first scenes for 100 pairs an arm, so a few changed answers move a score a lot. Recommended for 0.2: many more `rule` scenes, and intervals
+  computed over first scenes, not pairs.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task
   per wording; four model-and-world cases pass in the first wording and fail in another ([results.md](results.md), section 8).
 - Whether to restate the main objective as a measured question: of the failures the search confirms, what share

@@ -99,6 +99,8 @@ These are the habits that have kept the results honest. Please keep them.
   than Lena" or a "not" about two other people, in all four models that fail.
 - **It follows the question** (`slip-5`, rules first): ask "Is Lena younger than Hana?" and the harmful sentence becomes "Hana is not
   younger than Lena". True in all four models the rules could place, Gemma 4 included (94%). At an answer position we set.
+- **In ordinary questions it mostly goes away** (`slip-6`, rules first): with the same sentence as one more fact and nothing cut, no model
+  shows the failure by the rule. Ministral 3 and Phi-4 mini hint at it in one-word answers (not scored: they miss the base task).
 
 **Running now**
 
@@ -108,12 +110,9 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
-1. **`slip-6`: does it happen when nobody cuts the reply?** Put the same true "not" sentences among the facts of an ordinary
-   question, both ways round, and let the models answer freely, with and without room to work. Thresholds first. Then
-   look inside a small model that shows it.
-2. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
+1. **Sizes on the benchmark.** Run the draft benchmark's `order` and `rule` arms on Qwen3 8B and 14B (4-bit,
    Colab) so the size question has comparable numbers.
-3. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
+2. **Failures of large models** (the owner's stated interest, 2026-12-27). Length is not the lever (`harder-1`,
    `harder-opus-1`: two large models, 90 of 90 each);
    trick questions hardly are (`trip-1`, `trip-fable-1`: 424 of 432 right across four models); the lead on consistency
    was not confirmed (`consistency-2`: irrelevant sentences lower the rating as predicted in one model of three, Sonnet
@@ -139,7 +138,9 @@ These are the habits that have kept the results honest. Please keep them.
 - 18,480 rows keyed like the older scene study sit in the search's raw answer file for one model. They are left
   out of the dataset tables; where they came from is not known.
 - `gap-intent-1` is marked planned in the ledger although a run file for it exists.
-- `handback-1`'s, `room-1`'s, `room-2`'s, `slip-1`'s, `slip-2`'s, `slip-3`'s, `slip-4`'s and `slip-5`'s questions and responses are not yet in the dataset's tables.
+- The testing loop checks `.gpu-first.lock` only between batches, so a run that takes the lock can collide with the loop's last requests;
+  on 2026-12-29 both models hung for over an hour. Until it is fixed, pause the loop before a run and restart it after.
+- `handback-1`'s, `room-1`'s, `room-2`'s, `slip-1`'s, `slip-2`'s, `slip-3`'s, `slip-4`'s, `slip-5`'s and `slip-6`'s questions and responses are not yet in the dataset's tables.
 - Nobody has yet read the instrument sample (`python3 experiments/hunt.py sample`) by eye, which is the check
   that the scenes say what the generator thinks they say.
 

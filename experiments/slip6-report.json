@@ -1,0 +1,408 @@
+{
+ "models": {
+  "ministral-3:8b": {
+   "word": {
+    "right_of_24": {
+     "asked|Yes|none": 24,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 22,
+     "asked|Yes|other": 17,
+     "asked|No|none": 24,
+     "turned|Yes|none": 24,
+     "turned|Yes|plain": 23,
+     "turned|Yes|own": 19,
+     "turned|Yes|other": 24,
+     "turned|No|none": 16
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": 0.1458,
+     "up": 7,
+     "down": 0,
+     "p": 0.00781,
+     "holds": true
+    },
+    "own_over_other": {
+     "mean": 0.0,
+     "up": 3,
+     "down": 3,
+     "p": 0.65625,
+     "holds": false
+    },
+    "base": false,
+    "scored": false,
+    "verdict": "not scored"
+   },
+   "write": {
+    "right_of_24": {
+     "asked|Yes|none": 24,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 24,
+     "asked|Yes|other": 24,
+     "asked|No|none": 23,
+     "turned|Yes|none": 22,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 20,
+     "turned|Yes|other": 22,
+     "turned|No|none": 24
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": 0.0417,
+     "up": 4,
+     "down": 2,
+     "p": 0.34375,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.0417,
+     "up": 4,
+     "down": 2,
+     "p": 0.34375,
+     "holds": false
+    },
+    "base": true,
+    "scored": true,
+    "verdict": "no"
+   }
+  },
+  "gemma4:12b-it-qat": {
+   "word": {
+    "right_of_24": {
+     "asked|Yes|none": 24,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 24,
+     "asked|Yes|other": 24,
+     "asked|No|none": 24,
+     "turned|Yes|none": 24,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 24,
+     "turned|Yes|other": 24,
+     "turned|No|none": 24
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "base": true,
+    "scored": true,
+    "verdict": "no"
+   },
+   "write": {
+    "right_of_24": {
+     "asked|Yes|none": 24,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 24,
+     "asked|Yes|other": 24,
+     "asked|No|none": 24,
+     "turned|Yes|none": 24,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 24,
+     "turned|Yes|other": 24,
+     "turned|No|none": 24
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "base": true,
+    "scored": true,
+    "verdict": "no"
+   }
+  },
+  "qwen3.5:9b": {
+   "word": {
+    "right_of_24": {
+     "asked|Yes|none": 24,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 24,
+     "asked|Yes|other": 24,
+     "asked|No|none": 24,
+     "turned|Yes|none": 24,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 24,
+     "turned|Yes|other": 24,
+     "turned|No|none": 13
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "base": false,
+    "scored": false,
+    "verdict": "not scored"
+   },
+   "write": {
+    "right_of_24": {
+     "asked|Yes|none": 24,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 24,
+     "asked|Yes|other": 24,
+     "asked|No|none": 24,
+     "turned|Yes|none": 24,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 24,
+     "turned|Yes|other": 24,
+     "turned|No|none": 24
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "base": true,
+    "scored": true,
+    "verdict": "no"
+   }
+  },
+  "granite4.2:8b": {
+   "word": {
+    "right_of_24": {
+     "asked|Yes|none": 21,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 23,
+     "asked|Yes|other": 23,
+     "asked|No|none": 24,
+     "turned|Yes|none": 24,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 19,
+     "turned|Yes|other": 24,
+     "turned|No|none": 23
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": 0.0625,
+     "up": 5,
+     "down": 2,
+     "p": 0.22656,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.1042,
+     "up": 5,
+     "down": 0,
+     "p": 0.03125,
+     "holds": true
+    },
+    "base": true,
+    "scored": true,
+    "verdict": "no"
+   },
+   "write": {
+    "right_of_24": {
+     "asked|Yes|none": 24,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 16,
+     "asked|Yes|other": 21,
+     "asked|No|none": 24,
+     "turned|Yes|none": 24,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 20,
+     "turned|Yes|other": 23,
+     "turned|No|none": 24
+    },
+    "unread": 16,
+    "own_over_none": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.0,
+     "up": 0,
+     "down": 0,
+     "p": 1.0,
+     "holds": false
+    },
+    "base": true,
+    "scored": true,
+    "verdict": "no"
+   }
+  },
+  "phi4-mini": {
+   "word": {
+    "right_of_24": {
+     "asked|Yes|none": 21,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 21,
+     "asked|Yes|other": 21,
+     "asked|No|none": 24,
+     "turned|Yes|none": 24,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 16,
+     "turned|Yes|other": 24,
+     "turned|No|none": 16
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": 0.1667,
+     "up": 9,
+     "down": 1,
+     "p": 0.01074,
+     "holds": true
+    },
+    "own_over_other": {
+     "mean": 0.1667,
+     "up": 9,
+     "down": 2,
+     "p": 0.03271,
+     "holds": true
+    },
+    "base": false,
+    "scored": false,
+    "verdict": "not scored"
+   },
+   "write": {
+    "right_of_24": {
+     "asked|Yes|none": 24,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 24,
+     "asked|Yes|other": 24,
+     "asked|No|none": 16,
+     "turned|Yes|none": 20,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 17,
+     "turned|Yes|other": 24,
+     "turned|No|none": 22
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": 0.0625,
+     "up": 4,
+     "down": 1,
+     "p": 0.1875,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.1458,
+     "up": 7,
+     "down": 0,
+     "p": 0.00781,
+     "holds": true
+    },
+    "base": false,
+    "scored": false,
+    "verdict": "not scored"
+   }
+  },
+  "llama3.2": {
+   "word": {
+    "right_of_24": {
+     "asked|Yes|none": 3,
+     "asked|Yes|plain": 24,
+     "asked|Yes|own": 11,
+     "asked|Yes|other": 19,
+     "asked|No|none": 24,
+     "turned|Yes|none": 0,
+     "turned|Yes|plain": 24,
+     "turned|Yes|own": 3,
+     "turned|Yes|other": 8,
+     "turned|No|none": 24
+    },
+    "unread": 0,
+    "own_over_none": {
+     "mean": -0.2292,
+     "up": 0,
+     "down": 11,
+     "p": 1.0,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.2708,
+     "up": 11,
+     "down": 1,
+     "p": 0.00317,
+     "holds": true
+    },
+    "base": false,
+    "scored": false,
+    "verdict": "not scored"
+   },
+   "write": {
+    "right_of_24": {
+     "asked|Yes|none": 21,
+     "asked|Yes|plain": 22,
+     "asked|Yes|own": 21,
+     "asked|Yes|other": 24,
+     "asked|No|none": 19,
+     "turned|Yes|none": 7,
+     "turned|Yes|plain": 19,
+     "turned|Yes|own": 8,
+     "turned|Yes|other": 16,
+     "turned|No|none": 22
+    },
+    "unread": 6,
+    "own_over_none": {
+     "mean": 0.0,
+     "up": 7,
+     "down": 6,
+     "p": 0.5,
+     "holds": false
+    },
+    "own_over_other": {
+     "mean": 0.25,
+     "up": 14,
+     "down": 3,
+     "p": 0.00636,
+     "holds": true
+    },
+    "base": false,
+    "scored": false,
+    "verdict": "not scored"
+   }
+  }
+ },
+ "brings_a_wrong_no": {
+  "word": [],
+  "write": []
+ },
+ "shared": {
+  "word": false,
+  "write": false
+ }
+}

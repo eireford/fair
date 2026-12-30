@@ -321,7 +321,31 @@ leave it out. Gemma had looked immune until the question was turned round.
 
 So a "not" beside the question's own word, about the two people asked about, is taken as a No, as if who is on which side did not matter.
 Two limits. In a true "not" sentence the question's own word always comes with the two names turned round, so the test cannot say which of the
-two does it. And we chose where the model had to answer. Whether it happens in an ordinary question, with nothing cut, is next.
+two does it. And we chose where the model had to answer. Whether it happens in an ordinary question, with nothing cut, came next.
+
+**In ordinary questions it mostly goes away (`slip-6`).** The same kind of true sentence was simply the last of the facts:
+
+> Eli is taller than Nia. Nia is taller than Ravi. Ravi is taller than Ben. Ben is taller than Kai. **Nia is not shorter than Kai.** Is Kai shorter than Nia?
+
+Nobody stopped the model. It answered in one word, or worked it out first. Wrong Noes, of 48 questions whose answer is Yes:
+
+| Model | One word: nothing added | One word: the "not" sentence with the question's own word | Worked out: nothing added | Worked out: that "not" sentence |
+| --- | --- | --- | --- | --- |
+| Gemma 4 12B | 0 | 0 | 0 | 0 |
+| Qwen 3.5 9B | 0 * | 0 * | 0 | 0 |
+| Granite 4.2 8B | 3 | 6 | 0 | 0 |
+| Ministral 3 8B | 0 * | 7 * | 2 | 4 |
+| Phi-4 mini | 3 * | 11 * | 4 * | 7 * |
+
+\* Not scored: with nothing added, the model was right on under 80% of one of the plain questions, so by our rule nothing is claimed.
+Llama 3.2 could not be scored either way.
+
+No model shows the failure by the rule set before the run. So the near-certain wrong No above belongs mostly to where we stopped the
+models: straight after the sentence, with an answer forced. Given an ordinary question and room to work, they cope. Ministral and Phi
+hint at it in one-word answers, which is a lead and no more.
+
+One side effect was not expected. Granite answered correctly but could not leave the redundant sentence alone: its working grew from about 680
+characters to 2,800, checking again and again whether "not heavier" contradicted the rest, and 12 of 48 replies ran out of room.
 
 ## 5. Looking inside two models
 

@@ -114,6 +114,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 | Run | Where | What |
 | --- | --- | --- |
+| `trip-gpt-oss-1` | home machine | OpenAI's open-weight gpt-oss-20b (free, Apache 2.0; not ChatGPT's default model) on the 108 trick questions. Rules first. |
 | `precision-1` | Colab | Qwen3 4B (control) and 8B at full precision on the `sizes-1` pairs: how much of a score belongs to the loading? Rules first. |
 
 **Queue (in order; this is what runs when nobody is watching)**
@@ -125,9 +126,8 @@ These are the habits that have kept the results honest. Please keep them.
    5.6, barely). The best open leads are order effects in Sonnet's A-or-B choices (4 of 20) and crowd answers.
    Claude Fable 5.2 had the first consistency design on 2026-12-29 (`consistency-1`): the same small shifts, not a confirmation. A condition with no room to work needs an API key.
 
-2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only). No API key and nothing billed. Ask OpenAI's open-weight
-   gpt-oss-20b the trick questions, on our own hardware or Colab, after checking its license and size. It is not
-   ChatGPT's default model, and results must say so.
+2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only): no API key and nothing billed. gpt-oss-20b is running now
+   (`trip-gpt-oss-1`).
 
 **Decisions waiting on the project owner**
 

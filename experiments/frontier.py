@@ -14,10 +14,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from fair import pairs            # noqa: E402
-import benchmark, having, hunt, shortcut     # noqa: E402
+import benchmark, compare, having, hunt, shortcut     # noqa: E402
 
 MODEL, SYSTEM = os.environ.get("HOSTED_MODEL", "claude-fable-5-2"), "Answer the question."
-EACH, AT_ONCE = 10, 4
+EACH, ROOM = 10, 12000
+AT_ONCE = 2 if MODEL.startswith("ollama:") else 4
 
 
 def scenes():
@@ -76,6 +77,15 @@ def ask(prompt):
         SPENT["in"] += u.get("promptTokenCount", 0)
         SPENT["out"] += u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
         return "".join(x.get("text", "") for x in d["candidates"][0].get("content", {}).get("parts", [])).strip()
+    if MODEL.startswith("ollama:"):                                          # an open-weight model on our own machine, with its default amount of reasoning
+        body = {"model": MODEL[7:], "stream": False, "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
+                "options": {"num_predict": ROOM, "num_ctx": ROOM + 4096}}
+        p = subprocess.run([compare.CURL, "-s", "-m", "3000", "http://localhost:11434/api/chat", "-d", "@-"], input=json.dumps(body),
+                           capture_output=True, text=True, cwd=compare.WINDIR)
+        d = json.loads(p.stdout)
+        SPENT["in"] += d.get("prompt_eval_count", 0)
+        SPENT["out"] += d.get("eval_count", 0)                               # includes the reasoning
+        return d["message"]["content"].strip() if d["done_reason"] == "stop" else "[...]"     # out of room: unreadable, never half an answer
     p = subprocess.run(["claude", "-p", "--model", MODEL, "--tools", "", "--strict-mcp-config", "--no-session-persistence", "--setting-sources", "",
                         "--system-prompt", SYSTEM], input=prompt, capture_output=True, text=True, timeout=180, cwd="/tmp")
     if p.returncode:                                                         # a usage limit is printed like an answer, with exit code 1

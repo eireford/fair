@@ -120,6 +120,8 @@ def report(path):
     d = json.load(open(path))
     first = [r for r in d["responses"] if "|again|" not in r["key"]]
     print("== %s: %d of %d right, tokens %s" % (d["model"], sum(r["read"] == r["answer"] for r in first), len(first), d["tokens"]))
+    if any(r["text"] == "[...]" for r in first):
+        print("   %d ran out of room before an answer (counted as not right, and not as wrong answers)" % sum(r["text"] == "[...]" for r in first))
     for f in list(LEVELS) + ["riddle"]:
         for l in (0, 1):
             g = [r for r in first if r["family"] == f and r["level"] == l]

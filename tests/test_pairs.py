@@ -447,3 +447,25 @@ def test_slip6_questions_and_scoring():
     assert v(subject(lambda j: j["cond"] == "own")) == "own word" and subject(lambda j: j["cond"] == "own")["shared"]["write"]
     assert v(subject(lambda j: j["cond"] in ("own", "other"))) == "any not"
     assert v(subject(lambda j: j["q"] == "turned")) == "not scored"
+
+
+def test_sizes_scores_like_the_benchmark():
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "experiments"))
+    import hunt, sizes
+    truth, framed = {}, set()
+    for arm, versions in sizes.plan():
+        for p in versions:
+            for sc in p["scenes"]:
+                truth[sc["prompt"]] = sc["answer"]
+                for ch in sc["checks"]:
+                    truth[ch["prompt"]] = ch["expected"]
+            if arm[0] == "framing" and p["seed"] % 2:
+                framed.add(p["scenes"][1]["prompt"])
+    flip = {"Yes": "No", "No": "Yes"}
+    small = {k: flip[v] if k in framed else v for k, v in truth.items()}
+    one = lambda a: {k: a[k] for k in list(a)[:64]}
+    r = sizes.report({"Qwen3-4B": small, "Qwen3-8B": small, "Qwen3-14B": truth}, {"Qwen3-4B": one(small), "Qwen3-8B": one(small), "Qwen3-14B": one(truth)}, small)
+    assert r["all_checks"] and r["4B_to_14B"]["verdict"] == "fails less" and r["4B_to_8B"]["verdict"] == "no clear change"
+    assert r["models"]["Qwen3-4B"]["arms"]["framing|order|None"] == {"pairs": 100, "violations": 50}
+    assert r["models"]["Qwen3-14B"]["violations"] == {"order": 0, "rule": 0} and r["models"]["Qwen3-4B"]["violations"]["rule"] >= 50     # rule scenes repeat between seeds

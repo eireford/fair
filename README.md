@@ -70,7 +70,8 @@ In short (charts and a glossary are in [the explainer](docs/explainer.md), every
   of the text; a second direction follows the answer the model gives, right or wrong.
 - **Earlier, on moral scenes:** vendors split most on accidents; in Gemma 3 4B and Qwen3 4B the fact "on purpose"
   can be followed from the changed word to the answer, and copying it in from the other scene moves the rating.
-- **A draft benchmark** (the same fixed pairs for every model) has its first scores; version 0.1 is not frozen.
+- **A draft benchmark** (the same fixed pairs for every model) has its first scores; version 0.1 is not frozen. The next draft, 0.2, asks every
+  scene both ways, yes or no and by name.
 
 The record of every run, with what it found and what comes next: `python3 experiments/ledger.py`.
 
@@ -85,7 +86,7 @@ The record of every run, with what it found and what comes next: `python3 experi
 | `experiments/ledger.jsonl` | One line per experiment: its question, what it found, what comes next |
 | `fair/pairs.py`, `experiments/hunt.py` | The current stage: minimal pairs with computed answers, a search for where a model is inconsistent, and a confirmation step ([principles](docs/design-principles.md)) |
 | `experiments/merge.py` | Reads result files from any place, and checks contributions |
-| `experiments/benchmark.py`, `benchmark/` | The draft benchmark: the same fixed pairs for every model |
+| `experiments/benchmark.py`, `benchmark2.py`, `benchmark/` | The draft benchmark: the same fixed pairs for every model |
 | `docs/` | The explainer, the project guide, designs, the closest published work |
 | `fair/` (the rest) | The first design, set aside: first-reader stories with a known right and wrong |
 

@@ -36,7 +36,7 @@ The core (`fair/`, and everything the tests touch) has no dependencies. Running 
 | Sweeps | `experiments/depth.py`, `shortcut.py`, `having.py` | Fixed designs that follow up one finding (chain length; name position against role; one more sentence). |
 | Inside | `experiments/explain.py`, `tracks.py`, `steer.py`, `inside.py` | Probes, logit lens, patching and steering on open weights. |
 | Search to inside | `experiments/localize.py` | Runs the search, then sends its strongest cells to the explain step with nothing chosen by hand. |
-| Compare | `experiments/benchmark.py`, `benchmark/knows-or-cares-0.1.json` | The same fixed pairs for every model. Version 0.1 is a draft. |
+| Compare | `experiments/benchmark.py`, `benchmark2.py`, `benchmark/` | The same fixed pairs for every model. Versions 0.1 and 0.2 are drafts; 0.2 asks every scene both ways. |
 | Record | `experiments/ledger.jsonl` (`ledger.py` prints it) | One line per run. The single source of truth for what has been done. |
 | Publish | `experiments/dataset.py`, `dataset_pairs.py` | Builds the public dataset folder from the raw runs. |
 | Status page | `experiments/make_site.py` | Builds `site/index.html` from the ledger. |
@@ -128,9 +128,13 @@ These are the habits that have kept the results honest. Please keep them.
 - **The question matters for small models too** (`giver-6`, rules first, 2026-12-30): asked "Who has it now?", six of eight name the right person at least 82 times in
   100, though six get the last giver wrong at least 23 times on yes or no. Only Gemma 3 4B counts as cured (99 wrong to 1); Phi-4 mini and Granite 4.2 name badly.
 
+- **Benchmark 0.2 asks both ways** (the owner's decision, 2026-12-30): every scene is asked yes or no and by name, and the two are scored apart, never added. The draft
+  is written (`fair/pairs2.py`, `experiments/benchmark2.py`, `benchmark/knows-or-cares-0.2.json`): 64 arms, 84,000 questions a model against 50,700 in 0.1. Version 0.1 is
+  untouched. It is a draft, not frozen.
+
 **Running now**
 
-Nothing. The next item in the queue starts at the next check-in.
+`benchmark-0.2-pilot`: 1,926 questions to each of eight small models, on scenes the benchmark does not use, to see whether by-name replies can be read.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -152,11 +156,10 @@ Nothing. The next item in the queue starts at the next check-in.
 
 **Decisions waiting on the project owner**
 
-- Whether benchmark 0.2 should ask each scene both ways, yes or no and by name. `giver-6` shows the two can give opposite pictures of a model: Llama 3.2 looks lost on yes or no and
-  names the right person 95 times in 100; Phi-4 mini the reverse on the holder. Recommended: both, scored apart. It roughly doubles the number of questions.
-- Freeze benchmark 0.1, or change its numbers and classes first. **New reason to change it first (`precision-1`):** the `rule` world has ten
-  different first scenes for 100 pairs an arm, so a few changed answers move a score a lot. Recommended for 0.2: many more `rule` scenes, and intervals
-  computed over first scenes, not pairs.
+- In benchmark 0.2, the `rule` scenes now have two devices, of which exactly one goes off: a scene with one device has nothing to name. Keep that, or leave `rule`
+  as yes or no only? Recommended: keep; it also gives 98 different first scenes in 100, against ten in 0.1.
+- When to freeze benchmark 0.2, and with which numbers and classes. Freezing 0.1 is no longer proposed: it asks one way only, and its `rule` world has ten
+  different first scenes for 100 pairs an arm, so a few changed answers move a score a lot (`precision-1`). Still to decide: intervals computed over first scenes, not pairs.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task
   per wording; four model-and-world cases pass in the first wording and fail in another ([results.md](results.md), section 8).
 - Whether to restate the main objective as a measured question: of the failures the search confirms, what share

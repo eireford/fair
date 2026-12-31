@@ -94,7 +94,8 @@ generator has drifted. **Version 0.1 is a draft: freezing it (status "frozen", a
 rewritten) is Eire's call**, since its numbers and class list are [proposed]. The testing loop runs it once on the
 panel (`runs/benchmark-0.1/`); open models go to `runs/benchmark-0.1-hf/`. `experiments/dataset_pairs.py` adds the
 tables `pairs`, `plain_scenes`, `pair_answers`, `failure_types`, `benchmark` and `benchmark_scores` to the dataset
-folder. Not done: the notebook job that runs the benchmark on a model nobody has tried.
+folder. Benchmark 0.2 (Eire, 2026-12-30: ask every question both ways)
+is `fair/pairs2.py` and `experiments/benchmark2.py`: yes or no and by name, scored apart, never added. Not done: the notebook job that runs the benchmark on a model nobody has tried.
 
 **Terms (Eire, 2026-12-25: "ensure that the whole project uses the correct terminology").** `docs/terms.md`
 ties the project's words to the standard terms: factor, level, intervention, minimal pair, effect, sensitivity,

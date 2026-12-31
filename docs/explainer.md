@@ -240,7 +240,7 @@ Each correction made the claim smaller and better supported.
 
 - Short English scenes, mostly small models, three kinds of story. Much of this is exploratory.
 - The inside results cover two models. Nothing here says a model is good or bad in general, and nothing tests safety behaviour.
-- The benchmark is a draft: its numbers are proposals.
+- The benchmark is a draft: its numbers are proposals. The next version asks every question both ways, yes or no and by name.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
 **Next:** what large models still get wrong; and whether a different question also helps with who is taller.

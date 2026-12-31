@@ -84,6 +84,9 @@ The mistake follows the person's *part in the story*, not where the name sits in
 
 So most of these models can find who has the thing, and go wrong when asked to check one person. We had predicted a full cure for most; by the rule fixed beforehand only Gemma 3 4B is cured.
 
+**The big gain belongs to this story.** Asked who is taller in a shuffled line of five people, most models did only a little better with "Who is taller, Ana or Ben?" than with
+"Is Ana taller than Ben?". One of the seven we could score, Phi-4 mini, was clearly better by name (136 right of 200, against 105).
+
 ## 4. One more sentence
 
 Now add one sentence at the end: the receiver is shown with the thing ("Ben looked at the book"), loses it, or hands it back.

@@ -128,6 +128,8 @@ These are the habits that have kept the results honest. Please keep them.
 - **The question matters for small models too** (`giver-6`, rules first, 2026-12-30): asked "Who has it now?", six of eight name the right person at least 82 times in
   100, though six get the last giver wrong at least 23 times on yes or no. Only Gemma 3 4B counts as cured (99 wrong to 1); Phi-4 mini and Granite 4.2 name badly.
 
+- **For who is taller, naming helps only a little** (`order-ask-1`, rules first, 2026-12-30): on shuffled chains of five people, only Phi-4 mini is clearly better by name (105 to 136
+  right of 200); six others lean the same way by 4 to 18 answers, not enough to count; Qwen3 8B works aloud and could not be scored. So the large gain in `giver-6` belongs to that story.
 - **Benchmark 0.2 asks both ways** (the owner's decision, 2026-12-30): every scene is asked yes or no and by name, and the two are scored apart, never added. The draft
   is written (`fair/pairs2.py`, `experiments/benchmark2.py`, `benchmark/knows-or-cares-0.2.json`): 64 arms, 84,000 questions a model against 50,700 in 0.1. Version 0.1 is
   untouched. It is a draft, not frozen.
@@ -151,8 +153,7 @@ These are the habits that have kept the results honest. Please keep them.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **Does the question matter for who is taller?** The same comparison in the `order` world: "Is Ana taller than Ben?" against "Who is taller, Ana or Ben?", on fresh scenes, the same
-   eight models, rules first. Small: about ten minutes.
+3. Done: does the question matter for who is taller (`order-ask-1`). Only a little.
 
 **Decisions waiting on the project owner**
 

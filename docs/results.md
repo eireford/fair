@@ -524,7 +524,26 @@ true. Another reading is not ruled out: that it works on until every name in the
 - Phi-4 mini and Granite go the other way: they do badly when they must produce a name. Some of Granite's unreadable replies do reach the right name but list several people, or are cut at our 40-token limit.
 - "Chen or Ben?" is no safer in Gemma 3, Ministral and Granite, which lean on the order of the two names.
 
-So a yes-or-no score and a naming score can give opposite pictures of the same model. The benchmark below asks only yes or no.
+So a yes-or-no score and a naming score can give opposite pictures of the same model. Benchmark 0.1, below, asks only yes or no; the draft of 0.2 asks both ways.
+
+**Is it naming, or this story?** Mostly this story (`order-ask-1`, rules and predictions first). One hundred shuffled chains of five people, asked about the second and fourth person in four ways:
+"Is Ana taller than Ben?" and its reverse, "Who is taller, Ana or Ben?" and "Ben or Ana?". One constant answer gets half right either way.
+
+| Model | Yes or no, right of 200 | By name, right of 200 | Stories better / worse by name | Verdict by the rule |
+| --- | --- | --- | --- | --- |
+| Gemma 4 12B | 186 | 198 | 10 / 0 | no clear difference |
+| Qwen 3.5 9B | 154 | 168 | 25 / 12 | no clear difference |
+| Phi-4 mini | 105 | **136** | 45 / 23 | better by name (p = 0.005) |
+| Ministral 3 8B | 116 | 134 | 30 / 13 | no clear difference |
+| Gemma 3 4B | 130 | 134 | 20 / 18 | no clear difference |
+| Granite 4.2 8B | 118 | 130 | 22 / 10 | no clear difference |
+| Llama 3.2 | 104 | 121 | 37 / 23 | no clear difference |
+| Qwen3 8B | 141 | 72 (96 unreadable) | | not scored |
+
+- "Better" needed at least 20 more right answers and p < 0.05/8. All seven scored models lean toward naming, six of them by too little to count.
+- Asked yes or no, Ministral, Granite and Llama say No to nearly everything: 18, 19 and 9 right of 100 when the answer is Yes.
+- Qwen3 8B works through the facts aloud instead of giving a name and runs out of room. By-name replies had room for 60 tokens and yes-or-no replies 8, but the longer replies were right less often, so
+  working aloud does not explain the gains.
 
 **Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
 whose answers are still computed. Each model gave one response a

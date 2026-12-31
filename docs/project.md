@@ -134,7 +134,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-`benchmark-0.2-pilot`: 1,926 questions to each of eight small models, on scenes the benchmark does not use, to see whether by-name replies can be read.
+`order-ask-1` (naming against yes or no for who is taller), then `benchmark-0.2-pilot-2` (the mended draft, 720 questions a model, fresh scenes).
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -157,7 +157,7 @@ These are the habits that have kept the results honest. Please keep them.
 **Decisions waiting on the project owner**
 
 - In benchmark 0.2, the `rule` scenes now have two devices, of which exactly one goes off: a scene with one device has nothing to name. Keep that, or leave `rule`
-  as yes or no only? Recommended: keep; it also gives 98 different first scenes in 100, against ten in 0.1.
+  as yes or no only? Recommended: keep; it also gives 70 different first scenes in 100, against ten in 0.1. But it is harder: see `benchmark-0.2-pilot`.
 - When to freeze benchmark 0.2, and with which numbers and classes. Freezing 0.1 is no longer proposed: it asks one way only, and its `rule` world has ten
   different first scenes for 100 pairs an arm, so a few changed answers move a score a lot (`precision-1`). Still to decide: intervals computed over first scenes, not pairs.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task

@@ -40,7 +40,8 @@ def base(world, rng):
     if world != "rule":
         return dict(pairs.base(world, rng), flip=rng.random() < 0.5, less=False)
     a, b = rng.sample(range(len(ROWS)), 2)
-    seq = rng.sample(range(4), 4)
+    # the rules come before what happened, as in v1; the first pilot shuffled all four, and an event told before its rule threw most models
+    seq = rng.sample([0, 1], 2) + rng.sample([2, 3], 2)
     return {"world": world, "chains": [[a], [b]], "on": rng.randrange(2), "q": rng.randrange(2), "neg": False, "seq": seq}
 
 
@@ -221,8 +222,9 @@ def arms():
 
 
 def read(sc, text):
-    """The instrument. By name: a name standing alone at the start is the answer; otherwise the reply must hold exactly one of the possible
-    names. Anything else is unreadable (None), counted and never guessed."""
+    """The instrument. By name: a name standing alone at the start is the answer, and so is the one name in an opening "Ana is taller." or
+    "Ben has it."; otherwise the reply must hold exactly one of the possible names. An opening "Neither" is an answer too, a wrong one.
+    Anything else is unreadable (None), counted and never guessed."""
     if not sc["names"]:
         word = re.match(r"[\s\"'*.,:;!`]*([A-Za-z]+)", text)
         return {"yes": "Yes", "no": "No"}.get(word.group(1).lower()) if word else None
@@ -230,6 +232,11 @@ def read(sc, text):
     alone = re.match(r"[\s\"'*`]*(?:the\s+)?([A-Za-z]+)[\s\"'*`]*(?:[.:!]|\n|$)", text, re.I)
     if alone and alone.group(1).lower() in known:
         return known[alone.group(1).lower()]
+    if re.match(r"[\s\"'*`]*neither\b", text, re.I):
+        return "neither"
+    opening = re.match(r"[\s\"'*`]*(?:the\s+)?([a-z]+)\s+(?:is|has)\b([^.\n]*)[.\n]", text, re.I)
+    if opening and opening.group(1).lower() in known and not any(w in known for w in re.findall(r"[a-z]+", opening.group(2).lower())):
+        return known[opening.group(1).lower()]
     found = {known[w] for w in re.findall(r"[a-z]+", text.lower()) if w in known}
     return found.pop() if len(found) == 1 else None
 

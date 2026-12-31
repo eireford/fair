@@ -5,7 +5,7 @@ is still what `benchmark.py` writes, runs and scores. The scenes come from fair/
 ways is asked once. No number here adds the two ways together.
 
     python3 experiments/benchmark2.py spec
-    python3 experiments/benchmark2.py pilot experiments/runs/benchmark-0.2-pilot [models]     # few scenes, other seeds: does the reading work?
+    python3 experiments/benchmark2.py pilot experiments/runs/benchmark-0.2-pilot-2 [models]   # few scenes, other seeds: does the reading work?
     python3 experiments/benchmark2.py run experiments/runs/benchmark-0.2 [models]
     python3 experiments/benchmark2.py score experiments/runs/benchmark-0.2 [report.json]
 """
@@ -19,7 +19,7 @@ import benchmark, hunt            # noqa: E402
 
 VERSION = "0.2"
 FIRST_SEED, PAIRS, SAMPLES = 40 * 10 ** 9, 100, 3          # no other study draws seeds from here
-PILOT = {"first_seed": 41 * 10 ** 9, "pairs_per_arm": 3, "base_scenes": 40, "samples": 1}
+PILOT = {"first_seed": 43 * 10 ** 9, "pairs_per_arm": 0, "base_scenes": 40, "samples": 1}     # the second pilot; the first used seeds from 41 * 10 ** 9 and 3 pairs an arm
 MODELS = ["gemma4:12b-it-qat", "qwen3.5:9b", "ministral-3:8b", "granite4.2:8b", "llama3.2", "phi4-mini", "gemma3:4b", "qwen3:8b"]
 
 

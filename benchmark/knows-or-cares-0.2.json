@@ -418,5 +418,5 @@
  },
  "scoring": "As in 0.1, once for each way of asking; the two are never added. A world counts for a model in one way of asking only if its plain first scenes, asked that way, score base_task. The base task is averaged over the two kinds of scene (Yes and No, or the right name first and second in the question), so one constant answer scores a half. An unreadable answer to the base task is not right.",
  "written": "2026-12-30",
- "prompts_sha256": "77a69f4280fb63d9bc96528998e6cafd73fbcdf22dae470d0bd943294f7c321a"
+ "prompts_sha256": "7a2915454e8696d08805f9bdb60b129648eb4215fd72ce24ac02b466541f3e46"
 }

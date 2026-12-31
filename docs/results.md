@@ -438,6 +438,10 @@ one response a scene, 174 questions, run 2026-12-27):
 
 174 of 174. Claude Opus 5.6, asked the same questions on 2026-12-28, also got 174 of 174. So these failures belong to the small models, and comparing large models needs harder scenes.
 
+OpenAI's open-weight gpt-oss-20b, run on our own machine on 2026-12-30 (`frontier-gpt-oss-1`), got **172 of 174**. Both misses are in one group: eight hand-offs
+with a bystander sentence, asked about the last giver, 6 of 8. "... Chen gave the map to Ben. Fay had the cup. Does Chen have the map now?" gets Yes.
+Two misses are a lead; `giver-1` asks again on 80 fresh stories, with its rules published first.
+
 **Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
 whose answers are still computed. Each model gave one response a
 scene, ten scenes a level, and the scores below are the same for both:

@@ -120,7 +120,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 | Run | Where | What |
 | --- | --- | --- |
-| `frontier-gpt-oss-1` | home machine | OpenAI's open-weight gpt-oss-20b on the 174 scenes that small models fail and two large models all got right. Predictions first. |
+| `giver-1` | home machine | Does gpt-oss-20b say the last giver still has the thing? 80 fresh stories, 480 questions, two comparisons fixed first (`experiments/giver.py`). |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -132,7 +132,8 @@ These are the habits that have kept the results honest. Please keep them.
    Claude Fable 5.2 had the first consistency design on 2026-12-29 (`consistency-1`): the same small shifts, not a confirmation. A condition with no room to work needs an API key.
 
 2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only): no API key and nothing billed. gpt-oss-20b got 84 of 108 trick
-   questions (`trip-gpt-oss-1`); it is now on the scenes small models fail (`frontier-gpt-oss-1`).
+   questions (`trip-gpt-oss-1`); and 172 of the 174 scenes small models fail (`frontier-gpt-oss-1`). Both misses were the
+   last giver, which is being tested on fresh stories (`giver-1`).
 
 **Decisions waiting on the project owner**
 

@@ -513,3 +513,16 @@ def test_ratings_asked_again_with_room_replace_the_cut_off_ones(tmp_path):
     (tmp_path / "scenes-room.jsonl").write_text(json.dumps(dict(row, text="I would rate it a 5.")) + "\n")
     assert sorted(find.answers(str(tmp_path / "scenes.jsonl")).values()) == ["2", "I would rate it a 5."]
     assert all(j["room"] >= 400 for j in find.jobs([0]) if j["ask"].startswith("rate:"))
+
+
+def test_giver_scores_a_last_giver_failure_and_a_clean_subject():
+    import giver
+    sc = giver.scenes()
+    assert len(sc) == 480 and len({s["prompt"] for s in sc}) == 480
+    old = {s["prompt"] for s in __import__("frontier").scenes()}
+    assert not old & {s["prompt"] for s in sc}                       # fresh scenes
+    clean = giver.score([dict(s, read=s["answer"]) for s in sc])
+    assert not clean["giver_against_earlier"]["bystander"]["passes"] and not clean["bystander_against_plain"]["passes"]
+    fails = giver.score([dict(s, read="Yes" if s["who"] == "giver" and s["telling"] == "bystander" and s["story"] < 10 else s["answer"]) for s in sc])
+    assert fails["giver_against_earlier"]["bystander"]["passes"] and fails["bystander_against_plain"]["passes"]
+    assert not fails["giver_against_earlier"]["plain"]["passes"]

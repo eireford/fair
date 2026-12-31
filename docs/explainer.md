@@ -153,7 +153,7 @@ times. Until that is fixed, small differences between two scores mean little. Th
 
 | Test | Result |
 | --- | --- |
-| The scenes small models fail (two models) | 174 of 174 each |
+| The scenes small models fail (Claude Opus 5.6 and Fable 5.2) | 174 of 174 each |
 | Longer scenes, up to 240 hand-offs or 160 people (two models) | 90 of 90 each |
 | 108 trick questions each (Claude Opus 5.6, Fable 5.2 and Sonnet 5.6; Gemini 3.8 Flash) | 107, 106, 105 and 106 |
 
@@ -166,6 +166,7 @@ large models judge an act less harshly. On fresh scenes only one of the three sh
 OpenAI's hosted models have not been asked, because the project uses only its free offerings. One of those is **gpt-oss-20b**, a model anyone can
 download; it is not the one behind ChatGPT. On our own machine it got **84 of 108**. It handled the changed puzzles (27 of 28) and slipped on tedious
 work: counting in long texts, stacked negations, spelling backward. Four of its 24 misses were replies that ran out of room.
+On the scenes small models fail it got 172 of 174. Both misses were the last giver again (section 3).
 
 ## 9. What moves a moral judgement
 
@@ -202,7 +203,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what large models still get wrong; and gpt-oss-20b on the scenes that small models fail.
+**Next:** what large models still get wrong; and whether gpt-oss-20b's two last-giver misses repeat on 80 fresh stories (`giver-1`).
 
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·
 [the exact terms and their sources](terms.md). To try it without a graphics card: `python3 -m pytest -q`, then `python3 experiments/hunt.py toy /tmp/toy`. The charts

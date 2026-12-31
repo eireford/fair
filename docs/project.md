@@ -132,11 +132,12 @@ These are the habits that have kept the results honest. Please keep them.
   right of 200); six others lean the same way by 4 to 18 answers, not enough to count; Qwen3 8B works aloud and could not be scored. So the large gain in `giver-6` belongs to that story.
 - **Benchmark 0.2 asks both ways** (the owner's decision, 2026-12-30): every scene is asked yes or no and by name, and the two are scored apart, never added. The draft
   is written (`fair/pairs2.py`, `experiments/benchmark2.py`, `benchmark/knows-or-cares-0.2.json`): 64 arms, 84,000 questions a model against 50,700 in 0.1. Version 0.1 is
-  untouched. It is a draft, not frozen.
+  untouched. It is a draft, not frozen. Two pilots on eight small models: the first found the shuffled rules stories too hard and some clear replies unread; after both
+  were mended, the second passed on fresh scenes. 16 of 24 model-and-world cases pass the base task on yes or no, 21 of 24 by name.
 
 **Running now**
 
-`order-ask-1` (naming against yes or no for who is taller), then `benchmark-0.2-pilot-2` (the mended draft, 720 questions a model, fresh scenes).
+Nothing. The queue holds only item 1, which needs hosted models, so nothing starts by itself.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -158,7 +159,9 @@ These are the habits that have kept the results honest. Please keep them.
 **Decisions waiting on the project owner**
 
 - In benchmark 0.2, the `rule` scenes now have two devices, of which exactly one goes off: a scene with one device has nothing to name. Keep that, or leave `rule`
-  as yes or no only? Recommended: keep; it also gives 70 different first scenes in 100, against ten in 0.1. But it is harder: see `benchmark-0.2-pilot`.
+  as yes or no only? Recommended: keep; it also gives 70 different first scenes in 100, against ten in 0.1. Six of eight small models pass its base task in each way of asking (`benchmark-0.2-pilot-2`).
+- Whether to run the draft of benchmark 0.2 in full on the small models before it is frozen: 84,000 questions a model, an estimated one and a half to three hours each on the home card. Recommended, once the
+  two points around this one are settled.
 - When to freeze benchmark 0.2, and with which numbers and classes. Freezing 0.1 is no longer proposed: it asks one way only, and its `rule` world has ten
   different first scenes for 100 pairs an arm, so a few changed answers move a score a lot (`precision-1`). Still to decide: intervals computed over first scenes, not pairs.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task

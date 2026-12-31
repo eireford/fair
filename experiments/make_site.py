@@ -22,7 +22,7 @@ runs = [dict(r, n=i) for i, r in enumerate(runs)]
 rows = "\n".join(
     '<tr><td class="nowrap">%s</td><td><b>%s</b><div class="q">%s</div></td><td><span class="pill %s">%s</span>%s</td><td>%s</td><td>%s</td></tr>'
     % (e(r["date"][5:]), e(r["id"]), e(r["question"]), kind(r).replace(" ", "-"), kind(r),
-       '<div class="q">%s</div>' % e(r["status"]) if r["status"] != kind(r) else "", e(r["found"]), e(r["next"]))
+       '<div class="q">%s</div>' % e(r["status"]) if r["status"] != kind(r) else "", e(r.get("found", "Running.")), e(r.get("next", "")))
     for r in sorted(runs, key=lambda r: (order[kind(r)], -r["n"])))
 count = {s: sum(kind(r) == s for r in runs) for s in order}
 open_runs = "".join("<li><b>%s</b>: %s</li>" % (e(r["id"]), e(r["question"])) for r in runs if kind(r) in ("running", "planned")) \

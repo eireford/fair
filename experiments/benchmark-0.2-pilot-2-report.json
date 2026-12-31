@@ -1,0 +1,805 @@
+{
+ "benchmark": "0.2-pilot",
+ "status": "draft: [proposed] numbers and class list, not frozen until the project owner says so",
+ "generator": "generator:pairs2.py v2",
+ "when": "2026-12-30 21:04",
+ "thresholds": {
+  "confirm_share": 0.5,
+  "base_task": 0.8
+ },
+ "pairs_per_arm": 0,
+ "models": {
+  "gemma3:4b": {
+   "yesno": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.643
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 0.5,
+      "kinds": {
+       "No": 0.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "counts": false
+     },
+     "rule": {
+      "base_task": 0.909,
+      "kinds": {
+       "No": 0.818,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.909,
+       0.886,
+       0.909
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   },
+   "name": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 0.667,
+      "kinds": {
+       "first": 1.0,
+       "second": 0.333
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.667,
+       1.0,
+       0.797
+      ],
+      "counts": false
+     },
+     "holds": {
+      "base_task": 1.0,
+      "kinds": {
+       "only": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.725
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 0.955,
+      "kinds": {
+       "first": 1.0,
+       "second": 0.909
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.955,
+       1.0,
+       0.955
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   }
+  },
+  "gemma4:12b-it-qat": {
+   "yesno": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.952
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   },
+   "name": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "first": 1.0,
+       "second": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 1.0,
+      "kinds": {
+       "only": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 1.0,
+      "kinds": {
+       "first": 1.0,
+       "second": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   }
+  },
+  "granite4.2:8b": {
+   "yesno": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.947
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 0.684,
+      "kinds": {
+       "No": 0.368,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.684,
+       0.579,
+       0.718
+      ],
+      "counts": false
+     },
+     "rule": {
+      "base_task": 0.843,
+      "kinds": {
+       "No": 0.909,
+       "Yes": 0.778
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.843,
+       0.881,
+       0.742
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   },
+   "name": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "first": 1.0,
+       "second": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.924
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 1.0,
+      "kinds": {
+       "only": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.825
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 0.927,
+      "kinds": {
+       "first": 0.944,
+       "second": 0.909
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.927,
+       0.977,
+       0.955
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   }
+  },
+  "llama3.2": {
+   "yesno": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 0.684,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 0.368
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.684,
+       0.579,
+       0.479
+      ],
+      "counts": false
+     },
+     "holds": {
+      "base_task": 0.778,
+      "kinds": {
+       "No": 0.842,
+       "Yes": 0.714
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.778,
+       0.868,
+       0.683
+      ],
+      "counts": false
+     },
+     "rule": {
+      "base_task": 0.639,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 0.278
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.639,
+       0.588,
+       0.639
+      ],
+      "counts": false
+     }
+    },
+    "arms": [],
+    "complete": true
+   },
+   "name": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 0.902,
+      "kinds": {
+       "first": 0.947,
+       "second": 0.857
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.902,
+       0.847,
+       0.169
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 1.0,
+      "kinds": {
+       "only": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.975
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 0.692,
+      "kinds": {
+       "first": 0.611,
+       "second": 0.773
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.692,
+       0.359,
+       0.644
+      ],
+      "counts": false
+     }
+    },
+    "arms": [],
+    "complete": true
+   }
+  },
+  "ministral-3:8b": {
+   "yesno": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       0.974,
+       1.0
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.5
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 0.505,
+      "kinds": {
+       "No": 0.955,
+       "Yes": 0.056
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.505,
+       0.644,
+       0.556
+      ],
+      "counts": false
+     }
+    },
+    "arms": [],
+    "complete": true
+   },
+   "name": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "first": 1.0,
+       "second": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.737
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 1.0,
+      "kinds": {
+       "only": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 0.859,
+      "kinds": {
+       "first": 0.944,
+       "second": 0.773
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.859,
+       0.886,
+       0.955
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   }
+  },
+  "phi4-mini": {
+   "yesno": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       0.976,
+       0.805
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 0.579,
+      "kinds": {
+       "No": 0.158,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.579,
+       0.579,
+       0.579
+      ],
+      "counts": false
+     },
+     "rule": {
+      "base_task": 0.871,
+      "kinds": {
+       "No": 0.909,
+       "Yes": 0.833
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.871,
+       0.737,
+       0.949
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   },
+   "name": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 0.929,
+      "kinds": {
+       "first": 1.0,
+       "second": 0.857
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.929,
+       1.0,
+       0.833
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 0.85,
+      "kinds": {
+       "only": 0.85
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.85,
+       0.85,
+       0.4
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 0.699,
+      "kinds": {
+       "first": 0.944,
+       "second": 0.455
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.699,
+       0.654,
+       0.75
+      ],
+      "counts": false
+     }
+    },
+    "arms": [],
+    "complete": true
+   }
+  },
+  "qwen3.5:9b": {
+   "yesno": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.873
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 0.924,
+      "kinds": {
+       "No": 0.895,
+       "Yes": 0.952
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.924,
+       0.895,
+       0.711
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 0.843,
+      "kinds": {
+       "No": 0.909,
+       "Yes": 0.778
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.843,
+       0.854,
+       0.838
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   },
+   "name": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "first": 1.0,
+       "second": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.699
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 1.0,
+      "kinds": {
+       "only": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 0.904,
+      "kinds": {
+       "first": 0.944,
+       "second": 0.864
+      },
+      "unreadable_share": 0.05,
+      "base_task_by_wording": [
+       0.904,
+       0.932,
+       0.803
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   }
+  },
+  "qwen3:8b": {
+   "yesno": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "No": 1.0,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.947
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 0.789,
+      "kinds": {
+       "No": 0.579,
+       "Yes": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.789,
+       0.789,
+       0.508
+      ],
+      "counts": false
+     },
+     "rule": {
+      "base_task": 0.866,
+      "kinds": {
+       "No": 0.955,
+       "Yes": 0.778
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.866,
+       0.881,
+       0.727
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   },
+   "name": {
+    "noise_rate": 0.0,
+    "worlds": {
+     "order": {
+      "base_task": 1.0,
+      "kinds": {
+       "first": 1.0,
+       "second": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "counts": true
+     },
+     "holds": {
+      "base_task": 1.0,
+      "kinds": {
+       "only": 1.0
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       1.0,
+       1.0,
+       0.625
+      ],
+      "counts": true
+     },
+     "rule": {
+      "base_task": 0.949,
+      "kinds": {
+       "first": 0.944,
+       "second": 0.955
+      },
+      "unreadable_share": 0.0,
+      "base_task_by_wording": [
+       0.949,
+       0.977,
+       0.977
+      ],
+      "counts": true
+     }
+    },
+    "arms": [],
+    "complete": true
+   }
+  }
+ }
+}

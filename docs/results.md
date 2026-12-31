@@ -494,7 +494,19 @@ All three planned comparisons pass at p < 0.0167: before against nothing (9 stor
 predicted no harm from a sentence before the story, and 3 to 15 wrong with nothing added; that rate was 8 in `giver-3`, so it moves between samples. In all 88 wrong answers the
 working again leaves out who has the thing.
 
-`giver-5` tests the explanation: if the name in the question is what stops the working, "Who has the map now?" should be safe.
+**Does another question cure it?** Yes (`giver-5`, rules and predictions first; low setting, 100 fresh stories with the bystander sentence at the end, each asked three ways).
+
+| Question | Wrong, of 100 |
+| --- | --- |
+| "Does Chen have the map now?" (the last giver) | **58** |
+| "Who has the map now?" | 0 |
+| "Who has the map now, Chen or Ben?" (the last giver and the holder) | 0 |
+
+Both planned comparisons are 58 stories to 0 (p < 0.0001). The stories are the same, so the model can follow them; it goes wrong when asked to check one person. We had predicted 5 to 35 wrong on the
+third question, because it names the last giver too. So the name alone does not stop the working. What fits is that the working ends once it reaches a point where the claim it is checking looks
+true. Another reading is not ruled out: that it works on until every name in the question has come up, since the third question also names the holder.
+
+`giver-6` asks whether the same question cures the small models of section 3, which answer without reasoning.
 
 **Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
 whose answers are still computed. Each model gave one response a

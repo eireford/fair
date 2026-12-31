@@ -123,12 +123,14 @@ These are the habits that have kept the results honest. Please keep them.
   stories, the second-last in 34, the fourth in 2; without it 8, 0 and 1. The sentence brings it on (50 stories to 2).
 - **Place and words both count** (`giver-4`, rules first, 2026-12-30): on low, wrong on the last giver in 0 of 100 stories with nothing added, 25 with a neutral
   sentence at the end, 54 with an owner sentence at the end, 9 with that sentence at the start.
+- **"Who has it?" cures it** (`giver-5`, rules first, 2026-12-30): on low, the same 100 stories go wrong 58 times with "Does Chen have the map now?" and 0 times
+  with "Who has the map now?" or "Who has the map now, Chen or Ben?".
 
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
-| `giver-5` | home machine | Does a question that names nobody ("Who has the map now?") cure gpt-oss-20b's mistake? 100 fresh stories, 300 questions, two tests fixed first (`experiments/giver5.py`). |
+| `giver-6` | home machine | Does asking "Who has it now?" cure the last-giver mistake in eight small models? 100 fresh stories, 3,200 questions, verdict rules fixed first (`experiments/giver6.py`). |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -142,7 +144,8 @@ These are the habits that have kept the results honest. Please keep them.
 2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only): no API key and nothing billed. gpt-oss-20b got 84 of 108 trick
    questions (`trip-gpt-oss-1`); and 172 of the 174 scenes small models fail (`frontier-gpt-oss-1`). Both misses were the
    last giver, confirmed on fresh stories (`giver-1`); more reasoning stops it (`giver-2`); its
-   working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); whether a question without a name cures it is `giver-5`.
+   working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
+   (`giver-5`); whether that cures the small models too is `giver-6`.
 
 **Decisions waiting on the project owner**
 

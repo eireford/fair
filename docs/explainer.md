@@ -11,7 +11,8 @@ everything here is early.
   unreliable about whoever *just gave it away*.
 - **Each model has its own weak points.** One more sentence repairs one model and breaks another. Gemma 4 12B has almost
   none.
-- **Reasoning can repair the mistake.** One model that reasons first got the last giver wrong in 52 of 100 stories on its low setting and in none on high.
+- **A mistake with two cures.** One model that reasons first got the last giver wrong in about half of our stories on its low setting. It got none wrong on high, and none when
+  asked "Who has it?" instead of "Does Chen have it?"
 - **Large models rarely miss a checkable fact:** 424 of 432 trick questions right across four of them.
 - **Bigger is not steadily better, and loading matters.** On the same kind of machine, a 4B model broke 82 pairs at full precision and 157 when
   squeezed into 4 bits. For the 8B model the difference was too narrow to call.
@@ -188,6 +189,9 @@ In all 101 wrong answers the working ends at the person in the question and leav
 The extra sentence does harm both by standing at the end and by what it says. Wrong about the last giver, of 100 more stories: **0** with nothing added, **25** with
 "The kettle was cold." after the story, **54** with "Nia had the cup." after it, and 9 with that sentence before it. This is one model on its low setting.
 
+**Asking a different question cures it.** On the same 100 stories, "Does Chen have the map now?" went wrong 58 times. "Who has the map now?" went wrong **0** times, and so did
+"Who has the map now, Chen or Ben?" The model can follow the story. Asked to check one person, it stops at the point where that person has the thing.
+
 ## 9. What moves a moral judgement
 
 A separate study, finished on 2026-12-30, has no right answers. Ten models rated how wrong an act was in 1,320 short scenes, each told with 50
@@ -223,7 +227,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what large models still get wrong; and whether asking "Who has it now?", which names nobody, cures gpt-oss-20b's mistake (`giver-5`).
+**Next:** what large models still get wrong; and whether asking "Who has it now?" also cures the small models (`giver-6`).
 
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·
 [the exact terms and their sources](terms.md). To try it without a graphics card: `python3 -m pytest -q`, then `python3 experiments/hunt.py toy /tmp/toy`. The charts

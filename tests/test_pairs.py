@@ -576,3 +576,16 @@ def test_giver5_reads_names_and_scores_a_cure():
     assert all(t["passes"] for t in cured["tests"].values()) and cured["wrong"]["open"] == 0
     still = giver5.score([dict(s, text="Yes" if s["way"] == "yes or no" else s["giver"]) for s in sc])
     assert not any(t["passes"] for t in still["tests"].values()) and still["wrong_and_says_the_giver"]["open"] == 100
+
+
+def test_giver6_verdicts_on_made_up_models():
+    import giver6
+    sc = giver6.scenes()
+    assert len(sc) == 400 and len({s["prompt"] for s in sc}) == 400
+    def verdict(f):
+        return giver6.score({(s["story"], s["ask"]): f(s) for s in sc})["verdict"]
+    assert verdict(lambda s: s["answer"]) == "no mistake to cure"
+    assert verdict(lambda s: "Yes" if s["ask"] in ("holder", "giver") else s["answer"]) == "cured"
+    assert verdict(lambda s: "Yes" if s["ask"] in ("holder", "giver") else s["giver"]) == "not cured"
+    assert verdict(lambda s: "Yes" if s["ask"] in ("holder", "giver") else s["answer"] if s["story"] % 2 else s["owner"]) == "better, not cured"
+    assert verdict(lambda s: "No" if s["ask"] in ("holder", "giver") else s["answer"]) == "not scored"

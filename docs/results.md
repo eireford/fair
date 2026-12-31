@@ -467,7 +467,21 @@ where the story goes on "Lena gave the cup to Chen. ...":
 > Chain: Jun->Ben->Ana->Hana->Fay->Ravi->Eli->Lena. So Lena has cup.
 
 So here the answer agrees with the working, and the working is what falls short. That is the opposite of Ministral 3 in `slip-1`, whose working is right and whose answer is not.
-Whether a written trace is what truly drives an answer cannot be settled by reading it. `giver-3` asks whether the trace stops at the person asked about or loses the last hand-off.
+Whether a written trace is what truly drives an answer cannot be settled by reading it.
+
+**Where does the working stop?** At the person asked about (`giver-3`, rules and predictions first; low setting, 100 fresh stories). Wrong, of 100:
+
+| Told | Fourth giver | Second-last giver | Last giver |
+| --- | --- | --- | --- |
+| Plain | 1 | 0 | 8 |
+| With the bystander sentence | 2 | **34** | **56** |
+
+- If it only lost the last hand-off, the second-last giver would be safe. It is wrong 34 times, and there the working leaves out two hand-offs. We had predicted at most 15.
+- Nearness to the end matters: the last giver is worse than the second-last (36 stories to 14, p = 0.001).
+- The bystander sentence brings the mistake on (50 stories to 2, p < 0.0001). `giver-1` had found this only weakly.
+- In all 101 wrong answers the reasoning never names the person the thing went to next.
+
+`giver-4` asks whether the sentence does this by what it says or by where it stands.
 
 **Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
 whose answers are still computed. Each model gave one response a

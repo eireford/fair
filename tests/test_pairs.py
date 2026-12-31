@@ -551,3 +551,15 @@ def test_giver3_tells_the_last_hand_off_from_the_person_asked_about():
     assert drops["last_against_second"]["passes"] and drops["bystander_against_plain"]["passes"]
     stops = giver3.score([dict(s, read="Yes") for s in sc])
     assert not stops["last_against_second"]["passes"] and not stops["bystander_against_plain"]["passes"]
+
+
+def test_giver4_tells_the_words_of_the_extra_sentence_from_its_place():
+    import giver3, giver4
+    sc = giver4.scenes()
+    assert len(sc) == 400 and len({s["prompt"] for s in sc}) == 400 and all(s["answer"] == "No" for s in sc)
+    assert not {s["prompt"] for s in giver3.scenes()} & {s["prompt"] for s in sc}
+    def passes(bad):
+        return [t["passes"] for t in giver4.score([dict(s, read="Yes" if s["telling"] in bad else "No") for s in sc])["tests"].values()]
+    assert passes([]) == [False, False, False]
+    assert passes(["owner after", "neutral after"]) == [False, True, False]                  # its place
+    assert passes(["owner after", "owner before"]) == [True, False, True]                    # its words

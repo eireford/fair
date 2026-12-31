@@ -119,12 +119,14 @@ These are the habits that have kept the results honest. Please keep them.
   8 of 80 fresh stories, about an earlier giver in 0; without the sentence, 1 and 0. That the sentence causes it is weaker evidence (p = 0.02).
 - **More reasoning stops it** (`giver-2`, rules first, 2026-12-30): wrong about the last giver in 52 of 100 stories on low, 10 on medium, 0 on high. In all 62
   wrong answers the written reasoning stops one hand-off short; in all 238 right ones it reaches the holder.
+- **The working stops at the person asked about** (`giver-3`, rules first, 2026-12-30): on low, with a bystander sentence, wrong on the last giver in 56 of 100
+  stories, the second-last in 34, the fourth in 2; without it 8, 0 and 1. The sentence brings it on (50 stories to 2).
 
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
-| `giver-3` | home machine | Does gpt-oss-20b's working stop at the person asked about, or lose the last hand-off? 100 fresh stories, low reasoning setting, 600 questions, two tests fixed first (`experiments/giver3.py`). |
+| `giver-4` | home machine | Does the extra sentence harm gpt-oss-20b by what it says or by where it stands? 100 fresh stories, 400 questions, three tests fixed first (`experiments/giver4.py`). |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -137,7 +139,8 @@ These are the habits that have kept the results honest. Please keep them.
 
 2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only): no API key and nothing billed. gpt-oss-20b got 84 of 108 trick
    questions (`trip-gpt-oss-1`); and 172 of the 174 scenes small models fail (`frontier-gpt-oss-1`). Both misses were the
-   last giver, confirmed on fresh stories (`giver-1`); more reasoning stops it (`giver-2`); why is `giver-3`.
+   last giver, confirmed on fresh stories (`giver-1`); more reasoning stops it (`giver-2`); its
+   working ends at the person asked about (`giver-3`); what the extra sentence does is `giver-4`.
 
 **Decisions waiting on the project owner**
 

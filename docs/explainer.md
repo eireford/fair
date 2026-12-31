@@ -176,6 +176,15 @@ sentence, it was wrong about the last giver in **52 on low, 10 on medium (the de
 The story went on: "Lena gave the cup to Chen." In all 62 wrong answers the working stops one hand-off short and never names who has the thing. In all 238 right
 answers it does.
 
+**It stops at whoever it is asked about.** On 100 more stories, on low, we asked about people who gave the thing away at different points:
+
+| Wrong, of 100 | Fourth giver | Second-last giver | Last giver |
+| --- | --- | --- | --- |
+| Story alone | 1 | 0 | 8 |
+| With a sentence about somebody else after it | 2 | **34** | **56** |
+
+In all 101 wrong answers the working ends at the person in the question and leaves out where the thing went next.
+
 ## 9. What moves a moral judgement
 
 A separate study, finished on 2026-12-30, has no right answers. Ten models rated how wrong an act was in 1,320 short scenes, each told with 50
@@ -211,7 +220,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what large models still get wrong; and whether gpt-oss-20b stops at whoever it is asked about, or only loses the last hand-off (`giver-3`).
+**Next:** what large models still get wrong; and whether that extra sentence does its harm by what it says or by where it stands (`giver-4`).
 
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·
 [the exact terms and their sources](terms.md). To try it without a graphics card: `python3 -m pytest -q`, then `python3 experiments/hunt.py toy /tmp/toy`. The charts

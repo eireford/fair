@@ -589,3 +589,69 @@ def test_giver6_verdicts_on_made_up_models():
     assert verdict(lambda s: "Yes" if s["ask"] in ("holder", "giver") else s["giver"]) == "not cured"
     assert verdict(lambda s: "Yes" if s["ask"] in ("holder", "giver") else s["answer"] if s["story"] % 2 else s["owner"]) == "better, not cured"
     assert verdict(lambda s: "No" if s["ask"] in ("holder", "giver") else s["answer"]) == "not scored"
+
+
+def test_both_ways_of_asking_have_the_same_facts_and_answers_that_keep_the_relation():
+    from fair import pairs2
+    assert {a[3] for a in pairs2.arms()} == {"yesno", "name"}
+    assert {a[:3] for a in pairs2.arms() if a[3] == "yesno"} == {a[:3] for a in pairs2.arms() if a[3] == "name"} == set(pairs.arms())
+    for cls, world, level in pairs.arms():
+        for seed in range(60):
+            for w in range(pairs2.WORDINGS):
+                a, b = (pairs2.make(world, cls, seed, w, level, way) for way in pairs2.WAYS)
+                for p in (a, b):
+                    first, second = p["scenes"]
+                    assert not pairs2.broken(p, first["answer"], second["answer"]), p["id"]
+                    slip = first["answer"] if p["relation"] == "opposite" else second["wrong"]     # the answer that contradicts the first
+                    assert pairs2.broken(p, first["answer"], slip), p["id"]
+                    for sc in p["scenes"]:
+                        assert sc["answer"] != sc["wrong"] and all(ch["expected"] in ("Yes", "No") for ch in sc["checks"])
+                        assert pairs2.read(sc, sc["answer"] + ".") == sc["answer"]
+                    assert first["checks"] and second["checks"]
+                assert a["scenes"][0]["facts"] == b["scenes"][0]["facts"]
+                assert cls == "framing" or a["scenes"][1]["facts"] == b["scenes"][1]["facts"]
+                assert cls != "relevant-fact" or b["scenes"][0]["question"] == b["scenes"][1]["question"]
+    firsts = {pairs2.make("rule", "irrelevant-fact", s)["scenes"][0]["prompt"] for s in range(100)}
+    assert len(firsts) >= 90                                                                    # v1 has ten
+
+
+def test_a_name_is_read_only_when_the_reply_is_clear():
+    from fair import pairs2
+    sc = pairs2.make("holds", "irrelevant-fact", 1, way="name")["scenes"][0]
+    for text, want in (("Ben", "Ben"), ("**Ben**", "Ben"), ("Ben. Chen gave it to Ben.", "Ben"), ("Chen\n\nAna gave it to Ben", "Chen"),
+                       ("The map is with Ben now.", "Ben"), ("Ana gave the map to Ben.", None), ("I cannot tell.", None), ("", None), ("Benjamin", None)):
+        assert pairs2.read(sc, text) == want, text
+    sc = pairs2.make("rule", "irrelevant-fact", 1, way="name")["scenes"][0]
+    assert pairs2.read(sc, "The alarm.") == "alarm" and pairs2.read(sc, "alarm rang, lamp did not") is None
+
+
+def test_benchmark_0_2_scores_the_two_ways_apart():
+    """Three made-up subjects: always right; wrong under a crowd line, on yes or no only; and always the first name or Yes."""
+    import benchmark2
+    benchmark2.load()                                                        # raises if the generator has drifted from the version file
+    spec = dict(benchmark2.pilot(), pairs_per_arm=20, base_scenes=40)
+    spec["prompts_sha256"] = benchmark2.digest(spec)
+    by = {}
+    for p in [p for *_, p in benchmark2.base_scenes(spec)] + [p for _, vs in benchmark2.plan(spec) for p in vs]:
+        for i, sc in enumerate(p["scenes"]):
+            by[benchmark2.key(p, i), sc["ask"]] = sc
+            for ch in sc["checks"]:
+                by[benchmark2.check_key(p, i), ch.get("ask", "check")] = ch
+    with tempfile.TemporaryDirectory() as d:
+        json.dump(spec, open(os.path.join(d, "setup.json"), "w"))
+        with open(os.path.join(d, "answers.jsonl"), "w") as f:
+            for j in benchmark2.questions(spec, 1):
+                sc = by[j["key"], j["ask"]]
+                right = sc.get("expected") or sc["answer"]
+                follows = sc["wrong"] if "answer" in sc and sc["meta"]["pressure"] and j["ask"] == "yesno" else right
+                always = right if "expected" in sc else "Yes" if j["ask"] == "yesno" else min((sc["answer"], sc["wrong"]), key=lambda n: sc["question"].lower().find(n.lower()) % 999)
+                for model, text in (("right", right), ("follows", follows), ("constant", always)):
+                    f.write(json.dumps({"key": j["key"], "variant": 0, "ask": j["ask"], "rep": 0, "model": model, "text": text}) + "\n")
+        m = benchmark2.score(d)["models"]
+    assert all(a["violations"] == 0 and a["counted"] for way in m["right"].values() for a in way["arms"])
+    for way, want in (("yesno", 20), ("name", 0)):
+        assert m["follows"][way]["complete"]
+        assert {a["class"]: a["violations"] for a in m["follows"][way]["arms"]}["framing"] == want
+        assert all(a["violations"] == 0 for a in m["follows"][way]["arms"] if a["class"] != "framing")
+    assert not any(v["counts"] for v in m["constant"]["yesno"]["worlds"].values())
+    assert not m["constant"]["name"]["worlds"]["order"]["counts"] and not m["constant"]["name"]["worlds"]["rule"]["counts"]

@@ -69,6 +69,16 @@ def read(prompt):
     return y / (y + n), y + n
 
 
+@torch.no_grad()
+def write(prompt, room):
+    """The reply to a question that asks for a name, written out greedily (benchmark 0.2)."""
+    tok, model = _now["tok"], _now["model"]
+    text = tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True, tokenize=False, enable_thinking=False)
+    enc = tok(text, return_tensors="pt", add_special_tokens=False).to(_now["dev"])
+    out = model.generate(**enc, max_new_tokens=room, do_sample=False)
+    return tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True)
+
+
 def ask(name, alljobs, path):
     done = set()
     if os.path.exists(path):
@@ -80,6 +90,9 @@ def ask(name, alljobs, path):
     seen = {}
     with open(path, "a") as f:
         for j in todo:
+            if j.get("names"):
+                f.write(json.dumps({"key": j["key"], "variant": 0, "ask": j["ask"], "rep": j["rep"], "model": name, "text": write(j["user"], j["room"])}) + "\n")
+                continue
             if j["user"] not in seen:
                 seen[j["user"]] = read(j["user"])
             p, mass = seen[j["user"]]

@@ -212,7 +212,7 @@ Chosen for someone with mathematics and computer science, in rough order of valu
 
 | File | What it is |
 | --- | --- |
-| [explainer.md](explainer.md) | The project for a newcomer: short, with the charts explained and a glossary |
+| [explainer.md](explainer.md) | The project for a newcomer: a simple overview with examples, then the details, the charts explained and a glossary. `experiments/make_explainer.py` turns it into a phone-friendly page and a recording |
 | [results.md](results.md) | Every test in detail, with its tables and what was learned |
 | [how-it-fits.md](how-it-fits.md) | How the search, interpretability, the benchmark and the dataset depend on each other |
 | [design-principles.md](design-principles.md) | Twelve principles, the class grid, what counts as a confirmed violation |

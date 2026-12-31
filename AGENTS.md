@@ -19,7 +19,8 @@ project also reads inside two open models (probes, logit lens, patching, steerin
 behaviour from outside and which have causal evidence from inside.
 
 **For people (2026-12-27, Eire is bringing in a collaborator): `docs/explainer.md` is the project for a newcomer,
-kept short, with explained charts and a glossary; `docs/results.md` holds every test in detail; the charts are drawn by
+simple overview with examples first (written for software engineers, 2026-12-31), details below, with explained charts and a glossary; after any change to it run
+`python3 experiments/make_explainer.py audio`, which rebuilds its phone-friendly page `site/explainer/` and the recording of it read aloud, then update that artifact (slug ffe36d0e-be82-428a-8f33-eea7d0e4e7ec, private; the MP3s in `site/explainer/listen/` are not committed); `docs/results.md` holds every test in detail; the charts are drawn by
 `experiments/figures.py`; and `docs/project.md` is the project guide: the pipeline, the working rules, what
 is running, the queue of work in order, decisions waiting on Eire, known debt.** Keep both current: when a run
 changes what the explainer says, change the explainer; when the state of work changes, change the guide's "Where

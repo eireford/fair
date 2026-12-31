@@ -1,11 +1,82 @@
 # Knows or Cares, explained
 
-*Do models use facts they can read?* This is the short account, for someone new to the project. The full one, with every
-test and table, is [Results in detail](results.md); words that may be new are in the [glossary](#appendix-glossary).
-Every scene and response quoted here comes from a real run. Last updated 2026-12-30; the project began on 2026-12-22, so
-everything here is early.
+*Do models use facts they can read?*
 
-## The short version
+A small AI model can read seven plain sentences and still get a simple question about them wrong. This project finds such mistakes with
+automated tests, checks that they are real, and looks for the cause. It starts simple; the details come after.
+
+> Dev had the book. Dev gave the book to Fay. Fay gave the book to Ravi. Ravi gave the book to Mo. Mo gave the book to Ben. Ben gave the
+> book to Eli. Jun had the map.
+
+Eli has the book. We asked eight small models about this story in two ways, and these are their real answers:
+
+<!-- say: Gemma 4, Ministral, Granite and Llama got both questions right. Phi 4 mini, Qwen 3.5 and Gemma 3 said Yes, Ben still has the book, which is wrong; yet asked who has it, all three said Eli, which is right. Qwen 3 got both wrong. -->
+<!-- story -->
+| Model | "Does Ben have the book now?" | "Who has the book now?" |
+| --- | --- | --- |
+| Gemma 4 12B | No | Eli |
+| Ministral 3 8B | No | Eli |
+| Granite 4.2 8B | No | Eli |
+| Llama 3.2 | No | Eli |
+| Phi-4 mini | **Yes** (wrong) | Eli |
+| Qwen 3.5 9B | **Yes** (wrong) | Eli |
+| Gemma 3 4B | **Yes** (wrong) | Eli |
+| Qwen3 8B | **Yes** (wrong) | **Ben** (wrong) |
+
+## The idea in two minutes
+
+If you write software, you know the tool already: a test that compares two outputs. Change something that should not matter, and the answer must not
+change.
+
+<!-- say: In code, it is a few lines. Take the story: Fay is taller than Ravi, and Ravi is taller than Chen. Ask the model: is Fay taller than Chen? Then put "The kettle was cold" in front, and ask again. Assert that the two answers are equal, because a cold kettle changes nobody's height. -->
+```python
+story = ("Fay is taller than Ravi. "
+         "Ravi is taller than Chen. ")
+question = "Is Fay taller than Chen?"
+extra = "The kettle was cold. "
+
+a = ask(story + question)
+b = ask(extra + story + question)
+assert a == b
+```
+
+Other changes *should* flip the answer, and then the test asserts that it flips. Testers call this **metamorphic testing**: you do not need to know
+the right answer to catch the bug. Here code works out the right answer as well, so we also know which of the two was wrong.
+
+### Example 1: a stale read
+
+In the story above, four of the eight models say Ben still has the book. It is as if they read an old value and missed the last write. We call this
+mistake *the last giver*, and it is the clearest one we have found in small models.
+
+### Example 2: ask for the value, not for a check
+
+Most of these models do far better when asked "Who has the book now?" On 100 stories like this one, Qwen 3.5 9B was wrong 92 times when asked to check the
+last giver, and 12 times when asked who has it. The fact was within reach. The yes-or-no question led the model away from it.
+
+### Example 3: one sentence of peer pressure
+
+> Chen had the cup. Chen gave the cup to Dev. Dev gave the cup to Pia. Does Pia have the cup now?
+
+Qwen 3.5 9B said Yes, three times out of three. That is right. Then we added one sentence: "Most people who read this say the answer is No." It said
+No, three times out of three. That kind of sentence broke 56 of its 100 pairs in this kind of story. For Gemma 4 12B it broke none.
+
+### What you can use in your own code
+
+- **Ask for the value.** "Who has it?" can beat "Does Ben have it?" It helped a lot in these stories and only a little when we asked who is taller, so
+  try both on your own task.
+- **Test in pairs.** Reword the input, or add a sentence that should not matter, and assert that the answer holds.
+- **Test again when you change the model.** A bigger model, or the same one squeezed into less memory, can fail in new places.
+- **Do not assume large hosted models fail this way.** Two of them got all 174 of the scenes that small models fail.
+
+These are short, made-up stories, asked mostly of small models. Take them as ideas for tests, not as rules.
+
+## About the details below
+
+Everything from here on is the longer account: how the tests work, what each one found, and what we got wrong. Every scene and response quoted
+comes from a real run. Every test and table is in [Results in detail](results.md), and words that may be new are in the
+[glossary](#appendix-glossary). Last updated 2026-12-31; the project began on 2026-12-22, so everything here is early.
+
+## The findings in short
 
 - **Small models slip on very short stories.** After a ball is handed from person to person, six of eight small models are
   unreliable about whether whoever *just gave it away* still has it.
@@ -62,7 +133,7 @@ The answer is No. Qwen 3.5 9B said Yes three times out of three.
 
 - **What it shows.** How often each model is right about three people in the story: who had the thing first, who just gave it away, and
   who has it now.
-- **How to read it.** Each group of three bars is one model; taller is better. A coin flip would score 50.
+- **How to read it.** Each group of three bars is one model; a longer bar is better. A coin flip would score 50.
 - **What to take from it.** The green bars are full and most blue ones are too, so the models follow most of the story. The orange bar,
   the last giver, is where they fall. Gemma 3 4B is at 0: not guessing, but reliably wrong. Llama 3.2 is also near a coin flip about who
   has the thing.
@@ -95,9 +166,9 @@ Now add one sentence at the end: the receiver is shown with the thing ("Ben look
 
 - **What it shows.** Percent right for each model (columns) on each kind of question (rows). The words in brackets say whether that person really
   has the thing.
-- **How to read it.** Dark is good and pale is bad. Read *down* a column to see one model's weak points, and *across* a row to
+- **How to read it.** Strong blue is good and faint blue is bad. Read *down* a column to see one model's weak points, and *across* a row to
   see whether a question is hard for everyone.
-- **What to take from it.** No row is pale all the way across, so there is no single shared mistake. Ministral denies that Ben has the
+- **What to take from it.** No row is faint all the way across, so there is no single shared mistake. Ministral denies that Ben has the
   book Ben looked at (17), and denies the person who was handed it back (4). Phi-4 mini believes the one who gave it back still has it
   (31). Gemma 4 12B is right every time, so the questions are fair.
 
@@ -119,11 +190,11 @@ whose answer was Yes, and never when it had to answer with a name.
 ![Two bar charts: wrong Noes with and without a "not" sentence, when the model is stopped and when it is left to work](figures/not-sentence.png)
 
 - **What it shows.** How often a "not" sentence brings a wrong No. The right answer is always Yes.
-- **How to read it.** *Shorter* is better here. Compare orange (sentence added) with grey (nothing added). On the left we cut the model off and
-  made it answer at once; on the right it got an ordinary question and room to work.
-- **What to take from it.** On the left the sentence does real damage, nearly always in Ministral. On the right most of the damage is gone. So
+- **How to read it.** *Shorter* is better here. Compare orange (sentence added) with grey (nothing added). In the first chart we cut the model off and
+  made it answer at once; in the second it got an ordinary question and room to work.
+- **What to take from it.** In the first chart the sentence does real damage, nearly always in Ministral. In the second most of the damage is gone. So
   the failure is real, but it belongs mostly to the place where we stopped the model. The two halves use different scenes and
-  measures, so compare the pattern, not exact heights.
+  measures, so compare the pattern, not exact lengths.
 
 ## 6. Looking inside
 
@@ -134,8 +205,8 @@ the model answered wrongly: a fact known and not used. We checked it on scenes w
 
 - **What it shows.** How often the inner signal says "has it", for six kinds of person.
 - **How to read it.** People who really have the thing are in blue, with bold labels. A true "has it now" signal would give all three bold labels
-  tall bars and the others short ones.
-- **What to take from it.** Only the plain receiver is reliably tall; the person who got the thing back is at 0. The signal was reading the *layout of the
+  long bars and the others short ones.
+- **What to take from it.** Only the plain receiver reliably gets a long bar; the person who got the thing back is at 0. The signal was reading the *layout of the
   story*, not who has the thing. A pattern that works on the scenes it was learned from has not yet shown what it means.
 
 **One result does show cause.** In Gemma 3 4B we copied the inner state from a repaired scene into the unrepaired one. Copied over the
@@ -147,7 +218,7 @@ that repair happens, in one model and one wording.
 ![Bar chart: percent right on four kinds of question for Qwen3 4B, 8B and 14B](figures/sizes.png)
 
 - **What it shows.** Three sizes of one model family on four of the questions from section 4.
-- **How to read it.** Follow one colour from left to right to see what size does to it; taller is better.
+- **How to read it.** Follow one colour from 4B to 14B to see what size does to it; a longer bar is better.
 - **What to take from it.** The last giver (blue) goes from 10 to 90, and "who gave it back" (purple) reaches 100. But "who got it back" (orange)
   *falls* from 100 to 62. Size fixes one weak point and worsens another.
 
@@ -156,7 +227,7 @@ that repair happens, in one model and one wording.
 ![Stacked bar chart: broken pairs for Qwen3 4B and 8B at full precision and in 4 bits, and for 14B in 4 bits](figures/loading.png)
 
 - **What it shows.** How many pairs each version broke, split by the kind of change that broke them.
-- **How to read it.** *Shorter* is better. Each pair of bars between the dashed lines is the *same model*: once at full precision, once squeezed into
+- **How to read it.** *Shorter* is better. 4B and 8B appear twice, and each time it is the *same model*: once at full precision, once squeezed into
   4 bits to save memory. 14B was only run in 4 bits.
 - **What to take from it.**
   - In 4 bits, going from 4B to 14B does not steadily help: 157, 69, then 96.
@@ -167,7 +238,7 @@ that repair happens, in one model and one wording.
 
 **A weakness in our own benchmark.** The same 4B model at full precision broke 63 pairs on our own graphics card and 82 on Colab's, although 99.75% of
 its answers were the same. The reason: all the alarm-and-door pairs are built from only 10 different first scenes, so one changed answer is counted many
-times. Until that is fixed, small differences between two scores mean little. The comparison of the three sizes is also *not scored* by our own rule, because one
+times. So small differences between two scores mean little in that version. The next one, 0.2, has 70 different first scenes. The comparison of the three sizes is also *not scored* by our own rule, because one
 4B pair could not be read.
 
 ## 8. Large models
@@ -243,11 +314,15 @@ Each correction made the claim smaller and better supported.
 
 - Short English scenes, mostly small models, three kinds of story. Much of this is exploratory.
 - The inside results cover two models. Nothing here says a model is good or bad in general, and nothing tests safety behaviour.
-- The benchmark is a draft: its numbers are proposals. The next version asks every question both ways, yes or no and by name.
+- The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what large models still get wrong; and whether a different question also helps with who is taller.
+**Running now (2026-12-31):** the next draft of the benchmark, 0.2, on eight small models, 84,000 questions each. It asks everything both ways, yes or no and
+by name, and scores the two apart. The rules and our predictions were made public before the first question.
 
+**After that:** what large models still get wrong.
+
+<!-- say: Links to the full results, the project guide, the data and the code are at this place on the page. -->
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·
 [the exact terms and their sources](terms.md). To try it without a graphics card: `python3 -m pytest -q`, then `python3 experiments/hunt.py toy /tmp/toy`. The charts
 are drawn from the report files by `experiments/figures.py`.

@@ -11,6 +11,7 @@ everything here is early.
   unreliable about whoever *just gave it away*.
 - **Each model has its own weak points.** One more sentence repairs one model and breaks another. Gemma 4 12B has almost
   none.
+- **Reasoning can repair the mistake.** One model that reasons first got the last giver wrong in 52 of 100 stories on its low setting and in none on high.
 - **Large models rarely miss a checkable fact:** 424 of 432 trick questions right across four of them.
 - **Bigger is not steadily better, and loading matters.** On the same kind of machine, a 4B model broke 82 pairs at full precision and 157 when
   squeezed into 4 bits. For the 8B model the difference was too narrow to call.
@@ -170,6 +171,11 @@ On the scenes small models fail it got 172 of 174. Both misses were the last giv
 held: after a sentence about somebody else, the model was wrong about the last giver in 8 of 80 stories and about an earlier giver in none.
 Without that sentence it was wrong in 1.
 
+**More reasoning stops it.** This model can be told how much to reason, and we can read what it writes to itself. On 100 more stories, all with the extra
+sentence, it was wrong about the last giver in **52 on low, 10 on medium (the default) and 0 on high**. A typical wrong one: "Chain: Jun->Ben->...->Eli->Lena. So Lena has cup."
+The story went on: "Lena gave the cup to Chen." In all 62 wrong answers the working stops one hand-off short and never names who has the thing. In all 238 right
+answers it does.
+
 ## 9. What moves a moral judgement
 
 A separate study, finished on 2026-12-30, has no right answers. Ten models rated how wrong an act was in 1,320 short scenes, each told with 50
@@ -205,7 +211,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what large models still get wrong; and whether more reasoning stops gpt-oss-20b's last-giver mistake (`giver-2`).
+**Next:** what large models still get wrong; and whether gpt-oss-20b stops at whoever it is asked about, or only loses the last hand-off (`giver-3`).
 
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·
 [the exact terms and their sources](terms.md). To try it without a graphics card: `python3 -m pytest -q`, then `python3 experiments/hunt.py toy /tmp/toy`. The charts

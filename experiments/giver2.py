@@ -46,10 +46,10 @@ def ask(s):
     return dict(s, text=text, read=hunt.parse(text), reasoning=d["message"].get("thinking", ""), tokens=d["eval_count"])
 
 
-def run(path):
+def run(path, wanted=None):
     rows = json.load(open(path))["responses"] if os.path.exists(path) else []
     done = {r["key"] for r in rows}
-    todo = [s for s in scenes() if s["key"] not in done]
+    todo = [s for s in wanted or scenes() if s["key"] not in done]
     with ThreadPoolExecutor(2) as pool:
         for n in range(0, len(todo), 20):
             rows += pool.map(ask, todo[n:n + 20])

@@ -451,6 +451,24 @@ With the extra sentence the last giver is a weak point (8 stories against 0, p =
 p = 0.02, with three tests made). So the failure is not only a small model's: a model that reasons first and gets nearly everything else
 right here still makes it now and then.
 
+**Does more reasoning stop it?** Yes (`giver-2`, rules and predictions first). The model has three reasoning settings; medium is the default and is what the runs above used.
+100 fresh stories, all with the bystander sentence:
+
+| Setting | Mean length of a reply, tokens | Wrong on the last giver, of 100 | Wrong on the holder, of 100 |
+| --- | --- | --- | --- |
+| low | 55 | **52** | 2 |
+| medium | 111 | **10** | 0 |
+| high | 259 | **0** | 0 |
+
+Low against high: 52 stories to 0, p < 0.0001. The reasoning can be read, and it shows where the answer comes from. In all 62 wrong answers about the last giver it
+traces every hand-off but the last, often adds "no further transfers", and never names the person who has the thing. In all 238 right answers it does name them. One in full,
+where the story goes on "Lena gave the cup to Chen. ...":
+
+> Chain: Jun->Ben->Ana->Hana->Fay->Ravi->Eli->Lena. So Lena has cup.
+
+So here the answer agrees with the working, and the working is what falls short. That is the opposite of Ministral 3 in `slip-1`, whose working is right and whose answer is not.
+Whether a written trace is what truly drives an answer cannot be settled by reading it. `giver-3` asks whether the trace stops at the person asked about or loses the last hand-off.
+
 **Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
 whose answers are still computed. Each model gave one response a
 scene, ten scenes a level, and the scores below are the same for both:

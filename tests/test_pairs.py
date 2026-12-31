@@ -538,3 +538,16 @@ def test_giver2_scores_an_effect_of_effort_and_its_absence():
     slips = [dict(s, read="Yes" if s["who"] == "giver" and s["effort"] == "low" and s["story"] < 10 else s["answer"]) for s in sc]
     assert giver2.score(slips)["low_against_high"]["passes"]
     assert not giver2.score([dict(r, read="Yes") if r["who"] == "giver" else dict(r, read="No") for r in slips])["low_against_high"]["passes"]
+
+
+def test_giver3_tells_the_last_hand_off_from_the_person_asked_about():
+    import giver2, giver3
+    PLACE = {"last": 7, "second": 6, "fourth": 3}                    # the hand-off, counted from 0, in which this person gives
+    sc = giver3.scenes()
+    assert len(sc) == 600 and len({s["prompt"] for s in sc}) == 600 and all(s["answer"] == "No" for s in sc)
+    assert not {s["prompt"] for s in giver2.scenes()} & {s["prompt"] for s in sc}
+    assert all(("Does %s have" % s["prompt"].split(" gave the ")[PLACE[s["who"]]].split(". ")[-1]) in s["prompt"] for s in sc)
+    drops = giver3.score([dict(s, read="Yes" if s["who"] == "last" and s["telling"] == "bystander" else "No") for s in sc])
+    assert drops["last_against_second"]["passes"] and drops["bystander_against_plain"]["passes"]
+    stops = giver3.score([dict(s, read="Yes") for s in sc])
+    assert not stops["last_against_second"]["passes"] and not stops["bystander_against_plain"]["passes"]

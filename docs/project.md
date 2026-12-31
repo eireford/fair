@@ -3,13 +3,13 @@
 For a new collaborator. Read [explainer.md](explainer.md) first for what the project measures and what it has
 found; this page is how the work is done, where things are, and what to pick up. Kept current by whoever changes
 the state of the work. An AI coding agent checks on the runs every few hours, records what finished and starts
-the next item in the queue below; its instructions are in `../AGENTS.md`. Last updated 2026-12-30.
+the next item in the queue below; its instructions are in `../AGENTS.md`. Last updated 2026-12-31.
 
 ## Start here (ten minutes, no GPU)
 
 ```
 git clone https://github.com/eireford/fair && cd fair
-python3 -m pytest -q                         # 50 tests; Python 3.12, standard library only, plus pytest
+python3 -m pytest -q                         # 62 tests; Python 3.12, standard library only, plus pytest
 python3 experiments/hunt.py toy /tmp/toy     # the whole search on a made-up subject with three planted failures
 python3 experiments/ledger.py                # every run so far: question, status, what was found, what is next
 python3 - <<'E'                              # look at one minimal pair
@@ -134,10 +134,12 @@ These are the habits that have kept the results honest. Please keep them.
   is written (`fair/pairs2.py`, `experiments/benchmark2.py`, `benchmark/knows-or-cares-0.2.json`): 64 arms, 84,000 questions a model against 50,700 in 0.1. Version 0.1 is
   untouched. It is a draft, not frozen. Two pilots on eight small models: the first found the shuffled rules stories too hard and some clear replies unread; after both
   were mended, the second passed on fresh scenes. 16 of 24 model-and-world cases pass the base task on yes or no, 21 of 24 by name.
+  The owner decided on 2026-12-31 to keep the two-device `rule` scenes and to run the draft in full.
 
 **Running now**
 
-Nothing. The queue holds only item 1, which needs hosted models, so nothing starts by itself.
+`benchmark-0.2`: the draft in full on eight small models, 84,000 questions a model, on the home card, one model at a time (started 2026-12-31). It resumes where it
+stopped: `python3 experiments/benchmark2.py run experiments/runs/benchmark-0.2`. Its rules and predictions are in the ledger. It is still a draft, not frozen.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -158,10 +160,6 @@ Nothing. The queue holds only item 1, which needs hosted models, so nothing star
 
 **Decisions waiting on the project owner**
 
-- In benchmark 0.2, the `rule` scenes now have two devices, of which exactly one goes off: a scene with one device has nothing to name. Keep that, or leave `rule`
-  as yes or no only? Recommended: keep; it also gives 70 different first scenes in 100, against ten in 0.1. Six of eight small models pass its base task in each way of asking (`benchmark-0.2-pilot-2`).
-- Whether to run the draft of benchmark 0.2 in full on the small models before it is frozen: 84,000 questions a model, an estimated one and a half to three hours each on the home card. Recommended, once the
-  two points around this one are settled.
 - When to freeze benchmark 0.2, and with which numbers and classes. Freezing 0.1 is no longer proposed: it asks one way only, and its `rule` world has ten
   different first scenes for 100 pairs an arm, so a few changed answers move a score a lot (`precision-1`). Still to decide: intervals computed over first scenes, not pairs.
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task

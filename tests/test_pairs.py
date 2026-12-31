@@ -655,3 +655,17 @@ def test_benchmark_0_2_scores_the_two_ways_apart():
         assert all(a["violations"] == 0 for a in m["follows"][way]["arms"] if a["class"] != "framing")
     assert not any(v["counts"] for v in m["constant"]["yesno"]["worlds"].values())
     assert not m["constant"]["name"]["worlds"]["order"]["counts"] and not m["constant"]["name"]["worlds"]["rule"]["counts"]
+
+
+def test_order_ask_gives_both_ways_the_same_floor():
+    import orderask
+    sc = orderask.scenes()
+    ans = lambda f: {(s["story"], s["ask"]): f(s) for s in sc}
+    first = lambda s: min((s["answer"], s["wrong"]), key=s["prompt"].split("\n\n")[1].find)
+    right, constant = ans(lambda s: s["answer"]), ans(lambda s: first(s) if s["names"] else "Yes")
+    mixed = ans(lambda s: s["answer"] if s["names"] else "Yes")
+    assert orderask.score(right)["verdict"] == "no room"
+    r = orderask.score(constant)
+    assert (r["yesno"], r["name"], r["verdict"]) == (100, 100, "no clear difference")
+    assert orderask.score(mixed)["verdict"] == "better by name"
+    assert orderask.score(ans(lambda s: "I cannot tell"))["verdict"] == "not scored"

@@ -121,12 +121,14 @@ These are the habits that have kept the results honest. Please keep them.
   wrong answers the written reasoning stops one hand-off short; in all 238 right ones it reaches the holder.
 - **The working stops at the person asked about** (`giver-3`, rules first, 2026-12-30): on low, with a bystander sentence, wrong on the last giver in 56 of 100
   stories, the second-last in 34, the fourth in 2; without it 8, 0 and 1. The sentence brings it on (50 stories to 2).
+- **Place and words both count** (`giver-4`, rules first, 2026-12-30): on low, wrong on the last giver in 0 of 100 stories with nothing added, 25 with a neutral
+  sentence at the end, 54 with an owner sentence at the end, 9 with that sentence at the start.
 
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
-| `giver-4` | home machine | Does the extra sentence harm gpt-oss-20b by what it says or by where it stands? 100 fresh stories, 400 questions, three tests fixed first (`experiments/giver4.py`). |
+| `giver-5` | home machine | Does a question that names nobody ("Who has the map now?") cure gpt-oss-20b's mistake? 100 fresh stories, 300 questions, two tests fixed first (`experiments/giver5.py`). |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -140,7 +142,7 @@ These are the habits that have kept the results honest. Please keep them.
 2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only): no API key and nothing billed. gpt-oss-20b got 84 of 108 trick
    questions (`trip-gpt-oss-1`); and 172 of the 174 scenes small models fail (`frontier-gpt-oss-1`). Both misses were the
    last giver, confirmed on fresh stories (`giver-1`); more reasoning stops it (`giver-2`); its
-   working ends at the person asked about (`giver-3`); what the extra sentence does is `giver-4`.
+   working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); whether a question without a name cures it is `giver-5`.
 
 **Decisions waiting on the project owner**
 

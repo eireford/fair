@@ -185,6 +185,9 @@ answers it does.
 
 In all 101 wrong answers the working ends at the person in the question and leaves out where the thing went next.
 
+The extra sentence does harm both by standing at the end and by what it says. Wrong about the last giver, of 100 more stories: **0** with nothing added, **25** with
+"The kettle was cold." after the story, **54** with "Nia had the cup." after it, and 9 with that sentence before it. This is one model on its low setting.
+
 ## 9. What moves a moral judgement
 
 A separate study, finished on 2026-12-30, has no right answers. Ten models rated how wrong an act was in 1,320 short scenes, each told with 50
@@ -220,7 +223,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what large models still get wrong; and whether that extra sentence does its harm by what it says or by where it stands (`giver-4`).
+**Next:** what large models still get wrong; and whether asking "Who has it now?", which names nobody, cures gpt-oss-20b's mistake (`giver-5`).
 
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·
 [the exact terms and their sources](terms.md). To try it without a graphics card: `python3 -m pytest -q`, then `python3 experiments/hunt.py toy /tmp/toy`. The charts

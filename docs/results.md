@@ -481,7 +481,20 @@ Whether a written trace is what truly drives an answer cannot be settled by read
 - The bystander sentence brings the mistake on (50 stories to 2, p < 0.0001). `giver-1` had found this only weakly.
 - In all 101 wrong answers the reasoning never names the person the thing went to next.
 
-`giver-4` asks whether the sentence does this by what it says or by where it stands.
+**Its words or its place?** Both (`giver-4`, rules and predictions first; low setting, 100 fresh stories, always asked about the last giver).
+
+| Added to the story | Wrong, of 100 |
+| --- | --- |
+| nothing | 0 |
+| "Nia had the cup." before it | 9 |
+| "The kettle was cold." (or another sentence about nobody) after it | 25 |
+| "Nia had the cup." after it | **54** |
+
+All three planned comparisons pass at p < 0.0167: before against nothing (9 stories to 0), neutral after against nothing (25 to 0), owner after against neutral after (39 to 10). We had
+predicted no harm from a sentence before the story, and 3 to 15 wrong with nothing added; that rate was 8 in `giver-3`, so it moves between samples. In all 88 wrong answers the
+working again leaves out who has the thing.
+
+`giver-5` tests the explanation: if the name in the question is what stops the working, "Who has the map now?" should be safe.
 
 **Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
 whose answers are still computed. Each model gave one response a

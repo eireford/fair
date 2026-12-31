@@ -563,3 +563,16 @@ def test_giver4_tells_the_words_of_the_extra_sentence_from_its_place():
     assert passes([]) == [False, False, False]
     assert passes(["owner after", "neutral after"]) == [False, True, False]                  # its place
     assert passes(["owner after", "owner before"]) == [True, False, True]                    # its words
+
+
+def test_giver5_reads_names_and_scores_a_cure():
+    import giver4, giver5
+    sc = giver5.scenes()
+    assert len(sc) == 300 and len({s["prompt"] for s in sc}) == 300
+    assert not {s["prompt"] for s in giver4.scenes()} & {s["prompt"] for s in sc}
+    assert all("gave the %s to %s." % (s["prompt"].split(" had the ")[1].split(".")[0], s["has_it"]) in s["prompt"] for s in sc)
+    assert giver5.read(dict(sc[1], text="**%s**" % sc[1]["has_it"])) == sc[1]["has_it"] and giver5.read(dict(sc[1], text="Ana or Ben")) is None
+    cured = giver5.score([dict(s, text="Yes" if s["way"] == "yes or no" else s["has_it"]) for s in sc])
+    assert all(t["passes"] for t in cured["tests"].values()) and cured["wrong"]["open"] == 0
+    still = giver5.score([dict(s, text="Yes" if s["way"] == "yes or no" else s["giver"]) for s in sc])
+    assert not any(t["passes"] for t in still["tests"].values()) and still["wrong_and_says_the_giver"]["open"] == 100

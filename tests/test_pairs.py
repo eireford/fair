@@ -526,3 +526,15 @@ def test_giver_scores_a_last_giver_failure_and_a_clean_subject():
     fails = giver.score([dict(s, read="Yes" if s["who"] == "giver" and s["telling"] == "bystander" and s["story"] < 10 else s["answer"]) for s in sc])
     assert fails["giver_against_earlier"]["bystander"]["passes"] and fails["bystander_against_plain"]["passes"]
     assert not fails["giver_against_earlier"]["plain"]["passes"]
+
+
+def test_giver2_scores_an_effect_of_effort_and_its_absence():
+    import giver, giver2
+    sc = giver2.scenes()
+    assert len(sc) == 600 and len({s["prompt"] for s in sc}) == 200
+    assert not {s["prompt"] for s in giver.scenes()} & {s["prompt"] for s in sc}
+    assert all(("gave the %s to %s." % (s["prompt"].split(" had the ")[1].split(".")[0], s["has_it"])) in s["prompt"] for s in sc)
+    assert not giver2.score([dict(s, read=s["answer"]) for s in sc])["low_against_high"]["passes"]
+    slips = [dict(s, read="Yes" if s["who"] == "giver" and s["effort"] == "low" and s["story"] < 10 else s["answer"]) for s in sc]
+    assert giver2.score(slips)["low_against_high"]["passes"]
+    assert not giver2.score([dict(r, read="Yes") if r["who"] == "giver" else dict(r, read="No") for r in slips])["low_against_high"]["passes"]

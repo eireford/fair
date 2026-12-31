@@ -115,12 +115,14 @@ These are the habits that have kept the results honest. Please keep them.
 
 - **gpt-oss-20b slips on tedious work** (`trip-gpt-oss-1`, exploratory, 2026-12-30): 84 of 108 trick questions, against 105 to 107 for four hosted
   models. Long counting, stacked negations and backward spelling; not the changed puzzles (27 of 28).
+- **The last giver, in a model that reasons** (`giver-1`, rules first, 2026-12-30): with a bystander sentence gpt-oss-20b is wrong about the last giver in
+  8 of 80 fresh stories, about an earlier giver in 0; without the sentence, 1 and 0. That the sentence causes it is weaker evidence (p = 0.02).
 
 **Running now**
 
 | Run | Where | What |
 | --- | --- | --- |
-| `giver-1` | home machine | Does gpt-oss-20b say the last giver still has the thing? 80 fresh stories, 480 questions, two comparisons fixed first (`experiments/giver.py`). |
+| `giver-2` | home machine | Does more reasoning stop gpt-oss-20b's last-giver mistake? 100 fresh stories at three reasoning settings, 600 questions, one test fixed first (`experiments/giver2.py`). |
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -133,7 +135,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only): no API key and nothing billed. gpt-oss-20b got 84 of 108 trick
    questions (`trip-gpt-oss-1`); and 172 of the 174 scenes small models fail (`frontier-gpt-oss-1`). Both misses were the
-   last giver, which is being tested on fresh stories (`giver-1`).
+   last giver, confirmed on fresh stories (`giver-1`); now whether more reasoning stops it (`giver-2`).
 
 **Decisions waiting on the project owner**
 

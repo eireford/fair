@@ -166,7 +166,9 @@ large models judge an act less harshly. On fresh scenes only one of the three sh
 OpenAI's hosted models have not been asked, because the project uses only its free offerings. One of those is **gpt-oss-20b**, a model anyone can
 download; it is not the one behind ChatGPT. On our own machine it got **84 of 108**. It handled the changed puzzles (27 of 28) and slipped on tedious
 work: counting in long texts, stacked negations, spelling backward. Four of its 24 misses were replies that ran out of room.
-On the scenes small models fail it got 172 of 174. Both misses were the last giver again (section 3).
+On the scenes small models fail it got 172 of 174. Both misses were the last giver again (section 3), so we tested that on 80 fresh stories. It
+held: after a sentence about somebody else, the model was wrong about the last giver in 8 of 80 stories and about an earlier giver in none.
+Without that sentence it was wrong in 1.
 
 ## 9. What moves a moral judgement
 
@@ -203,7 +205,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what large models still get wrong; and whether gpt-oss-20b's two last-giver misses repeat on 80 fresh stories (`giver-1`).
+**Next:** what large models still get wrong; and whether more reasoning stops gpt-oss-20b's last-giver mistake (`giver-2`).
 
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·
 [the exact terms and their sources](terms.md). To try it without a graphics card: `python3 -m pytest -q`, then `python3 experiments/hunt.py toy /tmp/toy`. The charts

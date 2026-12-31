@@ -440,7 +440,16 @@ one response a scene, 174 questions, run 2026-12-27):
 
 OpenAI's open-weight gpt-oss-20b, run on our own machine on 2026-12-30 (`frontier-gpt-oss-1`), got **172 of 174**. Both misses are in one group: eight hand-offs
 with a bystander sentence, asked about the last giver, 6 of 8. "... Chen gave the map to Ben. Fay had the cup. Does Chen have the map now?" gets Yes.
-Two misses are a lead; `giver-1` asks again on 80 fresh stories, with its rules published first.
+Two misses are a lead, so `giver-1` asked again on 80 fresh stories, with its rules and predictions published first. Right, of 80:
+
+| Told | Holder | Earlier giver | Last giver |
+| --- | --- | --- | --- |
+| Plain | 80 | 80 | 79 |
+| With "Fay had the cup." after it | 80 | 80 | **72** |
+
+With the extra sentence the last giver is a weak point (8 stories against 0, p = 0.004). That the sentence brings it on is weaker evidence (8 against 1,
+p = 0.02, with three tests made). So the failure is not only a small model's: a model that reasons first and gets nearly everything else
+right here still makes it now and then.
 
 **Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
 whose answers are still computed. Each model gave one response a

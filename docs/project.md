@@ -125,12 +125,12 @@ These are the habits that have kept the results honest. Please keep them.
   sentence at the end, 54 with an owner sentence at the end, 9 with that sentence at the start.
 - **"Who has it?" cures it** (`giver-5`, rules first, 2026-12-30): on low, the same 100 stories go wrong 58 times with "Does Chen have the map now?" and 0 times
   with "Who has the map now?" or "Who has the map now, Chen or Ben?".
+- **The question matters for small models too** (`giver-6`, rules first, 2026-12-30): asked "Who has it now?", six of eight name the right person at least 82 times in
+  100, though six get the last giver wrong at least 23 times on yes or no. Only Gemma 3 4B counts as cured (99 wrong to 1); Phi-4 mini and Granite 4.2 name badly.
 
 **Running now**
 
-| Run | Where | What |
-| --- | --- | --- |
-| `giver-6` | home machine | Does asking "Who has it now?" cure the last-giver mistake in eight small models? 100 fresh stories, 3,200 questions, verdict rules fixed first (`experiments/giver6.py`). |
+Nothing. The next item in the queue starts at the next check-in.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -145,10 +145,15 @@ These are the habits that have kept the results honest. Please keep them.
    questions (`trip-gpt-oss-1`); and 172 of the 174 scenes small models fail (`frontier-gpt-oss-1`). Both misses were the
    last giver, confirmed on fresh stories (`giver-1`); more reasoning stops it (`giver-2`); its
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
-   (`giver-5`); whether that cures the small models too is `giver-6`.
+   (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
+
+3. **Does the question matter for who is taller?** The same comparison in the `order` world: "Is Ana taller than Ben?" against "Who is taller, Ana or Ben?", on fresh scenes, the same
+   eight models, rules first. Small: about ten minutes.
 
 **Decisions waiting on the project owner**
 
+- Whether benchmark 0.2 should ask each scene both ways, yes or no and by name. `giver-6` shows the two can give opposite pictures of a model: Llama 3.2 looks lost on yes or no and
+  names the right person 95 times in 100; Phi-4 mini the reverse on the holder. Recommended: both, scored apart. It roughly doubles the number of questions.
 - Freeze benchmark 0.1, or change its numbers and classes first. **New reason to change it first (`precision-1`):** the `rule` world has ten
   different first scenes for 100 pairs an arm, so a few changed answers move a score a lot. Recommended for 0.2: many more `rule` scenes, and intervals
   computed over first scenes, not pairs.

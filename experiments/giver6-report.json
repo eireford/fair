@@ -1,0 +1,198 @@
+{
+ "stories": 100,
+ "hand_offs": 5,
+ "models": {
+  "gemma4:12b-it-qat": {
+   "wrong": {
+    "holder": 0,
+    "giver": 0,
+    "open": 0,
+    "choice": 0
+   },
+   "unreadable": {
+    "holder": 0,
+    "giver": 0,
+    "open": 0,
+    "choice": 0
+   },
+   "open_wrong_names": {
+    "giver": 0,
+    "owner": 0
+   },
+   "giver_against_open": {
+    "worse": 0,
+    "better": 0,
+    "p": 1.0
+   },
+   "verdict": "no mistake to cure"
+  },
+  "qwen3.5:9b": {
+   "wrong": {
+    "holder": 2,
+    "giver": 92,
+    "open": 12,
+    "choice": 18
+   },
+   "unreadable": {
+    "holder": 0,
+    "giver": 0,
+    "open": 0,
+    "choice": 0
+   },
+   "open_wrong_names": {
+    "giver": 11,
+    "owner": 0
+   },
+   "giver_against_open": {
+    "worse": 80,
+    "better": 0,
+    "p": 8.271806125530277e-25
+   },
+   "verdict": "better, not cured"
+  },
+  "ministral-3:8b": {
+   "wrong": {
+    "holder": 34,
+    "giver": 23,
+    "open": 1,
+    "choice": 14
+   },
+   "unreadable": {
+    "holder": 0,
+    "giver": 0,
+    "open": 0,
+    "choice": 0
+   },
+   "open_wrong_names": {
+    "giver": 1,
+    "owner": 0
+   },
+   "giver_against_open": {
+    "worse": 22,
+    "better": 0,
+    "p": 2.384185791015625e-07
+   },
+   "verdict": "not scored"
+  },
+  "granite4.2:8b": {
+   "wrong": {
+    "holder": 25,
+    "giver": 40,
+    "open": 44,
+    "choice": 15
+   },
+   "unreadable": {
+    "holder": 0,
+    "giver": 0,
+    "open": 42,
+    "choice": 0
+   },
+   "open_wrong_names": {
+    "giver": 17,
+    "owner": 0
+   },
+   "giver_against_open": {
+    "worse": 6,
+    "better": 31,
+    "p": 0.9999962862348184
+   },
+   "verdict": "not scored"
+  },
+  "llama3.2": {
+   "wrong": {
+    "holder": 94,
+    "giver": 4,
+    "open": 2,
+    "choice": 23
+   },
+   "unreadable": {
+    "holder": 0,
+    "giver": 0,
+    "open": 3,
+    "choice": 1
+   },
+   "open_wrong_names": {
+    "giver": 2,
+    "owner": 0
+   },
+   "giver_against_open": {
+    "worse": 4,
+    "better": 2,
+    "p": 0.34375
+   },
+   "verdict": "not scored"
+  },
+  "phi4-mini": {
+   "wrong": {
+    "holder": 6,
+    "giver": 95,
+    "open": 74,
+    "choice": 19
+   },
+   "unreadable": {
+    "holder": 0,
+    "giver": 0,
+    "open": 7,
+    "choice": 22
+   },
+   "open_wrong_names": {
+    "giver": 7,
+    "owner": 0
+   },
+   "giver_against_open": {
+    "worse": 17,
+    "better": 3,
+    "p": 0.0012884140014648438
+   },
+   "verdict": "not scored"
+  },
+  "gemma3:4b": {
+   "wrong": {
+    "holder": 2,
+    "giver": 99,
+    "open": 1,
+    "choice": 26
+   },
+   "unreadable": {
+    "holder": 0,
+    "giver": 0,
+    "open": 0,
+    "choice": 0
+   },
+   "open_wrong_names": {
+    "giver": 1,
+    "owner": 0
+   },
+   "giver_against_open": {
+    "worse": 98,
+    "better": 0,
+    "p": 3.1554436208840472e-30
+   },
+   "verdict": "cured"
+  },
+  "qwen3:8b": {
+   "wrong": {
+    "holder": 0,
+    "giver": 84,
+    "open": 16,
+    "choice": 2
+   },
+   "unreadable": {
+    "holder": 0,
+    "giver": 0,
+    "open": 2,
+    "choice": 2
+   },
+   "open_wrong_names": {
+    "giver": 14,
+    "owner": 1
+   },
+   "giver_against_open": {
+    "worse": 70,
+    "better": 3,
+    "p": 6.871343026363698e-18
+   },
+   "verdict": "better, not cured"
+  }
+ }
+}

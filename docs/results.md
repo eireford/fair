@@ -506,7 +506,25 @@ Both planned comparisons are 58 stories to 0 (p < 0.0001). The stories are the s
 third question, because it names the last giver too. So the name alone does not stop the working. What fits is that the working ends once it reaches a point where the claim it is checking looks
 true. Another reading is not ruled out: that it works on until every name in the question has come up, since the third question also names the holder.
 
-`giver-6` asks whether the same question cures the small models of section 3, which answer without reasoning.
+**And the small models?** Partly (`giver-6`, rules and predictions first; eight models that answer without reasoning, 100 fresh stories of five hand-offs with a bystander sentence at the end). Wrong, of 100:
+
+| Model | Holder, yes or no | Last giver, yes or no | "Who has it now?" | "Chen or Ben?" | Verdict by the rule |
+| --- | --- | --- | --- | --- | --- |
+| Gemma 4 12B | 0 | 0 | 0 | 0 | no mistake to cure |
+| Gemma 3 4B | 2 | 99 | **1** | 26 | cured |
+| Qwen 3.5 9B | 2 | 92 | 12 | 18 | better, not cured |
+| Qwen3 8B | 0 | 84 | 16 (2 unreadable) | 2 (2 unreadable) | better, not cured |
+| Ministral 3 8B | 34 | 23 | 1 | 14 | not scored |
+| Llama 3.2 | 94 | 4 | 2 (3 unreadable) | 23 (1 unreadable) | not scored |
+| Granite 4.2 8B | 25 | 40 | 44 (42 unreadable) | 15 | not scored |
+| Phi-4 mini | 6 | 95 | 74 (7 unreadable) | 19 (22 unreadable) | not scored |
+
+- The claim fixed beforehand was that the question cures most of the models that make the mistake. It **fails**: one of the three that could be scored.
+- All three improve a great deal (p < 0.0001 each), and two models left unscored for saying No to the true holder, Ministral and Llama, name that same holder 99 and 95 times in 100.
+- Phi-4 mini and Granite go the other way: they do badly when they must produce a name. Some of Granite's unreadable replies do reach the right name but list several people, or are cut at our 40-token limit.
+- "Chen or Ben?" is no safer in Gemma 3, Ministral and Granite, which lean on the order of the two names.
+
+So a yes-or-no score and a naming score can give opposite pictures of the same model. The benchmark below asks only yes or no.
 
 **Harder scenes did not break them either.** `harder-1` (`experiments/harder.py`) is a ladder of longer scenes
 whose answers are still computed. Each model gave one response a

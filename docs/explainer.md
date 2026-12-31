@@ -7,8 +7,9 @@ everything here is early.
 
 ## The short version
 
-- **Small models misread very short stories.** After a ball is handed from person to person, six of eight small models are
-  unreliable about whoever *just gave it away*.
+- **Small models slip on very short stories.** After a ball is handed from person to person, six of eight small models are
+  unreliable about whether whoever *just gave it away* still has it.
+- **How you ask matters as much as the story.** Asked "Who has it now?" instead, six of eight name the right person at least 82 times in 100.
 - **Each model has its own weak points.** One more sentence repairs one model and breaks another. Gemma 4 12B has almost
   none.
 - **A mistake with two cures.** One model that reasons first got the last giver wrong in about half of our stories on its low setting. It got none wrong on high, and none when
@@ -67,6 +68,21 @@ The answer is No. Qwen 3.5 9B said Yes three times out of three.
   has the thing.
 
 The mistake follows the person's *part in the story*, not where the name sits in the text. We moved the names around and it stayed.
+
+**It also depends on the question.** On 2026-12-30 we asked about 100 new stories both ways (five hand-offs, then a sentence about somebody else):
+
+| Model | Wrong on "Does Omar have it?" (the last giver) | Right on "Who has it now?" |
+| --- | --- | --- |
+| Gemma 3 4B | 99 | 99 |
+| Qwen 3.5 9B | 92 | 88 |
+| Qwen3 8B | 84 | 82 |
+| Ministral 3 8B | 23 | 99 |
+| Llama 3.2 | 4, but it says No about nearly everyone | 95 |
+| Gemma 4 12B | 0 | 100 |
+| Phi-4 mini | 95 | 19 |
+| Granite 4.2 8B | 40 | 14 (another 42 replies could not be read) |
+
+So most of these models can find who has the thing, and go wrong when asked to check one person. We had predicted a full cure for most; by the rule fixed beforehand only Gemma 3 4B is cured.
 
 ## 4. One more sentence
 
@@ -227,7 +243,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what large models still get wrong; and whether asking "Who has it now?" also cures the small models (`giver-6`).
+**Next:** what large models still get wrong; and whether a different question also helps with who is taller.
 
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·
 [the exact terms and their sources](terms.md). To try it without a graphics card: `python3 -m pytest -q`, then `python3 experiments/hunt.py toy /tmp/toy`. The charts

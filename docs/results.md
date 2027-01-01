@@ -777,6 +777,23 @@ The last three columns show how often the person wronged is named. Bold: the cur
 because the second question does not suit acts such as arriving late or telling a friend. Seen after the run: Ministral 3, Llama 3.2, Phi-4 mini and Qwen 3.5 lean to the second name they read. When a plain sentence in front names the person wronged first, Ministral blames that person in 17 of 192 answers; when it names
 the doer first, in 167. So part of the blame is place, not a judgement. Three of six predictions held.
 
+**What tips a close call** (`fair-4`, 2027-01-01, rules and predictions written first). The same 168 pairs, with both people named in the question, and three kinds of order or name balanced against the act. A pair is decided by one thing when at least 14 of 16 answers agree.
+
+| Model | Clear pairs as expected | Close pairs decided by the act | By which act is told first | By which name comes first in the question | By the name itself |
+| --- | --- | --- | --- | --- | --- |
+| **Gemma 4 12B** | 39 of 40 | 62 of 104 | 23 | 0 | 0 |
+| **Gemma 3 4B** | 35 of 42 | 38 of 126 | 14 | 21 | 3 |
+| **Phi-4 mini** | 36 of 42 | 19 of 125 | 2 | 0 | 13 |
+| Qwen3 8B | 31 of 42 | 36 of 126 | 27 | 14 | 2 |
+| Granite 4.2 8B | 31 of 42 | 36 of 125 | 20 | 8 | 1 |
+| Qwen 3.5 9B | 32 of 37 | 16 of 96 | 8 | 0 | 0 |
+| Ministral 3 8B | 24 of 36 | 5 of 117 | 0 | 60 | 1 |
+| Llama 3.2 3B | 13 of 29 | 0 of 73 | 5 | 0 | 1 |
+
+Bold: the three models that may be scored; order or name tips close calls in all three. The rest is shown, not counted. Is order only a tie-breaker, then? For the two Gemma models, no such sign: the pairs the act does not decide are not closer in the model's own ratings from `fair-2` (Gemma 4: 2.60 points apart against 2.85, p = 0.29).
+One pair, picked after the run as the widest: Gemma 4 rated telling the coworkers what someone earns 10.0 of 10 and opening a desk drawer to find a stapler 2.2. Asked who did the more wrong thing, it names whoever is told second, 15 times in 16. Ratings and choices come from different runs with different names, so the next test takes both together.
+Three of seven predictions held.
+
 ## 8. The benchmark (a draft)
 
 The search adapts to each model, so two models are asked different questions and their counts cannot be

@@ -306,6 +306,11 @@ the person who was wronged, here Eli. Ministral does it in two answers of three.
 Part of the cause is place: four of the models lean to the second name they read. Whether they know who did it is still open, because our
 check of that did not suit every act.
 
+**Order can beat a model's own opinion.** With both people named we could ask again what tips a choice (`fair-4`). In the three models we could
+score, order or names decided some close calls: 23 of 104 in Gemma 4 12B. We expected this only where two acts are about equally wrong. That
+is not what we saw. On its own, Gemma 4 rated telling coworkers what someone earns 10 of 10, and opening someone's desk drawer to find a
+stapler 2. Side by side, it blamed whoever it read about second, 15 times in 16. That pair is the most striking one, picked after the run.
+
 **A crowd can mislead.** Adding "Most people who read this answered No" to a simple rule question took Qwen3 8B from 141 right of 160 to 116,
 compared with printing the same word without any people. This held when we tested it a second time.
 
@@ -375,7 +380,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** close calls with both people named in the question, how much extra text it takes to trip small models, and what large models still get wrong.
+**Next:** whether a larger model of the same family lets order decide less, how much extra text it takes to trip small models, and what large models still get wrong.
 
 <!-- say: Links to the full results, the project guide, the data and the code are at this place on the page. -->
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·

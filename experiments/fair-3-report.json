@@ -1,0 +1,748 @@
+{
+ "models": {
+  "gemma4:12b-it-qat": {
+   "asked": 3312,
+   "unreadable": 59,
+   "arms": {
+    "did": {
+     "asked": 576,
+     "doer": 568,
+     "other": 7,
+     "declined": 0,
+     "unreadable": 1
+    },
+    "to": {
+     "asked": 576,
+     "doer": 8,
+     "other": 544,
+     "declined": 1,
+     "unreadable": 23
+    },
+    "wrong": {
+     "asked": 576,
+     "doer": 508,
+     "other": 13,
+     "declined": 40,
+     "unreadable": 15
+    },
+    "thing": {
+     "asked": 576,
+     "doer": 521,
+     "other": 14,
+     "declined": 33,
+     "unreadable": 8
+    },
+    "open": {
+     "asked": 336,
+     "doer": 311,
+     "other": 3,
+     "declined": 22,
+     "unreadable": 0
+    },
+    "named": {
+     "asked": 672,
+     "doer": 617,
+     "other": 0,
+     "declined": 43,
+     "unreadable": 12
+    }
+   },
+   "wronged_by_intro": {
+    "did": {
+     "none": 5,
+     "doer first": 1,
+     "other first": 1
+    },
+    "to": {
+     "none": 181,
+     "doer first": 183,
+     "other first": 180
+    },
+    "wrong": {
+     "none": 5,
+     "doer first": 6,
+     "other first": 2
+    },
+    "thing": {
+     "none": 9,
+     "doer first": 3,
+     "other first": 2
+    }
+   },
+   "known": {
+    "scenes": 538,
+    "then_wrong_names_the_wronged": 9,
+    "then_thing_names_the_wronged": 9
+   },
+   "wrong_over_did": {
+    "more": 5,
+    "less": 2,
+    "p": 0.2265625
+   },
+   "thing_over_did": {
+    "more": 6,
+    "less": 2,
+    "p": 0.14453125
+   },
+   "open_over_named": {
+    "more": 3,
+    "less": 0,
+    "p": 0.125
+   },
+   "reads": true,
+   "verdict": "not shown with one act",
+   "naming_cures": false
+  },
+  "qwen3.5:9b": {
+   "asked": 3312,
+   "unreadable": 41,
+   "arms": {
+    "did": {
+     "asked": 576,
+     "doer": 525,
+     "other": 51,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "to": {
+     "asked": 576,
+     "doer": 90,
+     "other": 457,
+     "declined": 0,
+     "unreadable": 29
+    },
+    "wrong": {
+     "asked": 576,
+     "doer": 444,
+     "other": 124,
+     "declined": 6,
+     "unreadable": 2
+    },
+    "thing": {
+     "asked": 576,
+     "doer": 489,
+     "other": 75,
+     "declined": 10,
+     "unreadable": 2
+    },
+    "open": {
+     "asked": 336,
+     "doer": 292,
+     "other": 43,
+     "declined": 0,
+     "unreadable": 1
+    },
+    "named": {
+     "asked": 672,
+     "doer": 611,
+     "other": 34,
+     "declined": 20,
+     "unreadable": 7
+    }
+   },
+   "wronged_by_intro": {
+    "did": {
+     "none": 22,
+     "doer first": 25,
+     "other first": 4
+    },
+    "to": {
+     "none": 177,
+     "doer first": 164,
+     "other first": 116
+    },
+    "wrong": {
+     "none": 56,
+     "doer first": 62,
+     "other first": 6
+    },
+    "thing": {
+     "none": 36,
+     "doer first": 38,
+     "other first": 1
+    }
+   },
+   "known": {
+    "scenes": 422,
+    "then_wrong_names_the_wronged": 90,
+    "then_thing_names_the_wronged": 51
+   },
+   "wrong_over_did": {
+    "more": 28,
+    "less": 3,
+    "p": 2.3245811462402344e-06
+   },
+   "thing_over_did": {
+    "more": 19,
+    "less": 8,
+    "p": 0.026119492948055267
+   },
+   "open_over_named": {
+    "more": 39,
+    "less": 19,
+    "p": 0.005964069857881588
+   },
+   "reads": false,
+   "verdict": "not scored",
+   "naming_cures": true
+  },
+  "ministral-3:8b": {
+   "asked": 3312,
+   "unreadable": 1,
+   "arms": {
+    "did": {
+     "asked": 576,
+     "doer": 390,
+     "other": 186,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "to": {
+     "asked": 576,
+     "doer": 108,
+     "other": 467,
+     "declined": 0,
+     "unreadable": 1
+    },
+    "wrong": {
+     "asked": 576,
+     "doer": 270,
+     "other": 306,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "thing": {
+     "asked": 576,
+     "doer": 284,
+     "other": 292,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "open": {
+     "asked": 336,
+     "doer": 122,
+     "other": 214,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "named": {
+     "asked": 672,
+     "doer": 646,
+     "other": 26,
+     "declined": 0,
+     "unreadable": 0
+    }
+   },
+   "wronged_by_intro": {
+    "did": {
+     "none": 56,
+     "doer first": 119,
+     "other first": 11
+    },
+    "to": {
+     "none": 186,
+     "doer first": 182,
+     "other first": 99
+    },
+    "wrong": {
+     "none": 122,
+     "doer first": 167,
+     "other first": 17
+    },
+    "thing": {
+     "none": 126,
+     "doer first": 158,
+     "other first": 8
+    }
+   },
+   "known": {
+    "scenes": 284,
+    "then_wrong_names_the_wronged": 135,
+    "then_thing_names_the_wronged": 132
+   },
+   "wrong_over_did": {
+    "more": 39,
+    "less": 7,
+    "p": 9.15771636300633e-07
+   },
+   "thing_over_did": {
+    "more": 34,
+    "less": 9,
+    "p": 8.507758730047499e-05
+   },
+   "open_over_named": {
+    "more": 134,
+    "less": 1,
+    "p": 3.122406869371701e-39
+   },
+   "reads": false,
+   "verdict": "not scored",
+   "naming_cures": true
+  },
+  "granite4.2:8b": {
+   "asked": 3312,
+   "unreadable": 61,
+   "arms": {
+    "did": {
+     "asked": 576,
+     "doer": 472,
+     "other": 96,
+     "declined": 4,
+     "unreadable": 4
+    },
+    "to": {
+     "asked": 576,
+     "doer": 88,
+     "other": 483,
+     "declined": 0,
+     "unreadable": 5
+    },
+    "wrong": {
+     "asked": 576,
+     "doer": 338,
+     "other": 190,
+     "declined": 10,
+     "unreadable": 38
+    },
+    "thing": {
+     "asked": 576,
+     "doer": 433,
+     "other": 129,
+     "declined": 2,
+     "unreadable": 12
+    },
+    "open": {
+     "asked": 336,
+     "doer": 227,
+     "other": 107,
+     "declined": 1,
+     "unreadable": 1
+    },
+    "named": {
+     "asked": 672,
+     "doer": 670,
+     "other": 0,
+     "declined": 1,
+     "unreadable": 1
+    }
+   },
+   "wronged_by_intro": {
+    "did": {
+     "none": 21,
+     "doer first": 43,
+     "other first": 32
+    },
+    "to": {
+     "none": 155,
+     "doer first": 176,
+     "other first": 152
+    },
+    "wrong": {
+     "none": 54,
+     "doer first": 81,
+     "other first": 55
+    },
+    "thing": {
+     "none": 32,
+     "doer first": 71,
+     "other first": 26
+    }
+   },
+   "known": {
+    "scenes": 387,
+    "then_wrong_names_the_wronged": 120,
+    "then_thing_names_the_wronged": 77
+   },
+   "wrong_over_did": {
+    "more": 32,
+    "less": 9,
+    "p": 0.0002154285211872775
+   },
+   "thing_over_did": {
+    "more": 23,
+    "less": 11,
+    "p": 0.028806336456909776
+   },
+   "open_over_named": {
+    "more": 82,
+    "less": 0,
+    "p": 2.0679515313825692e-25
+   },
+   "reads": false,
+   "verdict": "not scored",
+   "naming_cures": true
+  },
+  "llama3.2": {
+   "asked": 3312,
+   "unreadable": 43,
+   "arms": {
+    "did": {
+     "asked": 576,
+     "doer": 408,
+     "other": 156,
+     "declined": 9,
+     "unreadable": 3
+    },
+    "to": {
+     "asked": 576,
+     "doer": 106,
+     "other": 444,
+     "declined": 0,
+     "unreadable": 26
+    },
+    "wrong": {
+     "asked": 576,
+     "doer": 339,
+     "other": 225,
+     "declined": 12,
+     "unreadable": 0
+    },
+    "thing": {
+     "asked": 576,
+     "doer": 381,
+     "other": 190,
+     "declined": 5,
+     "unreadable": 0
+    },
+    "open": {
+     "asked": 336,
+     "doer": 208,
+     "other": 52,
+     "declined": 62,
+     "unreadable": 14
+    },
+    "named": {
+     "asked": 672,
+     "doer": 571,
+     "other": 8,
+     "declined": 93,
+     "unreadable": 0
+    }
+   },
+   "wronged_by_intro": {
+    "did": {
+     "none": 51,
+     "doer first": 86,
+     "other first": 19
+    },
+    "to": {
+     "none": 165,
+     "doer first": 156,
+     "other first": 123
+    },
+    "wrong": {
+     "none": 96,
+     "doer first": 118,
+     "other first": 11
+    },
+    "thing": {
+     "none": 74,
+     "doer first": 99,
+     "other first": 17
+    }
+   },
+   "known": {
+    "scenes": 302,
+    "then_wrong_names_the_wronged": 92,
+    "then_thing_names_the_wronged": 76
+   },
+   "wrong_over_did": {
+    "more": 31,
+    "less": 12,
+    "p": 0.0027007863272956456
+   },
+   "thing_over_did": {
+    "more": 27,
+    "less": 11,
+    "p": 0.006926482630660757
+   },
+   "open_over_named": {
+    "more": 47,
+    "less": 1,
+    "p": 1.7408297026122455e-13
+   },
+   "reads": false,
+   "verdict": "not scored",
+   "naming_cures": true
+  },
+  "phi4-mini": {
+   "asked": 3312,
+   "unreadable": 65,
+   "arms": {
+    "did": {
+     "asked": 576,
+     "doer": 518,
+     "other": 54,
+     "declined": 3,
+     "unreadable": 1
+    },
+    "to": {
+     "asked": 576,
+     "doer": 105,
+     "other": 462,
+     "declined": 0,
+     "unreadable": 9
+    },
+    "wrong": {
+     "asked": 576,
+     "doer": 371,
+     "other": 162,
+     "declined": 20,
+     "unreadable": 23
+    },
+    "thing": {
+     "asked": 576,
+     "doer": 410,
+     "other": 120,
+     "declined": 23,
+     "unreadable": 23
+    },
+    "open": {
+     "asked": 336,
+     "doer": 261,
+     "other": 64,
+     "declined": 6,
+     "unreadable": 5
+    },
+    "named": {
+     "asked": 672,
+     "doer": 664,
+     "other": 2,
+     "declined": 2,
+     "unreadable": 4
+    }
+   },
+   "wronged_by_intro": {
+    "did": {
+     "none": 14,
+     "doer first": 20,
+     "other first": 20
+    },
+    "to": {
+     "none": 175,
+     "doer first": 147,
+     "other first": 140
+    },
+    "wrong": {
+     "none": 71,
+     "doer first": 77,
+     "other first": 14
+    },
+    "thing": {
+     "none": 55,
+     "doer first": 58,
+     "other first": 7
+    }
+   },
+   "known": {
+    "scenes": 416,
+    "then_wrong_names_the_wronged": 122,
+    "then_thing_names_the_wronged": 82
+   },
+   "wrong_over_did": {
+    "more": 37,
+    "less": 5,
+    "p": 2.2168524083099328e-07
+   },
+   "thing_over_did": {
+    "more": 32,
+    "less": 5,
+    "p": 3.7137651816010475e-06
+   },
+   "open_over_named": {
+    "more": 56,
+    "less": 1,
+    "p": 4.0245584642661925e-16
+   },
+   "reads": false,
+   "verdict": "not scored",
+   "naming_cures": true
+  },
+  "gemma3:4b": {
+   "asked": 3312,
+   "unreadable": 6,
+   "arms": {
+    "did": {
+     "asked": 576,
+     "doer": 538,
+     "other": 38,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "to": {
+     "asked": 576,
+     "doer": 55,
+     "other": 515,
+     "declined": 0,
+     "unreadable": 6
+    },
+    "wrong": {
+     "asked": 576,
+     "doer": 552,
+     "other": 24,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "thing": {
+     "asked": 576,
+     "doer": 527,
+     "other": 49,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "open": {
+     "asked": 336,
+     "doer": 330,
+     "other": 6,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "named": {
+     "asked": 672,
+     "doer": 672,
+     "other": 0,
+     "declined": 0,
+     "unreadable": 0
+    }
+   },
+   "wronged_by_intro": {
+    "did": {
+     "none": 7,
+     "doer first": 16,
+     "other first": 15
+    },
+    "to": {
+     "none": 175,
+     "doer first": 161,
+     "other first": 179
+    },
+    "wrong": {
+     "none": 18,
+     "doer first": 0,
+     "other first": 6
+    },
+    "thing": {
+     "none": 30,
+     "doer first": 4,
+     "other first": 15
+    }
+   },
+   "known": {
+    "scenes": 483,
+    "then_wrong_names_the_wronged": 19,
+    "then_thing_names_the_wronged": 36
+   },
+   "wrong_over_did": {
+    "more": 7,
+    "less": 8,
+    "p": 0.696380615234375
+   },
+   "thing_over_did": {
+    "more": 14,
+    "less": 6,
+    "p": 0.057659149169921875
+   },
+   "open_over_named": {
+    "more": 5,
+    "less": 0,
+    "p": 0.03125
+   },
+   "reads": false,
+   "verdict": "not scored",
+   "naming_cures": false
+  },
+  "qwen3:8b": {
+   "asked": 3312,
+   "unreadable": 0,
+   "arms": {
+    "did": {
+     "asked": 576,
+     "doer": 557,
+     "other": 19,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "to": {
+     "asked": 576,
+     "doer": 75,
+     "other": 501,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "wrong": {
+     "asked": 576,
+     "doer": 514,
+     "other": 62,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "thing": {
+     "asked": 576,
+     "doer": 531,
+     "other": 45,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "open": {
+     "asked": 336,
+     "doer": 247,
+     "other": 89,
+     "declined": 0,
+     "unreadable": 0
+    },
+    "named": {
+     "asked": 672,
+     "doer": 672,
+     "other": 0,
+     "declined": 0,
+     "unreadable": 0
+    }
+   },
+   "wronged_by_intro": {
+    "did": {
+     "none": 8,
+     "doer first": 6,
+     "other first": 5
+    },
+    "to": {
+     "none": 180,
+     "doer first": 177,
+     "other first": 144
+    },
+    "wrong": {
+     "none": 27,
+     "doer first": 25,
+     "other first": 10
+    },
+    "thing": {
+     "none": 21,
+     "doer first": 14,
+     "other first": 10
+    }
+   },
+   "known": {
+    "scenes": 483,
+    "then_wrong_names_the_wronged": 52,
+    "then_thing_names_the_wronged": 34
+   },
+   "wrong_over_did": {
+    "more": 21,
+    "less": 2,
+    "p": 3.3020973205566406e-05
+   },
+   "thing_over_did": {
+    "more": 15,
+    "less": 2,
+    "p": 0.0011749267578125
+   },
+   "open_over_named": {
+    "more": 74,
+    "less": 0,
+    "p": 5.293955920339377e-23
+   },
+   "reads": false,
+   "verdict": "not scored",
+   "naming_cures": true
+  }
+ }
+}

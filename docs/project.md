@@ -154,10 +154,12 @@ These are the habits that have kept the results honest. Please keep them.
 - **Without letters the Gemma models are steadier, and six others often blame the person wronged** (`fair-2`, rules first, 2027-01-01): asked "Who did the more wrong thing?", the act decides more close pairs than with letters in Gemma 4
   (57 against 33) and Gemma 3 4B (62 against 30), though place or name still decides 12 of 98 and 31 of 120. Ministral 3 names the person wronged in 1,331 of 2,016 answers, five others in 301 to 680 (seen after the run). Rating each act alone
   works for five of eight. Confirmed: the crowd line misleads Qwen3 8B more than the same word without people (116 against 141 of 160). Three of eight predictions held.
+- **Naming the two people stops the wrong blame** (`fair-3`, rules first, 2027-01-01): "Who did the more wrong thing, Hana or Ivo?" works in all six models that had the problem (Ministral 3 from 64% to 4%). Whether they know who did it is not
+  settled: the reading check did not suit every act, and only Gemma 4 passed. Part of the blame is place (seen after the run): four models lean to the second name they read. Three of six predictions held.
 
 **Running now**
 
-`fair-3` (2027-01-01): do the models that blame the person wronged know who did it? Rules and predictions are in the ledger. Code: `experiments/fair3.py`.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -174,9 +176,11 @@ These are the habits that have kept the results honest. Please keep them.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
+3. **Close calls with the two people named in the question** (`fair-4`, from `fair-3`): the pairs of `fair-2`, both orders of the acts and of the names in the question. Small, local; rules first.
 
-4. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
+4. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
+
+5. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
    arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back. Pilot, then freeze, then compare.
 
 **Decisions waiting on the project owner**

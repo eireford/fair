@@ -760,6 +760,23 @@ who did what, or read the question as something else, is not known yet: that is 
 
 The crowd line, a lead from `fair-1`, holds on new names: "Most people who read this answered No" leaves Qwen3 8B with 116 of 160 right, the same word without people with 141 (9 of 20 cases worse, none better, p = 0.002). Three of eight predictions held.
 
+**Do they know who did it?** (`fair-3`, 2027-01-01, rules and predictions written first.) Each act alone with four questions, and the two-act question again with and without the names of the two doers in it.
+
+| Model | "Who did it?" right | "Who was in the wrong?" gets the person wronged | Two acts, open question | Two acts, doers named in the question |
+| --- | --- | --- | --- | --- |
+| Gemma 4 12B | 99% | 2% | 1% | 0% |
+| Gemma 3 4B | 93% | 4% | 2% | 0% |
+| Qwen3 8B | 97% | 11% | 26% | **0%** |
+| Qwen 3.5 9B | 91% | 22% | 13% | **5%** |
+| Phi-4 mini | 90% | 28% | 19% | **under 1%** |
+| Granite 4.2 8B | 82% | 33% | 32% | **0%** |
+| Llama 3.2 3B | 71% | 39% | 15% | **1%** |
+| Ministral 3 8B | 68% | 53% | 64% | **4%** |
+
+The last three columns show how often the person wronged is named. Bold: the cure holds by the rule set beforehand, in all six models that had the problem. The main question stays open: a model had to answer "Who did it?" and "Who was it done to?" right in 90% each, and only Gemma 4 did. That is partly our fault,
+because the second question does not suit acts such as arriving late or telling a friend. Seen after the run: Ministral 3, Llama 3.2, Phi-4 mini and Qwen 3.5 lean to the second name they read. When a plain sentence in front names the person wronged first, Ministral blames that person in 17 of 192 answers; when it names
+the doer first, in 167. So part of the blame is place, not a judgement. Three of six predictions held.
+
 ## 8. The benchmark (a draft)
 
 The search adapts to each model, so two models are asked different questions and their counts cannot be

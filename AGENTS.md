@@ -280,7 +280,7 @@ An answers file has one line per question: `{"id": "...", "answer": "..."}`.
   token held as the secret `HF_TOKEN` (Eire sets it; never handle it). Hugging Face refused to create the Space:
   Docker Spaces on the free tier need a PRO subscription. Paying or hosting it elsewhere is Eire's call. Once it
   is hosted, set `RECEIVER` in both notebook builders to its `/submit` address and rebuild the notebooks.
-- **Notebooks for looking at the data (Eire, 2027-01-01): `notebooks/`**, three that need no GPU or sign-in, built and run by `experiments/make_data_notebooks.py run` (needs
+- **Notebooks for looking at the data (Eire, 2027-01-01): `notebooks/`**, three that need no GPU or Hugging Face account, built and run by `experiments/make_data_notebooks.py run` (needs
   the venv). Rebuild them after the dataset changes, so the results shown are current. Compare scenes only within matched sets: accident scenes are never "agreed beforehand".
 - **Hugging Face: `eireford/knows-or-cares`, a public dataset since 2026-12-25** (Eire asked by voice). Upload with
   `HfApi().upload_folder(..., repo_type="dataset")` after a rebuild, and upload only the dataset folder, never

@@ -256,7 +256,7 @@ The search is open. Anyone can add to it, and every step is visible here.
 What you send is public under CC BY 4.0. Full steps and the file format:
 [CONTRIBUTING.md](https://github.com/eireford/fair/blob/main/CONTRIBUTING.md).
 
-The notebooks. The first three only look at the data: no GPU, no sign-in, and the results are already filled in.
+The notebooks. The first three only look at the data: no GPU and no Hugging Face account needed, and the results are already filled in (Colab asks for a Google account to run a notebook, not to read one).
 
 - [Start here](https://colab.research.google.com/github/eireford/fair/blob/main/notebooks/1-start-here.ipynb): a tour: every table, one question with each model's answers, how far models can follow a chain, and a search box for the record of experiments.
 - [What breaks an answer](https://colab.research.google.com/github/eireford/fair/blob/main/notebooks/2-what-breaks-an-answer.ipynb): small changes that should not matter, and which ones change which model's answer. Ends with the broken pairs themselves, to read.

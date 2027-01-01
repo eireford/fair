@@ -2,7 +2,7 @@
 
 For the public dataset [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares). New here? Open the first one.
 
-**Look at the data.** No GPU, no sign-in, nothing to install. The results are already filled in, so they can also just be read.
+**Look at the data.** No GPU, no Hugging Face account, nothing to install. The results are already filled in, so they can just be read; to run them, Colab asks for a Google account.
 
 | Notebook | What it does | |
 | --- | --- | --- |

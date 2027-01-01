@@ -1,4 +1,4 @@
-"""Build the notebooks/ folder: three notebooks that explore the public dataset in Colab. No GPU, no sign-in, nothing to install.
+"""Build the notebooks/ folder: three notebooks that explore the public dataset in Colab. No GPU, no Hugging Face account, nothing to install.
 
     experiments/.venv/bin/python experiments/make_data_notebooks.py                 # write them, without outputs
     experiments/.venv/bin/python experiments/make_data_notebooks.py run [folder]    # run them first, so the page shows results before anyone presses a key
@@ -17,7 +17,7 @@ COLAB = "https://colab.research.google.com/github/eireford/fair/blob/main/notebo
 BOOKS = {"1-start-here": "Start here: what is in the data", "2-what-breaks-an-answer": "What breaks an answer", "3-what-moves-a-judgement": "What moves a judgement"}
 
 SETUP = '''
-#@title Get the data (about 40 MB, public, no sign-in) { display-mode: "form" }
+#@title Get the data (about 40 MB, public) { display-mode: "form" }
 import os, json, gzip, html, textwrap
 from collections import defaultdict
 import matplotlib.pyplot as plt
@@ -74,7 +74,7 @@ HEAD = """
 
 **Knows or Cares: do models use facts they can read?** %s
 
-Runs in a browser with no GPU and no sign-in: choose *Runtime, Run all*. The results below are already filled in from the last run. Data: [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares) (CC BY 4.0). Code: [github.com/eireford/fair](https://github.com/eireford/fair) (MIT).
+The results below are already filled in, so you can just read. To run it and change the choices, sign in to Colab with a Google account and choose *Runtime, Run all*; no GPU is needed. Data: [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares) (CC BY 4.0). Code: [github.com/eireford/fair](https://github.com/eireford/fair) (MIT).
 """
 
 FOOT = """

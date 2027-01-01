@@ -143,7 +143,8 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+`not-2`: does "which one did not happen?" fail in another kind of story, and does asking about each event first cure it? 1,920 questions a model on eight small models, home card
+(started 2027-01-01). It resumes where it stopped: `python3 experiments/notask2.py run experiments/runs/not-ask-2`. Its rules and predictions are in the ledger.
 
 **Queue (in order; this is what runs when nobody is watching)**
 

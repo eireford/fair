@@ -681,3 +681,17 @@ def test_not_ask_scores_a_model_that_drops_the_word_not():
     dropped = notask.score({(x["scene"], x["ask"]): x["wrong"] if x["ask"] in ("not", "capitals") else x["answer"] for x in made})
     assert dropped["verdict"] == "drops the not" and dropped["helps"]["failed"]["verdict"] == "helps" and dropped["helps"]["capitals"]["verdict"] != "helps"
     assert notask.score({})["verdict"] == "not scored"
+
+
+def test_not_ask_2_is_balanced_and_scores_made_up_models():
+    import notask2
+    made = notask2.scenes()
+    ans = lambda f: {(s["world"], s["scene"], s["ask"]): f(s) for s in made}
+    assert len(made) == 12 * notask2.SCENES
+    for w in notask2.WORLDS:
+        firsts = [s["prompt"].split(" or ")[-2].split()[-1] == s["answer"] for s in made if s["world"] == w and s["ask"] == "not"]
+        assert sum(firsts) == notask2.SCENES / 2                            # always taking the first word gets half
+    r = notask2.score(ans(lambda s: s["wrong"] if s["ask"] in ("not", "filler") else s["answer"]), made)
+    for w in notask2.WORLDS:
+        assert r[w]["verdict"] == "names the wrong event" and r[w]["helps"]["first"]["verdict"] == "helps" and r[w]["helps"]["filler"]["verdict"] != "helps"
+    assert notask2.score(ans(lambda s: "No" if not s["names"] else s["answer"]), made)["chores"]["verdict"] == "not scored"

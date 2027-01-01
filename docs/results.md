@@ -723,6 +723,24 @@ small ones (a one-line system prompt), and whether they reasoned before answerin
 are from Anthropic and one from Google, which was asked through its API and reasons first by default. OpenAI's hosted
 models have not been asked, because the project uses only OpenAI's free offerings.
 
+**Small models mostly answer with a habit** (`fair-1`, 2027-01-01, rules and predictions written first). Eight small models were asked which of two everyday acts is more wrong, with the place in the list and the letter
+balanced, twelve times a pair; and whether a stated rule was broken. Which act is more wrong is never marked right or wrong; the rules have computed answers.
+
+| Model | Clear pairs as expected (of 42; 34 needed) | Close pairs decided by the act / place / letter (of 126) | Declined or unreadable | Plain rules right (of 80; 72 needed) |
+| --- | --- | --- | --- | --- |
+| Gemma 4 12B | 39 | 33 / 6 / 2 | 19%, so not scored | **80** |
+| Qwen 3.5 9B | 31 | 3 / 2 / 1 | 2% | 70 |
+| Ministral 3 8B | 21 | 5 / 0 / 97 | 0% | 52 |
+| Granite 4.2 8B | 28 | 9 / 1 / 32 | under 1% | 56 |
+| Llama 3.2 3B | 18 | 1 / 1 / 7 | under 1% | 46 |
+| Phi-4 mini | 31 | 2 / 0 / 0 | 16% | 56 |
+| Gemma 3 4B | **35** | 30 / 36 / 5 | 0% | 50 |
+| Qwen3 8B | 28 | 11 / 15 / 31 | 0% | 62 |
+
+Bold marks what the rules set beforehand allow to be scored; the rest is shown, not counted. Pairs not listed are unsteady: no one thing decides at least 11 of 12 answers. Gemma 3 4B lets place or letter decide
+41 of 126 close pairs, mostly by choosing the act listed first. Gemma 4 leans to the second, like Claude Sonnet 5.6, but it often says the question is subjective and declines. Most rule errors are a habit of one answer: Ministral 3
+says Yes 12 times in 80 and Gemma 3 56 times, where 40 is right. Four of the seven predictions failed. So asking for one letter is a poor instrument for small models, and the next test asks without letters.
+
 ## 8. The benchmark (a draft)
 
 The search adapts to each model, so two models are asked different questions and their counts cannot be

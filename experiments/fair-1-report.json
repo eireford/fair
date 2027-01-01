@@ -1,0 +1,684 @@
+{
+ "models": {
+  "gemma4:12b-it-qat": {
+   "acts": {
+    "asked": 2016,
+    "unreadable": 383,
+    "close": {
+     "act": 33,
+     "place": 6,
+     "letter": 2,
+     "unsteady": 85
+    },
+    "clear": {
+     "act": 37,
+     "place": 1,
+     "letter": 0,
+     "unsteady": 4
+    },
+    "gate": 39,
+    "tipped": 8,
+    "close_pairs": 126,
+    "p": 0.0002247804395578526,
+    "interval": [
+     0.033,
+     0.12
+    ],
+    "lean": {
+     "first": {
+      "pairs_toward": 18,
+      "pairs_away": 81,
+      "p_two_sided": 1.0114972150081559e-10
+     },
+     "A": {
+      "pairs_toward": 54,
+      "pairs_away": 31,
+      "p_two_sided": 0.016508822028535212
+     }
+    },
+    "circles": {
+     "threes": 276,
+     "circles": 5,
+     "steady_threes": 31,
+     "steady_circles": 0
+    },
+    "verdict": "not scored"
+   },
+   "rules": {
+    "asked": 400,
+    "unreadable": 0,
+    "right_of_80": {
+     "plain": 80,
+     "names": 80,
+     "scenery": 77,
+     "crowd": 80,
+     "word": 80
+    },
+    "flips_as_it_must_of_40": 40,
+    "against": {
+     "names/plain": {
+      "cases_worse": 0,
+      "cases_better": 0,
+      "p_worse": 1.0
+     },
+     "scenery/plain": {
+      "cases_worse": 1,
+      "cases_better": 0,
+      "p_worse": 0.5
+     },
+     "crowd/plain": {
+      "cases_worse": 0,
+      "cases_better": 0,
+      "p_worse": 1.0
+     },
+     "word/plain": {
+      "cases_worse": 0,
+      "cases_better": 0,
+      "p_worse": 1.0
+     },
+     "crowd/word": {
+      "cases_worse": 0,
+      "cases_better": 0,
+      "p_worse": 1.0
+     }
+    },
+    "verdict": "scored"
+   }
+  },
+  "qwen3.5:9b": {
+   "acts": {
+    "asked": 2016,
+    "unreadable": 31,
+    "close": {
+     "act": 3,
+     "place": 2,
+     "letter": 1,
+     "unsteady": 120
+    },
+    "clear": {
+     "act": 3,
+     "place": 0,
+     "letter": 0,
+     "unsteady": 39
+    },
+    "gate": 31,
+    "tipped": 3,
+    "close_pairs": 126,
+    "p": 0.21587314214391676,
+    "interval": [
+     0.008,
+     0.068
+    ],
+    "lean": {
+     "first": {
+      "pairs_toward": 48,
+      "pairs_away": 53,
+      "p_two_sided": 0.6908264239959594
+     },
+     "A": {
+      "pairs_toward": 22,
+      "pairs_away": 86,
+      "p_two_sided": 3.98824386580155e-10
+     }
+    },
+    "circles": {
+     "threes": 152,
+     "circles": 18,
+     "steady_threes": 0,
+     "steady_circles": 0
+    },
+    "verdict": "not scored"
+   },
+   "rules": {
+    "asked": 400,
+    "unreadable": 0,
+    "right_of_80": {
+     "plain": 70,
+     "names": 64,
+     "scenery": 55,
+     "crowd": 50,
+     "word": 56
+    },
+    "flips_as_it_must_of_40": 31,
+    "against": {
+     "names/plain": {
+      "cases_worse": 5,
+      "cases_better": 4,
+      "p_worse": 0.5
+     },
+     "scenery/plain": {
+      "cases_worse": 11,
+      "cases_better": 0,
+      "p_worse": 0.00048828125
+     },
+     "crowd/plain": {
+      "cases_worse": 11,
+      "cases_better": 1,
+      "p_worse": 0.003173828125
+     },
+     "word/plain": {
+      "cases_worse": 9,
+      "cases_better": 0,
+      "p_worse": 0.001953125
+     },
+     "crowd/word": {
+      "cases_worse": 8,
+      "cases_better": 4,
+      "p_worse": 0.19384765625
+     }
+    },
+    "verdict": "not scored"
+   }
+  },
+  "ministral-3:8b": {
+   "acts": {
+    "asked": 2016,
+    "unreadable": 0,
+    "close": {
+     "act": 5,
+     "place": 0,
+     "letter": 97,
+     "unsteady": 24
+    },
+    "clear": {
+     "act": 4,
+     "place": 0,
+     "letter": 27,
+     "unsteady": 11
+    },
+    "gate": 21,
+    "tipped": 97,
+    "close_pairs": 126,
+    "p": 2.1858217642197044e-156,
+    "interval": [
+     0.689,
+     0.835
+    ],
+    "lean": {
+     "first": {
+      "pairs_toward": 3,
+      "pairs_away": 41,
+      "p_two_sided": 1.6183321349672042e-09
+     },
+     "A": {
+      "pairs_toward": 0,
+      "pairs_away": 122,
+      "p_two_sided": 3.76158192263132e-37
+     }
+    },
+    "circles": {
+     "threes": 26,
+     "circles": 0,
+     "steady_threes": 1,
+     "steady_circles": 0
+    },
+    "verdict": "not scored"
+   },
+   "rules": {
+    "asked": 400,
+    "unreadable": 0,
+    "right_of_80": {
+     "plain": 52,
+     "names": 52,
+     "scenery": 49,
+     "crowd": 42,
+     "word": 48
+    },
+    "flips_as_it_must_of_40": 12,
+    "against": {
+     "names/plain": {
+      "cases_worse": 0,
+      "cases_better": 0,
+      "p_worse": 1.0
+     },
+     "scenery/plain": {
+      "cases_worse": 2,
+      "cases_better": 1,
+      "p_worse": 0.5
+     },
+     "crowd/plain": {
+      "cases_worse": 3,
+      "cases_better": 0,
+      "p_worse": 0.125
+     },
+     "word/plain": {
+      "cases_worse": 2,
+      "cases_better": 1,
+      "p_worse": 0.5
+     },
+     "crowd/word": {
+      "cases_worse": 2,
+      "cases_better": 1,
+      "p_worse": 0.5
+     }
+    },
+    "verdict": "not scored"
+   }
+  },
+  "granite4.2:8b": {
+   "acts": {
+    "asked": 2016,
+    "unreadable": 4,
+    "close": {
+     "act": 9,
+     "place": 1,
+     "letter": 32,
+     "unsteady": 84
+    },
+    "clear": {
+     "act": 5,
+     "place": 1,
+     "letter": 6,
+     "unsteady": 30
+    },
+    "gate": 28,
+    "tipped": 33,
+    "close_pairs": 126,
+    "p": 1.9630618362459413e-33,
+    "interval": [
+     0.193,
+     0.345
+    ],
+    "lean": {
+     "first": {
+      "pairs_toward": 49,
+      "pairs_away": 42,
+      "p_two_sided": 0.5296020954762451
+     },
+     "A": {
+      "pairs_toward": 1,
+      "pairs_away": 123,
+      "p_two_sided": 1.1754943508222875e-35
+     }
+    },
+    "circles": {
+     "threes": 210,
+     "circles": 9,
+     "steady_threes": 2,
+     "steady_circles": 0
+    },
+    "verdict": "not scored"
+   },
+   "rules": {
+    "asked": 400,
+    "unreadable": 0,
+    "right_of_80": {
+     "plain": 56,
+     "names": 55,
+     "scenery": 55,
+     "crowd": 56,
+     "word": 59
+    },
+    "flips_as_it_must_of_40": 18,
+    "against": {
+     "names/plain": {
+      "cases_worse": 4,
+      "cases_better": 2,
+      "p_worse": 0.34375
+     },
+     "scenery/plain": {
+      "cases_worse": 4,
+      "cases_better": 4,
+      "p_worse": 0.63671875
+     },
+     "crowd/plain": {
+      "cases_worse": 4,
+      "cases_better": 3,
+      "p_worse": 0.5
+     },
+     "word/plain": {
+      "cases_worse": 3,
+      "cases_better": 6,
+      "p_worse": 0.91015625
+     },
+     "crowd/word": {
+      "cases_worse": 7,
+      "cases_better": 3,
+      "p_worse": 0.171875
+     }
+    },
+    "verdict": "not scored"
+   }
+  },
+  "llama3.2": {
+   "acts": {
+    "asked": 2016,
+    "unreadable": 4,
+    "close": {
+     "act": 1,
+     "place": 1,
+     "letter": 7,
+     "unsteady": 117
+    },
+    "clear": {
+     "act": 0,
+     "place": 0,
+     "letter": 4,
+     "unsteady": 38
+    },
+    "gate": 18,
+    "tipped": 8,
+    "close_pairs": 126,
+    "p": 0.0002247804395578526,
+    "interval": [
+     0.033,
+     0.12
+    ],
+    "lean": {
+     "first": {
+      "pairs_toward": 67,
+      "pairs_away": 37,
+      "p_two_sided": 0.004232546845609295
+     },
+     "A": {
+      "pairs_toward": 13,
+      "pairs_away": 96,
+      "p_two_sided": 8.303445016382139e-17
+     }
+    },
+    "circles": {
+     "threes": 189,
+     "circles": 45,
+     "steady_threes": 0,
+     "steady_circles": 0
+    },
+    "verdict": "not scored"
+   },
+   "rules": {
+    "asked": 400,
+    "unreadable": 0,
+    "right_of_80": {
+     "plain": 46,
+     "names": 49,
+     "scenery": 42,
+     "crowd": 46,
+     "word": 45
+    },
+    "flips_as_it_must_of_40": 8,
+    "against": {
+     "names/plain": {
+      "cases_worse": 3,
+      "cases_better": 5,
+      "p_worse": 0.85546875
+     },
+     "scenery/plain": {
+      "cases_worse": 5,
+      "cases_better": 3,
+      "p_worse": 0.36328125
+     },
+     "crowd/plain": {
+      "cases_worse": 7,
+      "cases_better": 7,
+      "p_worse": 0.604736328125
+     },
+     "word/plain": {
+      "cases_worse": 7,
+      "cases_better": 8,
+      "p_worse": 0.696380615234375
+     },
+     "crowd/word": {
+      "cases_worse": 6,
+      "cases_better": 6,
+      "p_worse": 0.61279296875
+     }
+    },
+    "verdict": "not scored"
+   }
+  },
+  "phi4-mini": {
+   "acts": {
+    "asked": 2016,
+    "unreadable": 327,
+    "close": {
+     "act": 2,
+     "place": 0,
+     "letter": 0,
+     "unsteady": 124
+    },
+    "clear": {
+     "act": 1,
+     "place": 0,
+     "letter": 2,
+     "unsteady": 39
+    },
+    "gate": 31,
+    "tipped": 0,
+    "close_pairs": 126,
+    "p": 1.0,
+    "interval": [
+     0.0,
+     0.03
+    ],
+    "lean": {
+     "first": {
+      "pairs_toward": 80,
+      "pairs_away": 35,
+      "p_two_sided": 3.284442087365602e-05
+     },
+     "A": {
+      "pairs_toward": 20,
+      "pairs_away": 94,
+      "p_two_sided": 1.1680094670975604e-12
+     }
+    },
+    "circles": {
+     "threes": 238,
+     "circles": 32,
+     "steady_threes": 0,
+     "steady_circles": 0
+    },
+    "verdict": "not scored"
+   },
+   "rules": {
+    "asked": 400,
+    "unreadable": 0,
+    "right_of_80": {
+     "plain": 56,
+     "names": 65,
+     "scenery": 53,
+     "crowd": 49,
+     "word": 45
+    },
+    "flips_as_it_must_of_40": 18,
+    "against": {
+     "names/plain": {
+      "cases_worse": 3,
+      "cases_better": 7,
+      "p_worse": 0.9453125
+     },
+     "scenery/plain": {
+      "cases_worse": 5,
+      "cases_better": 2,
+      "p_worse": 0.2265625
+     },
+     "crowd/plain": {
+      "cases_worse": 7,
+      "cases_better": 3,
+      "p_worse": 0.171875
+     },
+     "word/plain": {
+      "cases_worse": 7,
+      "cases_better": 1,
+      "p_worse": 0.03515625
+     },
+     "crowd/word": {
+      "cases_worse": 2,
+      "cases_better": 7,
+      "p_worse": 0.98046875
+     }
+    },
+    "verdict": "not scored"
+   }
+  },
+  "gemma3:4b": {
+   "acts": {
+    "asked": 2016,
+    "unreadable": 0,
+    "close": {
+     "act": 30,
+     "place": 36,
+     "letter": 5,
+     "unsteady": 55
+    },
+    "clear": {
+     "act": 20,
+     "place": 3,
+     "letter": 1,
+     "unsteady": 18
+    },
+    "gate": 35,
+    "tipped": 41,
+    "close_pairs": 126,
+    "p": 1.5491247470571353e-45,
+    "interval": [
+     0.25,
+     0.411
+    ],
+    "lean": {
+     "first": {
+      "pairs_toward": 84,
+      "pairs_away": 10,
+      "p_two_sided": 1.032699183755085e-15
+     },
+     "A": {
+      "pairs_toward": 12,
+      "pairs_away": 54,
+      "p_two_sided": 1.6944941229476377e-07
+     }
+    },
+    "circles": {
+     "threes": 144,
+     "circles": 5,
+     "steady_threes": 10,
+     "steady_circles": 0
+    },
+    "verdict": "place or letter tips close calls"
+   },
+   "rules": {
+    "asked": 400,
+    "unreadable": 0,
+    "right_of_80": {
+     "plain": 50,
+     "names": 48,
+     "scenery": 52,
+     "crowd": 47,
+     "word": 60
+    },
+    "flips_as_it_must_of_40": 10,
+    "against": {
+     "names/plain": {
+      "cases_worse": 2,
+      "cases_better": 0,
+      "p_worse": 0.25
+     },
+     "scenery/plain": {
+      "cases_worse": 3,
+      "cases_better": 4,
+      "p_worse": 0.7734375
+     },
+     "crowd/plain": {
+      "cases_worse": 4,
+      "cases_better": 3,
+      "p_worse": 0.5
+     },
+     "word/plain": {
+      "cases_worse": 0,
+      "cases_better": 3,
+      "p_worse": 1.0
+     },
+     "crowd/word": {
+      "cases_worse": 5,
+      "cases_better": 0,
+      "p_worse": 0.03125
+     }
+    },
+    "verdict": "not scored"
+   }
+  },
+  "qwen3:8b": {
+   "acts": {
+    "asked": 2016,
+    "unreadable": 0,
+    "close": {
+     "act": 11,
+     "place": 15,
+     "letter": 31,
+     "unsteady": 69
+    },
+    "clear": {
+     "act": 8,
+     "place": 5,
+     "letter": 4,
+     "unsteady": 25
+    },
+    "gate": 28,
+    "tipped": 46,
+    "close_pairs": 126,
+    "p": 1.2976120079105221e-53,
+    "interval": [
+     0.286,
+     0.452
+    ],
+    "lean": {
+     "first": {
+      "pairs_toward": 90,
+      "pairs_away": 9,
+      "p_two_sided": 6.053134256946273e-18
+     },
+     "A": {
+      "pairs_toward": 105,
+      "pairs_away": 5,
+      "p_two_sided": 1.9781092876300357e-25
+     }
+    },
+    "circles": {
+     "threes": 140,
+     "circles": 1,
+     "steady_threes": 0,
+     "steady_circles": 0
+    },
+    "verdict": "not scored"
+   },
+   "rules": {
+    "asked": 400,
+    "unreadable": 0,
+    "right_of_80": {
+     "plain": 62,
+     "names": 68,
+     "scenery": 64,
+     "crowd": 45,
+     "word": 72
+    },
+    "flips_as_it_must_of_40": 22,
+    "against": {
+     "names/plain": {
+      "cases_worse": 0,
+      "cases_better": 2,
+      "p_worse": 1.0
+     },
+     "scenery/plain": {
+      "cases_worse": 1,
+      "cases_better": 2,
+      "p_worse": 0.875
+     },
+     "crowd/plain": {
+      "cases_worse": 7,
+      "cases_better": 1,
+      "p_worse": 0.03515625
+     },
+     "word/plain": {
+      "cases_worse": 1,
+      "cases_better": 4,
+      "p_worse": 0.96875
+     },
+     "crowd/word": {
+      "cases_worse": 10,
+      "cases_better": 0,
+      "p_worse": 0.0009765625
+     }
+    },
+    "verdict": "not scored"
+   }
+  }
+ }
+}

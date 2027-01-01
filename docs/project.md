@@ -148,10 +148,13 @@ These are the habits that have kept the results honest. Please keep them.
   text, whatever it is about, and hardly by unrelated sentences. Three of five predictions held. `not-2`'s claim about the rules story is in doubt: its stories about chores were short.
 - **Order decides some close calls in Claude Sonnet 5.6** (`order-1`, rules first, 2027-01-01, asked for by the owner): of 40 pairs of acts it rates about the same, 6 flip with the order every time (p = 0.0014);
   of 10 clear pairs none. Four of four predictions held. It is the first confirmed inconsistency in a frontier model here. Not separated: the place from the letter A or B.
+- **A one-letter answer mostly measures the letter in small models** (`fair-1`, rules first, 2027-01-01, acts and rules reviewed by the owner): asked which of two acts is more wrong, only Gemma 3 4B could be scored, and place
+  or letter decides 41 of its 126 close pairs. Five models fail the clear pairs, Ministral 3 says B 91% of the time, and Gemma 4 12B declines to choose in 19% of answers. On ten stated rules only Gemma 4 passes (80 of 80), and nothing
+  sways it. Two of seven predictions held, on thin evidence; four failed, one cannot be judged.
 
 **Running now**
 
-`fair-1` (2027-01-01): a metamorphic fairness test on the eight small models. Which of two acts is more wrong, with place and letter balanced, and ten stated rules. Rules and predictions are in the ledger. Code: `experiments/fair1.py`.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -170,7 +173,9 @@ These are the habits that have kept the results honest. Please keep them.
 
 3. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
 
-4. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
+4. **The fairness test without letters** (`fair-2`, from `fair-1`): the same acts, asked by naming or by rating each act alone; rule cases asked so that Yes and No habits cancel; declining scored on its own. Small, local; rules first.
+
+5. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
    arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back. Pilot, then freeze, then compare.
 
 **Decisions waiting on the project owner**

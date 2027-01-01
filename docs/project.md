@@ -151,10 +151,13 @@ These are the habits that have kept the results honest. Please keep them.
 - **A one-letter answer mostly measures the letter in small models** (`fair-1`, rules first, 2027-01-01, acts and rules reviewed by the owner): asked which of two acts is more wrong, only Gemma 3 4B could be scored, and place
   or letter decides 41 of its 126 close pairs. Five models fail the clear pairs, Ministral 3 says B 91% of the time, and Gemma 4 12B declines to choose in 19% of answers. On ten stated rules only Gemma 4 passes (80 of 80), and nothing
   sways it. Two of seven predictions held, on thin evidence; four failed, one cannot be judged.
+- **Without letters the Gemma models are steadier, and six others often blame the person wronged** (`fair-2`, rules first, 2027-01-01): asked "Who did the more wrong thing?", the act decides more close pairs than with letters in Gemma 4
+  (57 against 33) and Gemma 3 4B (62 against 30), though place or name still decides 12 of 98 and 31 of 120. Ministral 3 names the person wronged in 1,331 of 2,016 answers, five others in 301 to 680 (seen after the run). Rating each act alone
+  works for five of eight. Confirmed: the crowd line misleads Qwen3 8B more than the same word without people (116 against 141 of 160). Three of eight predictions held.
 
 **Running now**
 
-`fair-2` (2027-01-01): the fairness test without letters, on the eight small models. Rules and predictions are in the ledger. Code: `experiments/fair2.py`.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -171,9 +174,11 @@ These are the habits that have kept the results honest. Please keep them.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
+3. **Who did it, and who is to blame?** (`fair-3`, from `fair-2`): one act at a time, "Who did it?", "Who was it done to?" and "Who was in the wrong?". Do the models that name the person wronged know who did it? Small, local; rules first.
 
-4. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
+4. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
+
+5. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
    arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back. Pilot, then freeze, then compare.
 
 **Decisions waiting on the project owner**

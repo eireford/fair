@@ -74,7 +74,7 @@ These are short, made-up stories, asked mostly of small models. Take them as ide
 
 Everything from here on is the longer account: how the tests work, what each one found, and what we got wrong. Every scene and response quoted
 comes from a real run. Every test and table is in [Results in detail](results.md), and words that may be new are in the
-[glossary](#appendix-glossary). Last updated 2026-12-31; the project began on 2026-12-22, so everything here is early.
+[glossary](#appendix-glossary). Last updated 2027-01-01; the project began on 2026-12-22, so everything here is early.
 
 ## The findings in short
 
@@ -82,7 +82,7 @@ comes from a real run. Every test and table is in [Results in detail](results.md
   unreliable about whether whoever *just gave it away* still has it.
 - **How you ask matters as much as the story.** Asked "Who has it now?" instead, six of eight name the right person at least 82 times in 100.
 - **Asked both ways, seven of eight small models are steadier by name** than on yes or no (our new draft benchmark, 672,000 answers).
-- **What did *not* happen can be hard to name.** In stories about alarms and doors, two small models usually name the thing that did happen, even when they get both facts right. In stories about chores they mostly do not.
+- **What did *not* happen can be hard to name.** In stories about alarms and doors, two small models usually name the thing that did happen, even when they get both facts right. In stories about chores, or when the same story is told without its rules, they mostly do not.
 - **Each model has its own weak points.** One more sentence repairs one model and breaks another. Gemma 4 12B has almost
   none.
 - **A mistake with two cures.** One model that reasons first got the last giver wrong in about half of our stories on its low setting. It got none wrong on high, and none when
@@ -262,8 +262,13 @@ No model did clearly better.
 
 **Does it happen in other stories?** We thought so, and we were wrong again (`not-2`, 2027-01-01). In 160 new stories about chores ("Jun meant to iron the shirt. Chen meant to feed the cat. Jun sat in the
 garden instead. Chen did so."), no model failed this way by our rule. Qwen3 8B went from 92 wrong of 106 to 30 of 114, and Gemma 3 4B from 94 of 116 to 4 of 62. So the mistake belongs to the alarm-and-door
-stories, where the model has to apply a rule. We also tried going through both events before asking. That cured Qwen 3.5, but after it Qwen3 8B mostly just named whichever event came
+stories. We also tried going through both events before asking. That cured Qwen 3.5, but after it Qwen3 8B mostly just named whichever event came
 first. Only one of our five predictions held.
+
+**Is it having to apply a rule?** Not for Gemma 3 4B (`not-3`, 2027-01-01). We told the same stories without the rules: "This morning the lamp turned on. This morning the sprinkler stayed off." The
+mistake nearly went away: Gemma 3 4B was wrong in 8 of 55 and Qwen3 8B in 19 of 76. Then we put the rules back in front and kept the plain outcome, so nothing was left to work out. Gemma 3 4B was wrong
+in 118 of 154 again, and Qwen3 8B in about half. So the answer can be stated outright and still be missed because of the text around it. All five predictions held this time. We do not yet know whether
+it is rules that do this or any extra text; that is the next test.
 
 ## 8. Large models
 

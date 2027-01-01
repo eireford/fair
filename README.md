@@ -72,7 +72,8 @@ In short (charts and a glossary are in [the explainer](docs/explainer.md), every
   can be followed from the changed word to the answer, and copying it in from the other scene moves the rating.
 - **A draft benchmark** (the same fixed pairs for every model) has scores for eight small models. Version 0.2, still a draft, asks every
   scene both ways: seven of eight models are steadier when asked for a name than on yes or no, but asked "Which of these did not happen?" in stories
-  about alarms and doors, two usually name the one that did, even when they get both facts right. In stories about chores they mostly do not.
+  about alarms and doors, two usually name the one that did, even when they get both facts right. In stories about chores, or when
+  the same story is told without its rules, they mostly do not.
 
 The record of every run, with what it found and what comes next: `python3 experiments/ledger.py`.
 

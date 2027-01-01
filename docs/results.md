@@ -930,6 +930,36 @@ Bold: names the wrong event by the rule (over half, with the interval above 0.5)
 - **A correction to `not-1`.** Ministral 3 says No to 138 of the 160 events that did happen. Most of its 144 "known" scenes there were that habit. Qwen3 8B and Gemma 3 4B pass the stricter check and still fail.
 - **One prediction of five held** (Gemma 4 is mostly right). We expected the failure to carry over to chores, and it did not.
 
+**Is it the rule, or the wording?** For Gemma 3 4B it is the text around the facts, not the working out (`not-3`, rules and predictions written first). The same 160 scenes, told four ways:
+
+| Telling | What the model reads |
+| --- | --- |
+| rule | the two rules, then what happened at the door and the tank (as before) |
+| told | "This morning the lamp turned on. This morning the sprinkler did not run." |
+| still | "This morning the lamp turned on. This morning the sprinkler stayed off." |
+| both | the text of `rule`, then the text of `still`: nothing is left to work out |
+
+Scenes where the model names the event that *did* happen, of those where it knows both facts. Without the rules only 80 of the texts are distinct, and each counts once.
+
+| Model | rule | told | still | both |
+| --- | --- | --- | --- | --- |
+| Gemma 4 12B | 0 of 160 | 0 of 80 | 0 of 80 | 0 of 160 |
+| Qwen 3.5 9B | 48 of 114 | 1 of 80 | 4 of 77 | 36 of 133 |
+| Granite 4.2 8B | 28 of 98 | 1 of 80 | 5 of 80 | 9 of 160 |
+| Gemma 3 4B | **96 of 117** | 2 of 71 | 8 of 55 | **118 of 154** |
+| Qwen3 8B | **93 of 105** | 2 of 78 | 19 of 76 | 78 of 154 |
+| Phi-4 mini | **53 of 86** | 11 of 69 | *10 of 71* | 57 of 137 |
+| Ministral 3 8B | *11 of 26* | 3 of 72 | 10 of 72 | 32 of 92 |
+| Llama 3.2 | 18 of 33 | 6 of 32 | *4 of 21* | 28 of 68 |
+
+Bold: names the wrong event by the rule. Italics: not scored.
+
+- **Told only the outcome, no scored model fails.** The devices and the question are not the trouble.
+- **Gemma 3 4B fails whenever the rules are there**, even when the next sentences say which device worked. So having to apply the rule is not the cause for it.
+- **Qwen3 8B and Phi-4 mini are mixed.** With the outcome stated after the rules they come down to guessing level, not to mostly right.
+- **Some of the good score may be word matching.** Qwen3 8B slips more when the outcome says "stayed off" (19 of 76) than when it says "did not run" (2 of 78), which repeats words of the question.
+- **All five predictions held.** What this does not show: that it is *rules* that pull. Taking them out also makes the text shorter. Text of the same length about something else is the next test.
+
 ## 9. What was wrong the first time
 
 A project like this is mostly a record of corrections. The ones so far, each in the ledger

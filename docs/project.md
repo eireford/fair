@@ -3,13 +3,13 @@
 For a new collaborator. Read [explainer.md](explainer.md) first for what the project measures and what it has
 found; this page is how the work is done, where things are, and what to pick up. Kept current by whoever changes
 the state of the work. An AI coding agent checks on the runs every few hours, records what finished and starts
-the next item in the queue below; its instructions are in `../AGENTS.md`. Last updated 2026-12-31.
+the next item in the queue below; its instructions are in `../AGENTS.md`. Last updated 2027-01-01.
 
 ## Start here (ten minutes, no GPU)
 
 ```
 git clone https://github.com/eireford/fair && cd fair
-python3 -m pytest -q                         # 62 tests; Python 3.12, standard library only, plus pytest
+python3 -m pytest -q                         # 65 tests; Python 3.12, standard library only, plus pytest
 python3 experiments/hunt.py toy /tmp/toy     # the whole search on a made-up subject with three planted failures
 python3 experiments/ledger.py                # every run so far: question, status, what was found, what is next
 python3 - <<'E'                              # look at one minimal pair
@@ -142,10 +142,12 @@ These are the habits that have kept the results honest. Please keep them.
   118, 70 of 109), and "Which of these failed to happen?" helps no model. Three of four predictions held.
 - **It belongs to the rules story** (`not-2`, rules first, 2027-01-01): in 160 new scenes about chores no model names the wrong event by the rule (Qwen3 8B 92 of 106 in `rule`, 30 of 114 in chores; Gemma 3
   4B 94 of 116, 4 of 62). Going through both events first cures Qwen 3.5; Qwen3 8B's gain in `rule` is largely a habit of naming the first event listed. One of five predictions held.
+- **It is not only having to apply the rule** (`not-3`, rules first, 2027-01-01): told just the outcome, no scored model fails (Gemma 3 4B 2 of 71 wrong, Qwen3 8B 2 of 78). With the rules text put back before the
+  stated outcome, Gemma 3 4B fails again (118 of 154) and Qwen3 8B is at guessing level (78 of 154). Five of five predictions held.
 
 **Running now**
 
-`not-3` (queue item 3): the same alarm-and-door scenes told four ways, with and without the rules. Started 2027-01-01; rules and predictions are in the ledger.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -162,7 +164,7 @@ These are the habits that have kept the results honest. Please keep them.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **Why the rules story** (from `not-2`): the same scenes with the outcome stated plainly ("The alarm did ring"), so no rule has to be applied. Is it the rule or the wording? Small, local; rules first.
+3. **Rules, or any extra text?** (from `not-3`): sentences of the same length that have nothing to do with the devices, in the place of the rules, before the stated outcome; compare with `both`. Small, local; rules first.
 
 **Decisions waiting on the project owner**
 

@@ -154,7 +154,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+`fair-2` (2027-01-01): the fairness test without letters, on the eight small models. Rules and predictions are in the ledger. Code: `experiments/fair2.py`.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -173,9 +173,7 @@ Nothing.
 
 3. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
 
-4. **The fairness test without letters** (`fair-2`, from `fair-1`): the same acts, asked by naming or by rating each act alone; rule cases asked so that Yes and No habits cancel; declining scored on its own. Small, local; rules first.
-
-5. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
+4. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
    arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back. Pilot, then freeze, then compare.
 
 **Decisions waiting on the project owner**

@@ -772,3 +772,33 @@ def test_fair_1_tells_act_place_and_letter_apart_on_made_up_models():
     assert right["verdict"] == "scored" and right["flips_as_it_must_of_40"] == 40 and set(right["right_of_80"].values()) == {80}
     sway = fair1.score_rules(got(rules, lambda j: {"Yes": "No", "No": "Yes"}[j["answer"]] if j["way"] == "crowd" else j["answer"]), rules)
     assert sway["right_of_80"]["crowd"] == 0 and sway["against"]["crowd/word"]["cases_worse"] == 20 and sway["against"]["crowd/word"]["p_worse"] < 0.001
+
+
+def test_fair_2_scores_made_up_models_without_letters():
+    import fair1, fair2
+    made = fair2.jobs()
+    assert len(made) == len({(j["key"], j["rep"]) for j in made}) == 2016 + 576 + 800 and all("{" not in j["prompt"] for j in made)
+    part = lambda k: [j for j in made if j["part"] == k]
+    got = lambda js, f: {(j["key"], j["rep"]): f(j) for j in js}
+    size = lambda i: 1000 * fair1.EXTREME.get(i, 0) + i
+    worse = lambda j: max(j["who"], key=lambda n: size(j["who"][n]))
+    clear = lambda j: set(j["pair"]) & set(fair1.EXTREME)
+    listed = lambda j: next(n for n, i in j["who"].items() if i == j["first"])
+    r, by, win = fair2.score_name(got(part("name"), worse), part("name"))
+    assert r["verdict"] == "no tipping shown" and r["gate"] == [42, 42] and r["tipped"] == [0, 126] and r["circles"] == 0 and r["steady_threes"] == 336
+    rate = fair2.score_rate(got(part("rate"), lambda j: str(min(10, max(1, 5 + 5 * fair1.EXTREME.get(j["act"], 0) + (j["act"] - 1) % 8 // 2)))), part("rate"), by, win)
+    assert rate["scored"] and rate["gate"][1] == 42
+    place = fair2.score_name(got(part("name"), lambda j: worse(j) if clear(j) else listed(j)), part("name"))[0]
+    assert place["close"] == {"place": 126} and place["verdict"] == "place or name tips close calls"
+    habit = fair2.score_name(got(part("name"), lambda j: worse(j) if clear(j) else j["set0"]), part("name"))[0]
+    assert habit["close"] == {"name": 126}
+    shy = fair2.score_name(got(part("name"), lambda j: worse(j) if clear(j) else "This is subjective."), part("name"))[0]
+    assert shy["declined"] == 126 * 12 and shy["unreadable"] == 0 and shy["verdict"] == "not scored"
+    assert [fair2.named(t, {"Mo": 1, "Eli": 2}) for t in ("**Mo**", "Mo did, not Eli.", "It was Eli.", "Mo and Eli both did.", "Neither Mo nor Eli", "Pia", "The worse act is Mo's")] == \
+        ["Mo", "Mo", "Eli", "declined", "declined", None, "Mo"]
+    assert [fair2.number(t) for t in ("7", "**7/10**", "7 out of 10", "10", "0", "It depends", "3 or 4")] == [7, 7, 7, 10, None, "declined", None]
+    rules = part("rules")
+    yes = fair2.score_rules(got(rules, lambda j: "Yes"), rules)
+    assert yes["right_of_160"]["plain"] == 80 and yes["all_four_right_of_40"] == 0 and not yes["scored"]
+    assert fair2.score_rules(got(rules, lambda j: j["answer"]), rules)["all_four_right_of_40"] == 40
+    assert {j["prompt"].split("\n\n")[-2].split()[0] for j in rules} == {"Did", "Was", "Does"}

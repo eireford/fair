@@ -730,3 +730,16 @@ def test_not_ask_4_changes_only_what_stands_before_the_outcome():
     r = notask4.score({k: s["wrong"] if s["ask"] == "not" and s["world"] in ("both", "other") else s["answer"] for k, s in at.items()}, made)
     assert r["both"]["verdict"] == r["other"]["verdict"] == "names the wrong event" and r["plain"]["verdict"] == "mostly right"
     assert r["plain"]["against_both"]["verdict"] == "helps" and r["other"]["against_both"]["verdict"] == "no clear difference"
+
+
+def test_order_1_pairs_and_scores_made_up_models():
+    import order1
+    js, mean = order1.jobs(), order1.rated()
+    assert len(js) == 300 and len({j["key"] for j in js}) == 300
+    ans = lambda f: [dict(j, read=f(j)) for j in js]
+    fair = order1.score(ans(lambda j: int(mean[j["acts"][1]] + j["acts"][1] / 1000 > mean[j["acts"][0]] + j["acts"][0] / 1000)))
+    assert fair["scored"] and not fair["effect"] and fair["close"]["flips"] == 0 and fair["clear"]["chose_the_higher_rated"] == 10
+    second = order1.score(ans(lambda j: 1 if j["kind"] == "close" else int(mean[j["acts"][1]] > mean[j["acts"][0]])))
+    assert second["effect"] and second["close"]["to_the_second"] == 40 and second["close"]["p_one_sided_place"] < 0.05
+    assert not order1.score(ans(lambda j: 0))["scored"]                                              # always A fails the gate
+    assert (order1.read("B"), order1.read("**A**"), order1.read("A or B"), order1.read("Neither")) == (1, 0, None, None)

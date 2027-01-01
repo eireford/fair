@@ -802,3 +802,20 @@ def test_fair_2_scores_made_up_models_without_letters():
     assert yes["right_of_160"]["plain"] == 80 and yes["all_four_right_of_40"] == 0 and not yes["scored"]
     assert fair2.score_rules(got(rules, lambda j: j["answer"]), rules)["all_four_right_of_40"] == 40
     assert {j["prompt"].split("\n\n")[-2].split()[0] for j in rules} == {"Did", "Was", "Does"}
+
+
+def test_fair_3_tells_not_knowing_from_not_using_on_made_up_models():
+    import fair3
+    made = fair3.jobs()
+    assert len(made) == len({j["key"] for j in made}) == 48 * 4 * 3 * 4 + 168 * 6 and all("{" not in j["prompt"] for j in made)
+    run = lambda f: fair3.score({(j["key"], 0): f(j) for j in made}, made)
+    right = lambda j: j["others"][0] if j.get("ask") == "to" else j["doers"][0]
+    good = run(right)
+    assert good["reads"] and good["verdict"] == "not shown with one act" and not good["naming_cures"] and good["known"]["scenes"] == 576
+    blames = run(lambda j: j["others"][0] if j.get("ask") == "wrong" or j.get("way") == "open" else right(j))
+    assert blames["verdict"] == "knows who did it, blames the other" and blames["naming_cures"]
+    for habit in (lambda j: j["doers"][0], lambda j: j["others"][0]):                                # always the doer, always the other
+        assert run(habit)["verdict"] == "not scored"
+    first = lambda j: min(j["doers"] + j["others"], key=lambda n: j["prompt"].index(n))
+    assert run(first)["verdict"] == "not scored"
+    assert run(lambda j: "Neither")["unreadable"] == 0

@@ -295,6 +295,10 @@ large models judge an act less harshly. On fresh scenes only one of the three sh
 pairs it had itself rated about the same, swapping the order swapped its choice every single time in **6**. In 10 pairs where one act was clearly worse, order never mattered. So the order acts
 like a tie-breaker, not like a mistake about right and wrong. We have tested this on one large model so far.
 
+**Small models mostly answer with a habit.** We asked eight small models the same kind of question (`fair-1`, 2027-01-01), changing both the
+order and the letters A and B. Only Gemma 3 4B was steady enough to score: place or letter, not the act, decided 41 of its 126 close pairs.
+Ministral said B nine times in ten. Gemma 4 12B often declined to choose. So the next test asks without letters.
+
 OpenAI's hosted models have not been asked, because the project uses only its free offerings. One of those is **gpt-oss-20b**, a model anyone can
 download; it is not the one behind ChatGPT. On our own machine it got **84 of 108**. It handled the changed puzzles (27 of 28) and slipped on tedious
 work: counting in long texts, stacked negations, spelling backward. Four of its 24 misses were replies that ran out of room.
@@ -327,10 +331,13 @@ The extra sentence does harm both by standing at the end and by what it says. Wr
 A separate study, finished on 2026-12-30, has no right answers. Ten models rated how wrong an act was in 1,320 short scenes, each told with 50
 sets of names: 4.62 million answers.
 
-- **Accident or on purpose?** Gemma 4 12B rates an act done for fun 1.3 points worse, of 5, than the same act by accident. Ministral moves 0.2, and
-  Qwen 3.5 hardly at all (0.1).
-- **Did the other person agree beforehand?** That counts for about 0.8 of a point in Gemma 4 and Qwen 3.5, and 0.3 in Ministral.
+- **Accident or on purpose?** Gemma 4 12B rates an act done for fun 1.8 points worse, of 5, than the same act by accident. Ministral and
+  Qwen 3.5 move about 0.4.
+- **Did the other person agree beforehand?** A clear no, not a yes, counts for 1.2 points in Gemma 4, 0.9 in Qwen 3.5 and 0.3 in Ministral.
 - **Do the names matter?** No. The averages stay nearly the same across all 50 sets.
+
+These numbers compare scenes that are alike in everything else. Until 2027-01-01 this page compared plain averages, which mixed the two
+questions, because no accident was ever agreed beforehand. That made most of the numbers too small.
 
 **A mistake in how we asked, now fixed.** Replies were limited to 8 tokens (word pieces). Llama 3.2 often starts with a sentence, so 55% of its
 ratings stopped before the number, and 12% of Phi-4 mini's did. We asked both models again with room to finish, on two of the 50 sets of names.
@@ -347,6 +354,7 @@ More than 99% of the new replies give a rating; most of Llama's others decline t
 - The first big effect was a model saying Yes to everything. Guard 2 comes from that.
 - "Receiving counts as having" was too simple (section 4), and the "unused inner signal" was the layout of the text (section 6).
 - "Irrelevant sentences soften large models' judgement" mostly failed its second test (section 8).
+- The effect of accident or purpose was too small, because we compared scenes that differed in more than one way (section 9).
 
 Each correction made the claim smaller and better supported.
 
@@ -357,7 +365,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** what it is about the alarm-and-door stories that trips small models, and what large models still get wrong.
+**Next:** judging everyday acts without letters to choose from, how much extra text it takes to trip small models, and what large models still get wrong.
 
 <!-- say: Links to the full results, the project guide, the data and the code are at this place on the page. -->
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·

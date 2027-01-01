@@ -91,8 +91,8 @@ subjects), and so is the explain step; the benchmark and the dataset tables are 
 work on the last parts ... the benchmark in the data set"). `experiments/benchmark.py` (`spec`, `run`, `score`):
 every arm, 100 fixed seeds, three wordings, the same for every model; the version file
 `benchmark/knows-or-cares-0.1.json` carries a digest of every prompt and `benchmark.load` refuses to run if the
-generator has drifted. **Version 0.1 is a draft: freezing it (status "frozen", after which the file is never
-rewritten) is Eire's call**, since its numbers and class list are [proposed]. The testing loop runs it once on the
+generator has drifted. **0.1 and 0.2 stay drafts. Freezing follows `docs/freezing.md` (Eire, 2027-01-01: "use best practice
+on when to freeze"): when every check there passes, on fresh seeds, before the models are compared;** 0.3 is the candidate. A frozen file is never rewritten. The testing loop runs it once on the
 panel (`runs/benchmark-0.1/`); open models go to `runs/benchmark-0.1-hf/`. `experiments/dataset_pairs.py` adds the
 tables `pairs`, `plain_scenes`, `pair_answers`, `failure_types`, `benchmark` and `benchmark_scores` to the dataset
 folder. Benchmark 0.2 (Eire, 2026-12-30: ask every question both ways)

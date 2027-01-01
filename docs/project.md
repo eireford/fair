@@ -170,13 +170,11 @@ These are the habits that have kept the results honest. Please keep them.
 
 3. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
 
+4. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
+   arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back. Pilot, then freeze, then compare.
+
 **Decisions waiting on the project owner**
 
-- When to freeze benchmark 0.2, and with which numbers and classes. Freezing 0.1 is no longer proposed: it asks one way only, and its `rule` world has ten
-  different first scenes for 100 pairs an arm, so a few changed answers move a score a lot (`precision-1`). The full 0.2 run is in (`benchmark-0.2`). Still to decide: intervals
-  computed over first scenes, not pairs; and whether an arm should count where its control is itself high (`rule` on yes or no).
-- Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task
-  per wording; four model-and-world cases pass in the first wording and fail in another ([results.md](results.md), section 8).
 - Whether to restate the main objective as a measured question: of the failures the search confirms, what share
   can be placed inside the model in a way that survives fixed controls, against a baseline.
 - Hosting for the receiver in `space/`, and an API key for hosted models.

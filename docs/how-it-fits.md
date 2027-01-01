@@ -127,6 +127,6 @@ the two.
    levels before anything else.
 2. Ask through PyTorch on the two open models, and run the search there.
 3. Explain one established failure type end to end. One, done properly.
-4. Freeze benchmark 0.1 and run the panel on it.
+4. Mend the benchmark (0.3), pilot it, freeze it when [freezing.md](freezing.md) says so, then run the panel on it.
 5. Add the four tables and upload; add the notebook job.
 6. A short frontier run on the benchmark, with an API key.

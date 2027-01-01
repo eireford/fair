@@ -235,7 +235,7 @@ __ROWS__
   <section class="card">
     <h2>What comes next, in order</h2>
     <ol class="steps">
-      <li><b>The research.</b> Scenes that rule out shortcuts from where a name sits. The last giver inside Gemma 3 4B: is a weak "no longer has it" signal the cause? A new world of changes that are not stated, such as eating, selling or losing the thing. Then freeze the benchmark at version 0.1.</li>
+      <li><b>The research.</b> Scenes that rule out shortcuts from where a name sits. The last giver inside Gemma 3 4B: is a weak "no longer has it" signal the cause? A new world of changes that are not stated, such as eating, selling or losing the thing. Then mend the benchmark (version 0.3), pilot it and freeze it before any models are compared.</li>
       <li><b>The dataset.</b> One dataset holding every prompt, how it was made and every answer. A prototype exists; it grows as the research settles what is worth generating.</li>
       <li><b>A training trial.</b> Train small adapters to make a model use a fact more, and less, and look at what changes inside. Direction is a variable in the experiment, not a ruling on what is right.</li>
     </ol>

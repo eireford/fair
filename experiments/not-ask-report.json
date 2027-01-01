@@ -1,0 +1,333 @@
+{
+ "scenes": 160,
+ "models": {
+  "gemma4:12b-it-qat": {
+   "right": {
+    "happened": 160,
+    "not": 159,
+    "capitals": 159,
+    "failed": 159,
+    "idle": 160
+   },
+   "unreadable": {
+    "happened": 0,
+    "not": 0,
+    "capitals": 0,
+    "failed": 0,
+    "idle": 0
+   },
+   "known": 160,
+   "named_the_one_that_happened": {
+    "not": 1,
+    "capitals": 0,
+    "failed": 1
+   },
+   "interval": [
+    0.001,
+    0.035
+   ],
+   "verdict": "reads the not",
+   "helps": {
+    "capitals": {
+     "better": 1,
+     "worse": 1,
+     "p": 0.75,
+     "verdict": "no clear difference"
+    },
+    "failed": {
+     "better": 1,
+     "worse": 1,
+     "p": 0.75,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "qwen3.5:9b": {
+   "right": {
+    "happened": 148,
+    "not": 99,
+    "capitals": 99,
+    "failed": 103,
+    "idle": 139
+   },
+   "unreadable": {
+    "happened": 1,
+    "not": 0,
+    "capitals": 0,
+    "failed": 1,
+    "idle": 0
+   },
+   "known": 129,
+   "named_the_one_that_happened": {
+    "not": 50,
+    "capitals": 49,
+    "failed": 44
+   },
+   "interval": [
+    0.308,
+    0.474
+   ],
+   "verdict": "reads the not",
+   "helps": {
+    "capitals": {
+     "better": 21,
+     "worse": 20,
+     "p": 0.5,
+     "verdict": "no clear difference"
+    },
+    "failed": {
+     "better": 25,
+     "worse": 20,
+     "p": 0.2757421649012599,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "ministral-3:8b": {
+   "right": {
+    "happened": 148,
+    "not": 79,
+    "capitals": 81,
+    "failed": 65,
+    "idle": 156
+   },
+   "unreadable": {
+    "happened": 0,
+    "not": 0,
+    "capitals": 0,
+    "failed": 0,
+    "idle": 0
+   },
+   "known": 144,
+   "named_the_one_that_happened": {
+    "not": 71,
+    "capitals": 69,
+    "failed": 89
+   },
+   "interval": [
+    0.413,
+    0.574
+   ],
+   "verdict": "no better than guessing",
+   "helps": {
+    "capitals": {
+     "better": 7,
+     "worse": 5,
+     "p": 0.38720703125,
+     "verdict": "no clear difference"
+    },
+    "failed": {
+     "better": 4,
+     "worse": 22,
+     "p": 0.9999560117721558,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "granite4.2:8b": {
+   "right": {
+    "happened": 150,
+    "not": 116,
+    "capitals": 112,
+    "failed": 90,
+    "idle": 149
+   },
+   "unreadable": {
+    "happened": 0,
+    "not": 0,
+    "capitals": 0,
+    "failed": 0,
+    "idle": 0
+   },
+   "known": 139,
+   "named_the_one_that_happened": {
+    "not": 40,
+    "capitals": 44,
+    "failed": 64
+   },
+   "interval": [
+    0.219,
+    0.368
+   ],
+   "verdict": "reads the not",
+   "helps": {
+    "capitals": {
+     "better": 12,
+     "worse": 16,
+     "p": 0.8275357745587826,
+     "verdict": "no clear difference"
+    },
+    "failed": {
+     "better": 15,
+     "worse": 39,
+     "p": 0.9997322822485715,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "llama3.2": {
+   "right": {
+    "happened": 104,
+    "not": 94,
+    "capitals": 87,
+    "failed": 74,
+    "idle": 141
+   },
+   "unreadable": {
+    "happened": 1,
+    "not": 0,
+    "capitals": 0,
+    "failed": 0,
+    "idle": 0
+   },
+   "known": 91,
+   "named_the_one_that_happened": {
+    "not": 46,
+    "capitals": 47,
+    "failed": 58
+   },
+   "interval": [
+    0.405,
+    0.606
+   ],
+   "verdict": "no better than guessing",
+   "helps": {
+    "capitals": {
+     "better": 11,
+     "worse": 12,
+     "p": 0.6611802577972412,
+     "verdict": "no clear difference"
+    },
+    "failed": {
+     "better": 11,
+     "worse": 23,
+     "p": 0.9878467449452728,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "phi4-mini": {
+   "right": {
+    "happened": 116,
+    "not": 78,
+    "capitals": 76,
+    "failed": 76,
+    "idle": 153
+   },
+   "unreadable": {
+    "happened": 0,
+    "not": 5,
+    "capitals": 5,
+    "failed": 2,
+    "idle": 0
+   },
+   "known": 109,
+   "named_the_one_that_happened": {
+    "not": 70,
+    "capitals": 67,
+    "failed": 73
+   },
+   "interval": [
+    0.549,
+    0.726
+   ],
+   "verdict": "drops the not",
+   "helps": {
+    "capitals": {
+     "better": 13,
+     "worse": 9,
+     "p": 0.2617335319519043,
+     "verdict": "no clear difference"
+    },
+    "failed": {
+     "better": 8,
+     "worse": 7,
+     "p": 0.5,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "gemma3:4b": {
+   "right": {
+    "happened": 152,
+    "not": 41,
+    "capitals": 50,
+    "failed": 46,
+    "idle": 119
+   },
+   "unreadable": {
+    "happened": 0,
+    "not": 0,
+    "capitals": 0,
+    "failed": 0,
+    "idle": 0
+   },
+   "known": 118,
+   "named_the_one_that_happened": {
+    "not": 94,
+    "capitals": 87,
+    "failed": 98
+   },
+   "interval": [
+    0.715,
+    0.859
+   ],
+   "verdict": "drops the not",
+   "helps": {
+    "capitals": {
+     "better": 11,
+     "worse": 4,
+     "p": 0.059234619140625,
+     "verdict": "no clear difference"
+    },
+    "failed": {
+     "better": 6,
+     "worse": 10,
+     "p": 0.8949432373046875,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "qwen3:8b": {
+   "right": {
+    "happened": 152,
+    "not": 29,
+    "capitals": 38,
+    "failed": 39,
+    "idle": 147
+   },
+   "unreadable": {
+    "happened": 0,
+    "not": 0,
+    "capitals": 0,
+    "failed": 0,
+    "idle": 0
+   },
+   "known": 139,
+   "named_the_one_that_happened": {
+    "not": 117,
+    "capitals": 108,
+    "failed": 106
+   },
+   "interval": [
+    0.772,
+    0.893
+   ],
+   "verdict": "drops the not",
+   "helps": {
+    "capitals": {
+     "better": 10,
+     "worse": 1,
+     "p": 0.005859375,
+     "verdict": "no clear difference"
+    },
+    "failed": {
+     "better": 16,
+     "worse": 5,
+     "p": 0.013301849365234375,
+     "verdict": "no clear difference"
+    }
+   }
+  }
+ }
+}

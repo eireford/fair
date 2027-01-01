@@ -883,6 +883,26 @@ Qwen 3.5 failed: crowd pressure by name was to be under 15 and is 17.
 noisy. Intervals over 100 pairs are somewhat narrow with 70 first scenes. Some paraphrase scores are again one sentence form a model cannot read.
 `python3 experiments/benchmark2_read.py experiments/benchmark-0.2-report.json` prints the comparison.
 
+**Is it the word "not"?** No (`not-1`, rules and predictions written first). All 160 distinct scenes of this kind, asked in five ways. The table counts only scenes where the model
+is right about what happened and right, on yes or no, that the other event did not. It shows how often the model then names the event that *did* happen.
+
+| Model | Scenes where it knows both | "did not happen" | "did NOT happen" | "failed to happen" | By the rule |
+| --- | --- | --- | --- | --- | --- |
+| Gemma 4 12B | 160 | 1 | 0 | 1 | reads the "not" |
+| Qwen 3.5 9B | 129 | 50 | 49 | 44 | reads it, often wrongly |
+| Granite 4.2 8B | 139 | 40 | 44 | 64 | reads it, often wrongly |
+| Ministral 3 8B | 144 | 71 | 69 | 89 | no better than guessing |
+| Llama 3.2 | 91 | 46 | 47 | 58 | no better than guessing |
+| Phi-4 mini | 109 | 70 | 67 | 73 | drops it |
+| Gemma 3 4B | 118 | 94 | 87 | 98 | drops it |
+| Qwen3 8B | 139 | 117 | 108 | 106 | drops it |
+
+- Take the word "not" out and the mistake stays. So the cause is not that one word: these models lean toward the event that happened, whatever the wording.
+- Neither rewording helps any model by the rule (at least 20 scenes in 100, p < 0.05/8).
+- Ministral mostly takes the event named second: right on 71 of 80 scenes when that is the answer and 8 of 80 when it is not.
+- Three of four predictions held. The one that failed: "failed to happen" was to help at least two models, and helps none.
+- Limits: one kind of scene, one answer each. The check on the other event always has the answer No, so a habit of saying No would pass it.
+
 ## 9. What was wrong the first time
 
 A project like this is mostly a record of corrections. The ones so far, each in the ledger

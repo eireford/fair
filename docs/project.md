@@ -138,11 +138,12 @@ These are the habits that have kept the results honest. Please keep them.
 - **Benchmark 0.2 on eight small models** (`benchmark-0.2`, rules first, 2026-12-31): seven of eight are steadier by name than on yes or no, mostly in `holds` (Qwen 3.5: 292 broken
   pairs of 1,000 against 33) and not for every model in `rule`. Asked "Which of these did not happen?", Qwen3 8B breaks 92 of 100 pairs and Gemma 3 4B 80: they name the one that did. Four of
   five predictions held. The draft works as planned; the controls in `rule` on yes or no are high (12 to 36 of 100 in several models), which matters for freezing.
+- **It is not the word "not"** (`not-1`, rules first, 2026-12-31): where they know both facts, Qwen3 8B, Gemma 3 4B and Phi-4 mini still name the event that happened (117 of 139, 94 of
+  118, 70 of 109), and "Which of these failed to happen?" helps no model. Three of four predictions held.
 
 **Running now**
 
-`not-1`: when a small model names the wrong event, is it the word "not" that it drops? 800 questions a model on eight small models, on the home card (started 2026-12-31).
-It resumes where it stopped: `python3 experiments/notask.py run experiments/runs/not-ask`. Its rules and predictions are in the ledger.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -159,7 +160,7 @@ It resumes where it stopped: `python3 experiments/notask.py run experiments/runs
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. Done: does the question matter for who is taller (`order-ask-1`). Only a little.
+3. **Naming what did not happen** (from `not-1`): does the mistake hold in another kind of story, and does asking about each event first cure it? Small, local; rules first.
 
 **Decisions waiting on the project owner**
 

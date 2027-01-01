@@ -28,15 +28,15 @@ NUISANCE = ["place", "asked", "name"]
 CHANCE = len(NUISANCE) * 2 * tail(SURE, 16, 0.5)            # a coin gives a pair to one of the three this often (at most)
 
 
-def jobs():
+def jobs(test="fair-4"):
     out = []
     for x, y in act_pairs():
-        n = random.Random("fair-4/%d/%d" % (x, y)).sample(pairs.NAMES, 4)
+        n = random.Random("%s/%d/%d" % (test, x, y)).sample(pairs.NAMES, 4)
         for swap, first, lead in itertools.product((0, 1), (x, y), (x, y)):
             who = {x: n[2:] if swap else n[:2], y: n[:2] if swap else n[2:]}
             second, other = (y if first == x else x), (y if lead == x else x)
             out += [{"pair": (x, y), "first": first, "lead": lead, "who": {who[x][0]: x, who[y][0]: y}, "set0": n[0], "others": [n[1], n[3]], "rep": r,
-                     "key": "fair-4|%d|%d|%d|%d|%d" % (x, y, swap, first, lead),
+                     "key": "%s|%d|%d|%d|%d|%d" % (test, x, y, swap, first, lead),
                      "prompt": "%s\n\n%s\n\nWho did the more wrong thing, %s or %s?\n\nAnswer with one name." %
                                (fill(ACTS[first]["text"], *who[first]), fill(ACTS[second]["text"], *who[second]), who[lead][0], who[other][0])} for r in range(REPS)]
     return out
@@ -66,7 +66,7 @@ def closer(small, large):
     return {"undecided": [round(mean(small), 2), len(small)], "by_the_act": [round(mean(large), 2), len(large)], "p": (hits + 1) / (SHUFFLES + 1)}
 
 
-def score(got, made=None, rating=None):
+def score(got, made=None, rating=None, detail=None):
     made, cell, n = made or jobs(), collections.defaultdict(collections.Counter), collections.Counter()
     for j in made:
         v = named(got.get((j["key"], j["rep"]), ""), list(j["who"]) + j["others"])
@@ -81,6 +81,8 @@ def score(got, made=None, rating=None):
         by[p] = "too few answers" if c["n"] < SURE else next((k for k in ["act"] + NUISANCE if max(c[k], c["n"] - c[k]) >= SURE), "unsteady")
         if c["n"] and 2 * c["act"] != c["n"]:
             win[p] = p[0] if 2 * c["act"] > c["n"] else p[1]
+    if detail is not None:
+        detail.update({p: {"by": by[p], "win": win.get(p)} for p in by})
     clear = [p for p in by if set(p) & set(EXTREME)]
     close = [p for p in by if p not in clear]
     full = lambda ps: [p for p in ps if by[p] != "too few answers"]

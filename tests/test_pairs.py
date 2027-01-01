@@ -842,3 +842,21 @@ def test_fair_4_tells_the_act_from_three_kinds_of_order_on_made_up_models():
     assert run(lambda j: j["others"][0])["verdict"] == "not scored"
     near = run(lambda j: worse(j) if abs(j["pair"][0] - j["pair"][1]) > 2 or clear(j) else of(j, j["first"]), rating={i: float(i) for i in fair1.ACTS})
     assert near["rating_gap"]["p"] < 0.001 and near["rating_gap"]["undecided"][0] < near["rating_gap"]["by_the_act"][0]
+
+
+def test_fair_5_sets_choices_beside_ratings_on_made_up_models():
+    import fair1, fair4, fair5
+    assert fair4.digest() == "b7c3ef582ba78e9148fc09adc013a9b8f382fcaaecb541e1f1ab7c9551d361a2"          # fair-4's questions are as they were asked
+    made = fair5.jobs()
+    assert len(made) == len({(j["key"], j["rep"]) for j in made}) == 168 * 24 and all("{" not in j["prompt"] for j in made)
+    size = lambda i: 1000 * fair1.EXTREME.get(i, 0) + i
+    of = lambda j, act: next(n for n, i in j["who"].items() if i == act)
+    clear = lambda j: set(j["pair"]) & set(fair1.EXTREME)
+    rate = lambda j: str({1: 10, -1: 1}.get(fair1.EXTREME.get(j["act"]), 2 + (j["act"] - 1) % 8))
+    run = lambda f: fair5.score({(j["key"], j["rep"]): rate(j) if j["part"] == "rate" else f(j) for j in made}, made)
+    good, d1 = run(lambda j: of(j, max(j["pair"], key=size)))
+    assert good["wide"]["scored"] and good["wide"]["tipped"] == 0 and good["wide"]["chosen_as_rated"] == good["wide"]["pairs"] and not good["wide"]["order_beats_ratings"]
+    swayed, d2 = run(lambda j: of(j, max(j["pair"], key=size)) if clear(j) else of(j, j["first"]))
+    assert swayed["wide"]["order_beats_ratings"] and swayed["choose"]["tipped"] == [126, 126]
+    c = fair5.compare(d2, d1)
+    assert c["only_first"] == 126 and c["only_second"] == 0 and c["p"] < 1e-9 and fair5.compare(d1, d2)["p"] == 1

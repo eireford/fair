@@ -161,7 +161,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+`fair-5` (2027-01-01, on Colab): does a larger Gemma let order decide less? Rules and predictions are in the ledger. Code: `experiments/fair5.py`.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -178,11 +178,9 @@ Nothing.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **Does a larger model of the same family let order decide less?** (`fair-5`, from `fair-4`): a larger Gemma on Colab, the same pairs, and both acts of each pair rated alone with the same names. Rules first.
+3. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
 
-4. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
-
-5. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
+4. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
    arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back. Pilot, then freeze, then compare.
 
 **Decisions waiting on the project owner**

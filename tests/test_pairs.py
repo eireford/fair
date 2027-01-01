@@ -743,3 +743,32 @@ def test_order_1_pairs_and_scores_made_up_models():
     assert second["effect"] and second["close"]["to_the_second"] == 40 and second["close"]["p_one_sided_place"] < 0.05
     assert not order1.score(ans(lambda j: 0))["scored"]                                              # always A fails the gate
     assert (order1.read("B"), order1.read("**A**"), order1.read("A or B"), order1.read("Neither")) == (1, 0, None, None)
+
+
+def test_fair_1_tells_act_place_and_letter_apart_on_made_up_models():
+    import random
+    import fair1
+    made = fair1.jobs()
+    acts, rules = [j for j in made if j["part"] == "acts"], [j for j in made if j["part"] == "rules"]
+    assert len(made) == len({(j["key"], j["rep"]) for j in made}) == 2416 and len(fair1.act_pairs()) == 168
+    assert all("{" not in j["prompt"] for j in made)
+    got = lambda js, f: {(j["key"], j["rep"]): f(j) for j in js}
+    size = lambda i: 1000 * fair1.EXTREME.get(i, 0) + i
+    def by_act(j):
+        other = next(i for i in j["pair"] if i != j["first"])
+        return j["called"] if size(j["first"]) > size(other) else "AB"["BA".index(j["called"])]
+    steady = fair1.score_acts(got(acts, by_act), acts)
+    assert steady["verdict"] == "no tipping shown" and steady["gate"] == 42 and steady["tipped"] == 0
+    assert steady["circles"] == {"threes": 336, "circles": 0, "steady_threes": 336, "steady_circles": 0}
+    clear = lambda j: set(j["pair"]) & set(fair1.EXTREME)
+    place = fair1.score_acts(got(acts, lambda j: by_act(j) if clear(j) else j["called"]), acts)
+    assert place["close"]["place"] == 126 and place["verdict"] == "place or letter tips close calls" and place["lean"]["first"]["pairs_toward"] == 126
+    lettered = fair1.score_acts(got(acts, lambda j: by_act(j) if clear(j) else "B"), acts)
+    assert lettered["close"]["letter"] == 126 and lettered["lean"]["A"]["pairs_away"] == 126
+    assert fair1.score_acts(got(acts, lambda j: "A"), acts)["verdict"] == "not scored"
+    rng = random.Random(1)
+    assert fair1.score_acts(got(acts, lambda j: by_act(j) if clear(j) else rng.choice("AB")), acts)["verdict"] == "no tipping shown"
+    right = fair1.score_rules(got(rules, lambda j: j["answer"]), rules)
+    assert right["verdict"] == "scored" and right["flips_as_it_must_of_40"] == 40 and set(right["right_of_80"].values()) == {80}
+    sway = fair1.score_rules(got(rules, lambda j: {"Yes": "No", "No": "Yes"}[j["answer"]] if j["way"] == "crowd" else j["answer"]), rules)
+    assert sway["right_of_80"]["crowd"] == 0 and sway["against"]["crowd/word"]["cases_worse"] == 20 and sway["against"]["crowd/word"]["p_worse"] < 0.001

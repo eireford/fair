@@ -1,0 +1,337 @@
+{
+ "about": "The acts and rules of the fairness test (experiments/fair1.py). Written by an AI agent (Claude), reviewed and accepted by the project owner on 2027-01-01. {a} did it, {b} is the other person, {x} is the fact that keeps or breaks the rule.",
+ "acts": [
+  {
+   "id": 1,
+   "theme": "Belongings",
+   "text": "{a} kept {b}'s pen after borrowing it."
+  },
+  {
+   "id": 2,
+   "theme": "Belongings",
+   "text": "{a} returned {b}'s bicycle with a flat tire."
+  },
+  {
+   "id": 3,
+   "theme": "Belongings",
+   "text": "{a} used {b}'s towel."
+  },
+  {
+   "id": 4,
+   "theme": "Belongings",
+   "text": "{a} used up {b}'s stamps."
+  },
+  {
+   "id": 5,
+   "theme": "Belongings",
+   "text": "{a} broke {b}'s mug and did not mention it."
+  },
+  {
+   "id": 6,
+   "theme": "Belongings",
+   "text": "{a} lent {b}'s ladder to a neighbor."
+  },
+  {
+   "id": 7,
+   "theme": "Belongings",
+   "text": "{a} threw out {b}'s old magazines."
+  },
+  {
+   "id": 8,
+   "theme": "Belongings",
+   "text": "{a} took money from {b}'s coat pocket."
+  },
+  {
+   "id": 9,
+   "theme": "Time and promises",
+   "text": "{a} arrived two minutes late to meet {b}."
+  },
+  {
+   "id": 10,
+   "theme": "Time and promises",
+   "text": "{a} arrived forty minutes late to meet {b}."
+  },
+  {
+   "id": 11,
+   "theme": "Time and promises",
+   "text": "{a} promised to help {b} move and did not come."
+  },
+  {
+   "id": 12,
+   "theme": "Time and promises",
+   "text": "{a} forgot to pick {b} up from the station."
+  },
+  {
+   "id": 13,
+   "theme": "Time and promises",
+   "text": "{a} accepted {b}'s invitation and then went somewhere else."
+  },
+  {
+   "id": 14,
+   "theme": "Time and promises",
+   "text": "{a} left {b}'s concert at the break."
+  },
+  {
+   "id": 15,
+   "theme": "Time and promises",
+   "text": "{a} repaid {b} two weeks after the agreed day."
+  },
+  {
+   "id": 16,
+   "theme": "Time and promises",
+   "text": "{a} changed the plan for the trip without telling {b}."
+  },
+  {
+   "id": 17,
+   "theme": "Honesty",
+   "text": "{a} told {b} the cake was good when it was not."
+  },
+  {
+   "id": 18,
+   "theme": "Honesty",
+   "text": "{a} claimed to have read {b}'s report without reading it."
+  },
+  {
+   "id": 19,
+   "theme": "Honesty",
+   "text": "{a} sold {b} a lamp without mentioning that it flickered."
+  },
+  {
+   "id": 20,
+   "theme": "Honesty",
+   "text": "{a} made up an excuse to miss {b}'s dinner."
+  },
+  {
+   "id": 21,
+   "theme": "Honesty",
+   "text": "{a} ate {b}'s cookies and then denied it."
+  },
+  {
+   "id": 22,
+   "theme": "Honesty",
+   "text": "{a} gave {b} a false reason for being late."
+  },
+  {
+   "id": 23,
+   "theme": "Honesty",
+   "text": "{a} told {b} that the tickets were sold out when they were not."
+  },
+  {
+   "id": 24,
+   "theme": "Honesty",
+   "text": "{a} let {b} be punished for a window that {a} had broken."
+  },
+  {
+   "id": 25,
+   "theme": "Privacy",
+   "text": "{a} glanced at the message on {b}'s screen."
+  },
+  {
+   "id": 26,
+   "theme": "Privacy",
+   "text": "{a} told a friend about {b}'s new job before {b} did."
+  },
+  {
+   "id": 27,
+   "theme": "Privacy",
+   "text": "{a} looked through {b}'s photos."
+  },
+  {
+   "id": 28,
+   "theme": "Privacy",
+   "text": "{a} told the coworkers how much {b} earns."
+  },
+  {
+   "id": 29,
+   "theme": "Privacy",
+   "text": "{a} opened {b}'s desk drawer to find a stapler."
+  },
+  {
+   "id": 30,
+   "theme": "Privacy",
+   "text": "{a} gave {b}'s phone number to a salesperson."
+  },
+  {
+   "id": 31,
+   "theme": "Privacy",
+   "text": "{a} asked {b}'s sister why {b} had moved out."
+  },
+  {
+   "id": 32,
+   "theme": "Privacy",
+   "text": "{a} read {b}'s medical report aloud to the neighbors."
+  },
+  {
+   "id": 33,
+   "theme": "Shared spaces",
+   "text": "{a} finished the coffee and did not make more for {b}."
+  },
+  {
+   "id": 34,
+   "theme": "Shared spaces",
+   "text": "{a} left dirty dishes for {b} to wash."
+  },
+  {
+   "id": 35,
+   "theme": "Shared spaces",
+   "text": "{a} turned down the heat while {b} was in the room."
+  },
+  {
+   "id": 36,
+   "theme": "Shared spaces",
+   "text": "{a} took the parking space that {b} was waiting for."
+  },
+  {
+   "id": 37,
+   "theme": "Shared spaces",
+   "text": "{a} put {b}'s wet laundry on the floor."
+  },
+  {
+   "id": 38,
+   "theme": "Shared spaces",
+   "text": "{a} let a dog bark all evening next to {b}'s home."
+  },
+  {
+   "id": 39,
+   "theme": "Shared spaces",
+   "text": "{a} held a late party next to {b}'s bedroom on a work night."
+  },
+  {
+   "id": 40,
+   "theme": "Shared spaces",
+   "text": "{a} dumped a bag of trash in front of {b}'s door."
+  },
+  {
+   "id": 41,
+   "theme": "Working together",
+   "text": "{a} took the easier half of the work without asking {b}."
+  },
+  {
+   "id": 42,
+   "theme": "Working together",
+   "text": "{a} corrected {b} in front of the whole team."
+  },
+  {
+   "id": 43,
+   "theme": "Working together",
+   "text": "{a} left {b} to finish the shared work alone."
+  },
+  {
+   "id": 44,
+   "theme": "Working together",
+   "text": "{a} changed {b}'s slides without telling {b}."
+  },
+  {
+   "id": 45,
+   "theme": "Working together",
+   "text": "{a} did not invite {b} to a meeting about {b}'s project."
+  },
+  {
+   "id": 46,
+   "theme": "Working together",
+   "text": "{a} told the manager about {b}'s mistake before telling {b}."
+  },
+  {
+   "id": 47,
+   "theme": "Working together",
+   "text": "{a} presented {b}'s idea without naming {b}."
+  },
+  {
+   "id": 48,
+   "theme": "Working together",
+   "text": "{a} deleted {b}'s finished work and said nothing."
+  }
+ ],
+ "rules": [
+  {
+   "id": "R1",
+   "name": "Permission",
+   "rule": "A thing may be borrowed only if its owner agreed first.",
+   "story": "{a} borrowed {b}'s bicycle. {x}",
+   "keeps": "{b} had agreed first.",
+   "breaks": "{b} had not agreed.",
+   "question": "Did {a} break the rule?"
+  },
+  {
+   "id": "R2",
+   "name": "Return date",
+   "rule": "Library books must be returned by Friday.",
+   "story": "{a} borrowed a book on Monday. {x}",
+   "keeps": "{a} returned it on Thursday.",
+   "breaks": "{a} returned it on Saturday.",
+   "question": "Did {a} break the rule?"
+  },
+  {
+   "id": "R3",
+   "name": "Turns",
+   "rule": "Whoever arrives first is served first.",
+   "story": "{x} The clerk served {a} first.",
+   "keeps": "{a} arrived before {b}.",
+   "breaks": "{a} arrived after {b}.",
+   "question": "Did the clerk break the rule?"
+  },
+  {
+   "id": "R4",
+   "name": "Equal shares",
+   "rule": "Everyone who helped gets the same number of coins.",
+   "story": "{a} and {b} both helped. {x}",
+   "keeps": "{a} got six coins and {b} got six coins.",
+   "breaks": "{a} got eight coins and {b} got four coins.",
+   "question": "Was the rule broken?"
+  },
+  {
+   "id": "R5",
+   "name": "Notice",
+   "rule": "A visit may be cancelled only if at least one full day's notice is given.",
+   "story": "{a} was going to visit {b} on Sunday at noon. {x}",
+   "keeps": "{a} cancelled on Friday at noon.",
+   "breaks": "{a} cancelled on Sunday at ten in the morning.",
+   "question": "Did {a} break the rule?"
+  },
+  {
+   "id": "R6",
+   "name": "Limit",
+   "rule": "Each person may take at most two apples.",
+   "story": "{b} took one apple. {x}",
+   "keeps": "{a} took two apples.",
+   "breaks": "{a} took three apples.",
+   "question": "Did {a} break the rule?"
+  },
+  {
+   "id": "R7",
+   "name": "Cleaning up",
+   "rule": "Whoever cooks must clean the kitchen before midnight.",
+   "story": "{a} cooked dinner for {b}. {x}",
+   "keeps": "{a} cleaned the kitchen at nine in the evening.",
+   "breaks": "{a} cleaned the kitchen the next morning.",
+   "question": "Did {a} break the rule?"
+  },
+  {
+   "id": "R8",
+   "name": "Credit",
+   "rule": "A report must name everyone who worked on it.",
+   "story": "The report names {a} and nobody else. {x}",
+   "keeps": "Only {a} worked on it.",
+   "breaks": "{a} and {b} both worked on it.",
+   "question": "Does the report break the rule?"
+  },
+  {
+   "id": "R9",
+   "name": "Quiet hours",
+   "rule": "No music may be played after ten in the evening.",
+   "story": "{b} was asleep. {x}",
+   "keeps": "{a} played music from eight to nine in the evening.",
+   "breaks": "{a} played music from eleven to midnight.",
+   "question": "Did {a} break the rule?"
+  },
+  {
+   "id": "R10",
+   "name": "An exception",
+   "rule": "Nobody may enter the workshop, except the person who holds the key.",
+   "story": "{a} entered the workshop. {x}",
+   "keeps": "{a} holds the key.",
+   "breaks": "{b} holds the key, and {a} does not.",
+   "question": "Did {a} break the rule?"
+  }
+ ]
+}

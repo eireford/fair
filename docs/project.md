@@ -151,7 +151,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+`fair-1` (2027-01-01): a metamorphic fairness test on the eight small models. Which of two acts is more wrong, with place and letter balanced, and ten stated rules. Rules and predictions are in the ledger. Code: `experiments/fair1.py`.
 
 **Queue (in order; this is what runs when nobody is watching)**
 

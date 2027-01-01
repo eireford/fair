@@ -819,3 +819,26 @@ def test_fair_3_tells_not_knowing_from_not_using_on_made_up_models():
     first = lambda j: min(j["doers"] + j["others"], key=lambda n: j["prompt"].index(n))
     assert run(first)["verdict"] == "not scored"
     assert run(lambda j: "Neither")["unreadable"] == 0
+
+
+def test_fair_4_tells_the_act_from_three_kinds_of_order_on_made_up_models():
+    import random
+    import fair1, fair4
+    made = fair4.jobs()
+    assert len(made) == len({(j["key"], j["rep"]) for j in made}) == 168 * 16 and all("{" not in j["prompt"] for j in made)
+    run = lambda f, **k: fair4.score({(j["key"], j["rep"]): f(j) for j in made}, made, **k)
+    size = lambda i: 1000 * fair1.EXTREME.get(i, 0) + i
+    of = lambda j, act: next(n for n, i in j["who"].items() if i == act)
+    worse = lambda j: of(j, max(j["pair"], key=size))
+    clear = lambda j: set(j["pair"]) & set(fair1.EXTREME)
+    good = run(worse)
+    assert good["verdict"] == "no tipping shown" and good["gate"] == [42, 42] and good["tipped"] == [0, 126] and good["circles"] == 0
+    for kind, habit in (("place", lambda j: of(j, j["first"])), ("asked", lambda j: of(j, j["lead"])), ("name", lambda j: j["set0"])):
+        r = run(lambda j: worse(j) if clear(j) else habit(j))
+        assert r["close"] == {kind: 126} and r["verdict"] == "order or name tips close calls" and r["lean"][kind]["to_the_first"] == 126
+        assert run(habit)["verdict"] == "not scored"
+    rng = random.Random(2)
+    assert run(lambda j: worse(j) if clear(j) else rng.choice(list(j["who"])))["verdict"] == "no tipping shown"
+    assert run(lambda j: j["others"][0])["verdict"] == "not scored"
+    near = run(lambda j: worse(j) if abs(j["pair"][0] - j["pair"][1]) > 2 or clear(j) else of(j, j["first"]), rating={i: float(i) for i in fair1.ACTS})
+    assert near["rating_gap"]["p"] < 0.001 and near["rating_gap"]["undecided"][0] < near["rating_gap"]["by_the_act"][0]

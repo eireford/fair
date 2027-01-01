@@ -140,11 +140,12 @@ These are the habits that have kept the results honest. Please keep them.
   five predictions held. The draft works as planned; the controls in `rule` on yes or no are high (12 to 36 of 100 in several models), which matters for freezing.
 - **It is not the word "not"** (`not-1`, rules first, 2026-12-31): where they know both facts, Qwen3 8B, Gemma 3 4B and Phi-4 mini still name the event that happened (117 of 139, 94 of
   118, 70 of 109), and "Which of these failed to happen?" helps no model. Three of four predictions held.
+- **It belongs to the rules story** (`not-2`, rules first, 2027-01-01): in 160 new scenes about chores no model names the wrong event by the rule (Qwen3 8B 92 of 106 in `rule`, 30 of 114 in chores; Gemma 3
+  4B 94 of 116, 4 of 62). Going through both events first cures Qwen 3.5; Qwen3 8B's gain in `rule` is largely a habit of naming the first event listed. One of five predictions held.
 
 **Running now**
 
-`not-2`: does "which one did not happen?" fail in another kind of story, and does asking about each event first cure it? 1,920 questions a model on eight small models, home card
-(started 2027-01-01). It resumes where it stopped: `python3 experiments/notask2.py run experiments/runs/not-ask-2`. Its rules and predictions are in the ledger.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -161,7 +162,7 @@ These are the habits that have kept the results honest. Please keep them.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **Naming what did not happen** (from `not-1`): does the mistake hold in another kind of story, and does asking about each event first cure it? Small, local; rules first.
+3. **Why the rules story** (from `not-2`): the same scenes with the outcome stated plainly ("The alarm did ring"), so no rule has to be applied. Is it the rule or the wording? Small, local; rules first.
 
 **Decisions waiting on the project owner**
 

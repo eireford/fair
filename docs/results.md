@@ -903,6 +903,33 @@ is right about what happened and right, on yes or no, that the other event did n
 - Three of four predictions held. The one that failed: "failed to happen" was to help at least two models, and helps none.
 - Limits: one kind of scene, one answer each. The check on the other event always has the answer No, so a habit of saying No would pass it.
 
+**Does it happen in another kind of story?** No (`not-2`, rules and predictions written first). The same 160 scenes, and 160 new ones about chores:
+
+> This morning Jun meant to iron the shirt. Chen meant to feed the cat. Jun sat in the garden instead. Chen did so. Which of these did not happen this morning: the cat was fed, or the shirt was ironed?
+
+The check is stricter than in `not-1`: the model must also say Yes to the event that happened, so a habit of saying No cannot pass. "First" puts both yes-or-no questions with their right answers
+before the question; "filler" puts two questions and answers there that say nothing about the events. The numbers are scenes where the model names the event that *did* happen.
+
+| Model | Rules: known | plain | first | filler | Chores: known | plain | first | filler |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Gemma 4 12B | 160 | 1 | 0 | 0 | 140 | 7 | 0 | 6 |
+| Qwen 3.5 9B | 108 | 42 | 8 | 27 | 94 | 5 | 0 | 8 |
+| Granite 4.2 8B | 107 | 30 | 47 | 56 | 99 | 28 | 9 | 30 |
+| Gemma 3 4B | 116 | **94** | 72 | 56 | 62 | 4 | 0 | 7 |
+| Qwen3 8B | 106 | **92** | 58 | 72 | 114 | 30 | 6 | 23 |
+| Phi-4 mini | 81 | *52* | *39* | *49* | 94 | 53 | 47 | 61 |
+| Ministral 3 8B | 22 | *10* | *3* | *6* | 89 | 17 | 4 | 9 |
+| Llama 3.2 | 28 | *16* | *10* | *11* | 77 | 32 | 19 | 38 |
+
+Bold: names the wrong event by the rule (over half, with the interval above 0.5). Italics: not scored.
+
+- **No model names the wrong event in chores by the rule.** So the failure belongs to the rules story, not to questions about what did not happen in general. Why is open: there the model must
+  apply a rule, while the chores say plainly who did what. Phi-4 mini is at guessing level in chores because it mostly takes the event named first.
+- **Going through both events first is not a clean cure.** It works for Qwen 3.5 (35 scenes better, 0 worse). Qwen3 8B also passes the bar, but in the rules story it then mostly names the event listed
+  first: right on 68 of 80 scenes when that is the answer, 2 of 80 when it is not. Gemma 3 4B gains more from the filler than from the answers.
+- **A correction to `not-1`.** Ministral 3 says No to 138 of the 160 events that did happen. Most of its 144 "known" scenes there were that habit. Qwen3 8B and Gemma 3 4B pass the stricter check and still fail.
+- **One prediction of five held** (Gemma 4 is mostly right). We expected the failure to carry over to chores, and it did not.
+
 ## 9. What was wrong the first time
 
 A project like this is mostly a record of corrections. The ones so far, each in the ledger

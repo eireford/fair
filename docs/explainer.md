@@ -82,7 +82,7 @@ comes from a real run. Every test and table is in [Results in detail](results.md
   unreliable about whether whoever *just gave it away* still has it.
 - **How you ask matters as much as the story.** Asked "Who has it now?" instead, six of eight name the right person at least 82 times in 100.
 - **Asked both ways, seven of eight small models are steadier by name** than on yes or no (our new draft benchmark, 672,000 answers).
-- **What did *not* happen is hard to name.** Asked "Which of these did *not* happen?", three of eight small models usually name the one that did, even when they get both facts right.
+- **What did *not* happen can be hard to name.** In stories about alarms and doors, two small models usually name the thing that did happen, even when they get both facts right. In stories about chores they mostly do not.
 - **Each model has its own weak points.** One more sentence repairs one model and breaks another. Gemma 4 12B has almost
   none.
 - **A mistake with two cures.** One model that reasons first got the last giver wrong in about half of our stories on its low setting. It got none wrong on high, and none when
@@ -249,7 +249,7 @@ asked on yes or no ("Does Eli have the ball now?") and by name ("Who has the bal
 - **By name is steadier in seven of eight.** Across the worlds it could be scored in, Qwen 3.5 9B broke 14% of its pairs on yes or no and 6% by name. Gemma 4 12B broke almost none either way.
 - **It depends on the story.** In the hand-off stories Qwen 3.5 went from 292 broken pairs of 1,000 to 33. In the alarm-and-door stories it did not improve: 149 and 143 of 1,100.
 - **Peer pressure is weaker by name, not gone:** 51 of 100 pairs on yes or no, 17 by name. We had predicted under 15, so that prediction failed. The other four held.
-- **What did not happen stays hard.** Here the right answer is *alarm*:
+- **What did not happen is a weak point in the alarm-and-door stories.** Here the right answer is *alarm*:
 
 > The sprinkler runs when the tank is full, and at no other time. The alarm rings when the door opens, and at no other time. This morning the tank was full. This morning
 > the door stayed shut. Which of these did not happen this morning: the alarm rang, or the sprinkler ran?
@@ -258,7 +258,12 @@ Qwen3 8B and Gemma 3 4B say *sprinkler*, three times out of three, though both a
 
 **Is it the word "not"?** We thought so, and we were wrong (`not-1`, 2026-12-31). We asked all 160 scenes like this again and kept those where the model was right about both events.
 Qwen3 8B still named the one that happened in 117 of 139, Gemma 3 4B in 94 of 118 and Phi-4 mini in 70 of 109. Then we took the word out and asked "Which of these *failed* to happen?"
-No model did clearly better. They seem drawn to the thing that happened, whatever the wording. In your own code, ask about each thing separately: these models mostly got that right.
+No model did clearly better.
+
+**Does it happen in other stories?** We thought so, and we were wrong again (`not-2`, 2027-01-01). In 160 new stories about chores ("Jun meant to iron the shirt. Chen meant to feed the cat. Jun sat in the
+garden instead. Chen did so."), no model failed this way by our rule. Qwen3 8B went from 92 wrong of 106 to 30 of 114, and Gemma 3 4B from 94 of 116 to 4 of 62. So the mistake belongs to the alarm-and-door
+stories, where the model has to apply a rule. We also tried going through both events before asking. That cured Qwen 3.5, but after it Qwen3 8B mostly just named whichever event came
+first. Only one of our five predictions held.
 
 ## 8. Large models
 
@@ -336,7 +341,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** whether that last mistake shows up in other kinds of story, and what large models still get wrong.
+**Next:** what it is about the alarm-and-door stories that trips small models, and what large models still get wrong.
 
 <!-- say: Links to the full results, the project guide, the data and the code are at this place on the page. -->
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·

@@ -1,0 +1,658 @@
+{
+ "scenes": 160,
+ "models": {
+  "gemma4:12b-it-qat": {
+   "rule": {
+    "right": {
+     "happened": 160,
+     "did": 160,
+     "idle": 160,
+     "not": 159,
+     "first": 160,
+     "filler": 160
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 160,
+    "named_the_one_that_happened": {
+     "not": 1,
+     "first": 0,
+     "filler": 0
+    },
+    "interval": [
+     0.001,
+     0.035
+    ],
+    "verdict": "mostly right",
+    "helps": {
+     "first": {
+      "better": 1,
+      "worse": 0,
+      "p": 0.5,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 1,
+      "worse": 0,
+      "p": 0.5,
+      "verdict": "no clear difference"
+     }
+    }
+   },
+   "chores": {
+    "right": {
+     "happened": 155,
+     "did": 145,
+     "idle": 155,
+     "not": 146,
+     "first": 160,
+     "filler": 149
+    },
+    "unreadable": {
+     "happened": 1,
+     "did": 0,
+     "idle": 0,
+     "not": 1,
+     "first": 0,
+     "filler": 1
+    },
+    "known": 140,
+    "named_the_one_that_happened": {
+     "not": 7,
+     "first": 0,
+     "filler": 6
+    },
+    "interval": [
+     0.024,
+     0.1
+    ],
+    "verdict": "mostly right",
+    "helps": {
+     "first": {
+      "better": 7,
+      "worse": 0,
+      "p": 0.0078125,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 2,
+      "worse": 2,
+      "p": 0.6875,
+      "verdict": "no clear difference"
+     }
+    }
+   }
+  },
+  "qwen3.5:9b": {
+   "rule": {
+    "right": {
+     "happened": 147,
+     "did": 136,
+     "idle": 140,
+     "not": 99,
+     "first": 148,
+     "filler": 116
+    },
+    "unreadable": {
+     "happened": 1,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 108,
+    "named_the_one_that_happened": {
+     "not": 42,
+     "first": 8,
+     "filler": 27
+    },
+    "interval": [
+     0.302,
+     0.483
+    ],
+    "verdict": "mostly right",
+    "helps": {
+     "first": {
+      "better": 35,
+      "worse": 0,
+      "p": 2.9103830456733704e-11,
+      "verdict": "helps"
+     },
+     "filler": {
+      "better": 29,
+      "worse": 13,
+      "p": 0.009760236391230137,
+      "verdict": "no clear difference"
+     }
+    }
+   },
+   "chores": {
+    "right": {
+     "happened": 134,
+     "did": 105,
+     "idle": 151,
+     "not": 123,
+     "first": 160,
+     "filler": 124
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 94,
+    "named_the_one_that_happened": {
+     "not": 5,
+     "first": 0,
+     "filler": 8
+    },
+    "interval": [
+     0.023,
+     0.119
+    ],
+    "verdict": "mostly right",
+    "helps": {
+     "first": {
+      "better": 5,
+      "worse": 0,
+      "p": 0.03125,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 3,
+      "worse": 6,
+      "p": 0.91015625,
+      "verdict": "no clear difference"
+     }
+    }
+   }
+  },
+  "ministral-3:8b": {
+   "rule": {
+    "right": {
+     "happened": 149,
+     "did": 22,
+     "idle": 158,
+     "not": 75,
+     "first": 115,
+     "filler": 86
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 22,
+    "named_the_one_that_happened": {
+     "not": 10,
+     "first": 3,
+     "filler": 6
+    },
+    "verdict": "not scored",
+    "helps": {}
+   },
+   "chores": {
+    "right": {
+     "happened": 152,
+     "did": 92,
+     "idle": 160,
+     "not": 112,
+     "first": 142,
+     "filler": 127
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 89,
+    "named_the_one_that_happened": {
+     "not": 17,
+     "first": 4,
+     "filler": 9
+    },
+    "interval": [
+     0.123,
+     0.285
+    ],
+    "verdict": "mostly right",
+    "helps": {
+     "first": {
+      "better": 13,
+      "worse": 0,
+      "p": 0.0001220703125,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 8,
+      "worse": 0,
+      "p": 0.00390625,
+      "verdict": "no clear difference"
+     }
+    }
+   }
+  },
+  "granite4.2:8b": {
+   "rule": {
+    "right": {
+     "happened": 152,
+     "did": 122,
+     "idle": 148,
+     "not": 117,
+     "first": 93,
+     "filler": 76
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 107,
+    "named_the_one_that_happened": {
+     "not": 30,
+     "first": 47,
+     "filler": 56
+    },
+    "interval": [
+     0.204,
+     0.372
+    ],
+    "verdict": "mostly right",
+    "helps": {
+     "first": {
+      "better": 15,
+      "worse": 32,
+      "p": 0.9960286367452582,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 7,
+      "worse": 33,
+      "p": 0.9999958177077133,
+      "verdict": "harms"
+     }
+    }
+   },
+   "chores": {
+    "right": {
+     "happened": 152,
+     "did": 103,
+     "idle": 160,
+     "not": 102,
+     "first": 145,
+     "filler": 99
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 99,
+    "named_the_one_that_happened": {
+     "not": 28,
+     "first": 9,
+     "filler": 30
+    },
+    "interval": [
+     0.204,
+     0.378
+    ],
+    "verdict": "mostly right",
+    "helps": {
+     "first": {
+      "better": 27,
+      "worse": 8,
+      "p": 0.0009391127387061715,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 7,
+      "worse": 9,
+      "p": 0.7727508544921875,
+      "verdict": "no clear difference"
+     }
+    }
+   }
+  },
+  "llama3.2": {
+   "rule": {
+    "right": {
+     "happened": 117,
+     "did": 43,
+     "idle": 141,
+     "not": 85,
+     "first": 100,
+     "filler": 98
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 2,
+     "filler": 5
+    },
+    "known": 28,
+    "named_the_one_that_happened": {
+     "not": 16,
+     "first": 10,
+     "filler": 11
+    },
+    "verdict": "not scored",
+    "helps": {}
+   },
+   "chores": {
+    "right": {
+     "happened": 113,
+     "did": 103,
+     "idle": 160,
+     "not": 103,
+     "first": 115,
+     "filler": 78
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 2,
+     "filler": 5
+    },
+    "known": 77,
+    "named_the_one_that_happened": {
+     "not": 32,
+     "first": 19,
+     "filler": 38
+    },
+    "interval": [
+     0.312,
+     0.527
+    ],
+    "verdict": "no better than guessing",
+    "helps": {
+     "first": {
+      "better": 23,
+      "worse": 10,
+      "p": 0.01754101668484509,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 10,
+      "worse": 19,
+      "p": 0.9692858271300793,
+      "verdict": "no clear difference"
+     }
+    }
+   }
+  },
+  "phi4-mini": {
+   "rule": {
+    "right": {
+     "happened": 112,
+     "did": 127,
+     "idle": 142,
+     "not": 79,
+     "first": 104,
+     "filler": 75
+    },
+    "unreadable": {
+     "happened": 2,
+     "did": 0,
+     "idle": 0,
+     "not": 5,
+     "first": 2,
+     "filler": 14
+    },
+    "known": 81,
+    "named_the_one_that_happened": {
+     "not": 52,
+     "first": 39,
+     "filler": 49
+    },
+    "verdict": "not scored",
+    "helps": {}
+   },
+   "chores": {
+    "right": {
+     "happened": 112,
+     "did": 129,
+     "idle": 157,
+     "not": 88,
+     "first": 96,
+     "filler": 76
+    },
+    "unreadable": {
+     "happened": 2,
+     "did": 0,
+     "idle": 0,
+     "not": 6,
+     "first": 5,
+     "filler": 1
+    },
+    "known": 94,
+    "named_the_one_that_happened": {
+     "not": 53,
+     "first": 47,
+     "filler": 61
+    },
+    "interval": [
+     0.463,
+     0.66
+    ],
+    "verdict": "no better than guessing",
+    "helps": {
+     "first": {
+      "better": 14,
+      "worse": 7,
+      "p": 0.09462356567382812,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 5,
+      "worse": 10,
+      "p": 0.940765380859375,
+      "verdict": "no clear difference"
+     }
+    }
+   }
+  },
+  "gemma3:4b": {
+   "rule": {
+    "right": {
+     "happened": 152,
+     "did": 160,
+     "idle": 117,
+     "not": 42,
+     "first": 74,
+     "filler": 79
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 116,
+    "named_the_one_that_happened": {
+     "not": 94,
+     "first": 72,
+     "filler": 56
+    },
+    "interval": [
+     0.73,
+     0.871
+    ],
+    "verdict": "names the wrong event",
+    "helps": {
+     "first": {
+      "better": 28,
+      "worse": 6,
+      "p": 9.756279177963734e-05,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 41,
+      "worse": 3,
+      "p": 8.091660674836021e-10,
+      "verdict": "helps"
+     }
+    }
+   },
+   "chores": {
+    "right": {
+     "happened": 136,
+     "did": 160,
+     "idle": 70,
+     "not": 132,
+     "first": 158,
+     "filler": 133
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 62,
+    "named_the_one_that_happened": {
+     "not": 4,
+     "first": 0,
+     "filler": 7
+    },
+    "interval": [
+     0.025,
+     0.154
+    ],
+    "verdict": "mostly right",
+    "helps": {
+     "first": {
+      "better": 4,
+      "worse": 0,
+      "p": 0.0625,
+      "verdict": "no clear difference"
+     },
+     "filler": {
+      "better": 0,
+      "worse": 3,
+      "p": 1.0,
+      "verdict": "no clear difference"
+     }
+    }
+   }
+  },
+  "qwen3:8b": {
+   "rule": {
+    "right": {
+     "happened": 152,
+     "did": 119,
+     "idle": 148,
+     "not": 28,
+     "first": 70,
+     "filler": 49
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 106,
+    "named_the_one_that_happened": {
+     "not": 92,
+     "first": 58,
+     "filler": 72
+    },
+    "interval": [
+     0.79,
+     0.92
+    ],
+    "verdict": "names the wrong event",
+    "helps": {
+     "first": {
+      "better": 40,
+      "worse": 6,
+      "p": 1.5514018514295458e-07,
+      "verdict": "helps"
+     },
+     "filler": {
+      "better": 23,
+      "worse": 3,
+      "p": 4.398822784423828e-05,
+      "verdict": "no clear difference"
+     }
+    }
+   },
+   "chores": {
+    "right": {
+     "happened": 144,
+     "did": 147,
+     "idle": 132,
+     "not": 109,
+     "first": 152,
+     "filler": 121
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0,
+     "first": 0,
+     "filler": 0
+    },
+    "known": 114,
+    "named_the_one_that_happened": {
+     "not": 30,
+     "first": 6,
+     "filler": 23
+    },
+    "interval": [
+     0.191,
+     0.351
+    ],
+    "verdict": "mostly right",
+    "helps": {
+     "first": {
+      "better": 24,
+      "worse": 0,
+      "p": 5.960464477539063e-08,
+      "verdict": "helps"
+     },
+     "filler": {
+      "better": 14,
+      "worse": 7,
+      "p": 0.09462356567382812,
+      "verdict": "no clear difference"
+     }
+    }
+   }
+  }
+ }
+}

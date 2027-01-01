@@ -9,7 +9,7 @@ the next item in the queue below; its instructions are in `../AGENTS.md`. Last u
 
 ```
 git clone https://github.com/eireford/fair && cd fair
-python3 -m pytest -q                         # 65 tests; Python 3.12, standard library only, plus pytest
+python3 -m pytest -q                         # 66 tests; Python 3.12, standard library only, plus pytest
 python3 experiments/hunt.py toy /tmp/toy     # the whole search on a made-up subject with three planted failures
 python3 experiments/ledger.py                # every run so far: question, status, what was found, what is next
 python3 - <<'E'                              # look at one minimal pair
@@ -147,7 +147,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+`not-4` (queue item 3): the stated outcome with rules, other rules, unrelated sentences or nothing in front. Started 2027-01-01; rules and predictions are in the ledger.
 
 **Queue (in order; this is what runs when nobody is watching)**
 

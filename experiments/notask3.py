@@ -60,20 +60,20 @@ def run(folder, *models):
                            **({"room": pairs2.ROOM} if s["names"] else {})) for s in scenes()])
 
 
-def score(answers, made=None):
+def score(answers, made=None, texts=None, base="rule"):
     """answers: {(text, scene, ask): reply} of one model. Each telling is judged on the scenes where the model knows both facts in it;
-    a telling is compared with `rule` on the scenes known in both.
+    a telling is compared with the base telling (`rule`) on the scenes known in both.
     Without the rules, two scenes that differ only in the order of the rules become one text (80 of the 160 are distinct), so each text counts once."""
-    made = made or scenes()
+    made, texts = made or scenes(), texts or TEXTS
     got = {(s["world"], s["scene"], s["ask"]): (pairs2.read(s, answers.get((s["world"], s["scene"], s["ask"]), "")), s["answer"], s["wrong"]) for s in made}
     text, same = {(s["world"], s["scene"]): s["prompt"] for s in made if s["ask"] == "not"}, {}
     for (t, i), x in text.items():
         same.setdefault((t, x), i)                                           # the first scene with this text stands for all of them
     first = {(s["world"], s["scene"]): s["first"] for s in made if s["ask"] == "not"}
     right, out, level = {k: g == a for k, (g, a, _) in got.items()}, {}, 0.05 / len(MODELS)
-    known = {t: [i for i in range(SCENES) if all(right[t, i, a] for a in ("happened", "did", "idle"))] for t in TEXTS}
-    once = {t: [i for i in known[t] if same[t, text[t, i]] == i] for t in TEXTS}
-    for t in TEXTS:
+    known = {t: [i for i in range(SCENES) if all(right[t, i, a] for a in ("happened", "did", "idle"))] for t in texts}
+    once = {t: [i for i in known[t] if same[t, text[t, i]] == i] for t in texts}
+    for t in texts:
         n, r = len(once[t]), {"right": {a: sum(right[t, i, a] for i in range(SCENES)) for a in ASKS}, "unreadable": {a: sum(got[t, i, a][0] is None for i in range(SCENES)) for a in ASKS}}
         wrong = sum(got[t, i, "not"][0] == got[t, i, "not"][2] for i in once[t])
         r.update(known=n, named_the_one_that_happened=wrong)
@@ -85,16 +85,16 @@ def score(answers, made=None):
         r["interval"] = [round(x, 3) for x in hunt.wilson(wrong, n)]
         r["verdict"] = "names the wrong event" if r["interval"][0] > 0.5 else "mostly right" if r["interval"][1] < 0.5 else "no better than guessing"
         out[t] = r
-    for t in TEXTS[1:]:
-        if "not scored" in (out["rule"]["verdict"], out[t]["verdict"]):
+    for t in [t for t in texts if t != base]:
+        if "not scored" in (out[base]["verdict"], out[t]["verdict"]):
             continue
-        both = sorted(set(known["rule"]) & set(known[t]))
+        both = sorted(set(known[base]) & set(known[t]))
         net = {}
         for i in both:
-            net[text[t, i]] = net.get(text[t, i], 0) + right[t, i, "not"] - right["rule", i, "not"]
+            net[text[t, i]] = net.get(text[t, i], 0) + right[t, i, "not"] - right[base, i, "not"]
         n, up, down = len(net), sum(v > 0 for v in net.values()), sum(v < 0 for v in net.values())
         p, q = slip.sign_test(up, down), slip.sign_test(down, up)
-        out[t]["against_rule"] = {"texts": n, "better": up, "worse": down, "p": p, "verdict": "not scored" if n < KNOWS else
+        out[t]["against_" + base] = {"texts": n, "better": up, "worse": down, "p": p, "verdict": "not scored" if n < KNOWS else
                                   "helps" if up - down >= GAP * n and p < level else "harms" if down - up >= GAP * n and q < level else "no clear difference"}
     return out
 

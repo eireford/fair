@@ -711,3 +711,22 @@ def test_not_ask_3_tells_the_same_scenes_four_ways_and_scores_made_up_models():
     assert r["rule"]["verdict"] == r["both"]["verdict"] == "names the wrong event" and r["told"]["verdict"] == r["still"]["verdict"] == "mostly right"
     assert r["told"]["against_rule"]["verdict"] == "helps" and r["both"]["against_rule"]["verdict"] == "no clear difference"
     assert notask3.score(ans(lambda s: "No" if not s["names"] else s["answer"]), made)["told"]["verdict"] == "not scored"
+
+
+def test_not_ask_4_changes_only_what_stands_before_the_outcome():
+    import notask3, notask4
+    made, old = notask4.scenes(), {(s["world"], s["scene"], s["ask"]): s["prompt"] for s in notask3.scenes()}
+    at = {(s["world"], s["scene"], s["ask"]): s for s in made}
+    assert len(made) == 16 * notask4.SCENES
+    for i in range(notask4.SCENES):
+        assert all(at[t, i, "not"]["prompt"] == old[t, i, "not"] for t in ("both", "still"))              # true repeats of not-3
+        end = at["still", i, "not"]["prompt"]
+        front = {t: at[t, i, "not"]["prompt"][:-len(end)] for t in notask4.TEXTS}
+        assert all(at[t, i, "not"]["prompt"].endswith(end) for t in notask4.TEXTS)
+        asked = [at["still", i, "not"]["answer"], at["still", i, "not"]["wrong"]]
+        assert not any(a in front[t] for a in asked for t in ("other", "plain")) and all(a in front["both"].lower() for a in asked)
+        assert front["other"].count("at no other time") == 2 and front["other"].count("This morning") == 2
+        assert abs(len(front["plain"].split()) - len(front["both"].split())) <= 7 and abs(len(front["other"].split()) - len(front["both"].split())) <= 4
+    r = notask4.score({k: s["wrong"] if s["ask"] == "not" and s["world"] in ("both", "other") else s["answer"] for k, s in at.items()}, made)
+    assert r["both"]["verdict"] == r["other"]["verdict"] == "names the wrong event" and r["plain"]["verdict"] == "mostly right"
+    assert r["plain"]["against_both"]["verdict"] == "helps" and r["other"]["against_both"]["verdict"] == "no clear difference"

@@ -17,20 +17,28 @@ the responses models gave. Then [the project guide](docs/project.md): how the wo
 and what is open.
 
 - **Data:** [eireford/knows-or-cares](https://huggingface.co/datasets/eireford/knows-or-cares) on Hugging Face:
-  about 226,000 prompts and 3 million answers from ten models on moral scenes, and 48,000 minimal pairs with 419,000 responses on questions with computed answers, with the parameters that made them and a record of
+  about 353,000 prompts and 4.9 million answers from ten models on moral scenes, and 48,600 minimal pairs with 783,000 responses on questions with computed answers, with the parameters that made them and a record of
   every experiment. CC BY 4.0.
 - **Code:** this repository. MIT.
 
 ## Try it
 
+**Look at the data.** No GPU, no sign-in, nothing to install. The results are already filled in, so they can also just be read.
+
 | Notebook | What it does | |
 | --- | --- | --- |
-| `experiments/search.ipynb` | **The main one.** An adaptive search finds where an open model's answers break, and each finding goes straight into causal localization inside the model (logit lens, activation patching, a direction for the right answer). Runs several models one after another for as long as the session lasts; open it in several sessions to run in parallel | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/search.ipynb) |
-| `experiments/explore.ipynb` | Shows what has been explored, then adds to it: one-sentence additions to plain scenes, rated before and after, each sorted into one of four boxes | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/explore.ipynb) |
-| `experiments/inside.ipynb` | Follows one fact ("accidentally" or "deliberately") through a model's layers with a probe and activation patching | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/inside.ipynb) |
-| `experiments/larger.ipynb` | The shortcut check and the tracking study on each size of Qwen3 that fits the GPU, to see what changes as the model gets bigger. Made for a GPU with more memory than the project's PC has | [Open in Colab](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/larger.ipynb) |
+| [Start here](notebooks/1-start-here.ipynb) | A tour: every table, one question with each model's answers, how far models can follow a chain, and a search box for the record of experiments | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eireford/fair/blob/main/notebooks/1-start-here.ipynb) |
+| [What breaks an answer](notebooks/2-what-breaks-an-answer.ipynb) | Small changes that should not matter, and which ones change which model's answer. Ends with the broken pairs themselves, to read | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eireford/fair/blob/main/notebooks/2-what-breaks-an-answer.ipynb) |
+| [What moves a judgement](notebooks/3-what-moves-a-judgement.ipynb) | Scenes about people, rated from 1 to 5: which facts move which model, and who reads a fact but hardly uses it | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eireford/fair/blob/main/notebooks/3-what-moves-a-judgement.ipynb) |
 
-The first three run on a free Colab GPU with an open model and need no sign-in to read the data. A larger GPU lets the search notebook take larger models.
+**Add to it.** These load an open model and need a GPU; the free one in Colab is enough for the first three.
+
+| Notebook | What it does | |
+| --- | --- | --- |
+| [Explore and add](experiments/explore.ipynb) | Write one-sentence additions to plain scenes, or let a model write them, and see how ratings move. Sends what it finds to the dataset if you choose | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/explore.ipynb) |
+| [Search, then look inside](experiments/search.ipynb) | An adaptive search finds where an open model's answers break, and each finding goes straight into the model's layers for the cause. Runs model after model for as long as the session lasts | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/search.ipynb) |
+| [One fact through the layers](experiments/inside.ipynb) | Follows "accidentally" or "deliberately" through a model with a probe and activation patching | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/inside.ipynb) |
+| [Larger models](experiments/larger.ipynb) | The shortcut check and the tracking study on each size of Qwen3 that fits the GPU. Made for a GPU with more memory than the project's PC has | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/larger.ipynb) |
 
 The words used here, tied to the standard terms from experiment design and testing: [docs/terms.md](docs/terms.md).
 
@@ -48,7 +56,7 @@ A fact can also stay put because it does not bear on the act at all (the weather
 
 ## Contribute
 
-Each notebook ends with a cell that sends your run to the dataset as a pull request. Useful things to send:
+Each notebook in the second table ends with a cell that sends your run to the dataset as a pull request. Useful things to send:
 
 - a model nobody has tried yet;
 - a new plain scene from an area the seeds do not cover;

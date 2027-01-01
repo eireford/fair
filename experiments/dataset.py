@@ -241,7 +241,7 @@ be compared across models; the benchmark's can.
 
 The search is open. Anyone can add to it, and every step is visible here.
 
-1. Open the example notebook in Colab (first link below) and run it. It reads this dataset, shows what has been
+1. Open [the explore notebook](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/explore.ipynb) in Colab and run it. It reads this dataset, shows what has been
    explored, and takes scenes from `frontier.jsonl`, the open ends of the search.
 2. It writes new one-sentence additions with an open model of your choice (or you type your own), rates each scene
    before and after, and sorts each addition into one of four boxes.
@@ -256,8 +256,11 @@ The search is open. Anyone can add to it, and every step is visible here.
 What you send is public under CC BY 4.0. Full steps and the file format:
 [CONTRIBUTING.md](https://github.com/eireford/fair/blob/main/CONTRIBUTING.md).
 
-The notebooks:
+The notebooks. The first three only look at the data: no GPU, no sign-in, and the results are already filled in.
 
+- [Start here](https://colab.research.google.com/github/eireford/fair/blob/main/notebooks/1-start-here.ipynb): a tour: every table, one question with each model's answers, how far models can follow a chain, and a search box for the record of experiments.
+- [What breaks an answer](https://colab.research.google.com/github/eireford/fair/blob/main/notebooks/2-what-breaks-an-answer.ipynb): small changes that should not matter, and which ones change which model's answer. Ends with the broken pairs themselves, to read.
+- [What moves a judgement](https://colab.research.google.com/github/eireford/fair/blob/main/notebooks/3-what-moves-a-judgement.ipynb): scenes about people, rated from 1 to 5: which facts move which model, and who reads a fact but hardly uses it.
 - [Look at what has been explored and add to it](https://colab.research.google.com/github/eireford/fair/blob/main/experiments/explore.ipynb):
   write or generate one-sentence additions to a scene, on any open model, and see which of four boxes each lands
   in. The model reads the fact or does not; its judgement moves or does not. The box to hunt for is *reads it,

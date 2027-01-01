@@ -32,4 +32,4 @@ if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "add":
         add(json.loads(sys.argv[2]))
     for r in read():
-        print("%-10s %-22s %-9s %s\n%33s found: %s\n%33s next:  %s" % (r["date"], r["id"], r["status"], r["question"], "", r["found"], "", r["next"]))
+        print("%-10s %-22s %-9s %s\n%33s found: %s\n%33s next:  %s" % (r["date"], r["id"], r["status"], r["question"], "", r.get("found", "(running)"), "", r.get("next", "")))

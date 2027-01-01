@@ -135,11 +135,14 @@ These are the habits that have kept the results honest. Please keep them.
   untouched. It is a draft, not frozen. Two pilots on eight small models: the first found the shuffled rules stories too hard and some clear replies unread; after both
   were mended, the second passed on fresh scenes. 16 of 24 model-and-world cases pass the base task on yes or no, 21 of 24 by name.
   The owner decided on 2026-12-31 to keep the two-device `rule` scenes and to run the draft in full.
+- **Benchmark 0.2 on eight small models** (`benchmark-0.2`, rules first, 2026-12-31): seven of eight are steadier by name than on yes or no, mostly in `holds` (Qwen 3.5: 292 broken
+  pairs of 1,000 against 33) and not for every model in `rule`. Asked "Which of these did not happen?", Qwen3 8B breaks 92 of 100 pairs and Gemma 3 4B 80: they name the one that did. Four of
+  five predictions held. The draft works as planned; the controls in `rule` on yes or no are high (12 to 36 of 100 in several models), which matters for freezing.
 
 **Running now**
 
-`benchmark-0.2`: the draft in full on eight small models, 84,000 questions a model, on the home card, one model at a time (started 2026-12-31). It resumes where it
-stopped: `python3 experiments/benchmark2.py run experiments/runs/benchmark-0.2`. Its rules and predictions are in the ledger. It is still a draft, not frozen.
+`not-1`: when a small model names the wrong event, is it the word "not" that it drops? 800 questions a model on eight small models, on the home card (started 2026-12-31).
+It resumes where it stopped: `python3 experiments/notask.py run experiments/runs/not-ask`. Its rules and predictions are in the ledger.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -161,7 +164,8 @@ stopped: `python3 experiments/benchmark2.py run experiments/runs/benchmark-0.2`.
 **Decisions waiting on the project owner**
 
 - When to freeze benchmark 0.2, and with which numbers and classes. Freezing 0.1 is no longer proposed: it asks one way only, and its `rule` world has ten
-  different first scenes for 100 pairs an arm, so a few changed answers move a score a lot (`precision-1`). Still to decide: intervals computed over first scenes, not pairs.
+  different first scenes for 100 pairs an arm, so a few changed answers move a score a lot (`precision-1`). The full 0.2 run is in (`benchmark-0.2`). Still to decide: intervals
+  computed over first scenes, not pairs; and whether an arm should count where its control is itself high (`rule` on yes or no).
 - Whether a wording that fails the base task is left out of a benchmark score. The report now shows the base task
   per wording; four model-and-world cases pass in the first wording and fail in another ([results.md](results.md), section 8).
 - Whether to restate the main objective as a measured question: of the failures the search confirms, what share

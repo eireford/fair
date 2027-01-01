@@ -70,8 +70,9 @@ In short (charts and a glossary are in [the explainer](docs/explainer.md), every
   of the text; a second direction follows the answer the model gives, right or wrong.
 - **Earlier, on moral scenes:** vendors split most on accidents; in Gemma 3 4B and Qwen3 4B the fact "on purpose"
   can be followed from the changed word to the answer, and copying it in from the other scene moves the rating.
-- **A draft benchmark** (the same fixed pairs for every model) has its first scores; version 0.1 is not frozen. The next draft, 0.2, asks every
-  scene both ways, yes or no and by name.
+- **A draft benchmark** (the same fixed pairs for every model) has scores for eight small models. Version 0.2, still a draft, asks every
+  scene both ways: seven of eight models are steadier when asked for a name than on yes or no, but asked "Which of these did not happen?", several
+  usually name the one that did.
 
 The record of every run, with what it found and what comes next: `python3 experiments/ledger.py`.
 

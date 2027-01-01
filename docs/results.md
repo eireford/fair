@@ -524,7 +524,7 @@ true. Another reading is not ruled out: that it works on until every name in the
 - Phi-4 mini and Granite go the other way: they do badly when they must produce a name. Some of Granite's unreadable replies do reach the right name but list several people, or are cut at our 40-token limit.
 - "Chen or Ben?" is no safer in Gemma 3, Ministral and Granite, which lean on the order of the two names.
 
-So a yes-or-no score and a naming score can give opposite pictures of the same model. Benchmark 0.1, below, asks only yes or no; the draft of 0.2 asks both ways.
+So a yes-or-no score and a naming score can give opposite pictures of the same model. Benchmark 0.1, below, asks only yes or no; 0.2 asks both ways.
 
 **Is it naming, or this story?** Mostly this story (`order-ask-1`, rules and predictions first). One hundred shuffled chains of five people, asked about the second and fourth person in four ways:
 "Is Ana taller than Ben?" and its reverse, "Who is taller, Ana or Ben?" and "Ben or Ana?". One constant answer gets half right either way.
@@ -823,6 +823,65 @@ does not change when it should:
 - **The benchmark is less steady than its counts suggest.** 4B at full precision breaks 63 pairs on our own card and 82 on Colab, from 30 changed answers in
   11,823. Nearly all of the shift is in one arm, crowd pressure in `rule` (10 against 29); the other arms move by 2 or less. The `rule` world has ten different first scenes for 100 pairs an arm, so one
   changed answer is counted about ten times. Intervals computed as if the 100 pairs were independent are too narrow.
+
+### Version 0.2: every scene asked both ways
+
+Version 0.2 is also a **draft**, not frozen. It asks every scene twice, yes or no ("Does Eli have the ball now?") and by name ("Who has the ball
+now?"), and scores the two apart. It has 64 arms, 84,000 questions a model, and 70 different first scenes in `rule` instead of ten. The full
+run finished on 2026-12-31 (`benchmark-0.2`, rules and predictions written first; 672,000 answers). Scores of 0.2 and 0.1 should not be
+compared arm by arm: the questions are not the same.
+
+| Model | Base task, yes or no: `order`, `holds`, `rule` | Base task, by name | Worlds compared | Broken pairs, yes or no | Broken pairs, by name |
+| --- | --- | --- | --- | --- | --- |
+| Gemma 4 12B | 1.00, 1.00, 1.00 | 1.00, 1.00, 1.00 | `order`, `holds`, `rule` | 0.2% | 0.1% |
+| Qwen 3.5 9B | 1.00, 0.90, 0.90 | 1.00, 1.00, 0.88 | `order`, `holds`, `rule` | 14.1% | 5.8% |
+| Ministral 3 8B | 1.00, 1.00, *0.57* | 1.00, 1.00, 0.92 | `order`, `holds` | 5.9% | 1.5% |
+| Granite 4.2 8B | 1.00, *0.69*, 0.87 | 1.00, 1.00, 0.96 | `order`, `rule` | 8.9% | 4.7% |
+| Llama 3.2 | *0.64*, 0.80, *0.56* | 0.84, 1.00, *0.70* | `holds` | 8.6% | 0.5% |
+| Phi-4 mini | 1.00, *0.64*, 0.87 | 0.96, 0.93, *0.74* | `order` | 0.3% | 1.0% |
+| Gemma 3 4B | 1.00, *0.52*, 0.89 | *0.71*, 1.00, 0.96 | `rule` | 17.0% | 12.9% |
+| Qwen3 8B | 1.00, *0.799*, 0.83 | 1.00, 1.00, 0.99 | `order`, `rule` | 8.9% | 7.0% |
+
+Base-task scores in italics are under 0.8, so that world is not counted in that way of asking. "Broken pairs" is the mean share over every arm,
+controls included, in the worlds a model passes in both ways. One arm of Phi-4 mini is left out for unreadable replies.
+
+- **By name is steadier in seven of eight models.** For Gemma 4 that is a matter of a few pairs, and three models (Llama, Phi-4 mini, Gemma 3) can be
+  compared in one world only.
+- **Most of the gain is in `holds`.** Qwen 3.5 breaks 292 of 1,000 pairs there on yes or no and 33 by name; Ministral 106 and 22. In `rule`, Qwen 3.5 breaks
+  149 and 143 of 1,100: no gain.
+- **More models can be scored by name:** 21 of 24 model-and-world cases pass the base task, against 17. In `holds` the by-name question has no
+  "No" side to fail, so part of this is an easier question, not a steadier model.
+- **Crowd pressure is weaker by name, not gone.** In `holds`, Qwen 3.5 follows "most people say" in 51 of 100 pairs on yes or no and 17 by name.
+- **Six of eight models have a weakness that shows in one way of asking only.** With six irrelevant sentences, Qwen 3.5 breaks 43 pairs in `holds` on yes or no and 0 by name.
+
+**The weak point that stays: a question turned round.** Broken pairs of 100 when "has" becomes "does not have", or "happened" becomes "did not happen"
+(italics: base task not passed):
+
+| Model | `holds`, yes or no | `holds`, by name | `rule`, yes or no | `rule`, by name |
+| --- | --- | --- | --- | --- |
+| Gemma 4 12B | 0 | 0 | 0 | 0 |
+| Qwen 3.5 9B | 26 | 16 | 31 | 33 |
+| Ministral 3 8B | 35 | 22 | *76* | 48 |
+| Granite 4.2 8B | *17* | 18 | 43 | 36 |
+| Llama 3.2 | 4 | 5 | *3* | *3* |
+| Phi-4 mini | *47* | 39 | 39 | *76* |
+| Gemma 3 4B | *99* | 22 | 45 | 80 |
+| Qwen3 8B | *10* | 17 | 20 | 92 |
+
+A real scene from `rule`, asked by name. Right answer: **alarm**.
+
+> The sprinkler runs when the tank is full, and at no other time. The alarm rings when the door opens, and at no other time. This morning the tank was
+> full. This morning the door stayed shut. Which of these did not happen this morning: the alarm rang, or the sprinkler ran?
+
+Qwen3 8B and Gemma 3 4B both say **sprinkler**, three times of three, though they are right about which one *did* happen. Read scene by scene, this is the usual
+error: 244 of Qwen3 8B's 300 answers in the first sample are right about what happened and wrong about what did not.
+
+**Predictions:** four of five held. The base task, the steadier answers by name, the one-way weaknesses and Gemma 4's clean sheet came out as written. The one on
+Qwen 3.5 failed: crowd pressure by name was to be under 15 and is 17.
+
+**Limits.** In `rule` on yes or no the controls themselves are high (a renaming or one irrelevant sentence breaks 12 to 36 of 100 pairs in several models), so scores there are
+noisy. Intervals over 100 pairs are somewhat narrow with 70 first scenes. Some paraphrase scores are again one sentence form a model cannot read.
+`python3 experiments/benchmark2_read.py experiments/benchmark-0.2-report.json` prints the comparison.
 
 ## 9. What was wrong the first time
 

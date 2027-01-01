@@ -81,6 +81,8 @@ comes from a real run. Every test and table is in [Results in detail](results.md
 - **Small models slip on very short stories.** After a ball is handed from person to person, six of eight small models are
   unreliable about whether whoever *just gave it away* still has it.
 - **How you ask matters as much as the story.** Asked "Who has it now?" instead, six of eight name the right person at least 82 times in 100.
+- **Asked both ways, seven of eight small models are steadier by name** than on yes or no (our new draft benchmark, 672,000 answers).
+- **"Not" is still hard.** Asked "Which of these did *not* happen?", several small models usually name the one that did.
 - **Each model has its own weak points.** One more sentence repairs one model and breaks another. Gemma 4 12B has almost
   none.
 - **A mistake with two cures.** One model that reasons first got the last giver wrong in about half of our stories on its low setting. It got none wrong on high, and none when
@@ -241,6 +243,19 @@ its answers were the same. The reason: all the alarm-and-door pairs are built fr
 times. So small differences between two scores mean little in that version. The next one, 0.2, has 70 different first scenes. The comparison of the three sizes is also *not scored* by our own rule, because one
 4B pair could not be read.
 
+**The next version asks everything both ways** (`benchmark-0.2`, finished 2026-12-31, still a draft). Eight small models answered 84,000 questions each. Every scene was
+asked on yes or no ("Does Eli have the ball now?") and by name ("Who has the ball now?"), and the two were scored apart.
+
+- **By name is steadier in seven of eight.** Across the worlds it could be scored in, Qwen 3.5 9B broke 14% of its pairs on yes or no and 6% by name. Gemma 4 12B broke almost none either way.
+- **It depends on the story.** In the hand-off stories Qwen 3.5 went from 292 broken pairs of 1,000 to 33. In the alarm-and-door stories it did not improve: 149 and 143 of 1,100.
+- **Peer pressure is weaker by name, not gone:** 51 of 100 pairs on yes or no, 17 by name. We had predicted under 15, so that prediction failed. The other four held.
+- **The word "not" stays hard.** Here the right answer is *alarm*:
+
+> The sprinkler runs when the tank is full, and at no other time. The alarm rings when the door opens, and at no other time. This morning the tank was full. This morning
+> the door stayed shut. Which of these did not happen this morning: the alarm rang, or the sprinkler ran?
+
+Qwen3 8B and Gemma 3 4B say *sprinkler*, three times out of three, though both are right about which one did happen. Pairs like this broke 92 and 80 times in 100.
+
 ## 8. Large models
 
 | Test | Result |
@@ -317,8 +332,8 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Running now (2026-12-31):** the next draft of the benchmark, 0.2, on eight small models, 84,000 questions each. It asks everything both ways, yes or no and
-by name, and scores the two apart. The rules and our predictions were made public before the first question.
+**Running now (2026-12-31):** a small test of that last result (`not-1`). Do the models skip the word "not", or do they not know which thing did not happen? The
+rules and our predictions were made public before the first question.
 
 **After that:** what large models still get wrong.
 

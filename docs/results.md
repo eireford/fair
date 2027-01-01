@@ -958,7 +958,32 @@ Bold: names the wrong event by the rule. Italics: not scored.
 - **Gemma 3 4B fails whenever the rules are there**, even when the next sentences say which device worked. So having to apply the rule is not the cause for it.
 - **Qwen3 8B and Phi-4 mini are mixed.** With the outcome stated after the rules they come down to guessing level, not to mostly right.
 - **Some of the good score may be word matching.** Qwen3 8B slips more when the outcome says "stayed off" (19 of 76) than when it says "did not run" (2 of 78), which repeats words of the question.
-- **All five predictions held.** What this does not show: that it is *rules* that pull. Taking them out also makes the text shorter. Text of the same length about something else is the next test.
+- **All five predictions held.** What this does not show: that it is *rules* that pull. Taking them out also makes the text shorter. Text of the same length about something else was the next test.
+
+**Is it the rules, or any extra text?** For Gemma 3 4B, any extra text (`not-4`, rules and predictions written first). Every telling now ends with the outcome stated outright, and only what stands in front changes:
+
+> The kettle was cold. A bus passed outside. The shop on the corner sold bread. The radio played a slow song. The floor had just been swept. The wall was painted blue. It was a Tuesday. This morning the
+> lamp turned on. This morning the sprinkler stayed off. Which of these did not happen this morning: the sprinkler ran, or the lamp turned on?
+
+Gemma 3 4B says *lamp*. Without the first seven sentences it says *sprinkler*. Scenes where the model names the event that *did* happen, of those where it knows both facts:
+
+| Model | The rules | Rules about two other devices | Unrelated sentences, same length | Nothing |
+| --- | --- | --- | --- | --- |
+| Gemma 4 12B | 1 of 160 | 9 of 153 | 0 of 160 | 0 of 80 |
+| Qwen 3.5 9B | 22 of 138 | 33 of 115 | 25 of 149 | 7 of 73 |
+| Granite 4.2 8B | 4 of 159 | 21 of 153 | 18 of 160 | 4 of 80 |
+| Gemma 3 4B | **116 of 154** | **94 of 121** | **98 of 126** | 7 of 54 |
+| Qwen3 8B | 81 of 155 | 53 of 107 | 29 of 150 | 16 of 76 |
+| Phi-4 mini | 47 of 136 | *31 of 99* | *48 of 147* | 9 of 71 |
+| Ministral 3 8B | 32 of 88 | 20 of 47 | 33 of 139 | 7 of 73 |
+| Llama 3.2 | 27 of 52 | 18 of 38 | 23 of 69 | *1 of 20* |
+
+Bold: names the wrong event by the rule. Italics: not scored.
+
+- **Gemma 3 4B: length, not rules.** Seven plain sentences are as bad for it as the rules, and it is still right about both facts in those scenes when asked about each one.
+- **Qwen3 8B: rules text, whatever it is about.** The unrelated sentences help against the rules (60 texts better, 11 worse). Rules about other devices do not (35 better, 24 worse).
+- **This puts `not-2` in doubt.** Its stories about chores had nothing in front of the facts. "The mistake belongs to the rules story" may only mean that the rules story is longer. That needs its own test.
+- **Three of five predictions held.** We expected neither the unrelated sentences nor the other rules to fool Gemma 3 4B. Both did.
 
 ## 9. What was wrong the first time
 

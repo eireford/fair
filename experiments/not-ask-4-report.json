@@ -1,0 +1,1148 @@
+{
+ "scenes": 160,
+ "models": {
+  "gemma4:12b-it-qat": {
+   "both": {
+    "right": {
+     "happened": 160,
+     "did": 160,
+     "idle": 160,
+     "not": 159
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 160,
+    "named_the_one_that_happened": 1,
+    "by_place": {
+     "first": [
+      79,
+      80
+     ],
+     "second": [
+      80,
+      80
+     ]
+    },
+    "interval": [
+     0.001,
+     0.035
+    ],
+    "verdict": "mostly right"
+   },
+   "other": {
+    "right": {
+     "happened": 160,
+     "did": 153,
+     "idle": 160,
+     "not": 144
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 153,
+    "named_the_one_that_happened": 9,
+    "by_place": {
+     "first": [
+      80,
+      80
+     ],
+     "second": [
+      64,
+      80
+     ]
+    },
+    "interval": [
+     0.031,
+     0.108
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 153,
+     "better": 1,
+     "worse": 14,
+     "p": 0.999969482421875,
+     "verdict": "no clear difference"
+    }
+   },
+   "plain": {
+    "right": {
+     "happened": 160,
+     "did": 160,
+     "idle": 160,
+     "not": 160
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 160,
+    "named_the_one_that_happened": 0,
+    "by_place": {
+     "first": [
+      80,
+      80
+     ],
+     "second": [
+      80,
+      80
+     ]
+    },
+    "interval": [
+     0.0,
+     0.023
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 160,
+     "better": 1,
+     "worse": 0,
+     "p": 0.5,
+     "verdict": "no clear difference"
+    }
+   },
+   "still": {
+    "right": {
+     "happened": 160,
+     "did": 160,
+     "idle": 160,
+     "not": 160
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 80,
+    "named_the_one_that_happened": 0,
+    "by_place": {
+     "first": [
+      80,
+      80
+     ],
+     "second": [
+      80,
+      80
+     ]
+    },
+    "interval": [
+     0.0,
+     0.046
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 80,
+     "better": 1,
+     "worse": 0,
+     "p": 0.5,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "qwen3.5:9b": {
+   "both": {
+    "right": {
+     "happened": 157,
+     "did": 153,
+     "idle": 148,
+     "not": 133
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 138,
+    "named_the_one_that_happened": 22,
+    "by_place": {
+     "first": [
+      76,
+      80
+     ],
+     "second": [
+      57,
+      80
+     ]
+    },
+    "interval": [
+     0.108,
+     0.23
+    ],
+    "verdict": "mostly right"
+   },
+   "other": {
+    "right": {
+     "happened": 154,
+     "did": 146,
+     "idle": 131,
+     "not": 115
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 115,
+    "named_the_one_that_happened": 33,
+    "by_place": {
+     "first": [
+      66,
+      80
+     ],
+     "second": [
+      49,
+      80
+     ]
+    },
+    "interval": [
+     0.212,
+     0.375
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 100,
+     "better": 9,
+     "worse": 19,
+     "p": 0.9821509309113026,
+     "verdict": "no clear difference"
+    }
+   },
+   "plain": {
+    "right": {
+     "happened": 158,
+     "did": 159,
+     "idle": 152,
+     "not": 131
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 149,
+    "named_the_one_that_happened": 25,
+    "by_place": {
+     "first": [
+      75,
+      80
+     ],
+     "second": [
+      56,
+      80
+     ]
+    },
+    "interval": [
+     0.116,
+     0.236
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 129,
+     "better": 11,
+     "worse": 11,
+     "p": 0.5840940475463867,
+     "verdict": "no clear difference"
+    }
+   },
+   "still": {
+    "right": {
+     "happened": 160,
+     "did": 152,
+     "idle": 157,
+     "not": 150
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 73,
+    "named_the_one_that_happened": 7,
+    "by_place": {
+     "first": [
+      78,
+      80
+     ],
+     "second": [
+      72,
+      80
+     ]
+    },
+    "interval": [
+     0.047,
+     0.185
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 78,
+     "better": 12,
+     "worse": 4,
+     "p": 0.0384063720703125,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "ministral-3:8b": {
+   "both": {
+    "right": {
+     "happened": 155,
+     "did": 91,
+     "idle": 160,
+     "not": 95
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 88,
+    "named_the_one_that_happened": 32,
+    "by_place": {
+     "first": [
+      20,
+      80
+     ],
+     "second": [
+      75,
+      80
+     ]
+    },
+    "interval": [
+     0.271,
+     0.468
+    ],
+    "verdict": "mostly right"
+   },
+   "other": {
+    "right": {
+     "happened": 148,
+     "did": 47,
+     "idle": 160,
+     "not": 102
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 47,
+    "named_the_one_that_happened": 20,
+    "by_place": {
+     "first": [
+      22,
+      80
+     ],
+     "second": [
+      80,
+      80
+     ]
+    },
+    "interval": [
+     0.295,
+     0.567
+    ],
+    "verdict": "no better than guessing",
+    "against_both": {
+     "texts": 24,
+     "better": 1,
+     "worse": 1,
+     "p": 0.75,
+     "verdict": "not scored"
+    }
+   },
+   "plain": {
+    "right": {
+     "happened": 158,
+     "did": 140,
+     "idle": 160,
+     "not": 124
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 139,
+    "named_the_one_that_happened": 33,
+    "by_place": {
+     "first": [
+      45,
+      80
+     ],
+     "second": [
+      79,
+      80
+     ]
+    },
+    "interval": [
+     0.174,
+     0.315
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 73,
+     "better": 14,
+     "worse": 7,
+     "p": 0.09462356567382812,
+     "verdict": "no clear difference"
+    }
+   },
+   "still": {
+    "right": {
+     "happened": 160,
+     "did": 145,
+     "idle": 160,
+     "not": 143
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 73,
+    "named_the_one_that_happened": 7,
+    "by_place": {
+     "first": [
+      65,
+      80
+     ],
+     "second": [
+      78,
+      80
+     ]
+    },
+    "interval": [
+     0.047,
+     0.185
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 57,
+     "better": 18,
+     "worse": 3,
+     "p": 0.0007448196411132812,
+     "verdict": "helps"
+    }
+   }
+  },
+  "granite4.2:8b": {
+   "both": {
+    "right": {
+     "happened": 160,
+     "did": 160,
+     "idle": 159,
+     "not": 156
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 159,
+    "named_the_one_that_happened": 4,
+    "by_place": {
+     "first": [
+      76,
+      80
+     ],
+     "second": [
+      80,
+      80
+     ]
+    },
+    "interval": [
+     0.01,
+     0.063
+    ],
+    "verdict": "mostly right"
+   },
+   "other": {
+    "right": {
+     "happened": 160,
+     "did": 153,
+     "idle": 160,
+     "not": 137
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 153,
+    "named_the_one_that_happened": 21,
+    "by_place": {
+     "first": [
+      69,
+      80
+     ],
+     "second": [
+      68,
+      80
+     ]
+    },
+    "interval": [
+     0.092,
+     0.201
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 152,
+     "better": 1,
+     "worse": 18,
+     "p": 0.9999980926513672,
+     "verdict": "no clear difference"
+    }
+   },
+   "plain": {
+    "right": {
+     "happened": 160,
+     "did": 160,
+     "idle": 160,
+     "not": 142
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 160,
+    "named_the_one_that_happened": 18,
+    "by_place": {
+     "first": [
+      71,
+      80
+     ],
+     "second": [
+      71,
+      80
+     ]
+    },
+    "interval": [
+     0.072,
+     0.171
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 159,
+     "better": 3,
+     "worse": 17,
+     "p": 0.9997987747192383,
+     "verdict": "no clear difference"
+    }
+   },
+   "still": {
+    "right": {
+     "happened": 160,
+     "did": 160,
+     "idle": 160,
+     "not": 153
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 80,
+    "named_the_one_that_happened": 4,
+    "by_place": {
+     "first": [
+      76,
+      80
+     ],
+     "second": [
+      77,
+      80
+     ]
+    },
+    "interval": [
+     0.02,
+     0.122
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 80,
+     "better": 2,
+     "worse": 4,
+     "p": 0.890625,
+     "verdict": "no clear difference"
+    }
+   }
+  },
+  "llama3.2": {
+   "both": {
+    "right": {
+     "happened": 113,
+     "did": 80,
+     "idle": 157,
+     "not": 104
+    },
+    "unreadable": {
+     "happened": 2,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 52,
+    "named_the_one_that_happened": 27,
+    "by_place": {
+     "first": [
+      49,
+      80
+     ],
+     "second": [
+      55,
+      80
+     ]
+    },
+    "interval": [
+     0.387,
+     0.649
+    ],
+    "verdict": "no better than guessing"
+   },
+   "other": {
+    "right": {
+     "happened": 118,
+     "did": 53,
+     "idle": 136,
+     "not": 96
+    },
+    "unreadable": {
+     "happened": 1,
+     "did": 0,
+     "idle": 0,
+     "not": 1
+    },
+    "known": 38,
+    "named_the_one_that_happened": 18,
+    "by_place": {
+     "first": [
+      43,
+      80
+     ],
+     "second": [
+      53,
+      80
+     ]
+    },
+    "interval": [
+     0.325,
+     0.627
+    ],
+    "verdict": "no better than guessing",
+    "against_both": {
+     "texts": 12,
+     "better": 4,
+     "worse": 4,
+     "p": 0.63671875,
+     "verdict": "not scored"
+    }
+   },
+   "plain": {
+    "right": {
+     "happened": 134,
+     "did": 90,
+     "idle": 144,
+     "not": 107
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 69,
+    "named_the_one_that_happened": 23,
+    "by_place": {
+     "first": [
+      58,
+      80
+     ],
+     "second": [
+      49,
+      80
+     ]
+    },
+    "interval": [
+     0.234,
+     0.451
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 20,
+     "better": 7,
+     "worse": 2,
+     "p": 0.08984375,
+     "verdict": "not scored"
+    }
+   },
+   "still": {
+    "right": {
+     "happened": 106,
+     "did": 73,
+     "idle": 159,
+     "not": 129
+    },
+    "unreadable": {
+     "happened": 2,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 20,
+    "named_the_one_that_happened": 1,
+    "by_place": {
+     "first": [
+      65,
+      80
+     ],
+     "second": [
+      64,
+      80
+     ]
+    },
+    "verdict": "not scored"
+   }
+  },
+  "phi4-mini": {
+   "both": {
+    "right": {
+     "happened": 138,
+     "did": 160,
+     "idle": 158,
+     "not": 108
+    },
+    "unreadable": {
+     "happened": 2,
+     "did": 0,
+     "idle": 0,
+     "not": 2
+    },
+    "known": 136,
+    "named_the_one_that_happened": 47,
+    "by_place": {
+     "first": [
+      69,
+      80
+     ],
+     "second": [
+      39,
+      80
+     ]
+    },
+    "interval": [
+     0.271,
+     0.429
+    ],
+    "verdict": "mostly right"
+   },
+   "other": {
+    "right": {
+     "happened": 138,
+     "did": 122,
+     "idle": 152,
+     "not": 102
+    },
+    "unreadable": {
+     "happened": 5,
+     "did": 0,
+     "idle": 0,
+     "not": 12
+    },
+    "known": 99,
+    "named_the_one_that_happened": 31,
+    "by_place": {
+     "first": [
+      58,
+      80
+     ],
+     "second": [
+      44,
+      80
+     ]
+    },
+    "verdict": "not scored"
+   },
+   "plain": {
+    "right": {
+     "happened": 155,
+     "did": 160,
+     "idle": 151,
+     "not": 96
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 12
+    },
+    "known": 147,
+    "named_the_one_that_happened": 48,
+    "by_place": {
+     "first": [
+      49,
+      80
+     ],
+     "second": [
+      47,
+      80
+     ]
+    },
+    "verdict": "not scored"
+   },
+   "still": {
+    "right": {
+     "happened": 148,
+     "did": 158,
+     "idle": 160,
+     "not": 130
+    },
+    "unreadable": {
+     "happened": 7,
+     "did": 0,
+     "idle": 0,
+     "not": 3
+    },
+    "known": 71,
+    "named_the_one_that_happened": 9,
+    "by_place": {
+     "first": [
+      71,
+      80
+     ],
+     "second": [
+      59,
+      80
+     ]
+    },
+    "interval": [
+     0.068,
+     0.224
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 69,
+     "better": 24,
+     "worse": 5,
+     "p": 0.0002730563282966614,
+     "verdict": "helps"
+    }
+   }
+  },
+  "gemma3:4b": {
+   "both": {
+    "right": {
+     "happened": 160,
+     "did": 160,
+     "idle": 154,
+     "not": 38
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 154,
+    "named_the_one_that_happened": 116,
+    "by_place": {
+     "first": [
+      7,
+      80
+     ],
+     "second": [
+      31,
+      80
+     ]
+    },
+    "interval": [
+     0.68,
+     0.815
+    ],
+    "verdict": "names the wrong event"
+   },
+   "other": {
+    "right": {
+     "happened": 159,
+     "did": 159,
+     "idle": 123,
+     "not": 28
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 121,
+    "named_the_one_that_happened": 94,
+    "by_place": {
+     "first": [
+      3,
+      80
+     ],
+     "second": [
+      25,
+      80
+     ]
+    },
+    "interval": [
+     0.695,
+     0.842
+    ],
+    "verdict": "names the wrong event",
+    "against_both": {
+     "texts": 118,
+     "better": 18,
+     "worse": 20,
+     "p": 0.6864487149214256,
+     "verdict": "no clear difference"
+    }
+   },
+   "plain": {
+    "right": {
+     "happened": 160,
+     "did": 160,
+     "idle": 126,
+     "not": 31
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 126,
+    "named_the_one_that_happened": 98,
+    "by_place": {
+     "first": [
+      1,
+      80
+     ],
+     "second": [
+      30,
+      80
+     ]
+    },
+    "interval": [
+     0.698,
+     0.842
+    ],
+    "verdict": "names the wrong event",
+    "against_both": {
+     "texts": 122,
+     "better": 13,
+     "worse": 19,
+     "p": 0.8923364251386374,
+     "verdict": "no clear difference"
+    }
+   },
+   "still": {
+    "right": {
+     "happened": 157,
+     "did": 160,
+     "idle": 110,
+     "not": 129
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 54,
+    "named_the_one_that_happened": 7,
+    "by_place": {
+     "first": [
+      53,
+      80
+     ],
+     "second": [
+      76,
+      80
+     ]
+    },
+    "interval": [
+     0.064,
+     0.244
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 55,
+     "better": 44,
+     "worse": 5,
+     "p": 3.79857922894189e-09,
+     "verdict": "helps"
+    }
+   }
+  },
+  "qwen3:8b": {
+   "both": {
+    "right": {
+     "happened": 160,
+     "did": 155,
+     "idle": 160,
+     "not": 76
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 155,
+    "named_the_one_that_happened": 81,
+    "by_place": {
+     "first": [
+      44,
+      80
+     ],
+     "second": [
+      32,
+      80
+     ]
+    },
+    "interval": [
+     0.444,
+     0.6
+    ],
+    "verdict": "no better than guessing"
+   },
+   "other": {
+    "right": {
+     "happened": 160,
+     "did": 107,
+     "idle": 160,
+     "not": 90
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 107,
+    "named_the_one_that_happened": 53,
+    "by_place": {
+     "first": [
+      20,
+      80
+     ],
+     "second": [
+      70,
+      80
+     ]
+    },
+    "interval": [
+     0.402,
+     0.589
+    ],
+    "verdict": "no better than guessing",
+    "against_both": {
+     "texts": 105,
+     "better": 35,
+     "worse": 24,
+     "p": 0.09626322888073137,
+     "verdict": "no clear difference"
+    }
+   },
+   "plain": {
+    "right": {
+     "happened": 159,
+     "did": 152,
+     "idle": 158,
+     "not": 129
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 150,
+    "named_the_one_that_happened": 29,
+    "by_place": {
+     "first": [
+      55,
+      80
+     ],
+     "second": [
+      74,
+      80
+     ]
+    },
+    "interval": [
+     0.138,
+     0.264
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 146,
+     "better": 60,
+     "worse": 11,
+     "p": 1.316664267252219e-09,
+     "verdict": "helps"
+    }
+   },
+   "still": {
+    "right": {
+     "happened": 160,
+     "did": 154,
+     "idle": 160,
+     "not": 124
+    },
+    "unreadable": {
+     "happened": 0,
+     "did": 0,
+     "idle": 0,
+     "not": 0
+    },
+    "known": 76,
+    "named_the_one_that_happened": 16,
+    "by_place": {
+     "first": [
+      53,
+      80
+     ],
+     "second": [
+      71,
+      80
+     ]
+    },
+    "interval": [
+     0.134,
+     0.315
+    ],
+    "verdict": "mostly right",
+    "against_both": {
+     "texts": 78,
+     "better": 39,
+     "worse": 9,
+     "p": 7.610913055344781e-06,
+     "verdict": "helps"
+    }
+   }
+  }
+ }
+}

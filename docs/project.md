@@ -144,10 +144,12 @@ These are the habits that have kept the results honest. Please keep them.
   4B 94 of 116, 4 of 62). Going through both events first cures Qwen 3.5; Qwen3 8B's gain in `rule` is largely a habit of naming the first event listed. One of five predictions held.
 - **It is not only having to apply the rule** (`not-3`, rules first, 2027-01-01): told just the outcome, no scored model fails (Gemma 3 4B 2 of 71 wrong, Qwen3 8B 2 of 78). With the rules text put back before the
   stated outcome, Gemma 3 4B fails again (118 of 154) and Qwen3 8B is at guessing level (78 of 154). Five of five predictions held.
+- **For Gemma 3 4B any extra text does it** (`not-4`, rules first, 2027-01-01): seven unrelated sentences before the stated outcome, 98 of 126 wrong; with nothing in front, 7 of 54. Qwen3 8B is bothered by rules
+  text, whatever it is about, and hardly by unrelated sentences. Three of five predictions held. `not-2`'s claim about the rules story is in doubt: its stories about chores were short.
 
 **Running now**
 
-`not-4` (queue item 3): the stated outcome with rules, other rules, unrelated sentences or nothing in front. Started 2027-01-01; rules and predictions are in the ledger.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -164,7 +166,7 @@ These are the habits that have kept the results honest. Please keep them.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **Rules, or any extra text?** (from `not-3`): sentences of the same length that have nothing to do with the devices, in the place of the rules, before the stated outcome; compare with `both`. Small, local; rules first.
+3. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
 
 **Decisions waiting on the project owner**
 

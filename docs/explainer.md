@@ -82,7 +82,7 @@ comes from a real run. Every test and table is in [Results in detail](results.md
   unreliable about whether whoever *just gave it away* still has it.
 - **How you ask matters as much as the story.** Asked "Who has it now?" instead, six of eight name the right person at least 82 times in 100.
 - **Asked both ways, seven of eight small models are steadier by name** than on yes or no (our new draft benchmark, 672,000 answers).
-- **What did *not* happen can be hard to name.** In stories about alarms and doors, two small models usually name the thing that did happen, even when they get both facts right. In stories about chores, or when the same story is told without its rules, they mostly do not.
+- **What did *not* happen can be hard to name.** In stories about alarms and doors, two small models usually name the thing that did happen, even when they get both facts right. In stories about chores, or when the story is cut down to the plain facts, they mostly do not. For one of them, seven unrelated sentences in front of the facts are enough to bring the mistake back.
 - **Each model has its own weak points.** One more sentence repairs one model and breaks another. Gemma 4 12B has almost
   none.
 - **A mistake with two cures.** One model that reasons first got the last giver wrong in about half of our stories on its low setting. It got none wrong on high, and none when
@@ -267,8 +267,15 @@ first. Only one of our five predictions held.
 
 **Is it having to apply a rule?** Not for Gemma 3 4B (`not-3`, 2027-01-01). We told the same stories without the rules: "This morning the lamp turned on. This morning the sprinkler stayed off." The
 mistake nearly went away: Gemma 3 4B was wrong in 8 of 55 and Qwen3 8B in 19 of 76. Then we put the rules back in front and kept the plain outcome, so nothing was left to work out. Gemma 3 4B was wrong
-in 118 of 154 again, and Qwen3 8B in about half. So the answer can be stated outright and still be missed because of the text around it. All five predictions held this time. We do not yet know whether
-it is rules that do this or any extra text; that is the next test.
+in 118 of 154 again, and Qwen3 8B in about half. So the answer can be stated outright and still be missed because of the text around it. All five predictions held this time. 
+**Is it the rules, or any extra text?** For Gemma 3 4B, any extra text (`not-4`, 2027-01-01). We put seven sentences that have nothing to do with the story in front of the plain outcome. The right answer
+here is *sprinkler*, and Gemma 3 4B says *lamp*:
+
+> The kettle was cold. A bus passed outside. The shop on the corner sold bread. The radio played a slow song. The floor had just been swept. The wall was painted blue. It was a Tuesday. This morning the
+> lamp turned on. This morning the sprinkler stayed off. Which of these did not happen this morning: the sprinkler ran, or the lamp turned on?
+
+It was wrong in 98 of 126 such scenes, against 7 of 54 without the extra sentences. Qwen3 8B is different: unrelated sentences hardly bother it (29 of 150), but rules do, even rules about other devices (53 of
+107). Three of our five predictions held. It also puts our result on chores in doubt: those stories were short. Whether they fail too with more text in front is the next test.
 
 ## 8. Large models
 

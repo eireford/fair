@@ -670,3 +670,14 @@ def test_order_ask_gives_both_ways_the_same_floor():
     assert (r["yesno"], r["name"], r["verdict"]) == (100, 100, "no clear difference")
     assert orderask.score(mixed)["verdict"] == "better by name"
     assert orderask.score(ans(lambda s: "I cannot tell"))["verdict"] == "not scored"
+
+
+def test_not_ask_scores_a_model_that_drops_the_word_not():
+    import notask
+    made = notask.scenes()
+    assert len({x["scene"] for x in made}) == notask.SCENES and len(made) == 5 * notask.SCENES
+    perfect = {(x["scene"], x["ask"]): x["answer"] for x in made}
+    assert notask.score(perfect)["verdict"] == "reads the not"
+    dropped = notask.score({(x["scene"], x["ask"]): x["wrong"] if x["ask"] in ("not", "capitals") else x["answer"] for x in made})
+    assert dropped["verdict"] == "drops the not" and dropped["helps"]["failed"]["verdict"] == "helps" and dropped["helps"]["capitals"]["verdict"] != "helps"
+    assert notask.score({})["verdict"] == "not scored"

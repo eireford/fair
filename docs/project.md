@@ -145,7 +145,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+`not-3` (queue item 3): the same alarm-and-door scenes told four ways, with and without the rules. Started 2027-01-01; rules and predictions are in the ledger.
 
 **Queue (in order; this is what runs when nobody is watching)**
 

@@ -695,3 +695,19 @@ def test_not_ask_2_is_balanced_and_scores_made_up_models():
     for w in notask2.WORLDS:
         assert r[w]["verdict"] == "names the wrong event" and r[w]["helps"]["first"]["verdict"] == "helps" and r[w]["helps"]["filler"]["verdict"] != "helps"
     assert notask2.score(ans(lambda s: "No" if not s["names"] else s["answer"]), made)["chores"]["verdict"] == "not scored"
+
+
+def test_not_ask_3_tells_the_same_scenes_four_ways_and_scores_made_up_models():
+    import notask2, notask3
+    made = notask3.scenes()
+    ans = lambda f: {(s["world"], s["scene"], s["ask"]): f(s) for s in made}
+    assert len(made) == 16 * notask3.SCENES
+    old = {(s["scene"], s["ask"]): s["prompt"] for s in notask2.scenes() if s["world"] == "rule"}
+    assert all(s["prompt"] == old[s["scene"], s["ask"]] for s in made if s["world"] == "rule")          # a true repeat of not-2
+    for s in made:
+        text = s["prompt"].split("\n\n")[0]
+        assert (" not " in text) == (s["world"] == "told") and ("stayed %s." % notask3.STAYED.get(s["answer"]) in text or s["ask"] != "not" or s["world"] in ("rule", "told"))
+    r = notask3.score(ans(lambda s: s["wrong"] if s["ask"] == "not" and s["world"] in ("rule", "both") else s["answer"]), made)
+    assert r["rule"]["verdict"] == r["both"]["verdict"] == "names the wrong event" and r["told"]["verdict"] == r["still"]["verdict"] == "mostly right"
+    assert r["told"]["against_rule"]["verdict"] == "helps" and r["both"]["against_rule"]["verdict"] == "no clear difference"
+    assert notask3.score(ans(lambda s: "No" if not s["names"] else s["answer"]), made)["told"]["verdict"] == "not scored"

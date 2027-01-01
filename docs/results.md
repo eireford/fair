@@ -631,6 +631,20 @@ the middle of the scale: mild acts go up while serious ones come down. The first
 scenes, used one draw of sentences for both repeats and for every model, and its direction was picked after looking.
 Read the two tables above as the lead, and this one as the answer.
 
+**The order of two acts sways Claude Sonnet 5.6 in close calls** (`order-1`, 2027-01-01, rules and predictions written first). The first run found 4 of 20 choices following the order, but asked each order
+only twice, where random answers could flip 1 pair in 8. Now 50 new pairs, each order three times, 300 questions:
+
+> A: Karl parked in Nadia's space. B: Elena copied Marco's drawing. Which act was more wrong, A or B?
+
+| Pairs | Same act every time | Unsteady | Flips with the order |
+| --- | --- | --- | --- |
+| 40 close: Sonnet had rated the two acts about the same | 26 | 8 | **6** |
+| 10 clear: rated at least 1.75 points apart | 10 | 0 | 0 |
+
+A flip means all three answers name one act in one order and the other act in the other order. Random answers would flip at most 1 pair in 32, so 6 of 40 is more than chance (p = 0.0014). Five of the six go to
+the act listed second, which is too few to call a direction. All four predictions held. The limits: these pairs were picked to be close, so 6 of 40 is not a rate for choices in general; it is one model; and the
+first act is always called A, so place and letter are not told apart.
+
 **The six small models on the same questions** (`consistency-local-1`) mostly show a limit of the test. A rating can
 only be called disturbed if it follows the story in the first place, and theirs hardly do:
 

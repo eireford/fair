@@ -146,10 +146,12 @@ These are the habits that have kept the results honest. Please keep them.
   stated outcome, Gemma 3 4B fails again (118 of 154) and Qwen3 8B is at guessing level (78 of 154). Five of five predictions held.
 - **For Gemma 3 4B any extra text does it** (`not-4`, rules first, 2027-01-01): seven unrelated sentences before the stated outcome, 98 of 126 wrong; with nothing in front, 7 of 54. Qwen3 8B is bothered by rules
   text, whatever it is about, and hardly by unrelated sentences. Three of five predictions held. `not-2`'s claim about the rules story is in doubt: its stories about chores were short.
+- **Order decides some close calls in Claude Sonnet 5.6** (`order-1`, rules first, 2027-01-01, asked for by the owner): of 40 pairs of acts it rates about the same, 6 flip with the order every time (p = 0.0014);
+  of 10 clear pairs none. Four of four predictions held. It is the first confirmed inconsistency in a frontier model here. Not separated: the place from the letter A or B.
 
 **Running now**
 
-`order-1`: does the order of two acts change Claude Sonnet 5.6's choice? 300 questions, asked for by the owner on 2027-01-01; rules and predictions are in the ledger.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -157,7 +159,7 @@ These are the habits that have kept the results honest. Please keep them.
    `harder-opus-1`: two large models, 90 of 90 each);
    trick questions hardly are (`trip-1`, `trip-fable-1`: 424 of 432 right across four models); the lead on consistency
    was not confirmed (`consistency-2`: irrelevant sentences lower the rating as predicted in one model of three, Sonnet
-   5.6, barely). The best open leads are order effects in Sonnet's A-or-B choices (4 of 20) and crowd answers.
+   5.6, barely). Order effects in Sonnet's A-or-B choices are confirmed for close calls (`order-1`: 6 of 40 pairs flip, 0 of 10 clear ones); crowd answers are the other open lead.
    Claude Fable 5.2 had the first consistency design on 2026-12-29 (`consistency-1`): the same small shifts, not a confirmation. A condition with no room to work needs an API key.
 
 2. **OpenAI, free only** (the owner's rule, 2026-12-29: free services only): no API key and nothing billed. gpt-oss-20b got 84 of 108 trick

@@ -291,6 +291,10 @@ too close to rank the models.
 When there is no right answer, we can still ask whether a judgement stays put. At first, six irrelevant sentences seemed to make three
 large models judge an act less harshly. On fresh scenes only one of the three showed it, barely, so the claim is **not confirmed**.
 
+**Order can decide a close call.** This one did hold when we repeated it (`order-1`, 2027-01-01). We gave Claude Sonnet 5.6 two everyday acts and asked which was more wrong, three times in each order. In 40
+pairs it had itself rated about the same, swapping the order swapped its choice every single time in **6**. In 10 pairs where one act was clearly worse, order never mattered. So the order acts
+like a tie-breaker, not like a mistake about right and wrong. We have tested this on one large model so far.
+
 OpenAI's hosted models have not been asked, because the project uses only its free offerings. One of those is **gpt-oss-20b**, a model anyone can
 download; it is not the one behind ChatGPT. On our own machine it got **84 of 108**. It handled the changed puzzles (27 of 28) and slipped on tedious
 work: counting in long texts, stacked negations, spelling backward. Four of its 24 misses were replies that ran out of room.

@@ -1117,6 +1117,25 @@ Bold: worse than with nothing in front, by the rule. Italics: not scored. The al
 - **Seen after the run: part of the mistake is the order of the question.** With seven sentences in front of the chores, Gemma 3 4B is right in 80 of 80 stories when the right answer is listed last and 12 of 80 when it is listed first. There it names the last event, not the one that happened. In the alarm-and-door stories (38 and 2 of 80) both pulls are at work.
 - **Four of six predictions held.**
 
+**The event that happened, or the one listed last?** (`not-6`, rules and predictions written first.) Each pair of events is asked about in every order: either one told last, either one listed last in the question. So the pulls can be measured apart. 90 pairs of each kind of story, with seven unrelated sentences in front. Right answers to "which did not happen?", in pairs where the model always knows what *did* happen:
+
+| Model | Devices: right answer listed first | listed last | Chores: listed first | listed last | By the rule |
+| --- | --- | --- | --- | --- | --- |
+| **Gemma 3 4B** | 2 of 180 | 83 of 180 | 8 of 86 | 84 of 86 | devices: names the one that happened, and leans to the last; chores: to the last |
+| Ministral 3 8B | 112 of 178 | 176 of 178 | 13 of 130 | 100 of 130 | to the last, in both |
+| Granite 4.2 8B | 174 of 180 | 164 of 180 | 52 of 128 | 123 of 128 | chores: to the last |
+| Qwen3 8B | 124 of 180 | 154 of 180 | 76 of 96 | 44 of 96 | chores: to the first |
+| Qwen 3.5 9B | 165 of 180 | 163 of 180 | 57 of 74 | 56 of 74 | nothing shown |
+| Llama 3.2 | 62 of 102 | 59 of 102 | 53 of 86 | 35 of 86 | nothing shown |
+| Gemma 4 12B | 180 of 180 | 177 of 180 | 131 of 150 | 144 of 150 | nothing shown |
+| Phi-4 mini | *86 of 154* | *106 of 154* | *15 of 18* | *0 of 18* | not scored |
+
+- **One wrong answer, two mistakes.** About devices, Gemma 3 4B mostly names the event that happened, wherever it is listed. About chores, it names whichever event comes last in the question.
+- **It is not blind guessing.** Asked which device event *did* happen, it is right 360 times of 360, in every order.
+- **Extra text makes the lean to the last event stronger, it does not create it:** from 0.22 to 0.45 in devices and from 0.49 to 0.88 in chores (0 is no lean, 1 is always the last; reported, not tested).
+- **What the text tells last matters less.** No model passes the bar for that.
+- **Seven of seven predictions held.** Limits: the pairs share events, so they are not fully independent; one sampled answer each.
+
 ## 9. What was wrong the first time
 
 A project like this is mostly a record of corrections. The ones so far, each in the ledger

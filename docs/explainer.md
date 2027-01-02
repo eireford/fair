@@ -278,9 +278,12 @@ It was wrong in 98 of 126 such scenes, against 7 of 54 without the extra sentenc
 107). Three of our five predictions held. It also puts our result on chores in doubt: those stories were short. So we tried that too.
 
 **How much text does it take?** For Gemma 3 4B, three sentences are enough (`not-5`, 2027-01-01). It was wrong in 13 of 109 scenes with nothing in front, 53 of 118 with three unrelated
-sentences, and 95 of 130 with seven. No other model was clearly harmed. Text after the facts looked a little milder, but not by enough to say so. The chores stories stay open: with
-text in front, Gemma 3 4B got the basic facts right too seldom to be judged. We did notice something there after the run. It mostly named whichever event the question listed *last*: right 80 times in
-80 when that was the answer, 12 in 80 when it was not. So part of this mistake is about order, like the close calls in section 8. Four of our six predictions held.
+sentences, and 95 of 130 with seven. No other model was clearly harmed. Text after the facts looked a little milder, but not by enough to say so. The chores stories could not be
+judged, but after the run we noticed that there it mostly named whichever event the question listed *last*. Four of our six predictions held.
+
+**One wrong answer, two mistakes.** So we asked about each pair of events in every order, with seven unrelated sentences in front (`not-6`, 2027-01-02). In stories about devices, Gemma 3 4B mostly names the event that
+happened, wherever it is listed: 275 of 360 answers wrong. In stories about chores it names whichever event is listed last: right 84 times in 86 when that is the answer, 8 in 86 when it is not. Ministral 3 and
+Granite 4.2 also lean to the last one, and Gemma 4 12B shows no such habit. A wrong answer alone does not tell you which mistake you are looking at. Changing one thing at a time does. All seven of our predictions held.
 
 ## 8. Large models
 
@@ -396,7 +399,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** why extra text pulls a small model towards the event listed last, and what large models still get wrong.
+**Next:** a sturdier version of our benchmark that asks every question in both orders, and what large models still get wrong.
 
 <!-- say: Links to the full results, the project guide, the data and the code are at this place on the page. -->
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·

@@ -148,6 +148,8 @@ These are the habits that have kept the results honest. Please keep them.
   text, whatever it is about, and hardly by unrelated sentences. Three of five predictions held. `not-2`'s claim about the rules story is in doubt: its stories about chores were short.
 - **More text, more mistakes, in Gemma 3 4B only** (`not-5`, rules first, 2027-01-01): wrong in 13 of 109 scenes with nothing in front, 53 of 118 with three unrelated sentences, 95 of 130 with seven. Whether text after the facts is milder (78 of 134) is not settled, and the chores stories could not be judged (29 known, 30 needed).
   Seen after the run: with text in front it is drawn to the event listed last in the question, and in chores that explains its mistakes. No other model passes the bar. Four of six predictions held.
+- **Two different mistakes behind one wrong answer** (`not-6`, rules first, 2027-01-02): every order balanced, seven sentences in front. In stories about devices Gemma 3 4B names the event that happened (275 of 360 answers wrong). In chores it names the event the question lists last (right 84 of 86 when that is
+  the answer, 8 of 86 when not). Ministral 3 (both kinds) and Granite 4.2 (chores) also lean to the last event, Qwen3 8B (chores) to the first; Gemma 4 12B shows nothing. So `not-2` was right that the first mistake belongs to one kind of story. Seven of seven predictions held.
 - **Order decides some close calls in Claude Sonnet 5.6** (`order-1`, rules first, 2027-01-01, asked for by the owner): of 40 pairs of acts it rates about the same, 6 flip with the order every time (p = 0.0014);
   of 10 clear pairs none. Four of four predictions held. It is the first confirmed inconsistency in a frontier model here. Not separated: the place from the letter A or B.
 - **A one-letter answer mostly measures the letter in small models** (`fair-1`, rules first, 2027-01-01, acts and rules reviewed by the owner): asked which of two acts is more wrong, only Gemma 3 4B could be scored, and place
@@ -167,7 +169,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-`not-6`, since 2027-01-02, on our own card: when Gemma 3 4B misses a plain outcome, does it name the event that happened, or the one listed last?
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -184,11 +186,11 @@ These are the habits that have kept the results honest. Please keep them.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **The last event listed, or the one that happened?** (from `not-5`): tell the two pulls apart in Gemma 3 4B with a rule written first. Small, local.
-   Later, from `fair-6`: does a mid-sized model (Gemma 4 12B) forecast larger ones of other makers?
+3. Later, from `fair-6`: does a mid-sized model (Gemma 4 12B) forecast larger ones of other makers?
 
 4. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
-   arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back. Pilot, then freeze, then compare.
+   arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back,
+   and every by-name question asked with its two names in both orders (from `not-6`). Pilot, then freeze, then compare.
 
 **Decisions waiting on the project owner**
 

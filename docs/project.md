@@ -163,7 +163,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+`not-5` (2027-01-01, home GPU): how much extra text, where, and in chores too? Rules and predictions are in the ledger. Code: `experiments/notask5.py`.
 
 **Queue (in order; this is what runs when nobody is watching)**
 

@@ -732,6 +732,25 @@ def test_not_ask_4_changes_only_what_stands_before_the_outcome():
     assert r["plain"]["against_both"]["verdict"] == "helps" and r["other"]["against_both"]["verdict"] == "no clear difference"
 
 
+def test_not_ask_5_changes_only_how_much_extra_text_and_where():
+    import notask3, notask5
+    made = notask5.scenes()
+    at = {(s["world"], s["scene"], s["ask"]): s for s in made}
+    old = {(s["scene"], s["ask"]): s["prompt"] for s in notask3.scenes() if s["world"] == "still"}
+    assert len(at) == len(made) == 7 * 4 * notask5.SCENES and len(notask5.EXTRA) == 11
+    for i in range(notask5.SCENES):
+        x = {t: at[t, i, "not"]["prompt"].split("\n\n")[0] for t in notask5.TEXTS}
+        assert at["none", i, "not"]["prompt"] == old[i, "not"]                                   # a true repeat
+        assert x["seven"].endswith(x["three"]) and x["three"].endswith(x["one"]) and x["one"].endswith(x["none"])
+        assert sorted(x["after"].split()) == sorted(x["seven"].split()) and x["after"].startswith(x["none"]) and x["chores7"].endswith(x["chores"])
+        assert [x[t].count(".") - x["none"].count(".") for t in ("one", "three", "seven", "after")] == [1, 3, 7, 7] and x["chores7"].count(".") - x["chores"].count(".") == 7
+    fails = lambda *ts: notask5.score({k: s["wrong"] if s["ask"] == "not" and s["world"] in ts else s["answer"] for k, s in at.items()}, made)
+    r = fails("seven", "chores7")
+    assert r["tellings"]["seven"]["verdict"] == "names the wrong event" and r["tellings"]["three"]["verdict"] == "mostly right" and r["tellings"]["none"]["distinct"] == 80
+    assert [v["verdict"] for v in r["tests"].values()] == ["not shown", "not shown", "worse", "worse", "worse"]
+    assert all(v["verdict"] == "not shown" for v in fails()["tests"].values()) and notask5.score({}, made)["tests"]["seven against none"]["verdict"] == "not scored"
+
+
 def test_order_1_pairs_and_scores_made_up_models():
     import order1
     js, mean = order1.jobs(), order1.rated()

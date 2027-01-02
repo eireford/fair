@@ -167,7 +167,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+`not-6`, since 2027-01-02, on our own card: when Gemma 3 4B misses a plain outcome, does it name the event that happened, or the one listed last?
 
 **Queue (in order; this is what runs when nobody is watching)**
 

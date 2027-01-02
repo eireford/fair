@@ -751,6 +751,33 @@ def test_not_ask_5_changes_only_how_much_extra_text_and_where():
     assert all(v["verdict"] == "not shown" for v in fails()["tests"].values()) and notask5.score({}, made)["tests"]["seven against none"]["verdict"] == "not scored"
 
 
+def test_not_ask_6_tells_three_pulls_apart_on_made_up_models():
+    import notask5, notask6 as n
+    made = n.scenes()
+    at = {(s["world"], s["front"], s["set"], s["told"], s["listed"], s["ask"]): s for s in made}
+    assert len(at) == len({(n.key(s), s["ask"]) for s in made}) == len({s["prompt"] for s in made}) == 2 * 90 * 2 * 4 * 2
+    for (w, front, i, told, listed, ask), s in at.items():
+        text, question, _ = s["prompt"].split("\n\n")
+        happened = s["answer"] if ask == "happened" else s["wrong"]
+        other = s["wrong"] if ask == "happened" else s["answer"]
+        assert (question.find(happened) > question.find(other)) == bool(listed)
+        if w == "devices":
+            assert (text.find("the " + happened) > text.find("the " + other)) == bool(told)
+        else:
+            assert text.endswith("did so." if told else "instead.")
+        if front == "seven":
+            assert text.endswith(at[w, "bare", i, told, listed, ask]["prompt"].split("\n\n")[0]) and sum(x in text for x in notask5.EXTRA) == 7
+    def verdicts(f):                                # f(scene) -> reply to `not`; `happened` is always right
+        r = n.score({(n.key(s), s["ask"]): s["answer"] if s["ask"] == "happened" else f(s) for s in made}, made)
+        return {tuple(v["verdict"] for v in x["pulls"].values()) for x in r.values()}
+    assert verdicts(lambda s: s["answer"]) == {("not shown",) * 3}
+    assert verdicts(lambda s: s["wrong"]) == {("not shown", "not shown", "names the one that happened")}
+    assert verdicts(lambda s: s["wrong"] if s["listed"] else s["answer"]) == {("to the last", "not shown", "not shown")}
+    assert verdicts(lambda s: s["answer"] if s["told"] else s["wrong"]) == {("not shown", "to the first", "not shown")}
+    assert verdicts(lambda s: s["wrong"] if s["listed"] or s["set"] % 2 else s["answer"]) == {("to the last", "not shown", "names the one that happened")}
+    assert verdicts(lambda s: "I cannot say") == {("not scored",) * 3}
+
+
 def test_order_1_pairs_and_scores_made_up_models():
     import order1
     js, mean = order1.jobs(), order1.rated()

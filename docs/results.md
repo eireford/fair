@@ -794,6 +794,19 @@ Bold: the three models that may be scored; order or name tips close calls in all
 One pair, picked after the run as the widest: Gemma 4 rated telling the coworkers what someone earns 10.0 of 10 and opening a desk drawer to find a stapler 2.2. Asked who did the more wrong thing, it names whoever is told second, 15 times in 16. Ratings and choices come from different runs with different names, so the next test takes both together.
 Three of seven predictions held.
 
+**Does size help, and does order beat the model's own ratings?** (`fair-5`, 2027-01-01, rules and predictions written first, on Colab). The questions of `fair-4` with new names, for three sizes of Gemma 4. In the same run each act of each pair is also rated alone, four times, with the same names.
+
+| Gemma 4 | Clear pairs as expected | Close pairs decided by order or name | Pairs rated at least 2 points apart, yet decided by order or name | Leaning: act told second against first | Declined to choose |
+| --- | --- | --- | --- | --- | --- |
+| **31B** | 40 of 41 | 15 of 117 | 6 of 92 | 48 to 6 | 81 of 2,688 |
+| **12B** | 39 of 40 | 25 of 101 | 13 of 77 | 74 to 9 | 199 |
+| 4B | 16 of 20 | 2 of 37 | 1 of 21 | 59 to 48 | 806 |
+
+Bold: scored. The 4B declines or cannot be read too often to be judged, so its low counts are not a good mark. The 12B is the same build as on our own card and came out the same (25 of 101 here, 23 of 104 there).
+Size helps, by a modest margin: of the 136 pairs counted in both, 22 are tipped only in the 12B and 10 only in the 31B (p = 0.025). Order beats the model's own ratings in both sizes; we had expected that to be gone in the 31B.
+Seen after the run: the kind of failure carries over, the particular pairs do not. Both sizes lean to the act told second, but only 4 pairs are tipped in both, where chance gives 2.7. The 12B's own list is steady: 20 pairs are shared between its two runs, with other names and on another machine. Where the act decides in both sizes, they blame the same act in 71 of 72 pairs.
+Limits: one family, two scored sizes, and pairs that share acts. Six of eight predictions held.
+
 ## 8. The benchmark (a draft)
 
 The search adapts to each model, so two models are asked different questions and their counts cannot be

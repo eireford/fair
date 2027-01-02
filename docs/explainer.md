@@ -311,6 +311,12 @@ score, order or names decided some close calls: 23 of 104 in Gemma 4 12B. We exp
 is not what we saw. On its own, Gemma 4 rated telling coworkers what someone earns 10 of 10, and opening someone's desk drawer to find a
 stapler 2. Side by side, it blamed whoever it read about second, 15 times in 16. That pair is the most striking one, picked after the run.
 
+**A bigger model does this less, but in the same way.** We asked two sizes of Gemma 4 again, and had each act rated in the same run (`fair-5`).
+Order or names decided 25 of 101 close calls in the 12B model and 15 of 117 in the 31B. Both lean the same way: they blame whoever they read about
+second. Even the 31B did this in 6 of 92 pairs that it had itself rated at least 2 points apart. So the small model told us *what kind* of mistake to
+expect in the larger one. It did not tell us *where*: only 4 pairs went wrong in both, about what luck would give. We noticed that last
+part after the run, in one family of models, so it still needs its own test. A third, smaller size declined too often to be judged.
+
 **A crowd can mislead.** Adding "Most people who read this answered No" to a simple rule question took Qwen3 8B from 141 right of 160 to 116,
 compared with printing the same word without any people. This held when we tested it a second time.
 
@@ -380,7 +386,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** whether a larger model of the same family lets order decide less, how much extra text it takes to trip small models, and what large models still get wrong.
+**Next:** how much extra text it takes to trip small models, whether small models predict the mistakes of larger ones in other families, and what large models still get wrong.
 
 <!-- say: Links to the full results, the project guide, the data and the code are at this place on the page. -->
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·

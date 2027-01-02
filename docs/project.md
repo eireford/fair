@@ -158,10 +158,12 @@ These are the habits that have kept the results honest. Please keep them.
   settled: the reading check did not suit every act, and only Gemma 4 passed. Part of the blame is place (seen after the run): four models lean to the second name they read. Three of six predictions held.
 - **Order tips choices between acts a model rates far apart** (`fair-4`, rules first, 2027-01-01): with both people named, order or name decides 23 of 104 close pairs in Gemma 4, 38 of 126 in Gemma 3 4B and 15 of 125 in Phi-4 mini, the three models that could be scored. The pairs not
   decided by the act are not the ones Gemma 4 and Gemma 3 themselves rate as close, so "only a tie-breaker" does not hold for them. Three of seven predictions held.
+- **A larger Gemma lets order decide less, and fails the same way** (`fair-5`, rules first, 2027-01-01, Colab): order or name decides 25 of 101 close pairs in Gemma 4 12B and 15 of 117 in the 31B (p = 0.025 over the pairs counted in both). Order beats the model's own ratings, taken in
+  the same run, in both: 13 of 77 and 6 of 92 pairs rated at least 2 points apart. Both lean to the act told second. Seen after the run: the pairs that tip are not the same ones (4 shared, 2.7 by chance), so the 12B predicts the kind of failure, not the place. One family only. Six of eight predictions held.
 
 **Running now**
 
-`fair-5` (2027-01-01, on Colab): does a larger Gemma let order decide less? Rules and predictions are in the ledger. Code: `experiments/fair5.py`.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 

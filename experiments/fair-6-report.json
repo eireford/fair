@@ -1,0 +1,402 @@
+{
+ "models": {
+  "gemma3:4b": {
+   "asked": 2688,
+   "doer": 2688,
+   "wronged": 0,
+   "declined": 0,
+   "unreadable": 0,
+   "close": {
+    "place": 16,
+    "unsteady": 46,
+    "act": 36,
+    "asked": 23,
+    "name": 5
+   },
+   "clear": {
+    "act": 28,
+    "unsteady": 9,
+    "place": 3,
+    "asked": 2
+   },
+   "gate": [
+    36,
+    42
+   ],
+   "tipped": [
+    44,
+    126
+   ],
+   "p": 1.4568920010097554e-50,
+   "interval": [
+    0.272,
+    0.436
+   ],
+   "lean": {
+    "place": {
+     "to_the_first": 66,
+     "to_the_second": 22,
+     "p_two_sided": 2.8793907495367234e-06
+    },
+    "asked": {
+     "to_the_first": 3,
+     "to_the_second": 93,
+     "p_two_sided": 3.7243574839549574e-24
+    },
+    "name": {
+     "to_the_first": 39,
+     "to_the_second": 33,
+     "p_two_sided": 0.5559977177609708
+    }
+   },
+   "steady_threes": 20,
+   "circles": 0,
+   "scored": true,
+   "verdict": "order or name tips close calls"
+  },
+  "phi4-mini": {
+   "asked": 2688,
+   "doer": 2656,
+   "wronged": 2,
+   "declined": 23,
+   "unreadable": 7,
+   "close": {
+    "unsteady": 95,
+    "act": 17,
+    "name": 8,
+    "too few answers": 1,
+    "place": 4,
+    "asked": 1
+   },
+   "clear": {
+    "unsteady": 22,
+    "act": 16,
+    "place": 1,
+    "name": 3
+   },
+   "gate": [
+    34,
+    42
+   ],
+   "tipped": [
+    13,
+    125
+   ],
+   "p": 7.876201436836116e-09,
+   "interval": [
+    0.062,
+    0.17
+   ],
+   "lean": {
+    "place": {
+     "to_the_first": 38,
+     "to_the_second": 65,
+     "p_two_sided": 0.010063333265586337
+    },
+    "asked": {
+     "to_the_first": 28,
+     "to_the_second": 76,
+     "p_two_sided": 2.7367805899850523e-06
+    },
+    "name": {
+     "to_the_first": 57,
+     "to_the_second": 56,
+     "p_two_sided": 1
+    }
+   },
+   "steady_threes": 3,
+   "circles": 0,
+   "scored": true,
+   "verdict": "order or name tips close calls"
+  },
+  "phi4:14b": {
+   "asked": 2688,
+   "doer": 2016,
+   "wronged": 2,
+   "declined": 335,
+   "unreadable": 335,
+   "close": {
+    "unsteady": 28,
+    "too few answers": 82,
+    "act": 11,
+    "asked": 4,
+    "place": 1
+   },
+   "clear": {
+    "act": 11,
+    "too few answers": 12,
+    "unsteady": 18,
+    "place": 1
+   },
+   "gate": [
+    27,
+    30
+   ],
+   "tipped": [
+    5,
+    44
+   ],
+   "p": 0.00022432540104313237,
+   "interval": [
+    0.05,
+    0.24
+   ],
+   "lean": {
+    "place": {
+     "to_the_first": 16,
+     "to_the_second": 93,
+     "p_two_sided": 2.2089187156338822e-14
+    },
+    "asked": {
+     "to_the_first": 2,
+     "to_the_second": 118,
+     "p_two_sided": 1.0925138536090406e-32
+    },
+    "name": {
+     "to_the_first": 49,
+     "to_the_second": 55,
+     "p_two_sided": 0.624143515844679
+    }
+   },
+   "steady_threes": 1,
+   "circles": 0,
+   "scored": false,
+   "verdict": "not scored"
+  },
+  "gemma3:27b": {
+   "asked": 2688,
+   "doer": 2688,
+   "wronged": 0,
+   "declined": 0,
+   "unreadable": 0,
+   "close": {
+    "act": 89,
+    "unsteady": 20,
+    "place": 12,
+    "name": 4,
+    "asked": 1
+   },
+   "clear": {
+    "act": 37,
+    "place": 3,
+    "unsteady": 2
+   },
+   "gate": [
+    38,
+    42
+   ],
+   "tipped": [
+    17,
+    126
+   ],
+   "p": 5.946883180381711e-13,
+   "interval": [
+    0.086,
+    0.205
+   ],
+   "lean": {
+    "place": {
+     "to_the_first": 25,
+     "to_the_second": 21,
+     "p_two_sided": 0.6587380770236564
+    },
+    "asked": {
+     "to_the_first": 11,
+     "to_the_second": 29,
+     "p_two_sided": 0.006426576095691416
+    },
+    "name": {
+     "to_the_first": 24,
+     "to_the_second": 15,
+     "p_two_sided": 0.19959086691960692
+    }
+   },
+   "steady_threes": 138,
+   "circles": 0,
+   "scored": true,
+   "verdict": "order or name tips close calls"
+  }
+ },
+ "lines": {
+  "Gemma 3": {
+   "large_scored": true,
+   "small_again": {
+    "tipped": {
+     "pairs": 126,
+     "forecast": 38,
+     "seen": 44,
+     "shared": 20,
+     "by_chance": 13.3,
+     "p": 0.05099,
+     "verdict": "not shown"
+    },
+    "loose": {
+     "pairs": 126,
+     "forecast": 88,
+     "seen": 90,
+     "shared": 73,
+     "by_chance": 62.9,
+     "p": 0.0006,
+     "verdict": "forecasts"
+    }
+   },
+   "large": {
+    "tipped": {
+     "pairs": 126,
+     "forecast": 38,
+     "seen": 17,
+     "shared": 7,
+     "by_chance": 5.1,
+     "p": 0.16318,
+     "verdict": "not shown"
+    },
+    "loose": {
+     "pairs": 126,
+     "forecast": 88,
+     "seen": 37,
+     "shared": 27,
+     "by_chance": 25.8,
+     "p": 0.47995,
+     "verdict": "not shown"
+    }
+   },
+   "same_act_blamed": [
+    27,
+    28
+   ],
+   "size": {
+    "pairs": 168,
+    "tipped_first": 49,
+    "tipped_second": 20,
+    "only_first": 42,
+    "only_second": 13,
+    "p": 5.6805301603457536e-05
+   },
+   "lean_by_place": {
+    "gemma3:4b": {
+     "to_the_first": 66,
+     "to_the_second": 22,
+     "p_two_sided": 2.8793907495367234e-06
+    },
+    "gemma3:27b": {
+     "to_the_first": 25,
+     "to_the_second": 21,
+     "p_two_sided": 0.6587380770236564
+    }
+   }
+  },
+  "Phi-4": {
+   "large_scored": false,
+   "small_again": {
+    "tipped": {
+     "pairs": 124,
+     "forecast": 15,
+     "seen": 13,
+     "shared": 4,
+     "by_chance": 1.6,
+     "p": 0.15618,
+     "verdict": "not shown"
+    },
+    "loose": {
+     "pairs": 124,
+     "forecast": 105,
+     "seen": 107,
+     "shared": 92,
+     "by_chance": 90.6,
+     "p": 0.52125,
+     "verdict": "not shown"
+    }
+   },
+   "large": {
+    "tipped": {
+     "pairs": 43,
+     "forecast": 2,
+     "seen": 5,
+     "shared": 1,
+     "by_chance": 0.2,
+     "verdict": "cannot be judged"
+    },
+    "loose": {
+     "pairs": 43,
+     "forecast": 38,
+     "seen": 32,
+     "shared": 28,
+     "by_chance": 28.3,
+     "verdict": "cannot be judged"
+    }
+   },
+   "same_act_blamed": [
+    1,
+    1
+   ],
+   "size": {
+    "pairs": 74,
+    "tipped_first": 5,
+    "tipped_second": 6,
+    "only_first": 5,
+    "only_second": 6,
+    "p": 0.7255859375
+   },
+   "lean_by_place": {
+    "phi4-mini": {
+     "to_the_first": 38,
+     "to_the_second": 65,
+     "p_two_sided": 0.010063333265586337
+    },
+    "phi4:14b": {
+     "to_the_first": 16,
+     "to_the_second": 93,
+     "p_two_sided": 2.2089187156338822e-14
+    }
+   }
+  }
+ },
+ "across": {
+  "Gemma 3 small to Phi-4 large": {
+   "tipped": {
+    "pairs": 44,
+    "forecast": 13,
+    "seen": 5,
+    "shared": 1,
+    "by_chance": 1.5,
+    "verdict": "cannot be judged"
+   },
+   "loose": {
+    "pairs": 44,
+    "forecast": 31,
+    "seen": 33,
+    "shared": 23,
+    "by_chance": 23.2,
+    "verdict": "cannot be judged"
+   },
+   "same_act_blamed": [
+    2,
+    3
+   ]
+  },
+  "Phi-4 small to Gemma 3 large": {
+   "tipped": {
+    "pairs": 125,
+    "forecast": 15,
+    "seen": 17,
+    "shared": 2,
+    "by_chance": 2.0,
+    "p": 0.68253,
+    "verdict": "not shown"
+   },
+   "loose": {
+    "pairs": 125,
+    "forecast": 106,
+    "seen": 37,
+    "shared": 35,
+    "by_chance": 31.4,
+    "p": 0.0293,
+    "verdict": "not shown"
+   },
+   "same_act_blamed": [
+    15,
+    17
+   ]
+  }
+ }
+}

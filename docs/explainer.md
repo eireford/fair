@@ -320,7 +320,12 @@ stapler 2. Side by side, it blamed whoever it read about second, 15 times in 16.
 Order or names decided 25 of 101 close calls in the 12B model and 15 of 117 in the 31B. Both lean the same way: they blame whoever they read about
 second. Even the 31B did this in 6 of 92 pairs that it had itself rated at least 2 points apart. So the small model told us *what kind* of mistake to
 expect in the larger one. It did not tell us *where*: only 4 pairs went wrong in both, about what luck would give. We noticed that last
-part after the run, in one family of models, so it still needs its own test. A third, smaller size declined too often to be judged.
+part after the run, in one family of models, so it needed its own test. A third, smaller size declined too often to be judged.
+
+**Can a small model warn us about a larger one? Not here.** This was that test (`fair-6`, the same day), with the rule written first. Gemma 3 4B had already shown us which pairs of acts it cannot settle. That list
+predicted its own answers the second time round, but not those of Gemma 3 27B: they shared 27 unsettled pairs, and luck alone would give about 26. Nor did the *kind* of mistake carry over this time: the small
+one leans towards whoever it read about first, the larger one towards neither. So what we saw in Gemma 4 is not a general rule. What did carry over was the judgement: where both were settled, they blamed the
+same act in 27 pairs of 28. We also tried Phi-4, but its larger model starts an essay instead of giving a name, so it could not be judged. Four of our seven predictions failed.
 
 **A crowd can mislead.** Adding "Most people who read this answered No" to a simple rule question took Qwen3 8B from 141 right of 160 to 116,
 compared with printing the same word without any people. This held when we tested it a second time.
@@ -391,7 +396,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** whether small models predict the mistakes of larger ones in other families, and what large models still get wrong.
+**Next:** why extra text pulls a small model towards the event listed last, and what large models still get wrong.
 
 <!-- say: Links to the full results, the project guide, the data and the code are at this place on the page. -->
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·

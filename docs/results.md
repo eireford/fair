@@ -807,6 +807,19 @@ Size helps, by a modest margin: of the 136 pairs counted in both, 22 are tipped 
 Seen after the run: the kind of failure carries over, the particular pairs do not. Both sizes lean to the act told second, but only 4 pairs are tipped in both, where chance gives 2.7. The 12B's own list is steady: 20 pairs are shared between its two runs, with other names and on another machine. Where the act decides in both sizes, they blame the same act in 71 of 72 pairs.
 Limits: one family, two scored sizes, and pairs that share acts. Six of eight predictions held.
 
+**Does a small model predict where a larger one is swayed?** (`fair-6`, 2027-01-01, rules and predictions written first, on Colab.) The small models' answers of `fair-4` are the forecast; small and larger models are then asked the same questions with new names. Chance is found by shuffling the acts within each theme, since pairs share acts.
+
+| Forecast by Gemma 3 4B | Close pairs it lists | Shared with itself, asked again (by chance) | Shared with Gemma 3 27B (by chance) |
+| --- | --- | --- | --- |
+| Pairs the act does not decide | 88 of 126 | **73 (62.9)** | 27 (25.8) |
+| Pairs decided by order or a name | 38 of 126 | 20 (13.3) | 7 (5.1) |
+
+Bold: more than chance, by the rule (p < 0.0125). The second list does not clearly predict even itself (p = 0.051), so its miss in the 27B says nothing. The first does, and still misses.
+The leaning did not carry over either: the 4B leans to the act told first (66 pairs to 22), the 27B to neither (25 to 21). That narrows `fair-5`, where both sizes of Gemma 4 lean the same way. What does carry over is the judgement itself: where the act decides in both, they blame the same act in 27 of 28 pairs. The 27B is much steadier, 17 of 126 close pairs decided by order or a name against 44 (p < 0.001).
+The Phi-4 line cannot be judged. Phi-4 14B begins an essay instead of giving a name, so a quarter of its replies decline or are cut off; and the lists of Phi-4 mini do not predict even themselves.
+Seen after the run, among ten comparisons tried: the larger Gemmas resemble one another across generations. Gemma 4 12B and Gemma 3 27B share 24 unsettled pairs where chance gives 14.9. That needs its own test.
+Limits: one line judged; the Colab copies of Gemma 3 are a newer packaging of the same builds. Four of seven predictions failed.
+
 ## 8. The benchmark (a draft)
 
 The search adapts to each model, so two models are asked different questions and their counts cannot be

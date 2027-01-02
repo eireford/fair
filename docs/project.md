@@ -162,10 +162,12 @@ These are the habits that have kept the results honest. Please keep them.
   decided by the act are not the ones Gemma 4 and Gemma 3 themselves rate as close, so "only a tie-breaker" does not hold for them. Three of seven predictions held.
 - **A larger Gemma lets order decide less, and fails the same way** (`fair-5`, rules first, 2027-01-01, Colab): order or name decides 25 of 101 close pairs in Gemma 4 12B and 15 of 117 in the 31B (p = 0.025 over the pairs counted in both). Order beats the model's own ratings, taken in
   the same run, in both: 13 of 77 and 6 of 92 pairs rated at least 2 points apart. Both lean to the act told second. Seen after the run: the pairs that tip are not the same ones (4 shared, 2.7 by chance), so the 12B predicts the kind of failure, not the place. One family only. Six of eight predictions held.
+- **A small model did not predict where its larger sibling is swayed** (`fair-6`, rules first, 2027-01-01, Colab): the pairs Gemma 3 4B cannot settle by the act forecast its own repeat (p = 0.0006) but not the 27B (27 shared, 25.8 by chance). The leaning did not carry over either, so that part of `fair-5` is not general. The 27B is steadier
+  (17 of 126 close pairs tipped against 44). Phi-4 could not be judged: the 14B writes essays instead of names. Seen after the run: larger Gemmas resemble each other across generations. Four of seven predictions failed.
 
 **Running now**
 
-`fair-6` (2027-01-01, on Colab): do small models predict where larger ones fail? Rules and predictions are in the ledger. Code: `experiments/fair6.py`.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -182,8 +184,8 @@ These are the habits that have kept the results honest. Please keep them.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **Do small models predict where larger ones fail?** (from `fair-5`, the owner's idea): in Gemma 4 the lean carried over from 12B to 31B but the tipped pairs did not. Test the overlap of tipped pairs with a rule written first, in families whose small model could be scored: Gemma 3 (4B and a larger one) and Phi-4 (mini and 14B). Repeat the small model too, as the ceiling.
-   Later, from `not-5`: tell naming the event listed last from naming the event that happened.
+3. **The last event listed, or the one that happened?** (from `not-5`): tell the two pulls apart in Gemma 3 4B with a rule written first. Small, local.
+   Later, from `fair-6`: does a mid-sized model (Gemma 4 12B) forecast larger ones of other makers?
 
 4. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
    arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back. Pilot, then freeze, then compare.

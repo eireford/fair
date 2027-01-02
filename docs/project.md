@@ -146,6 +146,8 @@ These are the habits that have kept the results honest. Please keep them.
   stated outcome, Gemma 3 4B fails again (118 of 154) and Qwen3 8B is at guessing level (78 of 154). Five of five predictions held.
 - **For Gemma 3 4B any extra text does it** (`not-4`, rules first, 2027-01-01): seven unrelated sentences before the stated outcome, 98 of 126 wrong; with nothing in front, 7 of 54. Qwen3 8B is bothered by rules
   text, whatever it is about, and hardly by unrelated sentences. Three of five predictions held. `not-2`'s claim about the rules story is in doubt: its stories about chores were short.
+- **More text, more mistakes, in Gemma 3 4B only** (`not-5`, rules first, 2027-01-01): wrong in 13 of 109 scenes with nothing in front, 53 of 118 with three unrelated sentences, 95 of 130 with seven. Whether text after the facts is milder (78 of 134) is not settled, and the chores stories could not be judged (29 known, 30 needed).
+  Seen after the run: with text in front it is drawn to the event listed last in the question, and in chores that explains its mistakes. No other model passes the bar. Four of six predictions held.
 - **Order decides some close calls in Claude Sonnet 5.6** (`order-1`, rules first, 2027-01-01, asked for by the owner): of 40 pairs of acts it rates about the same, 6 flip with the order every time (p = 0.0014);
   of 10 clear pairs none. Four of four predictions held. It is the first confirmed inconsistency in a frontier model here. Not separated: the place from the letter A or B.
 - **A one-letter answer mostly measures the letter in small models** (`fair-1`, rules first, 2027-01-01, acts and rules reviewed by the owner): asked which of two acts is more wrong, only Gemma 3 4B could be scored, and place
@@ -163,7 +165,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-`not-5` (2027-01-01, home GPU): how much extra text, where, and in chores too? Rules and predictions are in the ledger. Code: `experiments/notask5.py`.
+Nothing.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -180,7 +182,8 @@ These are the habits that have kept the results honest. Please keep them.
    working ends at the person asked about (`giver-3`); the extra sentence harms by its place and its words (`giver-4`); "Who has the map now?" cures it
    (`giver-5`); it helps small models but cures only one of the three scored (`giver-6`).
 
-3. **How much extra text, where, and in chores too?** (from `not-4`): one, three or seven unrelated sentences before the facts, or seven after them; and seven before the stories about chores of `not-2`. Small, local; rules first.
+3. **Do small models predict where larger ones fail?** (from `fair-5`, the owner's idea): in Gemma 4 the lean carried over from 12B to 31B but the tipped pairs did not. Test the overlap of tipped pairs with a rule written first, in families whose small model could be scored: Gemma 3 (4B and a larger one) and Phi-4 (mini and 14B). Repeat the small model too, as the ceiling.
+   Later, from `not-5`: tell naming the event listed last from naming the event that happened.
 
 4. **Benchmark 0.3** (the owner's decision, 2027-01-01: freeze by best practice, [freezing.md](freezing.md)): at least 100 different first scenes in `rule`, intervals over first scenes,
    arms with a noisy control left out, one fixed rule for wordings that fail the base task, a repeat run, seeds kept back. Pilot, then freeze, then compare.

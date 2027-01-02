@@ -1083,6 +1083,27 @@ Bold: names the wrong event by the rule. Italics: not scored.
 - **This puts `not-2` in doubt.** Its stories about chores had nothing in front of the facts. "The mistake belongs to the rules story" may only mean that the rules story is longer. That needs its own test.
 - **Three of five predictions held.** We expected neither the unrelated sentences nor the other rules to fool Gemma 3 4B. Both did.
 
+**How much extra text, and where?** (`not-5`, rules and predictions written first.) Unrelated sentences, newly drawn, before or after the same plain outcome. Wrong, of the scenes where the model is right about both facts:
+
+| Model | None | One before | Three before | Seven before | Seven after | Chores | Chores, seven before |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Gemma 3 4B** | 13 of 109 | 28 of 123 | **53 of 118** | **95 of 130** | 78 of 134 | 4 of 62 | *15 of 29* |
+| Qwen3 8B | 38 of 153 | 46 of 154 | 29 of 156 | 23 of 154 | 44 of 158 | 29 of 113 | 35 of 103 |
+| Gemma 4 12B | 1 of 158 | 0 of 159 | 2 of 160 | 1 of 160 | 0 of 159 | 8 of 140 | 5 of 129 |
+| Qwen 3.5 9B | 11 of 148 | 15 of 146 | 15 of 150 | 22 of 144 | 10 of 154 | 5 of 85 | 9 of 84 |
+| Granite 4.2 8B | 8 of 160 | 6 of 160 | 11 of 160 | 10 of 160 | 9 of 160 | 32 of 104 | 19 of 81 |
+| Ministral 3 8B | 13 of 146 | 20 of 141 | 26 of 138 | 26 of 142 | 15 of 134 | 16 of 88 | 31 of 95 |
+| Llama 3.2 | 11 of 44 | 9 of 47 | 14 of 64 | 23 of 92 | *5 of 12* | 20 of 69 | 39 of 102 |
+| Phi-4 mini | 22 of 134 | 30 of 139 | 35 of 142 | *46 of 138* | *45 of 156* | 61 of 96 | *47 of 70* |
+
+Bold: worse than with nothing in front, by the rule. Italics: not scored. The alarm-and-door columns hold at most 80 different outcomes with their question; the comparisons count each once.
+
+- **Gemma 3 4B: the more text, the worse.** Three sentences are enough (19 texts worse, 1 better); one is not shown to be (8 worse, 2 better).
+- **Place is not settled.** Seven sentences before look worse than seven after (18 texts worse, 5 better, p = 0.005), but the bar was 0.00125.
+- **Chores cannot be judged** for Gemma 3 4B: it is right about both facts in 29 stories, one short of the minimum. So `not-2`'s claim stays in doubt.
+- **Seen after the run: part of the mistake is the order of the question.** With seven sentences in front of the chores, Gemma 3 4B is right in 80 of 80 stories when the right answer is listed last and 12 of 80 when it is listed first. There it names the last event, not the one that happened. In the alarm-and-door stories (38 and 2 of 80) both pulls are at work.
+- **Four of six predictions held.**
+
 ## 9. What was wrong the first time
 
 A project like this is mostly a record of corrections. The ones so far, each in the ledger

@@ -275,7 +275,12 @@ here is *sprinkler*, and Gemma 3 4B says *lamp*:
 > lamp turned on. This morning the sprinkler stayed off. Which of these did not happen this morning: the sprinkler ran, or the lamp turned on?
 
 It was wrong in 98 of 126 such scenes, against 7 of 54 without the extra sentences. Qwen3 8B is different: unrelated sentences hardly bother it (29 of 150), but rules do, even rules about other devices (53 of
-107). Three of our five predictions held. It also puts our result on chores in doubt: those stories were short. Whether they fail too with more text in front is the next test.
+107). Three of our five predictions held. It also puts our result on chores in doubt: those stories were short. So we tried that too.
+
+**How much text does it take?** For Gemma 3 4B, three sentences are enough (`not-5`, 2027-01-01). It was wrong in 13 of 109 scenes with nothing in front, 53 of 118 with three unrelated
+sentences, and 95 of 130 with seven. No other model was clearly harmed. Text after the facts looked a little milder, but not by enough to say so. The chores stories stay open: with
+text in front, Gemma 3 4B got the basic facts right too seldom to be judged. We did notice something there after the run. It mostly named whichever event the question listed *last*: right 80 times in
+80 when that was the answer, 12 in 80 when it was not. So part of this mistake is about order, like the close calls in section 8. Four of our six predictions held.
 
 ## 8. Large models
 
@@ -386,7 +391,7 @@ Each correction made the claim smaller and better supported.
 - The benchmark is a draft: its numbers are proposals.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
-**Next:** how much extra text it takes to trip small models, whether small models predict the mistakes of larger ones in other families, and what large models still get wrong.
+**Next:** whether small models predict the mistakes of larger ones in other families, and what large models still get wrong.
 
 <!-- say: Links to the full results, the project guide, the data and the code are at this place on the page. -->
 **Look further:** [results in detail](results.md) · [project guide](project.md) · [the data](https://huggingface.co/datasets/eireford/knows-or-cares) ·

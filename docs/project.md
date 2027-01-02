@@ -169,7 +169,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+The pilot of benchmark 0.3 (`benchmark-0.3-pilot`), since 2027-01-02, on our own card, about five hours with its repeat. It tests the test, not the models. Not frozen.
 
 **Queue (in order; this is what runs when nobody is watching)**
 

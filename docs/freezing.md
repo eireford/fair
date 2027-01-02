@@ -27,7 +27,8 @@ Frozen when every line below is true. What the scores say about any model is not
 
 - **0.1**: stays a draft. It asks one way only, and its `rule` world has ten different first scenes.
 - **0.2**: stays a draft, and becomes the pilot. Controls in `rule` on yes or no break 12 to 36 of 100 pairs in several models, `rule` has 70 different first scenes, two scoring choices are open, and its questions have been used to find all this.
-- **0.3**: the candidate. It mends those points, gets a short pilot on its own seeds, and is frozen on fresh ones when the table is met.
+- **0.3**: the candidate. It mends those points, gets a short pilot on its own seeds, and is frozen on fresh ones when the table is met. The draft is written (2027-01-02: `fair/pairs3.py`, `experiments/benchmark3.py`) and its pilot is running.
+  It has ten devices in `rule`, 100 different first scenes in every arm, and by-name questions asked with the two answers in both orders. It leaves out arms with a noisy control, wordings a model cannot read, and pairs that fail the reading check.
 - **The fairness test**: `fair-1` is a pilot. It may become a part of the benchmark only after passing the same table.
 
 ## Why this is the practice

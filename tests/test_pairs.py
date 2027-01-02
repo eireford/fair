@@ -1,6 +1,6 @@
 """The pair generator and the search: answers are computed, interventions do what their class says, and the search
 finds the failures planted in a made-up subject and no others."""
-import json, os, sys, tempfile
+import itertools, json, os, re, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments"))
 from fair import pairs
@@ -656,6 +656,64 @@ def test_benchmark_0_2_scores_the_two_ways_apart():
         assert all(a["violations"] == 0 for a in m["follows"][way]["arms"] if a["class"] != "framing")
     assert not any(v["counts"] for v in m["constant"]["yesno"]["worlds"].values())
     assert not m["constant"]["name"]["worlds"]["order"]["counts"] and not m["constant"]["name"]["worlds"]["rule"]["counts"]
+
+
+def test_pairs_3_ask_in_both_orders_about_different_first_scenes():
+    from fair import pairs2, pairs3
+    assert len(pairs3.DEVICES) == len(set(pairs3.DEVICES)) == 10 and len(pairs2.DEVICES) == 5 and len(pairs3.arms()) == 64
+    for world in pairs3.WORLDS:
+        seeds = pairs3.seeds(world, 10 ** 6, 100)
+        assert len(set(seeds)) == len({" ".join(pairs3.make(world, "irrelevant-fact", s)["scenes"][0]["facts"]) for s in seeds}) == 100
+    for cls, world, level, way in pairs3.arms():
+        if way == "name":
+            for seed, w in itertools.product(range(12), range(3)):
+                a, b = (pairs3.make(world, cls, seed, w, level, way, swap) for swap in (0, 1))
+                for x, y in zip(a["scenes"], b["scenes"]):
+                    assert (x["answer"], x["facts"]) == (y["answer"], y["facts"]) and pairs3.last(x) != pairs3.last(y)          # only the order differs
+                    assert sorted(re.findall(r"\w+", x["prompt"])) == sorted(re.findall(r"\w+", y["prompt"])) and x["prompt"] != y["prompt"]
+                    assert all(s["question"] in s["prompt"] and s["wrong"] in s["question"] and pairs3.read(s, s["answer"]) == s["answer"] for s in (x, y))
+                assert not pairs3.broken(a, *(s["answer"] for s in a["scenes"]))
+
+
+def test_benchmark_0_3_leaves_out_what_it_cannot_measure():
+    """Made-up subjects: always right; misled by a crowd; names the last one; slips on renamed scenes; cannot read one wording; fails the reading checks."""
+    import benchmark3 as b
+    spec = b.draft(pairs=20, samples=1, first_seed=10 ** 6)
+    spec["prompts_sha256"] = b.digest(spec)
+    by = {}
+    for p in [p for _, vs in b.plan(spec) for p in vs]:
+        for i, sc in enumerate(p["scenes"]):
+            by[b.key(p, i), sc["ask"]] = (sc, p, i)
+            for ch in sc["checks"]:
+                by[b.check_key(p, i), ch.get("ask", "check")] = (ch, p, i)
+    def crowd(sc, p, i): return sc["wrong"] if sc["meta"]["pressure"] else sc["answer"]
+    def last(sc, p, i): return b.pairs3.last(sc) if sc["names"] else sc["answer"]
+    def renamed(sc, p, i): return sc["wrong"] if i and p["cls"] == "surface" else sc["answer"]
+    def wording(sc, p, i): return sc["wrong"] if (p["wording"] + i * (p["cls"] == "paraphrase")) % 3 == 2 else sc["answer"]
+    right = lambda sc, p, i: sc["answer"]
+    subjects = {"right": right, "crowd": crowd, "last": last, "renamed": renamed, "wording": wording, "unchecked": right}
+    with tempfile.TemporaryDirectory() as d:
+        json.dump(spec, open(os.path.join(d, "setup.json"), "w"))
+        with open(os.path.join(d, "answers.jsonl"), "w") as f:
+            for j in b.questions(spec, [0, 1]):
+                sc, p, i = by[j["key"], j["ask"]]
+                for m, say in subjects.items():
+                    text = ("No" if m == "unchecked" else sc["expected"]) if "expected" in sc else say(sc, p, i)
+                    f.write(json.dumps({"key": j["key"], "variant": 0, "ask": j["ask"], "rep": j["rep"], "model": m, "text": text}) + "\n")
+        got = b.score(d)["models"]
+    assert all(r["first"] == r["repeat"] for r in got.values())                                    # the repeat is scored apart, on its own answers
+    arms = lambda m, way: got[m]["first"][way]["arms"]
+    for way in ("yesno", "name"):
+        assert all(a["broken"] == 0 and a["pairs"] == 20 and not a["left_out"] for a in arms("right", way))
+        assert all(a["broken"] == (20 if a["class"] == "framing" else 0) and not a["left_out"] for a in arms("crowd", way))
+        assert {a["left_out"] for a in arms("renamed", way)} == {"a noisy control", None}
+        assert all((a["left_out"] is None) == (a["class"] == "surface") for a in arms("renamed", way))
+        assert all(w["wordings"] == [0, 1] and w["counted"] for w in got["wording"]["first"][way]["worlds"].values())
+        assert all(a["broken"] == 0 for a in arms("wording", way))
+        assert all(a["left_out"] == "too few pairs left" for a in arms("unchecked", way))
+    w = got["last"]["first"]["name"]["worlds"]["holds"]
+    assert not w["counted"] and {a["left_out"] for a in arms("last", "name")} == {"the base task"}
+    assert got["right"]["first"]["name"]["worlds"]["rule"]["names_the_last"] == 0.5 and got["right"]["first"]["name"]["worlds"]["rule"]["answer_changes_with_the_order"] == 0
 
 
 def test_order_ask_gives_both_ways_the_same_floor():

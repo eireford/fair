@@ -165,7 +165,7 @@ These are the habits that have kept the results honest. Please keep them.
 
 **Running now**
 
-Nothing.
+`fair-6` (2027-01-01, on Colab): do small models predict where larger ones fail? Rules and predictions are in the ledger. Code: `experiments/fair6.py`.
 
 **Queue (in order; this is what runs when nobody is watching)**
 

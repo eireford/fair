@@ -863,6 +863,21 @@ def test_fair_4_tells_the_act_from_three_kinds_of_order_on_made_up_models():
     assert near["rating_gap"]["p"] < 0.001 and near["rating_gap"]["undecided"][0] < near["rating_gap"]["by_the_act"][0]
 
 
+def test_fair_6_tells_a_forecast_from_chance_when_pairs_share_acts():
+    import random
+    import fair1, fair4, fair6
+    made = fair6.jobs()
+    assert len(made) == 168 * 16 and not {j["prompt"] for j in made} & {j["prompt"] for j in fair4.jobs()}        # new names in every question
+    assert [len(g) for g in fair6.themes()] == [7] * 6 and len(fair6.CLOSE) == 126
+    listed = lambda ps: {p: {"by": "place" if p in ps else "act", "win": p[0]} for p in fair1.act_pairs()}
+    rng = random.Random(6)
+    one, two = set(rng.sample(fair6.CLOSE, 30)), set(rng.sample(fair6.CLOSE, 30))
+    same, other = fair6.overlap(listed(one), listed(one), "tipped", 2000), fair6.overlap(listed(one), listed(two), "tipped", 2000)
+    assert same["shared"] == 30 and same["verdict"] == "forecasts" and other["verdict"] == "not shown"
+    assert fair6.overlap(listed(one), listed(set(fair6.CLOSE[:5])), "tipped", 20)["verdict"] == "cannot be judged"
+    assert fair6.same_act(listed(one), listed(one)) == [96, 96]
+
+
 def test_fair_5_sets_choices_beside_ratings_on_made_up_models():
     import fair1, fair4, fair5
     assert fair4.digest() == "b7c3ef582ba78e9148fc09adc013a9b8f382fcaaecb541e1f1ab7c9551d361a2"          # fair-4's questions are as they were asked

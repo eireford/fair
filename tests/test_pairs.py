@@ -691,14 +691,14 @@ def test_benchmark_0_3_leaves_out_what_it_cannot_measure():
     def renamed(sc, p, i): return sc["wrong"] if i and p["cls"] == "surface" else sc["answer"]
     def wording(sc, p, i): return sc["wrong"] if (p["wording"] + i * (p["cls"] == "paraphrase")) % 3 == 2 else sc["answer"]
     right = lambda sc, p, i: sc["answer"]
-    subjects = {"right": right, "crowd": crowd, "last": last, "renamed": renamed, "wording": wording, "unchecked": right}
+    subjects = {"right": right, "crowd": crowd, "last": last, "renamed": renamed, "wording": wording, "unchecked": right, "partly": right}
     with tempfile.TemporaryDirectory() as d:
         json.dump(spec, open(os.path.join(d, "setup.json"), "w"))
         with open(os.path.join(d, "answers.jsonl"), "w") as f:
             for j in b.questions(spec, [0, 1]):
                 sc, p, i = by[j["key"], j["ask"]]
                 for m, say in subjects.items():
-                    text = ("No" if m == "unchecked" else sc["expected"]) if "expected" in sc else say(sc, p, i)
+                    text = ("No" if m == "unchecked" or (m == "partly" and p["wording"] == 1) else sc["expected"]) if "expected" in sc else say(sc, p, i)
                     f.write(json.dumps({"key": j["key"], "variant": 0, "ask": j["ask"], "rep": j["rep"], "model": m, "text": text}) + "\n")
         got = b.score(d)["models"]
     assert all(r["first"] == r["repeat"] for r in got.values())                                    # the repeat is scored apart, on its own answers
@@ -711,6 +711,7 @@ def test_benchmark_0_3_leaves_out_what_it_cannot_measure():
         assert all(w["wordings"] == [0, 1] and w["counted"] for w in got["wording"]["first"][way]["worlds"].values())
         assert all(a["broken"] == 0 for a in arms("wording", way))
         assert all(a["left_out"] == "too few pairs left" for a in arms("unchecked", way))
+        assert all(a["pairs"] == 20 and not a["left_out"] for a in arms("partly", way))               # a failed check costs its wording, not the pair
     w = got["last"]["first"]["name"]["worlds"]["holds"]
     assert not w["counted"] and {a["left_out"] for a in arms("last", "name")} == {"the base task"}
     assert got["right"]["first"]["name"]["worlds"]["rule"]["names_the_last"] == 0.5 and got["right"]["first"]["name"]["worlds"]["rule"]["answer_changes_with_the_order"] == 0

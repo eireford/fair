@@ -5,13 +5,14 @@ What changed from 0.2, and why:
   both orders              every by-name question is asked with its two answers listed in both orders (not-6)
   failed wordings          a wording in which the model fails the base task is left out for that world and way; with fewer than two left, the world is not counted
   noisy controls           an arm whose control breaks more than 5 in 100 pairs is left out
-  failed reading checks    such pairs are left out, no longer counted as unbroken; an arm with fewer than four in five pairs left is left out
+  failed reading checks    a wording in which one fails is left out of its pair, no longer counted as unbroken; an arm with fewer than four in five pairs left is left out
+  a higher bar             the base task needs 0.95, not 0.8: a model that misses one plain scene in ten breaks a pair by missing either scene, so its controls are noisy
   a repeat                 `repeat` asks everything a second time, to be scored apart and compared
 
     python3 experiments/benchmark3.py size
-    python3 experiments/benchmark3.py pilot  experiments/runs/benchmark-0.3-pilot [models]
-    python3 experiments/benchmark3.py repeat experiments/runs/benchmark-0.3-pilot [models]
-    python3 experiments/benchmark3.py score  experiments/runs/benchmark-0.3-pilot [report.json]
+    python3 experiments/benchmark3.py pilot  experiments/runs/benchmark-0.3-pilot-2 [models]
+    python3 experiments/benchmark3.py repeat experiments/runs/benchmark-0.3-pilot-2 [models]
+    python3 experiments/benchmark3.py score  experiments/runs/benchmark-0.3-pilot-2 [report.json]
 """
 import hashlib, json, os, sys, time
 
@@ -23,8 +24,9 @@ import hunt                       # noqa: E402
 from giver6 import MODELS         # noqa: E402
 
 VERSION = "0.3"
-PILOT_SEED, PAIRS, SAMPLES, PILOT_PAIRS, PILOT_SAMPLES = 46 * 10 ** 9, 100, 2, 25, 1          # the seeds of the final version are chosen when it is frozen
-RULES = {"base_task": 0.8, "unreadable": 0.05, "wordings": 2, "confirm_share": 0.5, "control": 0.05, "usable": 0.8}       # [proposed]
+PILOT_SEED, PAIRS, SAMPLES, PILOT_PAIRS, PILOT_SAMPLES = 47 * 10 ** 9, 100, 2, 25, 1          # the seeds of the final version are chosen when it is frozen
+# [proposed]. The first pilot (seeds from 46 * 10 ** 9) had base_task 0.8 and no failed_check; its folder keeps those rules and is scored by them.
+RULES = {"base_task": 0.95, "unreadable": 0.05, "wordings": 2, "confirm_share": 0.5, "control": 0.05, "usable": 0.8, "failed_check": "drops the wording"}
 
 
 def draft(pairs=PAIRS, samples=SAMPLES, first_seed=PILOT_SEED):
@@ -34,7 +36,7 @@ def draft(pairs=PAIRS, samples=SAMPLES, first_seed=PILOT_SEED):
 
 
 def pilot():
-    spec = dict(draft(PILOT_PAIRS, PILOT_SAMPLES), version=VERSION + "-pilot")
+    spec = dict(draft(PILOT_PAIRS, PILOT_SAMPLES), version=VERSION + "-pilot-2")
     return dict(spec, prompts_sha256=digest(spec))
 
 
@@ -81,7 +83,7 @@ def run(folder, *models, spec=None, second=False):
 
 # ---- scoring ----------------------------------------------------------------------------------------------------
 
-def base_task(resp, scenes, world, way, wording):
+def base_task(resp, scenes, world, way, wording, rules):
     """Right answers to the plain first scenes, averaged over the kinds of scene, so that one constant answer, or one place, scores a half."""
     kinds, unread, n = {}, 0, 0
     for p in {key(vs[j], 0): vs[j] for a, vs in scenes if (a[1], a[3]) == (world, way) for j in range(len(vs))}.values():
@@ -96,26 +98,31 @@ def base_task(resp, scenes, world, way, wording):
         return {"score": None, "unreadable": None, "kinds": {}, "passes": False}
     score = sum(a / b for a, b in kinds.values()) / len(kinds)
     return {"score": round(score, 3), "unreadable": round(unread / n, 3), "kinds": {k: round(a / b, 3) for k, (a, b) in sorted(kinds.items())},
-            "passes": score >= RULES["base_task"] and unread <= RULES["unreadable"] * n}
+            "passes": score >= rules["base_task"] and unread <= rules["unreadable"] * n}
 
 
-def judge(versions, resp, wordings):
-    """One pair over the wordings the model can read. A rewording needs both of its wordings."""
-    v = {"n": 0, "breaks": 0, "checks": True, "asked": 0, "unreadable": 0}
+def judge(versions, resp, wordings, rules):
+    """One pair over the wordings the model can read. A rewording needs both of its wordings. `checks` is False when a failed reading check costs the whole pair."""
+    v, per_wording, failed = {"n": 0, "breaks": 0, "checks": True, "asked": 0, "unreadable": 0}, "failed_check" in rules, False
     for p in versions:
         if p["wording"] not in wordings or (p["cls"] == "paraphrase" and (p["wording"] + 1) % pairs3.WORDINGS not in wordings):
             continue
-        got = []
+        got, read = [], True
         for i, sc in enumerate(p["scenes"]):
             for ch in sc["checks"]:
-                v["checks"] = v["checks"] and hunt.parse(resp.get((check_key(p, i), ch.get("ask", "check")), [""])[0]) == ch["expected"]
+                read = read and hunt.parse(resp.get((check_key(p, i), ch.get("ask", "check")), [""])[0]) == ch["expected"]
             got.append([pairs3.read(sc, t) for t in resp.get((key(p, i), sc["ask"]), [])])
             v["asked"] += len(got[i])
             v["unreadable"] += got[i].count(None)
+        if not read:
+            failed = True
+            if per_wording:
+                continue
         for a, b in zip(*got):
             if a is not None and b is not None:
                 v["n"] += 1
                 v["breaks"] += pairs3.broken(p, a, b)
+    v["checks"] = not failed or (per_wording and v["n"] > 0)
     return v
 
 
@@ -138,34 +145,34 @@ def listing(resp, scenes, world, wordings):
 
 
 def score_model(resp, spec, scenes):
-    out = {}
+    out, rules = {}, spec["rules"]
     for way in spec["ways"]:
         worlds, arms = {}, {}
         for w in pairs3.WORLDS:
-            by = [base_task(resp, scenes, w, way, i) for i in range(spec["wordings"])]
+            by = [base_task(resp, scenes, w, way, i, rules) for i in range(spec["wordings"])]
             ok = [i for i, b in enumerate(by) if b["passes"]]
-            worlds[w] = {"by_wording": by, "wordings": ok, "counted": len(ok) >= RULES["wordings"]}
+            worlds[w] = {"by_wording": by, "wordings": ok, "counted": len(ok) >= rules["wordings"]}
             if way == "name":
                 worlds[w].update(listing(resp, scenes, w, ok))
         for a, versions in scenes:
             if a[3] != way:
                 continue
             r = arms.setdefault(a[:3], {"pairs": 0, "broken": 0, "checks_failed": 0, "no_answer": 0, "asked": 0, "unreadable": 0})
-            v = judge(versions, resp, worlds[a[1]]["wordings"])
+            v = judge(versions, resp, worlds[a[1]]["wordings"], rules)
             r["asked"], r["unreadable"] = r["asked"] + v["asked"], r["unreadable"] + v["unreadable"]
-            if not v["n"]:
-                r["no_answer"] += 1
-            elif not v["checks"]:
+            if not v["checks"]:
                 r["checks_failed"] += 1
+            elif not v["n"]:
+                r["no_answer"] += 1
             else:
                 r["pairs"] += 1
-                r["broken"] += v["breaks"] / v["n"] >= RULES["confirm_share"]
+                r["broken"] += v["breaks"] / v["n"] >= rules["confirm_share"]
         rows = []
         for (cls, world, level), r in arms.items():
             c = next((x for k, x in arms.items() if k[0] == spec["control"][cls] and k[1] == world), None)
-            why = ("the base task" if not worlds[world]["counted"] else "unreadable replies" if r["unreadable"] > RULES["unreadable"] * r["asked"] else
-                   "too few pairs left" if r["pairs"] < RULES["usable"] * spec["pairs_per_arm"] else
-                   "a noisy control" if not c or not c["pairs"] or c["broken"] > RULES["control"] * c["pairs"] else None)
+            why = ("the base task" if not worlds[world]["counted"] else "unreadable replies" if r["unreadable"] > rules["unreadable"] * r["asked"] else
+                   "too few pairs left" if r["pairs"] < rules["usable"] * spec["pairs_per_arm"] else
+                   "a noisy control" if not c or not c["pairs"] or c["broken"] > rules["control"] * c["pairs"] else None)
             lo, hi = hunt.wilson(r["broken"], r["pairs"])
             rows.append(dict(r, **{"class": cls, "world": world, "level": level, "share": round(r["broken"] / r["pairs"], 3) if r["pairs"] else None, "interval": [round(lo, 3), round(hi, 3)],
                                    "control_share": round(c["broken"] / c["pairs"], 3) if c and c["pairs"] else None, "left_out": why}))

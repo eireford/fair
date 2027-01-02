@@ -396,7 +396,7 @@ Each correction made the claim smaller and better supported.
 
 - Short English scenes, mostly small models, three kinds of story. Much of this is exploratory.
 - The inside results cover two models. Nothing here says a model is good or bad in general, and nothing tests safety behaviour.
-- The benchmark is a draft: its numbers are proposals.
+- The benchmark is a draft: its numbers are proposals. The newest version, 0.3, did not pass its first trial (2027-01-02) and has been mended. It can compare small models only: the best of them already breaks just 6 of 1,600 pairs.
 - The questions, code and this text were made with the help of an AI agent that is itself a Claude model. Scoring is fixed in code.
 
 **Next:** a sturdier version of our benchmark that asks every question in both orders, and what large models still get wrong.

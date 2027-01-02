@@ -1136,6 +1136,35 @@ Bold: worse than with nothing in front, by the rule. Italics: not scored. The al
 - **What the text tells last matters less.** No model passes the bar for that.
 - **Seven of seven predictions held.** Limits: the pairs share events, so they are not fully independent; one sampled answer each.
 
+### Version 0.3: the first pilot
+
+Version 0.3 is the candidate for freezing ([freezing.md](freezing.md)), and still a **draft**. Every first scene in an arm is different, `rule` has ten devices instead of five, and by-name questions are asked with the two answers in both orders. A pilot asks whether the *test* is good enough, not how good the models are. `benchmark-0.3-pilot`, 2027-01-02, rules written first: 64 arms, 25 pairs each, eight small models, everything asked twice, 168,000 answers.
+
+| Check | Needed | Found | |
+| --- | --- | --- | --- |
+| Replies can be read | six of eight models, at most 5% unreadable in every arm | seven | passes |
+| Controls are quiet | six models keep at least half their arms | five | **fails** |
+| It repeats | 90 in 100 arms inside the first interval | 233 of 244 | passes |
+
+| Model | Arms kept, of 64 | Kept, of the arms in worlds it passes |
+| --- | --- | --- |
+| Gemma 4 12B | 64 | 64 of 64 |
+| Qwen3 8B | 43 | 43 of 54 |
+| Ministral 3 8B | 32 | 32 of 42 |
+| Granite 4.2 8B | 32 | 32 of 43 |
+| Qwen 3.5 9B | 32 | 32 of 64 |
+| Gemma 3 4B | 22 | 22 of 54 |
+| Phi-4 mini | 19 | 19 of 43 |
+| Llama 3.2 | 0 | 0 of 21 |
+
+- **The bar was too low.** A world counted when a model got 80 in 100 plain scenes right. But a pair has two scenes, and missing either one breaks it, whatever was changed. So controls broke in 110 of 1,680 pairs.
+- **With the bar at 95 in 100, controls break in 13 of 1,209 pairs** and nearly the same arms are kept (worked out on the same answers, after the run). What was lost was lost to what the models cannot do.
+- **A second fault:** one failed reading check in one wording threw out the whole pair. Now it costs only that wording.
+- **There is little room at the top.** Gemma 4 12B breaks 6 of 1,600 pairs. Stronger models would all score about zero, so this version can compare small models only.
+- **Five of six predictions held.** We expected the order of the two answers to change fewer than 10 in 100 plain answers in `rule`; it changed 17 in Granite 4.2 and 11 in Qwen 3.5.
+
+Both changes were chosen after seeing these answers, so they are being tried on fresh scenes (`benchmark-0.3-pilot-2`).
+
 ## 9. What was wrong the first time
 
 A project like this is mostly a record of corrections. The ones so far, each in the ledger

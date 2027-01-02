@@ -167,9 +167,12 @@ These are the habits that have kept the results honest. Please keep them.
 - **A small model did not predict where its larger sibling is swayed** (`fair-6`, rules first, 2027-01-01, Colab): the pairs Gemma 3 4B cannot settle by the act forecast its own repeat (p = 0.0006) but not the 27B (27 shared, 25.8 by chance). The leaning did not carry over either, so that part of `fair-5` is not general. The 27B is steadier
   (17 of 126 close pairs tipped against 44). Phi-4 could not be judged: the 14B writes essays instead of names. Seen after the run: larger Gemmas resemble each other across generations. Four of seven predictions failed.
 
+- **The first pilot of benchmark 0.3 did not pass** (`benchmark-0.3-pilot`, rules first, 2027-01-02; 168,000 answers): it is readable and repeats well (233 of 244 arms), but only five of the six models needed kept half their arms. The bar for the base task (0.8) let in models that miss
+  one plain scene in ten or more, which makes the controls noisy. At 0.95, controls break in 13 of 1,209 pairs, and nearly the same arms are kept. Mended, to be tried on fresh scenes. Gemma 4 12B breaks only 6 of 1,600 pairs, so there is little room above it. Five of six predictions held.
+
 **Running now**
 
-The pilot of benchmark 0.3 (`benchmark-0.3-pilot`), since 2027-01-02, on our own card, about five hours with its repeat. It tests the test, not the models. Not frozen.
+The second pilot of benchmark 0.3 (`benchmark-0.3-pilot-2`), since 2027-01-02, on our own card, about two and a half hours: the mended scoring on fresh scenes. Not frozen.
 
 **Queue (in order; this is what runs when nobody is watching)**
 
@@ -196,6 +199,8 @@ The pilot of benchmark 0.3 (`benchmark-0.3-pilot`), since 2027-01-02, on our own
 
 - Whether to restate the main objective as a measured question: of the failures the search confirms, what share
   can be placed inside the model in a way that survives fixed controls, against a baseline.
+- What benchmark 0.3 is for. As drafted it compares small models: Gemma 4 12B breaks 6 of 1,600 pairs, so stronger models would all score about zero. Either freeze it as a test of small models,
+  or add a harder part first, such as the close calls of the fairness tests, where order still sways a 31B model. Suggested: freeze the small one when it passes, and build the harder part as its own test.
 - Hosting for the receiver in `space/`, and an API key for hosted models.
 - Restart Ollama with less logging. Its log grows by about 2 GB an hour while the testing loop runs, nearly all of it
   prompt-cache listings. Two settings to try, not yet tested: `LLAMA_ARG_CACHE_RAM=0` (no prompt cache in memory) or a
